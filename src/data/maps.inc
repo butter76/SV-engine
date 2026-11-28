@@ -1431,7 +1431,6 @@ inline constexpr Move MOVE_OF_CONDITION[] = {
   Move::None,
   Move::None,
   Move::None,
-  Move::None,
 };
 
 inline constexpr Ability ABILITY_OF_CONDITION[] = {
@@ -1606,7 +1605,6 @@ inline constexpr Ability ABILITY_OF_CONDITION[] = {
   Ability::Prankster,
   Ability::Mummy,
   Ability::LingeringAroma,
-  Ability::None,
 };
 
 inline constexpr Item ITEM_OF_CONDITION[] = {
@@ -1750,7 +1748,6 @@ inline constexpr Item ITEM_OF_CONDITION[] = {
   Item::None,
   Item::MicleBerry,
   Item::Metronome,
-  Item::None,
   Item::None,
   Item::None,
   Item::None,

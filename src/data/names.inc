@@ -2386,7 +2386,6 @@ inline constexpr Name CONDITION_NAMES[] = {
   {"prankster", "prankster"},
   {"mummy", "mummy"},
   {"lingeringaroma", "lingeringaroma"},
-  {"mindblown", "mindblown"},
 };
 
 inline constexpr Name RULE_NAMES[] = {

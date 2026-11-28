@@ -170,4 +170,3 @@
   {.holder = Holder::Standalone, .bare = true}, // prankster
   {.holder = Holder::Standalone, .bare = true}, // mummy
   {.holder = Holder::Standalone, .bare = true}, // lingeringaroma
-  {.holder = Holder::Standalone, .bare = true}, // mindblown

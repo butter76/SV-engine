@@ -1,0 +1,40 @@
+=== flyers: Fly and Dive, to be hit in the air and under water ===
+Talonflame
+Ability: Honey Gather
+Level: 100
+EVs: 252 HP / 252 Spe
+Timid Nature
+- Fly
+- Dive
+
+Corviknight
+Ability: Run Away
+Level: 100
+EVs: 252 HP / 252 Def
+- Fly
+- Dive
+- Gust
+- Surf
+
+=== gusts: the moves that reach a Pokémon in the air or under water ===
+Staraptor
+Ability: Honey Gather
+Level: 100
+EVs: 252 HP
+IVs: 0 Spe
+Brave Nature
+- Gust
+- Twister
+- Surf
+- Whirlpool
+
+Pelipper
+Ability: Run Away
+Level: 100
+EVs: 252 HP
+IVs: 0 Spe
+Quiet Nature
+- Gust
+- Twister
+- Fly
+- Dive

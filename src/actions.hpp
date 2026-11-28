@@ -301,7 +301,8 @@ inline void apply_recoil_damage(Ctx& c, double damage_dealt, ActiveMove& move, R
   if (move.struggle_recoil) {
     direct_damage(c, recoil, pokemon, pokemon, effect(Condition::Strugglerecoil));
   } else {
-    damage(c, recoil, pokemon, pokemon, effect(move.mind_blown_recoil ? Condition::Mindblown : Condition::Recoil));
+    // Mind Blown and Steel Beam: `conditions.get(move.name)`, a condition made up by the move's name.
+    damage(c, recoil, pokemon, pokemon, effect(move.mind_blown_recoil ? condition_of(move.id) : Condition::Recoil));
   }
   SV_EVENT(c, "EmergencyExit", on(pokemon), pokemon, {}, relay::number(hp_before));
 }
@@ -409,7 +410,22 @@ inline Relay run_move_effects(Ctx& c, Relay damage, HitTarget& t, Ref source, Ac
         }
       } else {
         if (is_move) {
-          if (has(own, Callback::onHit) && !move.no_on_hit) {
+          if (move.on_hit) {
+            // singleEvent('Hit', move, ...) of an onHit a handler gave the move.
+            const auto parent_effect = c.effect;
+            const auto parent_state = c.effect_state;
+            const auto parent_event = c.event;
+            EffectState fresh;
+            c.effect = own;
+            c.effect_state = &fresh;
+            c.event = {"Hit", on(target), source, own, &move, 1};
+            c.event_depth++;
+            hit_result = move.on_hit(c, relay::undefined, on(target), source, own);
+            c.event_depth--;
+            c.effect = parent_effect, c.effect_state = parent_state, c.event = parent_event;
+            if (hit_result.undefined()) hit_result = relay::yes;
+            did_something = combine_results(did_something, hit_result);
+          } else if (has(own, Callback::onHit) && !move.no_on_hit) {
             hit_result = SV_SINGLE(c, "Hit", own, nullptr, on(target), source, move);
             did_something = combine_results(did_something, hit_result);
           }
@@ -1138,9 +1154,7 @@ inline void run_move_object(Ctx& c, ActiveMove& base, Ref pokemon, int target_lo
     const Move locked = get_locked_move(c, pokemon);
     if (locked == Move::None) {
       if (!deduct_pp(c, pokemon, base_move->id) && move->id != Move::Struggle) {
-        // `recharge` is no move of Showdown's data: the object made for it is named for its id.
-        add(c, {part::text("cant"), part::pokemon(c.b, pokemon), part::text("nopp"),
-                move->id == Move::Recharge ? part::id(effect(move->id)) : part::move(move->id)});
+        add(c, {part::text("cant"), part::pokemon(c.b, pokemon), part::text("nopp"), part::move(move->id)});
         clear_active_move(c, true);
         user.move_this_turn_result = MoveResult::False;
         return;

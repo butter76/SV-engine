@@ -2398,9 +2398,8 @@ enum class Condition : uint16_t {
   Prankster,
   Mummy,
   Lingeringaroma,
-  Mindblown,
 };
-inline constexpr int CONDITIONS = 172;
+inline constexpr int CONDITIONS = 171;
 
 enum class Rule : uint8_t {
   None,

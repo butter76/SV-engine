@@ -61,6 +61,8 @@ const types = typeNames.map(name => ({id: toID(name) || 'unknown', name, ident: 
 const conditions = plain.condition.map(c => (c.outsideHolder ?
   {...c, ident: ident(c.name), holder: c.outsideHolder} : {...c, ident: ident(c.id), holder: 'Standalone'}));
 const conditionIds = new Set(conditions.map(c => c.id));
+// The recoil of Mind Blown and Steel Beam is dealt from a condition made up by the move's name.
+for (const m of moves) if (m.mindBlownRecoil) named.add(m.id);
 // Those with a condition written out first: an id is the condition of
 // whichever of a move, an ability and an item carries one (the item
 // Metronome's, not the move's).
@@ -80,7 +82,7 @@ const MADE_UP = ['recoil', 'drain', 'strugglerecoil', 'zpower', 'typechange', 't
   // What a type can be immune to that is no condition (runStatusImmunity's argument).
   'powder', 'prankster', 'trapped',
   // Ids the log names that have no data.
-  'mummy', 'lingeringaroma', 'mindblown'];
+  'mummy', 'lingeringaroma'];
 for (const id of [...named, ...MADE_UP]) {
   if (!id || conditionIds.has(id) || ['constructor', 'includes'].includes(id)) continue;
   conditions.push({id, name: id === 'recoil' ? 'Recoil' : id === 'drain' ? 'Drain' : id, ident: ident(id), holder: 'Standalone', bare: true, madeUp: true});
