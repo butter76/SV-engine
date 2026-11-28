@@ -468,6 +468,7 @@ struct Listener {
   Found callback;
   EffectState* state = nullptr;
   uint32_t stamp = 0;
+  int16_t duration = 0; // the state's, when it was gathered
   Subject holder;
   Where where = Where::None;
   Ref owner;       // the Pokémon whose status, volatile, ability or item it is
@@ -595,7 +596,8 @@ inline void resolve_priority(Ctx& c, Listener& l, Callback name) {
   }
 }
 inline Listener& gather(Ctx& c, Listeners& out, Found f, EffectState* state, Subject holder, Callback name) {
-  Listener& l = out.push({.callback = f, .state = state, .stamp = state ? state->stamp : 0, .holder = holder});
+  Listener& l = out.push({.callback = f, .state = state, .stamp = state ? state->stamp : 0,
+                          .duration = state ? state->duration : int16_t(0), .holder = holder});
   resolve_priority(c, l, name);
   return l;
 }

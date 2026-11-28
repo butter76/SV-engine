@@ -67,8 +67,18 @@ target_link_libraries(replay PRIVATE sv_strict)
 add_test(NAME replay_openings COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/plain-200.opening.trace --complete)
 # 6 games of 30 turns in which both players switch whenever they can.
 add_test(NAME replay_switches COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/plain-switch-30.trace --complete)
-# 20 whole games with any choice at all: moves, Terastallization and switches.
-add_test(NAME replay_plain_moves COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/plain-20.trace --complete)
+# Whole games with any choice at all (moves, Terastallization and switches),
+# between teams of anything Gen 9 has, legal or not; between Showdown's own
+# random-battle teams; and between the sample OU teams, for 40 turns.
+add_test(NAME replay_random COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/random-8.trace --complete)
+add_test(NAME replay_randbats COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/randbats-6.trace --complete)
+add_test(NAME replay_ou COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/ou-4.trace --complete)
+# Two games of 25 turns from each directory of teams written to reach what
+# random games seldom do (tests/teams/*).
+add_test(NAME replay_targeted COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace --complete)
+# Whole games that once differed: Synchronize passing a status to Comatose,
+# and a terrain set while the turn's end was counting the last one down.
+add_test(NAME replay_regressions COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/regressions.trace --complete)
 
 # Not a test: how fast the engine plays the choices of a recorded trace.
 add_executable(engine_bench smoke/engine_bench.cpp)

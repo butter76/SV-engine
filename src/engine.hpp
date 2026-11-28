@@ -95,9 +95,16 @@ inline void field_event(Ctx& c, const EventNames& e, std::span<const Ref> target
     if (h.holder.kind == HolderKind::Pokemon && c.b.at(h.holder.pokemon).fainted) {
       if (!(h.state && h.state->is_slot_condition)) continue;
     }
-    if (residual && h.ends && h.state && h.state->duration) {
-      h.state->duration--;
-      if (!h.state->duration) {
+    // The state counted down is the object that was gathered. Where its place
+    // has been given a new state since (a terrain set while this very step
+    // runs, by a Future Sight that lands on Seed Sower), Showdown still
+    // counts the old object down, and ends whatever is there now if that
+    // runs out.
+    int16_t gone = h.duration;
+    int16_t* const duration = !h.state ? nullptr : h.state->stamp == h.stamp ? &h.state->duration : &gone;
+    if (residual && h.ends && duration && *duration) {
+      --*duration;
+      if (!*duration) {
         // The effect ends.
         switch (h.where) {
         case Where::Status: clear_status(c, h.owner); break;
