@@ -1,0 +1,398 @@
+=== pickup and blunder policy ===
+Meowth
+Ability: Pickup
+- Zap Cannon
+- Dynamic Punch
+- Sing
+- Quick Attack
+
+Persian @ Blunder Policy
+Ability: Pickup
+- Hypnosis
+- Supersonic
+- Inferno
+- Extreme Speed
+
+Ambipom
+Ability: Pickup
+- Focus Blast
+- Smog
+- Zap Cannon
+- Double Hit
+
+Munchlax @ Blunder Policy
+Ability: Pickup
+- Sing
+- Dynamic Punch
+- Zap Cannon
+- Recover
+
+Pachirisu
+Ability: Pickup
+- Supersonic
+- Hypnosis
+- Nuzzle
+- Thunderbolt
+
+Dedenne @ Blunder Policy
+Ability: No Guard
+- Zap Cannon
+- Sing
+- Fissure
+- Dynamic Punch
+
+=== neutralizing gas and ability shield ===
+Weezing
+Ability: Neutralizing Gas
+- Sludge Bomb
+- Will-O-Wisp
+- Toxic
+- U-turn
+
+Koraidon @ Ability Shield
+Ability: Orichalcum Pulse
+- Flip Turn
+- Drain Punch
+- Sunny Day
+- Dragon Tail
+
+Kyogre @ Ability Shield
+Ability: Primordial Sea
+- Origin Pulse
+- Thunderbolt
+- Roar
+- Rain Dance
+
+Weezing-Galar @ Ability Shield
+Ability: Neutralizing Gas
+- Strange Steam
+- Poison Gas
+- Whirlwind
+- Volt Switch
+
+Dragonite
+Ability: Pressure
+- Dual Wingbeat
+- Roar
+- Rock Blast
+- U-turn
+
+Great Tusk @ Ability Shield
+Ability: Protosynthesis
+- Bulldoze
+- Circle Throw
+- Sunny Day
+- Rock Tomb
+
+=== poison puppeteer ===
+Pecharunt
+Ability: Poison Puppeteer
+- Toxic
+- Poison Gas
+- Malignant Chain
+- Sludge Bomb
+
+Toxapex
+Ability: Merciless
+- Toxic
+- Poison Jab
+- Cross Poison
+- Liquidation
+
+Gliscor
+Ability: Poison Heal
+- Toxic
+- Poison Tail
+- Bulldoze
+- U-turn
+
+Grimmsnarl
+Ability: Poison Touch
+- Drain Punch
+- Play Rough
+- Spirit Break
+- Thunder Wave
+
+Salazzle
+Ability: Corrosion
+- Toxic
+- Poison Gas
+- Sludge Wave
+- Mystical Fire
+
+Arbok @ Protective Pads
+Ability: Poison Puppeteer
+Tera Type: Dark
+- Poison Powder
+- Toxic Thread
+- Gunk Shot
+- Shadow Ball
+
+=== status guards ===
+Clefable
+Ability: Pastel Veil
+- Toxic
+- Poison Gas
+- Play Rough
+- Mystical Fire
+
+Slowbro
+Ability: Own Tempo
+- Confuse Ray
+- Teeter Dance
+- Water Pulse
+- Swagger
+
+Hawlucha
+Ability: Limber
+- Thunder Wave
+- Glare
+- Stun Spore
+- Nuzzle
+
+Camerupt
+Ability: Magma Armor
+- Earth Power
+- Flatter
+- Sweet Kiss
+- Will-O-Wisp
+
+Forretress
+Ability: Overcoat
+- Spore
+- Sleep Powder
+- Sandstorm
+- Snowscape
+
+Hatterene
+Ability: Magic Bounce
+- Supersonic
+- Poison Powder
+- Draining Kiss
+- Psybeam
+
+=== protosynthesis ===
+Flutter Mane
+Ability: Protosynthesis
+Modest Nature
+- Sunny Day
+- Shadow Ball
+- Moonblast
+- Rain Dance
+
+Sandy Shocks
+Ability: Protosynthesis
+Modest Nature
+EVs: 252 SpA
+- Sunny Day
+- Earth Power
+- Thunderbolt
+- Volt Switch
+
+Scream Tail
+Ability: Protosynthesis
+Impish Nature
+EVs: 252 Def
+- Sunny Day
+- Play Rough
+- Snowscape
+- Flip Turn
+
+Roaring Moon
+Ability: Protosynthesis
+Jolly Nature
+EVs: 252 Spe
+- Sunny Day
+- Crunch
+- U-turn
+- Sandstorm
+
+Torkoal
+Ability: Orichalcum Pulse
+- Rain Dance
+- Lava Plume
+- Whirlwind
+- Dragon Tail
+
+Iron Bundle
+Ability: Protosynthesis
+Calm Nature
+EVs: 252 SpD
+IVs: 0 Atk / 0 Spe
+- Sunny Day
+- Icy Wind
+- Flip Turn
+- Rain Dance
+
+=== bounce and breakers ===
+Espeon
+Ability: Magic Bounce
+- Growl
+- Thunder Wave
+- Roar
+- Psybeam
+
+Sableye
+Ability: Prankster
+- Will-O-Wisp
+- Toxic
+- Confuse Ray
+- Whirlwind
+
+Haxorus
+Ability: Mold Breaker
+- Glare
+- Toxic
+- Dragon Tail
+- Thunder Wave
+
+Toedscruel
+Ability: Mycelium Might
+- Spore
+- Toxic
+- Leer
+- Earth Power
+
+Grimmsnarl
+Ability: Prankster
+Tera Type: Dark
+- Thunder Wave
+- Swagger
+- Sweet Kiss
+- Spirit Break
+
+Gardevoir
+Ability: Magic Bounce
+- Whirlwind
+- Roar
+- Toxic
+- Feather Dance
+
+=== contact ===
+Houndstone @ Heat Rock
+Ability: Mummy
+- Shadow Ball
+- Will-O-Wisp
+- Toxic
+- Bulldoze
+
+Dachsbun @ Damp Rock
+Ability: Lingering Aroma
+- Play Rough
+- Roar
+- Bulldoze
+- U-turn
+
+Weavile
+Ability: Pickpocket
+- Poison Jab
+- Ice Shard
+- Crunch
+- Low Sweep
+
+Delphox
+Ability: Magician
+- Mystical Fire
+- Psybeam
+- Shadow Ball
+- Quick Attack
+
+Decidueye @ Icy Rock
+Ability: Long Reach
+- Poison Jab
+- Double Hit
+- U-turn
+- Leech Life
+
+Qwilfish @ Protective Pads
+Ability: Poison Point
+- Poison Jab
+- Fury Attack
+- Drain Punch
+- Pin Missile
+
+=== boosts ===
+Corviknight
+Ability: Mirror Armor
+- Growl
+- Leer
+- Screech
+- U-turn
+
+Espathra
+Ability: Opportunist
+- Charm
+- Feather Dance
+- Calm Mind
+- Lumina Crash
+
+Glalie
+Ability: Moody
+- Tickle
+- Icy Wind
+- Water Pulse
+- Scary Face
+
+Mightyena
+Ability: Moxie
+- Crunch
+- Thunder Fang
+- Swords Dance
+- Quick Attack
+
+Ursaluna-Bloodmoon
+Ability: Mind's Eye
+- Sand Attack
+- Smokescreen
+- Hyper Voice
+- Earth Power
+
+Kilowattrel
+Ability: Opportunist
+- Dragon Dance
+- Shell Smash
+- Volt Switch
+- Mud-Slap
+
+=== speed ties ===
+Gas (Weezing)
+Ability: Neutralizing Gas
+- Sludge Bomb
+- Toxic
+- U-turn
+- Calm Mind
+
+Press (Weezing)
+Ability: Pressure
+- Poison Gas
+- Thunderbolt
+- Volt Switch
+- Sunny Day
+
+Mold (Weezing)
+Ability: Mold Breaker
+- Toxic
+- Will-O-Wisp
+- Flip Turn
+- Shadow Ball
+
+Opp (Weezing)
+Ability: Opportunist
+- Nasty Plot
+- Cosmic Power
+- U-turn
+- Sludge Wave
+
+Veil (Weezing)
+Ability: Pastel Veil
+- Toxic
+- Poison Gas
+- Rain Dance
+- Volt Switch
+
+Proto (Weezing)
+Ability: Protosynthesis
+- Sunny Day
+- Sludge Bomb
+- Flip Turn
+- Snowscape

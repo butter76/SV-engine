@@ -1,0 +1,344 @@
+=== hazards against magic bounce ===
+Espeon
+Ability: Magic Bounce
+- Stealth Rock
+- Spikes
+- Taunt
+- Psybeam
+
+Hatterene
+Ability: Magic Bounce
+- Toxic Spikes
+- Leech Seed
+- Draining Kiss
+- Whirlwind
+
+Glimmora
+Ability: Mold Breaker
+- Stealth Rock
+- Spikes
+- Toxic Spikes
+- Sludge Wave
+
+Forretress
+Ability: Mycelium Might
+- Stealth Rock
+- Spikes
+- Toxic Spikes
+- Roar
+
+Sableye
+Ability: Prankster
+- Taunt
+- Leech Seed
+- Stealth Rock
+- Dragon Tail
+
+Skarmory @ Heavy-Duty Boots
+Ability: Pressure
+- Spikes
+- Whirlwind
+- Stealth Rock
+- Dual Wingbeat
+
+=== terrain and mimicry ===
+Florges
+Ability: Misty Surge
+- Misty Terrain
+- Moonblast
+- Flip Turn
+- Toxic
+
+Clodsire
+Ability: Mimicry
+- Bulldoze
+- Thunder Wave
+- Misty Terrain
+- Confuse Ray
+
+Weezing-Galar @ Terrain Extender
+Ability: Misty Surge
+- Strange Steam
+- Dragon Tail
+- Toxic
+- Will-O-Wisp
+
+Quagsire
+Ability: Mimicry
+- Dragon Pulse
+- Earth Power
+- U-turn
+- Misty Terrain
+
+Garchomp
+Ability: Mimicry
+Tera Type: Steel
+- Dragon Tail
+- Swagger
+- Bulldoze
+- Sandstorm
+
+Clefable
+Ability: Own Tempo
+- Misty Terrain
+- Teeter Dance
+- Moonblast
+- Volt Switch
+
+=== perish body and booster energy ===
+Mismagius
+Ability: Perish Body
+- Shadow Ball
+- Will-O-Wisp
+- Whirlwind
+- Bulldoze
+
+Flutter Mane @ Booster Energy
+Ability: Protosynthesis
+- Sunny Day
+- Shadow Ball
+- Rain Dance
+- U-turn
+
+Great Tusk @ Booster Energy
+Ability: Protosynthesis
+- Bulldoze
+- Circle Throw
+- Sunny Day
+- Rock Tomb
+
+Weavile @ Booster Energy
+Ability: Pickpocket
+- Poison Jab
+- Ice Shard
+- Crunch
+- Low Sweep
+
+Delphox
+Ability: Magician
+- Mystical Fire
+- Psybeam
+- Shadow Ball
+- Quick Attack
+
+Houndstone
+Ability: Perish Body
+- Crunch
+- Roar
+- Play Rough
+- Flip Turn
+
+=== oblivious ===
+Slowbro (M)
+Ability: Oblivious
+- Attract
+- Taunt
+- Water Pulse
+- Growl
+
+Snorlax (F)
+Ability: Oblivious
+- Attract
+- Taunt
+- Hyper Voice
+- Swords Dance
+
+Haxorus (M)
+Ability: Mold Breaker
+- Attract
+- Taunt
+- Dragon Tail
+- Glare
+
+Mamoswine (F)
+Ability: Oblivious
+- Taunt
+- Attract
+- Bulldoze
+- Ice Shard
+
+Salazzle (F)
+Ability: Mycelium Might
+- Attract
+- Taunt
+- Toxic
+- Mystical Fire
+
+Gyarados (M)
+Ability: Intimidate
+- Taunt
+- Attract
+- Dragon Tail
+- Flip Turn
+
+=== intimidate ===
+Gyarados
+Ability: Intimidate
+- Dragon Dance
+- Flip Turn
+- Roar
+- Crunch
+
+Corviknight
+Ability: Mirror Armor
+- U-turn
+- Roar
+- Screech
+- Leer
+
+Slowking
+Ability: Own Tempo
+- Flip Turn
+- Psychic
+- Growl
+- Calm Mind
+
+Espathra
+Ability: Opportunist
+- U-turn
+- Lumina Crash
+- Feather Dance
+- Whirlwind
+
+Arcanine
+Ability: Intimidate
+- Flip Turn
+- Roar
+- Crunch
+- Play Rough
+
+Mamoswine
+Ability: Oblivious
+- Bulldoze
+- Ice Shard
+- Roar
+- U-turn
+
+=== liquid ooze ===
+Tentacruel
+Ability: Liquid Ooze
+- Leech Seed
+- Giga Drain
+- Strength Sap
+- Toxic
+
+Swalot
+Ability: Liquid Ooze
+- Drain Punch
+- Leech Life
+- Leech Seed
+- Sludge Bomb
+
+Breloom
+Ability: Poison Heal
+- Leech Seed
+- Drain Punch
+- Strength Sap
+- Spore
+
+Gliscor
+Ability: Magic Guard
+- Leech Seed
+- Toxic
+- Stealth Rock
+- U-turn
+
+Clefable
+Ability: Magic Guard
+- Strength Sap
+- Draining Kiss
+- Spikes
+- Thunder Wave
+
+Amoonguss
+Ability: Liquid Ooze
+- Leech Seed
+- Horn Leech
+- Toxic Spikes
+- Bulldoze
+
+=== neutralizing gas against what it ends ===
+Weezing
+Ability: Neutralizing Gas
+- Sludge Bomb
+- Will-O-Wisp
+- U-turn
+- Toxic
+
+Zoroark
+Ability: Illusion
+- Flip Turn
+- Shadow Ball
+- Night Daze
+- U-turn
+
+Regigigas
+Ability: Slow Start
+- Crush Claw
+- Bulldoze
+- Thunder Wave
+- Drain Punch
+
+Groudon
+Ability: Desolate Land
+- Lava Plume
+- Bulldoze
+- Dragon Tail
+- Roar
+
+Rayquaza
+Ability: Delta Stream
+- Dragon Tail
+- U-turn
+- Extreme Speed
+- Dragon Dance
+
+Weezing-Galar
+Ability: Neutralizing Gas
+- Strange Steam
+- Volt Switch
+- Poison Gas
+- Whirlwind
+
+=== poison touch against its blockers ===
+Grimmsnarl
+Ability: Poison Touch
+- Drain Punch
+- Play Rough
+- Spirit Break
+- Low Sweep
+
+Vivillon
+Ability: Shield Dust
+- Bug Buzz
+- U-turn
+- Poison Powder
+- Struggle Bug
+
+Toxicroak @ Protective Pads
+Ability: Poison Touch
+- Poison Jab
+- Mach Punch
+- Drain Punch
+- Bullet Punch
+
+Blissey @ Covert Cloak
+Ability: Natural Cure
+- Soft-Boiled
+- Thunder Wave
+- Hyper Voice
+- Toxic
+
+Politoed
+Ability: Poison Touch
+- Liquidation
+- Drain Punch
+- Bulldoze
+- Low Sweep
+
+Qwilfish
+Ability: Poison Point
+- Poison Jab
+- Fury Attack
+- Liquidation
+- Pin Missile

@@ -100,6 +100,12 @@ struct View {
         who.pokemon = who.shown = shown(disguise(who.pokemon));
         break;
       }
+      case Part::Kind::Nickname: {
+        // A name alone (Wish's `[wisher]`): of a Pokémon the log has named.
+        Part::Big::Who& who = p.big.who;
+        if (who.pokemon.side != side) who.pokemon = who.shown = shown(who.pokemon);
+        break;
+      }
       case Part::Kind::Slot:
       case Part::Kind::PokeDetails: {
         Part::Big::Who& who = p.big.who;

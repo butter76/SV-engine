@@ -166,6 +166,7 @@ struct EffectState {
   bool inactive = false, lost_focus = false, libero = false, protean = false, started = false, resisted = false;
   Ref locked, counterpart;
   double multiplier_real = 0; // `multiplier` when it is no whole number (Helping Hand's 1.5)
+  bool has_boosts = false; // `boosts` is there, even with nothing in it (Opportunist, Mirror Herb)
 };
 
 // A volatile of a Pokémon (Pokemon.volatiles), kept in the order they were
