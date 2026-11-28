@@ -11,6 +11,49 @@ structure function for function, data generated from Showdown, callbacks
 written by hand against a checklist, and recorded Showdown games replayed
 line by line as the test.
 
+Status (2026-11-28): every callback a Gen 9 singles battle can run is ported
+(1,569 of the checklist's 1,579; the ten left belong to Dynamax, a Z-Move's
+effect and Silvally). Of 892,000 fresh games recorded from Showdown and
+checked against the last commit of the engine, every one matched to the end:
+each draw, each log line, each request, each refused choice. The runs before
+it found one game in about 300,000 that differed, each of which is fixed and
+kept as a test.
+
+## What has to be ported
+
+From the pinned Showdown (`tools/dump_dex.cjs`, the checklist in
+`build/dex/callbacks.json`):
+
+| | Entries | With handlers | Handlers | Distinct lines |
+|---|---|---|---|---|
+| Moves | 689 | 287 | 597 | 3,711 |
+| Abilities | 311 | 300 | 502 | 3,276 |
+| Items | 249 | 170 | 317 | 1,233 |
+| Conditions | 45 | 44 | 152 | 942 |
+| Format and rules (`gen9ou`) | 20 | 13 | 15 | 134 |
+| The simulator's core (all generations, doubles included) | | | | about 10,000 |
+
+- **Gen 9 is Showdown's base data.** No mod is resolved, as Gen 3's had to
+  be; what `sim/` and `data/` say is what runs.
+- **A constant can stand where a function does** (`onTryHit: false`,
+  `onFractionalPriority: -0.1`, `onLockMove: 'rollout'`): 35 of the handlers.
+  Two events' names end in `Priority`, so `onFractionalPriority` and
+  `onModifyPriority` are handlers, not ranks of handlers named `onFractional`
+  and `onModify`.
+- **Scope leaks, and the tables follow it.** Things outside "what Showdown
+  does not mark nonstandard" that a Gen 9 battle still reaches:
+  - conditions that moves in scope bring about though the move that carries
+    them is not (Psychic Noise gives the volatile of Heal Block): ten, found
+    by looking up every id the sources use as a volatile or the like;
+  - the four moves marked Unobtainable that Metronome still calls (Cut, Hold
+    Back, Burn Up, Corrosive Gas);
+  - conditions Showdown makes up by name where it needs an effect (the
+    crash of High Jump Kick is from `highjumpkick`, Steel Beam's recoil from
+    `steelbeam`, a confused Pokémon's hit from a move `confused`);
+  - `recharge`, the move a Pokémon is locked into the turn after Hyper Beam,
+    which is in no table of Showdown's;
+  - the ability `No Ability`.
+
 ## Scope
 
 - **The format is `[Gen 9] OU`** (`gen9ou`): Team Preview, HP Percentage Mod,
@@ -71,6 +114,16 @@ line by line as the test.
     of Showdown's `add`, its parts kept as what they were. `src/showdown/`
     turns it, the requests and packed teams into Showdown's text, and is what
     the tests compare.
+12. **An event nobody hears ends on one test.** Most of the events of a
+    battle find no handler anywhere. `Ctx::Present` keeps, for the two
+    Pokémon out, the sides and the field, a bit for each callback name that
+    something there has a handler under, and `run_event` first asks whether
+    any name it would look under is among them. The masks are made anew when
+    the key they were made from has changed: the statuses, abilities, items
+    and species out, the weather and terrain, and the count of states made,
+    which every volatile and condition added raises. Nothing is skipped that
+    Showdown would have found: built with `SV_CHECK_MASKS` the handlers are
+    looked for all the same, and finding one where the mask says none aborts.
 
 ## Testing
 
@@ -91,6 +144,149 @@ A game that reaches something not ported stops, named by what stopped it,
 after everything before it was compared; it is counted apart, never as a
 match.
 
+What `ctest` runs, from fixtures kept in the repository:
+
+| Test | What it holds |
+|---|---|
+| `prng` | both generators on a fixed script of calls, against Showdown's own |
+| `data` | the generated tables against 7,587 lines of facts read from Showdown (`tests/fixtures/tables.txt`) |
+| `export` | exported team text against what Showdown packs of it |
+| `trace_draws` | every draw of 40 games, replayed from the seed |
+| `replay_openings` | 200 games up to the first choice |
+| `replay_switches` | 6 games in which both players switch whenever they can |
+| `replay_random`, `replay_randbats`, `replay_ou` | 8, 6 and 4 whole games of each source of teams |
+| `replay_targeted` | 40 games between the teams of `tests/teams/`, two of each directory |
+| `replay_regressions` | the 6 whole games that once differed |
+| `masks_random`, `masks_targeted`, `masks_regressions` | the same games with `SV_CHECK_MASKS`: no event that the masks end early had a handler |
+
+`tests/teams/` holds, beside the sample OU teams, a directory of teams for
+each batch of handlers: sets written so that every handler of the batch has a
+game that reaches it. `REPLAY_COVERAGE=FILE` makes the checker write how often
+each handler ran in games that matched, and `tools/unported.cjs --uncovered`
+lists the ones that never did.
+
+Beyond the fixtures, `tools/soak.cjs` records fresh games and checks them
+through a pipe. The last runs, every game whole and with any choice:
+
+| Teams | Games | Lines compared | Differing |
+|---|---|---|---|
+| Anything Gen 9 has, legal or not (`--teams random`) | 600,000 | 749,561,183 | 0 |
+| The same, with `SV_CHECK_MASKS` | 60,000 | 74,949,423 | 0 |
+| The same, three in four sets from a list of status-stopping abilities, moves that give a status and moves that lock (`--focus`) | 60,000 | 82,480,280 | 0 |
+| The same, from a longer list of effects that seldom meet | 40,000 | 56,567,787 | 0 |
+| Showdown's random-battle sets (`--teams randbats`) | 60,000 | 80,719,746 | 0 |
+| The sample OU teams (`tests/teams/ou`) | 30,000 | 44,573,949 | 0 |
+| The fourteen directories of teams written for the handlers | 42,000 | 49,500,380 | 0 |
+
+Before them, on the engine as it then was: 500,000 games of random teams of
+which three differed, and 600,000 of which one did (see below); 210,000 of
+random-battle sets and 90,000 of OU teams with none.
+
+## What the games found
+
+Each of these was a difference between recorded games and the engine, or
+between two readings of Showdown; they are kept here because each is a way
+to be wrong again.
+
+- **A team is not the same team once packed.** A set whose name packs to its
+  species' name (`Clodsire?`, `Great-Tusk`) comes out of `Teams.unpack` with
+  name and species the same string, and the Pokémon is then named for its
+  base species. A battle is given its teams as a stream gives them, packed;
+  the recorder does the same.
+- **A state counted down at the turn's end is the object that was gathered.**
+  A Doom Desire landing in that step on Seed Sower sets a terrain while the
+  step is still counting the last terrain's state: Showdown counts the old
+  object down, and would end whatever is there now if it ran out. One game
+  in 130,000 showed it.
+- **Synchronize passes a status on from an object made up for it**
+  (`{status, id: 'synchronize'}`): it has a status and an id and is no
+  ability. Every immunity that says `[from] ability: ...` when the effect
+  "has a status" has to see it (`Ctx::Event::made_up_status`).
+- **`battle.effect` is always an object.** Inside a secondary's `onHit` it is
+  the secondary, which has no id; `if (!effect) return` never returns there
+  (Safeguard). An empty `Effect` here is that object, not "no effect".
+- **`pokemon.lastMove` and `lastMoveUsed` are the move objects**, so what a
+  handler changed of the move (its target, its type) is what Mimic, Sketch
+  and Conversion 2 read later.
+- **A Pokémon already queued to switch in cannot be chosen again**
+  (`choice.switchIns` is seeded from the queue): an Eject Pack going off
+  after the side chose its switch.
+- **A check that a field "exists" is not a check that it is set.** Anger
+  Shell and Berserk return `this.effectState.checkedBerserk`, which is
+  `undefined` until first written, and that lets a berry be eaten.
+  Opportunist's `boosts` can be there and empty.
+- **Gen 9 has the Plates.** Arceus's type and Judgment's read `item.onPlate`.
+- **`attrLastMove('[still]')` blanks the fifth field whether or not the line
+  has one** (a Choice-locked move's line has no target).
+- **`recharge` is named for its id** where a line names the move
+  (`|cant|...|nopp|recharge`), and has no category: a handler that asks
+  whether the move is a Status move is told no.
+- **`onEat: false` is a handler here and falsy there.** Six berries have it;
+  Bug Bite's `if (item.onEat)` is false for them.
+- **An object made up for an effect has what it was made with and no more.**
+  Flower Veil asks whether the effect's *name* is Synchronize before it
+  writes its line, and the object Synchronize makes up has an id and no
+  name: the status is stopped and nothing is written. Safeguard asks for the
+  id and writes its line. Two games in 500,000.
+- **`if (effect)` is always true where the effect was filled in.** For want
+  of an effect `setStatus`, `addVolatile` and `boost` give their events the
+  effect in progress, which is an object even when it is a secondary with no
+  id. Flower Veil's `effect && effect.id !== 'yawn'` therefore stops the
+  sleep of Dire Claw's secondary. One game in 400,000.
+- **A move a Pokémon is locked into is aimed where its last move was.**
+  Metronome is aimed at its user, so the Petal Dance it called is aimed there
+  the turn after. A `randomNormal` move picks a foe whatever it is aimed at,
+  except for a Pokémon with Stalwart or Propeller Tail, which follows the
+  "original target" and hits itself. One game in 500,000.
+
+## Open
+
+- **Ten handlers are not ported, none of which Gen 9 can run:** the
+  `dynamax` condition's seven, `healreplacement`'s two (a Z-Move's effect)
+  and Silvally's `onType`.
+- **About 65 ported handlers have never run**, because nothing in Gen 9
+  singles reaches them: redirection (Follow Me, Rage Powder, Lightning Rod,
+  Storm Drain, Counter's), allies (Helping Hand, Dragon Cheer, Receiver,
+  Power of Alchemy), Commander, conditions of moves Gen 9 lacks that nothing
+  else gives (Sky Drop, Telekinesis, Nightmare, Embargo, Ice Ball, King's
+  Shield, Obstruct, Max Guard, Shell Trap), Mega Evolution's event, Hail,
+  Zen Mode, and Salt Cure's end. `REPLAY_COVERAGE` and
+  `tools/unported.cjs --uncovered` list them.
+- **Fixed limits**, each of which stops the battle rather than writing past
+  its end: 24 queued actions, 28 volatiles, 16 side conditions, 48 handlers
+  of one event, 12 parts of a log line, 24 moves in use within one action.
+  No recorded game has reached one.
+- **Choices are read as a client sends them by number**: `move 2`,
+  `move 1 terastallize`, `switch 3`, `team 312456`, `default`. A move or a
+  Pokémon chosen by name is not read.
+- **`[Gen 9] Custom Game`** would need every `debug()` line of Showdown's
+  source and its other `trunc`.
+- **Speed has had one pass**: the masks of design point 12, which made the
+  engine alone about 1.6 times as fast: 300,000 updates a second on one core,
+84,000 with Showdown's text and requests written out. What is left is spread
+  thin; the key of the masks, built for every event, is now the largest
+  single cost. `smoke/engine_bench.cpp` measures it.
+- **The handlers are in files by batch** (`moves_1.hpp` is `acrobatics` to
+  `dig`): the order they were ported in, alphabetical by id.
+
+## Conventions
+
+- **Showdown's names, in snake_case.** `baseStoredStats` is
+  `base_stored_stats`; a function is named for the one it ports and says
+  which.
+- **The battle holds no text.** Nicknames and balls belong to the formatter
+  (`src/showdown/`), which also turns packed and exported teams into sets and
+  the state into Showdown's text and JSON.
+- **A handler is `SV_HANDLER(Kind, Ident, name)`**, which defines it and
+  registers it. Reaching one that is not ported throws `Unported` with its
+  name, and so does a branch that needs what the engine lacks. A replay that
+  stops this way is counted by what stopped it, never as a match.
+- **The log is typed parts.** A `Line` is one call of Showdown's `add`, its
+  parts kept as what they were (a Pokémon, its details, its health, a
+  number, a literal). Text is made from it in `src/showdown/text.hpp`.
+- **A fix is replayed on the game that needs it** before a long run is
+  started, and the game is kept (`tests/fixtures/regressions.trace`).
+
 ## Running it
 
 ```
@@ -101,11 +297,15 @@ The Node tools need `SHOWDOWN`, a built checkout of the pinned commit:
 
 | Tool | What it does |
 |---|---|
-| `tests/replay.cpp` (`replay FILE [--complete]`) | compares a recorded trace with the engine, line by line; `-` reads a pipe |
+| `tests/replay.cpp` (`replay FILE [--complete]`) | compares a recorded trace with the engine, line by line; `-` reads a pipe. `replay_masks` is the same built with `SV_CHECK_MASKS` |
 | `tools/trace.cjs` | records games (`--teams DIR`, `random` or `randbats`, `--only FILE`, `--focus FILE`, `--out FILE` or `-`, `--games`, `--first`, `--turns N`, `--choices switch` or `move`, `--opening 1`, `--brief 1`, `--sites 1`) |
-| `tools/soak.cjs` | records and checks games through a pipe, in parallel |
+| `tools/soak.cjs` | records and checks games through a pipe, in parallel (`--replay PATH` picks the checker) |
 | `tools/dump_dex.cjs` | the data as JSON and the checklist, to `build/dex/` |
 | `tools/gen_tables.cjs` | writes `src/data/`; stops on a field it has no place for |
 | `tools/unported.cjs` | what of the checklist is not ported; `--show ID` prints Showdown's source |
+| `tools/coverage.cjs` | counts runs of each checklist function on Showdown's side over the same games |
+| `tools/tables_ref.cjs` | writes `tests/fixtures/tables.txt`, the facts `tests/data_test.cpp` holds the tables to |
+| `tools/teams_ref.cjs` | packs a file of exported teams as Showdown does: what `tests/export_test.cpp` compares with |
+| `smoke/engine_bench.cpp` (`engine_bench FILE [REPEATS] [alone\|text]`) | how fast the engine plays the choices of a recorded trace |
 | `tools/prng_ref.cjs` | prints the line `tests/prng_test.cpp` must print |
 | `tools/cc.sh` | builds the replay checker without CMake |
