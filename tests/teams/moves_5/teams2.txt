@@ -1,0 +1,399 @@
+=== fly ===
+
+Corviknight
+Ability: Ball Fetch
+- Fly
+- Roost
+- Smack Down
+- Brave Bird
+
+
+Tyranitar
+Ability: Sand Stream
+- Smack Down
+- Stone Edge
+- Stone Axe
+- Crunch
+
+
+Landorus-Therian @ Air Balloon
+Ability: Ball Fetch
+- Fly
+- Earthquake
+- Smack Down
+- Gravity
+
+
+Torterra
+Ability: Ball Fetch
+- Ingrain
+- Wood Hammer
+- Earthquake
+- Stone Axe
+
+
+Gyarados
+Ability: Ball Fetch
+- Splash
+- Gravity
+- Waterfall
+- Fly
+
+
+Dragonite
+Ability: Ball Fetch
+- Fly
+- Hurricane
+- Gust
+- Roost
+
+
+=== abilities A ===
+
+Krookodile
+Ability: Sheer Force
+- Stone Axe
+- Earth Power
+- Sludge Wave
+- Spirit Shackle
+
+
+Feraligatr
+Ability: Sheer Force
+- Sparkling Aria
+- Liquidation
+- Ice Punch
+- Dragon Dance
+
+
+Garchomp
+Ability: Rock Head
+- Head Smash
+- Double-Edge
+- Brave Bird
+- Stone Axe
+
+
+Cinccino
+Ability: Skill Link
+- Tail Slap
+- Bullet Seed
+- Rock Blast
+- Substitute
+
+
+Toxtricity
+Ability: Punk Rock
+- Round
+- Snore
+- Boomburst
+- Overdrive
+
+
+Kommo-o
+Ability: Soundproof
+- Round
+- Clanging Scales
+- Substitute
+- Sparkling Aria
+
+
+=== abilities B ===
+
+Sandaconda
+Ability: Sand Spit
+- Shore Up
+- Earthquake
+- Glare
+- Stealth Rock
+
+
+Blissey
+Ability: Serene Grace
+- Sparkling Aria
+- Spirit Shackle
+- Air Slash
+- Soft-Boiled
+
+
+Vivillon
+Ability: Shield Dust
+- Hurricane
+- Bug Buzz
+- Sleep Powder
+- Quiver Dance
+
+
+Garchomp @ Covert Cloak
+Ability: Rough Skin
+- Substitute
+- Earthquake
+- Dragon Claw
+- Spikes
+
+
+Slowbro
+Ability: Regenerator
+- Slack Off
+- Scald
+- Future Sight
+- Skill Swap
+
+
+Zapdos
+Ability: Static
+- Roost
+- Thunderbolt
+- Hurricane
+- Role Play
+
+
+=== items ===
+
+Greedent @ Sitrus Berry
+Ability: Ball Fetch
+- Stuff Cheeks
+- Body Slam
+- Stockpile
+- Spit Up
+
+
+Skwovet @ Figy Berry
+Ability: Ball Fetch
+- Stuff Cheeks
+- Body Slam
+- Stockpile
+- Knock Off
+
+
+Dragonite @ Red Card
+Ability: Ball Fetch
+- Roost
+- Dragon Tail
+- Extreme Speed
+- Fly
+
+
+Scizor @ Eject Button
+Ability: Ball Fetch
+- U-turn
+- Bullet Punch
+- Swords Dance
+- Roost
+
+
+Sneasler @ Eject Pack
+Ability: Ball Fetch
+- Dire Claw
+- Close Combat
+- U-turn
+- Fling
+
+
+Metagross @ Clear Amulet
+Ability: Ball Fetch
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Stealth Rock
+
+
+=== terrain A ===
+
+Raikou @ Terrain Extender
+Ability: Ball Fetch
+- Electric Terrain
+- Rising Voltage
+- Volt Switch
+- Substitute
+
+
+Copperajah
+Ability: Ball Fetch
+- Steel Roller
+- Electric Terrain
+- Play Rough
+- Substitute
+
+
+Rillaboom
+Ability: Ball Fetch
+- Grassy Terrain
+- Drum Beating
+- Steel Roller
+- U-turn
+
+
+Farigiraf
+Ability: Ball Fetch
+- Simple Beam
+- Stored Power
+- Calm Mind
+- Expanding Force
+
+
+Rotom
+Ability: Levitate
+- Rising Voltage
+- Electric Terrain
+- Spore
+- Sleep Talk
+
+
+Cloyster
+Ability: Simple
+- Shell Smash
+- Icicle Spear
+- Stockpile
+- Stored Power
+
+
+=== terrain B ===
+
+Regieleki
+Ability: Ball Fetch
+- Rising Voltage
+- Electric Terrain
+- Steel Roller
+- Explosion
+
+
+Tinkaton @ Aguav Berry
+Ability: Ball Fetch
+- Steel Roller
+- Stuff Cheeks
+- Gigaton Hammer
+- Substitute
+
+
+Snorlax @ Sitrus Berry
+Ability: Ball Fetch
+- Stuff Cheeks
+- Stockpile
+- Spit Up
+- Body Slam
+
+
+Corviknight
+Ability: Ball Fetch
+- Roost
+- Simple Beam
+- Bulk Up
+- Brave Bird
+
+
+Amoonguss
+Ability: Ball Fetch
+- Spore
+- Grassy Terrain
+- Giga Drain
+- Stockpile
+
+
+Indeedee
+Ability: Ball Fetch
+- Expanding Force
+- Sketch
+- Electric Terrain
+- Skill Swap
+
+
+=== calls ===
+
+Oranguru
+Ability: Ball Fetch
+- Instruct
+- Round
+- Psychic
+- Calm Mind
+
+
+Smeargle
+Ability: Ball Fetch
+- Sketch
+- Encore
+- Disable
+- Spore
+
+
+Snorlax @ Chesto Berry
+Ability: Ball Fetch
+- Sleep Talk
+- Rollout
+- Snore
+- Stomping Tantrum
+
+
+Gallade
+Ability: Ball Fetch
+- Expanding Force
+- Encore
+- Disable
+- Future Sight
+
+
+Wigglytuff
+Ability: Ball Fetch
+- Round
+- Sing
+- Instruct
+- Hyper Voice
+
+
+Jirachi
+Ability: Serene Grace
+- Doom Desire
+- Gravity
+- Splash
+- Heal Bell
+
+
+=== swap ===
+
+Manaphy
+Ability: Ball Fetch
+- Heart Swap
+- Soak
+- Scald
+- Tail Glow
+
+
+Forretress
+Ability: Ball Fetch
+- Guard Swap
+- Sticky Web
+- Stealth Rock
+- Encore
+
+
+Dipplin
+Ability: Ball Fetch
+- Doodle
+- Seed Bomb
+- Recover
+- Gastro Acid
+
+
+Orthworm
+Ability: Ball Fetch
+- Entrainment
+- Iron Head
+- X-Scissor
+- Skill Swap
+
+
+Shaymin
+Ability: Natural Cure
+- Leech Seed
+- Substitute
+- Giga Drain
+- Recover
+
+
+Klefki
+Ability: Ball Fetch
+- Light Screen
+- Spikes
+- Lock-On
+- Sheer Cold
+
