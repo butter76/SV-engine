@@ -147,11 +147,16 @@ SV_HANDLER(Ability, Anticipation, onStart) {
       if (move.category == Category::Status) continue;
       // Hidden Power, whose type would be the target's, is not in Gen 9.
       const Type move_type = move.type;
-      // dex.getImmunity and dex.getEffectiveness of a type against the Pokémon's types.
-      const TypeList types = get_types(c, pokemon);
-      int effectiveness = 0;
-      for (int k = 0; k < types.n; k++) effectiveness += get_effectiveness(move_type, types.list[size_t(k)]);
-      if ((types_not_immune(types, move_type) && effectiveness > 0) || move.ohko != Ohko::None) {
+      // dex.getImmunity and dex.getEffectiveness of a type against the
+      // Pokémon: each asks for its types.
+      bool super_effective = false;
+      if (types_not_immune(get_types(c, pokemon), move_type)) {
+        const TypeList types = get_types(c, pokemon);
+        int effectiveness = 0;
+        for (int k = 0; k < types.n; k++) effectiveness += get_effectiveness(move_type, types.list[size_t(k)]);
+        super_effective = effectiveness > 0;
+      }
+      if (super_effective || move.ohko != Ohko::None) {
         add(c, {part::text("-ability"), part::pokemon(c.b, pokemon), part::text("Anticipation")});
         return relay::undefined;
       }

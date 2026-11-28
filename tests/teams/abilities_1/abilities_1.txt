@@ -1,0 +1,1113 @@
+Teams for the abilities from adaptability to emergencyexit: species, moves and items their handlers' branches need,
+of what is ported. (Text before the first team is not read.)
+
+=== disguise ===
+Mimikyu @ Protective Pads
+Ability: Disguise
+Tera Type: Ghost
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Shadow Claw
+- Play Rough
+- Swords Dance
+- Wood Hammer
+
+Kyu (Mimikyu)
+Ability: Disguise
+Tera Type: Fairy
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Shadow Sneak
+- Drain Punch
+- Will-O-Wisp
+- Leech Life
+
+Greninja-Bond
+Ability: Battle Bond
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Surf
+- Dark Pulse
+- Ice Beam
+- U-turn
+
+Scizor
+Ability: Emergency Exit
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Liquidation
+- Leech Life
+- Aqua Jet
+- Swords Dance
+
+Ogerpon-Hearthflame
+Ability: Embody Aspect (Hearthflame)
+Tera Type: Fire
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Power Whip
+- Play Rough
+- U-turn
+- Swords Dance
+
+Komala
+Ability: Comatose
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Wood Hammer
+- U-turn
+- Play Rough
+- Superpower
+
+=== disguise breakers ===
+Urshifu-Rapid-Strike
+Ability: Battle Armor
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Surging Strikes
+- Close Combat
+- Aqua Jet
+- U-turn
+
+Urshifu
+Ability: Anger Point
+Tera Type: Dark
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Wicked Blow
+- Close Combat
+- Confuse Ray
+- U-turn
+
+Cloyster
+Ability: Battle Armor
+Tera Type: Ice
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Pin Missile
+
+Blissey
+Ability: Aroma Veil
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Seismic Toss
+- Toxic
+- Thunder Wave
+- Soft-Boiled
+
+Dragapult
+Ability: Clear Body
+Tera Type: Ghost
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Dragon Darts
+- Shadow Ball
+- U-turn
+- Will-O-Wisp
+
+Lapras
+Ability: Dry Skin
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Sheer Cold
+- Fissure
+- Surf
+- Frost Breath
+
+=== disguise breakers 2 ===
+Tyranitar @ Smooth Rock
+Ability: Anger Point
+Tera Type: Rock
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Sandstorm
+- Rock Slide
+- Crunch
+- Roar
+
+Mimikyu
+Ability: Disguise
+Tera Type: Ghost
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Shadow Claw
+- Play Rough
+- Thunder Wave
+- Night Shade
+
+Maushold
+Ability: Bulletproof
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Population Bomb
+- Tail Slap
+- Bullet Seed
+- U-turn
+
+Skarmory
+Ability: Big Pecks
+Tera Type: Steel
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Whirlwind
+- Brave Bird
+- Steel Wing
+- Drill Peck
+
+Smeargle
+Ability: Contrary
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Teeter Dance
+- Superpower
+- Supersonic
+- Circle Throw
+
+Garchomp
+Ability: Defiant
+Tera Type: Ground
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Dragon Tail
+- Earthquake
+- Scale Shot
+- Swords Dance
+
+=== weather ===
+Kyogre @ Damp Rock
+Ability: Drizzle
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Origin Pulse
+- Ice Beam
+- Calm Mind
+- Scald
+
+Groudon @ Heat Rock
+Ability: Drought
+Tera Type: Ground
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Precipice Blades
+- Lava Plume
+- Swords Dance
+- Rock Slide
+
+Rayquaza
+Ability: Delta Stream
+Tera Type: Flying
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Dragon Ascent
+- Extreme Speed
+- Dragon Dance
+- Earthquake
+
+Primal (Groudon)
+Ability: Desolate Land
+Tera Type: Fire
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Precipice Blades
+- Fire Blast
+- Sunny Day
+- Roar
+
+Golduck
+Ability: Cloud Nine
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Surf
+- Rain Dance
+- Ice Beam
+- Flip Turn
+
+Toxicroak
+Ability: Dry Skin
+Tera Type: Poison
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Drain Punch
+- Gunk Shot
+- Sunny Day
+- Rain Dance
+
+=== weather 2 ===
+Rayquaza
+Ability: Air Lock
+Tera Type: Dragon
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Dragon Ascent
+- Sandstorm
+- Snowscape
+- U-turn
+
+Venusaur
+Ability: Chlorophyll
+Tera Type: Grass
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Giga Drain
+- Sludge Bomb
+- Sunny Day
+- Sleep Powder
+
+Charizard
+Ability: Blaze
+Tera Type: Fire
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Flamethrower
+- Air Slash
+- Sunny Day
+- Dragon Pulse
+
+Froslass
+Ability: Dry Skin
+Tera Type: Ice
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Ice Beam
+- Psychic
+- Rain Dance
+- Nasty Plot
+
+Deep (Kyogre)
+Ability: Delta Stream
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Surf
+- Hydro Pump
+- Whirlwind
+- Whirlpool
+
+Heatran
+Ability: Desolate Land
+Tera Type: Fire
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Magma Storm
+- Earth Power
+- Flash Cannon
+- Will-O-Wisp
+
+=== weather 3 ===
+Lilligant
+Ability: Chlorophyll
+Level: 80
+Tera Type: Grass
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Petal Dance
+- Sleep Powder
+- Quiver Dance
+- Sunny Day
+
+Pelipper @ Damp Rock
+Ability: Drizzle
+Level: 80
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Surf
+- U-turn
+- Air Slash
+- Rain Dance
+
+Torkoal @ Heat Rock
+Ability: Drought
+Level: 80
+Tera Type: Fire
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Lava Plume
+- Earth Power
+- Sunny Day
+- Explosion
+
+Altaria
+Ability: Cloud Nine
+Level: 80
+Tera Type: Dragon
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Dragon Pulse
+- Fire Blast
+- Snowscape
+- Roar
+
+Amoonguss
+Ability: Dry Skin
+Level: 80
+Tera Type: Bug
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Spore
+- Leech Life
+- Seed Bomb
+- X-Scissor
+
+Drednaw
+Ability: Desolate Land
+Level: 80
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Liquidation
+- Rock Slide
+- Sandstorm
+- Razor Shell
+
+=== boosts ===
+Serperior
+Ability: Contrary
+Tera Type: Grass
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Leaf Storm
+- Dragon Pulse
+- Glare
+- Giga Drain
+
+Lurantis
+Ability: Contrary
+Tera Type: Grass
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Leaf Storm
+- Superpower
+- Leech Life
+- Swords Dance
+
+Milotic
+Ability: Competitive
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Scald
+- Ice Beam
+- Recover
+- Dragon Tail
+
+Kingambit
+Ability: Defiant
+Tera Type: Dark
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Kowtow Cleave
+- Iron Head
+- Swords Dance
+- Night Slash
+
+Metagross
+Ability: Clear Body
+Tera Type: Steel
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Earthquake
+
+Bombirdier
+Ability: Big Pecks
+Tera Type: Flying
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Brave Bird
+- U-turn
+- Feather Dance
+- Steel Wing
+
+=== lowerers ===
+Whimsicott
+Ability: Cotton Down
+Tera Type: Fairy
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Cotton Spore
+- Charm
+- Moonblast
+- U-turn
+
+Jumpluff
+Ability: Cotton Down
+Tera Type: Grass
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Energy Ball
+- Leaf Storm
+- Cotton Guard
+- Growl
+
+Hydreigon
+Ability: Dark Aura
+Tera Type: Dark
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Dark Pulse
+- Snarl
+- U-turn
+- Foul Play
+
+Flygon
+Ability: Aura Break
+Tera Type: Ground
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Earthquake
+- Breaking Swipe
+- Dragon Dance
+- Extreme Speed
+
+Grimmsnarl
+Ability: Damp
+Tera Type: Dark
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Spirit Break
+- Play Rough
+- Fake Tears
+- Thunder Wave
+
+Arbok
+Ability: Clear Body
+Tera Type: Poison
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Screech
+- Leer
+- Gunk Shot
+- Glare
+
+=== lowerers 2 ===
+Ribombee
+Ability: Competitive
+Tera Type: Bug
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- String Shot
+- Moonblast
+- Bug Buzz
+- U-turn
+
+Salamence
+Ability: Defiant
+Tera Type: Dragon
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Breaking Swipe
+- Dragon Claw
+- Roar
+- Earthquake
+
+Persian
+Ability: Big Pecks
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Play Nice
+- Tickle
+- Screech
+- Night Slash
+
+Dachsbun
+Ability: Aroma Veil
+Tera Type: Fairy
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Baby-Doll Eyes
+- Play Rough
+- Body Press
+- Roar
+
+Mudsdale
+Ability: Contrary
+Tera Type: Ground
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Bulldoze
+- High Horsepower
+- Close Combat
+- Scary Face
+
+Scovillain
+Ability: Chlorophyll
+Tera Type: Grass
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Spicy Extract
+- Overheat
+- Energy Ball
+- Sunny Day
+
+=== faint boosters ===
+Calyrex-Ice
+Ability: As One (Glastrier)
+Tera Type: Ice
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Glacial Lance
+- High Horsepower
+- Close Combat
+- Swords Dance
+
+Calyrex-Shadow
+Ability: As One (Spectrier)
+Tera Type: Ghost
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Astral Barrage
+- Psyshock
+- Nasty Plot
+- Draining Kiss
+
+Glastrier
+Ability: Chilling Neigh
+Tera Type: Ice
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Icicle Crash
+- High Horsepower
+- Close Combat
+- Swords Dance
+
+Haxorus
+Ability: Beast Boost
+Tera Type: Bug
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Close Combat
+- Leech Life
+- Ice Punch
+- Bulk Up
+
+Gallade
+Ability: Beast Boost
+Tera Type: Grass
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Leaf Blade
+- Smart Strike
+- Sacred Sword
+- Swords Dance
+
+Greninja-Bond
+Ability: Battle Bond
+Tera Type: Dark
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Hydro Pump
+- Dark Pulse
+- Ice Beam
+- Gunk Shot
+
+=== fodder ===
+Wiglett
+Ability: Emergency Exit
+Level: 30
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Aqua Jet
+- Struggle Bug
+- Scald
+- Leech Life
+
+Scizor
+Ability: Emergency Exit
+Level: 60
+Tera Type: Bug
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Liquidation
+- Leech Life
+- Aqua Jet
+- U-turn
+
+Drifloon
+Ability: Aftermath
+Level: 30
+Tera Type: Ghost
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Shadow Ball
+- Thunder Wave
+- Will-O-Wisp
+- Self-Destruct
+
+Voltorb
+Ability: Aftermath
+Level: 30
+Tera Type: Electric
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Thunderbolt
+- Explosion
+- Self-Destruct
+- Thunder Wave
+
+Mimikyu
+Ability: Disguise
+Level: 40
+Tera Type: Ghost
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Shadow Sneak
+- Play Rough
+- Charm
+- Astonish
+
+Rufflet
+Ability: Defeatist
+Level: 40
+Tera Type: Rock
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Rock Slide
+- Dragon Claw
+- U-turn
+- Head Smash
+
+=== misc ===
+Zamazenta
+Ability: Dauntless Shield
+Tera Type: Fighting
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Body Press
+- Iron Defense
+- Crunch
+- Roar
+
+Porygon2
+Ability: Download
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Thunderbolt
+- Ice Beam
+- Recover
+- Discharge
+
+Porygon-Z
+Ability: Adaptability
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Hyper Beam
+- Dark Pulse
+- Thunderbolt
+- Nasty Plot
+
+Sylveon
+Ability: Aerilate
+Tera Type: Fairy
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Hyper Voice
+- Boomburst
+- Swift
+- Quick Attack
+
+Dugtrio
+Ability: Arena Trap
+Tera Type: Ground
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Earthquake
+- Rock Slide
+- Night Slash
+- Memento
+
+Espeon
+Ability: Analytic
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Surf
+- Psychic
+- Thunderbolt
+- Ice Beam
+
+=== misc 2 ===
+Farigiraf
+Ability: Armor Tail
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Psychic
+- Hyper Voice
+- Nasty Plot
+- Calm Mind
+
+Bruxish
+Ability: Dazzling
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Liquidation
+- Crunch
+- Aqua Jet
+- Swords Dance
+
+Chesnaught
+Ability: Bulletproof
+Tera Type: Grass
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Seed Bomb
+- Drain Punch
+- Bulk Up
+- Wood Hammer
+
+Orthworm
+Ability: Earth Eater
+Tera Type: Steel
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Iron Head
+- Body Press
+- Coil
+- Earthquake
+
+Breloom
+Ability: Effect Spore
+Tera Type: Grass
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Mach Punch
+- Seed Bomb
+- Spore
+- Swords Dance
+
+Braviary
+Ability: Defeatist
+Tera Type: Rock
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Head Smash
+- Earthquake
+- U-turn
+- Dragon Claw
+
+=== misc 3 ===
+Vivillon
+Ability: Compound Eyes
+Tera Type: Bug
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Sleep Powder
+- Bug Buzz
+- Hypnosis
+- Zap Cannon
+
+Regidrago
+Ability: Dragon's Maw
+Tera Type: Dragon
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Dragon Pulse
+- Outrage
+- Dragon Claw
+- Draco Meteor
+
+Mew
+Ability: Color Change
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Shadow Sneak
+- Drain Punch
+- Recover
+- Thunder Wave
+
+Darkrai
+Ability: Bad Dreams
+Tera Type: Dark
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Dark Pulse
+- Hypnosis
+- Spore
+- Sludge Bomb
+
+Crabominable
+Ability: Anger Point
+Tera Type: Fighting
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Ice Hammer
+- Close Combat
+- Drain Punch
+- Bulk Up
+
+Kommo-o
+Ability: Berserk
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Draco Meteor
+- Hyper Voice
+- Flamethrower
+- Dragon Pulse
+
+=== misc 4 ===
+Klawf
+Ability: Anger Shell
+Tera Type: Rock
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Stone Edge
+- Crabhammer
+- Swords Dance
+- High Horsepower
+
+Chi-Yu
+Ability: Beads of Ruin
+Tera Type: Dark
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Dark Pulse
+- Flamethrower
+- Overheat
+- Nasty Plot
+
+Charjabug
+Ability: Battery
+Tera Type: Bug
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Discharge
+- Bug Buzz
+- Iron Defense
+- Spark
+
+Kleavor
+Ability: Battle Armor
+Tera Type: Poison
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Cross Poison
+- Night Slash
+- Swords Dance
+- Earthquake
+
+Lucario
+Ability: Analytic
+Tera Type: Fighting
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Aura Sphere
+- Vacuum Wave
+- Extreme Speed
+- Bullet Punch
+
+Azumarill
+Ability: Damp
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Aqua Jet
+- Play Rough
+- Liquidation
+- Ice Shard
+
+=== misc 5 ===
+Farigiraf
+Ability: Cud Chew
+Tera Type: Psychic
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Psychic
+- Dazzling Gleam
+- Energy Ball
+- Thunderbolt
+
+Greedent
+Ability: Cheek Pouch
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Body Slam
+- Earthquake
+- Swords Dance
+- Crunch
+
+Tatsugiri
+Ability: Commander
+Tera Type: Dragon
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Draco Meteor
+- Surf
+- Icy Wind
+- Nasty Plot
+
+Flamigo
+Ability: Costar
+Tera Type: Flying
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Close Combat
+- Brave Bird
+- U-turn
+- Swords Dance
+
+Slowking-Galar
+Ability: Curious Medicine
+Tera Type: Poison
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Sludge Bomb
+- Psyshock
+- Flamethrower
+- Slack Off
+
+Dondozo
+Ability: Commander
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Wave Crash
+- Earthquake
+- Body Press
+- Head Smash
+
+=== ogerpon ===
+Ogerpon
+Ability: Embody Aspect (Teal)
+Tera Type: Grass
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Power Whip
+- U-turn
+- Play Rough
+- Swords Dance
+
+Well (Ogerpon-Wellspring)
+Ability: Embody Aspect (Wellspring)
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Power Whip
+- Play Rough
+- U-turn
+- Superpower
+
+Stone (Ogerpon-Cornerstone)
+Ability: Embody Aspect (Cornerstone)
+Tera Type: Rock
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Power Whip
+- Rock Tomb
+- U-turn
+- Superpower
+
+Scizor
+Ability: Emergency Exit
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Liquidation
+- Leech Life
+- Aqua Jet
+- Sandstorm
+
+Toxapex
+Ability: Emergency Exit
+Tera Type: Bug
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Infestation
+- Toxic
+- Rock Tomb
+- Wrap
+
+Drifblim
+Ability: Aftermath
+Tera Type: Ghost
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Shadow Ball
+- Thunderbolt
+- Will-O-Wisp
+- Explosion
+
+=== anticipation ===
+Toxicroak
+Ability: Anticipation
+Tera Type: Poison
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Drain Punch
+- Gunk Shot
+- Swords Dance
+- Mach Punch
+
+Forretress
+Ability: Anticipation
+Tera Type: Grass
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Power Whip
+- Iron Head
+- Thunder Wave
+- Explosion
+
+Eevee
+Ability: Anticipation
+Level: 50
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Quick Attack
+- Growl
+- Tail Whip
+- Swift
+
+Gengar
+Ability: Anticipation
+Tera Type: Ghost
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Shadow Ball
+- Sludge Bomb
+- Will-O-Wisp
+- Thunderbolt
+
+Dewgong
+Ability: Battle Armor
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Sheer Cold
+- Horn Drill
+- Surf
+- Ice Shard
+
+Pinsir
+Ability: Aerilate
+Tera Type: Bug
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Guillotine
+- Quick Attack
+- X-Scissor
+- Close Combat
