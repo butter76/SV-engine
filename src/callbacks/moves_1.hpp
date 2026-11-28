@@ -399,7 +399,12 @@ SV_HANDLER(Move, BugBite, onHit) {
       SV_EVENT(c, "EatItem", on(source), source, move, relay::effect(effect(item)));
       if (item == Item::LeppaBerry) mon(c, target).staleness = Staleness::External;
     }
-    if (has(effect(item), Callback::onEat)) mon(c, source).ate_berry = true;
+    // `if (item.onEat)`: the berries that only lower EVs have `onEat: false`.
+    bool on_eat = has(effect(item), Callback::onEat);
+    for (const Item berry : {Item::GrepaBerry, Item::HondewBerry, Item::KelpsyBerry, Item::PomegBerry, Item::QualotBerry, Item::TamatoBerry}) {
+      if (item == berry) on_eat = false;
+    }
+    if (on_eat) mon(c, source).ate_berry = true;
   }
   return relay::undefined;
 }
