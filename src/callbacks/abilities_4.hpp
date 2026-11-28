@@ -10,6 +10,8 @@ namespace sv {
 // `effect?.status`: the status a move itself gives, when the event's effect
 // is a move (a secondary's status is not the move's).
 inline bool a4_effect_has_status(Ctx& c, Effect e) {
+  // Synchronize passes a status on from an object made up with one.
+  if (c.event.made_up_status != Condition::None) return true;
   if (!e.is_move()) return false;
   if (c.event.move && c.event.move->id == e.move()) return c.event.move->hit.status != Condition::None;
   return data(e.move()).hit.status != Condition::None;
