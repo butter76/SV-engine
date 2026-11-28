@@ -910,8 +910,12 @@ inline bool parse_int(std::string_view text, int64_t& value) {
 // Showdown's toID of plain text: its letters in lower case and its digits.
 inline std::string choice_id(std::string_view text) {
   std::string id;
+  // What is not ASCII is dropped, but for the two letters whose lower case
+  // is an ASCII letter (a dotted capital I and the Kelvin sign).
+  if (text.find("\xC4\xB0") != std::string_view::npos || text.find("\xE2\x84\xAA") != std::string_view::npos) {
+    unported("a choice by a name with a letter whose lower case is ASCII");
+  }
   for (const char ch : text) {
-    if (uint8_t(ch) >= 0x80) unported("a choice by a name that is not ASCII");
     if (ch >= 'A' && ch <= 'Z') id += char(ch - 'A' + 'a');
     else if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9')) id += ch;
   }

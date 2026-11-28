@@ -101,6 +101,10 @@ void check(const Game& g, Tally& t) {
     stream.start(seed, teams[0], teams[1]);
     while (compare() && want < g.lines.size()) {
       const std::string& next = g.lines[want];
+      if (next.starts_with("x ")) {
+        stream.force(std::string_view(next).substr(2));
+        continue;
+      }
       if (!next.starts_with("c p")) return fail(g, t, want, next, "<nothing>");
       stream.choose(next[3] - '1', std::string_view(next).substr(5));
     }

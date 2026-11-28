@@ -144,6 +144,19 @@ struct Stream {
     send_updates();
   }
 
+  // `>forcewin p1`, `>forcetie`, `>forcelose p1`: the game is ended from
+  // outside, as a server ends it for a player who forfeits or runs out of
+  // time. Battle.win, and Battle.lose, which in singles is the other's win.
+  void force(std::string_view command) {
+    lines.push_back("x " + std::string(command));
+    forget_present(ctx);
+    if (command == "forcetie") win(ctx, -1);
+    else if (command == "forcewin p1" || command == "forcelose p2") win(ctx, 0);
+    else if (command == "forcewin p2" || command == "forcelose p1") win(ctx, 1);
+    else throw Unported{"a command the engine does not read: " + std::string(command)};
+    send_updates();
+  }
+
   // `>p1 switch 3`: Battle.choose, then the updates.
   void choose(int side, std::string_view text) {
     lines.push_back("c " + side_id(side) + " " + std::string(text));
@@ -172,28 +185,52 @@ struct Stream {
       int64_t number = 0;
       if (piece.substr(0, space) == "switch" && !slot.empty() && text.find(',') == std::string_view::npos &&
           !(parse_int(slot, number) && number >= 1)) {
-        const auto lower = [](std::string_view t) {
-          std::string out(t);
-          for (char& ch : out) {
-            if (ch >= 'A' && ch <= 'Z') ch = char(ch - 'A' + 'a');
+        // toLowerCase for the letters of Latin, Greek and Cyrillic; `known`
+        // is cleared by a letter from elsewhere, whose lower case is not
+        // known here.
+        const auto lower = [](std::string_view t, bool& known) {
+          std::string out;
+          for (size_t i = 0; i < t.size();) {
+            const uint8_t lead = uint8_t(t[i]);
+            if (lead < 0x80) {
+              out += lead >= 'A' && lead <= 'Z' ? char(lead - 'A' + 'a') : char(lead);
+              i++;
+              continue;
+            }
+            // Its length in bytes; punctuation and the scripts of East Asia
+            // have no case, and whatever else is not Latin, Greek or
+            // Cyrillic is not known.
+            const size_t length = (lead & 0xE0) == 0xC0 ? 2 : (lead & 0xF0) == 0xE0 ? 3 : (lead & 0xF8) == 0xF0 ? 4 : 1;
+            if (length != 2 || i + 1 >= t.size()) {
+              uint32_t wide = 0;
+              if (length == 3 && i + 2 < t.size()) wide = uint32_t(lead & 0x0F) << 12 | uint32_t(uint8_t(t[i + 1]) & 0x3F) << 6 | (uint8_t(t[i + 2]) & 0x3F);
+              if (!((wide >= 0x2000 && wide <= 0x20FF) || (wide >= 0x3000 && wide <= 0xD7FF))) known = false;
+              out.append(t.substr(i, length));
+              i += length;
+              continue;
+            }
+            uint32_t cp = uint32_t(lead & 0x1F) << 6 | (uint8_t(t[i + 1]) & 0x3F);
+            if ((cp >= 0xC0 && cp <= 0xDE && cp != 0xD7) || (cp >= 0x391 && cp <= 0x3A9 && cp != 0x3A2) || (cp >= 0x410 && cp <= 0x42F)) cp += 32;
+            else if (cp >= 0x400 && cp <= 0x40F) cp += 80;
+            else if (cp == 0x130 || cp == 0x178) known = false;
+            else if (((cp >= 0x100 && cp <= 0x137) || (cp >= 0x14A && cp <= 0x177)) && cp % 2 == 0) cp += 1;
+            else if (((cp >= 0x139 && cp <= 0x148) || (cp >= 0x179 && cp <= 0x17E)) && cp % 2 == 1) cp += 1;
+            // (Showdown's own "Flabébé" is spelt with combining accents,
+            // U+0300 and on, which have no case.)
+            else if (cp >= 0x180 && !(cp >= 0x300 && cp <= 0x36F) && !(cp >= 0x3B1 && cp <= 0x3C9) && !(cp >= 0x430 && cp <= 0x45F)) known = false;
+            out += char(0xC0 | cp >> 6), out += char(0x80 | (cp & 0x3F));
+            i += 2;
           }
           return out;
-        };
-        const auto ascii = [](std::string_view t) {
-          for (const char ch : t) {
-            if (uint8_t(ch) >= 0x80) return false;
-          }
-          return true;
         };
         const Side& s = battle.sides[size_t(side)];
         for (int position = 0; by_name.empty() && position < s.size; position++) {
           const uint8_t index = index_at(s, position);
           const std::string& name = names.teams[size_t(side)].names[index];
-          const bool same = lower(slot) == lower(name);
-          // Two names that differ may still be one to toLowerCase, which
-          // knows more letters than these.
-          if (!same && !ascii(slot) && !ascii(name)) throw Unported{"a Pokémon chosen by a name that is not ASCII"};
-          if (same || (ascii(slot) && to_id(slot) == id_of(s.pokemon[index].species))) by_name = "switch " + std::to_string(position + 1);
+          bool known = true;
+          const bool same = lower(slot, known) == lower(name, known);
+          if (!same && !known) throw Unported{"a Pokémon chosen by a name in letters whose lower case the engine does not know"};
+          if (same || choice_id(slot) == id_of(s.pokemon[index].species)) by_name = "switch " + std::to_string(position + 1);
         }
       }
     }

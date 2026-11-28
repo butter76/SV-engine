@@ -83,6 +83,9 @@ add_test(NAME replay_targeted COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/
 # their minds; between teams of one to six Pokémon with one to four moves,
 # nicknames and a species twice. 25 turns of each.
 add_test(NAME replay_wild COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/wild-16.trace --complete)
+# Three of those games that are ended from outside: `>forcewin`, `>forcetie`
+# and `>forcelose`.
+add_test(NAME replay_forced COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/forced-3.trace --complete)
 # Berry-cycling teams (tests/teams/endless) past turn 100: the Endless Battle
 # Clause ending the game for one side, for the other, and as a tie.
 add_test(NAME replay_endless COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/endless-4.trace --complete)

@@ -157,6 +157,7 @@ What `ctest` runs, from fixtures kept in the repository:
 | `replay_random`, `replay_randbats`, `replay_ou` | 8, 6 and 4 whole games of each source of teams |
 | `replay_targeted` | 40 games between the teams of `tests/teams/`, two of each directory |
 | `replay_wild` | 16 games of 25 turns with choices a client would not send, or sends another way, between teams of odd shapes (see below) |
+| `replay_forced` | 3 of those games that are ended from outside: a forced win, a tie, a loss |
 | `replay_endless` | 4 games of berry-cycling teams that the Endless Battle Clause ends: for one side, for the other, as a tie |
 | `replay_regressions` | the 6 whole games that once differed |
 | `masks_random`, `masks_targeted`, `masks_wild`, `masks_regressions` | the same games with `SV_CHECK_MASKS`: no event that the masks end early had a handler |
@@ -178,6 +179,7 @@ untried. Two switches widen it:
   length, with repeats, commas, or what is no number; several choices at
   once; words Showdown does not know. The sides choose in either order, and
   a side that has chosen may choose again or `undo` before the other has.
+  Once in a long while the game is ended from outside (`>forcewin`).
 - `--shape 1`: teams of one to six Pokémon, sets of one to four moves, a
   species twice, nicknames (another species' name, one too long, one with
   punctuation or outside ASCII) and Poké Balls.
@@ -293,7 +295,8 @@ to be wrong again.
   a name outside ASCII in another case than its own (JavaScript's
   `toLowerCase` knows more letters than the engine). Everything else
   `Side.choose` reads is read, and refused in Showdown's words where Showdown
-  refuses it. `>forcewin`, `>forcelose` and `>forcetie` are not there.
+  refuses it. `>forcewin`, `>forcelose` and `>forcetie` end a game from
+  outside (`Stream::force`); `>tiebreak` is not there.
 - **`[Gen 9] Custom Game`** would need every `debug()` line of Showdown's
   source and its other `trunc`.
 - **Speed has had one pass**: the masks of design point 12, which made the

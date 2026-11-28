@@ -267,6 +267,8 @@ function wildChoice(rnd, side) {
 //                                random() is recorded as its 32-bit integer.
 //   c <side> <choice>            a choice as it was tried; a refusal shows as
 //                                the `s` lines that follow it
+//   x <command>                  the game ended from outside: `forcewin p1`,
+//                                `forcetie`, `forcelose p2`
 //   U                            Showdown sent an update: the `u` lines after it
 //   u <line>                     a log line, `|split|` lines included; `|t:|`
 //                                lines, which hold the wall clock, are left out
@@ -329,6 +331,15 @@ function record({Battle, Teams}, {format, seed, teams, rnd, site, turns, choices
   // other has.
   while (!battle.ended && !(turns && battle.turn > turns)) {
     let chose = false;
+    // Once in a long while the game is ended from outside.
+    if (wild && !rnd(wild * 400)) {
+      const command = ['forcewin p1', 'forcewin p2', 'forcetie', 'forcelose p1', 'forcelose p2'][rnd(5)];
+      out.push('x ' + command);
+      if (command.startsWith('forcelose')) battle.lose(command.slice(-2));
+      else battle.win(command === 'forcetie' ? null : command.slice(-2));
+      battle.sendUpdates();
+      break;
+    }
     const order = wild && rnd(2) ? [battle.sides[1], battle.sides[0]] : battle.sides;
     for (const side of order) {
       const r = side.activeRequest;
