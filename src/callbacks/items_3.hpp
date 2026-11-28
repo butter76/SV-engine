@@ -148,7 +148,7 @@ SV_HANDLER(Item, RazorFang, onModifyMove) {
     }
     if (move.n_secondaries == MAX_SECONDARIES) unported("more secondaries than there is room for");
     HitEffect flinch;
-    flinch.present = true, flinch.chance = 10, flinch.volatile_status = Condition::Flinch, flinch.kings_rock = true;
+    flinch.present = true, flinch.chance = 10, flinch.volatile_status = Condition::Flinch;
     move.secondaries[move.n_secondaries++] = flinch;
   }
   return relay::undefined;
