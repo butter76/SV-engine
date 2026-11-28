@@ -620,8 +620,7 @@ SV_HANDLER(Condition, Commanding, onBeforeTurn) {
 }
 
 // --- the species that answer events ---
-// Arceus: the type of its plate (the item's `onPlate`, read whether or not
-// the item is in force), or Normal.
+// Arceus: the type of its plate (`pokemon.getItem().onPlate`), or Normal.
 SV_HANDLER(Condition, Arceus, onType) {
   const Pokemon& p = mon(c, t.pokemon);
   if (p.transformed || p.ability != Ability::Multitype) return value;
