@@ -620,11 +620,18 @@ SV_HANDLER(Condition, Commanding, onBeforeTurn) {
 }
 
 // --- the species that answer events ---
-// Arceus: the type of its plate, which Gen 9 has none of, so Normal.
+// Arceus: the type of its plate (`pokemon.getItem().onPlate`, which a plate's
+// onPlate handler returns here), or Normal.
 SV_HANDLER(Condition, Arceus, onType) {
   const Pokemon& p = mon(c, t.pokemon);
   if (p.transformed || p.ability != Ability::Multitype) return value;
-  return relay::types(types_of({Type::Normal}));
+  Type type = Type::None;
+  if (has(effect(p.item), Callback::onPlate)) {
+    const Relay plate = call(c, {effect(p.item), Callback::onPlate}, relay::undefined, t, {}, {});
+    type = plate.types().n ? plate.types().list[0] : plate.type();
+  }
+  if (type == Type::None) type = Type::Normal;
+  return relay::types(types_of({type}));
 }
 // Zacian and Zamazenta holding their rusted item start the battle crowned,
 // with Iron Head turned into their own move.
