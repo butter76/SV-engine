@@ -555,11 +555,30 @@ struct ChoiceResult {
     NotFainted,        // Can't switch: You have to pass to a fainted Pokémon
     NotTeamPreview,    // Can't choose for Team Preview: You're not in a Team Preview phase
     SwitchInOnce,      // Can't switch: The Pokémon in slot <n> can only switch in once
+    NoSuchName,        // Can't switch: You do not have a Pokémon named "<text>" to switch to
+    NeedSelect,        // Can't switch: You need to select a Pokémon to switch in
+    TeamNoSuchSlot,    // Can't choose for Team Preview: You do not have a Pokémon in slot <n>
+    TeamSwitchInOnce,  // Can't choose for Team Preview: The Pokémon in slot <n> can only switch in once
+    MustMove,          // Can't pass: Your <name> must make a move (or switch)
+    PassNotAsked,      // Can't pass: Not a move or switch request
+    PassData,          // Unrecognized data after "pass": <text>
+    ShiftNotMove,      // Can't shift: You can only shift during a move phase
+    ShiftNotTriples,   // Can't shift: You can only shift to the center in triples
+    TooManyChoices,    // Can't make choices: You sent choices for <n> Pokémon, but this is a singles game!
+    Unrecognized,      // Unrecognized choice: <text>
+    NoMoveMatching,    // Can't move: Your <name> doesn't have a move matching <id>
+    InvalidTarget,     // Can't move: Invalid target for <move>
+    NoTargetToChoose,  // Can't move: You can't choose a target for <move>
+    Conflicting,       // Conflicting arguments for "move": <text>
+    FightSafe,         // Can't move: <name>'s Fight button is known to be safe
+    TestFight,         // the test fight button of a Pokémon that may be locked: no message, and the request again
   } error = Error::None;
   bool updated = false; // the request changed, and is sent again
   Ref pokemon;
   Move move = Move::None;
   int number = 0;
+  bool nan = false; // the number is JavaScript's NaN (a team order with something that is no digit)
+  bool silent = false; // no error is sent (TestFight)
   RequestState state = RequestState::None; // what the side was asked for
   bool for_move = false;                   // NeedResponse: the choice was a move
   constexpr explicit operator bool() const { return error == Error::None; }
@@ -571,24 +590,70 @@ inline ChoiceResult refuse(Ctx& c, int s, ChoiceResult result) {
   return result;
 }
 
-// Side.chooseMove (side.ts) for the move in a place of the request's list
-// (from 1; 0 is a default choice), with no target given, as singles needs none.
-inline ChoiceResult choose_move(Ctx& c, int s, int number, bool terastallize_) {
+// Side.updateDisabledRequest in singles: what a refusal or an undo lets the
+// player know, written into the request that was sent. True if it changed.
+inline bool update_disabled_request(Battle& b, int s) {
+  Pokemon& p = b.at(active_of(b, s));
+  Request& sent = b.requests[size_t(s)];
+  bool updated = false;
+  if (p.maybe_locked) p.maybe_locked = sent.maybe_locked = false, updated = true;
+  bool all_disabled = true;
+  for (int i = 0; i < sent.n_moves; i++) all_disabled &= sent.moves[size_t(i)].disabled || sent.moves[size_t(i)].id == Move::Struggle;
+  if (all_disabled && sent.can_terastallize != Type::None) sent.can_terastallize = Type::None, updated = true;
+  return updated;
+}
+
+// A move as a player chose it.
+struct MoveChoice {
+  int number = 0;        // its place in the request's list, from 1
+  bool literal = false;  // the number is one a player wrote: a 0 is no default choice but a move the Pokémon lacks
+  bool named = false;    // chosen by its id instead
+  std::string_view id;
+  int target_loc = 0;    // the slot it was aimed at, or 0
+  bool terastallize = false;
+};
+
+// Side.chooseMove (side.ts). With nothing but `terastallize` set it is the
+// default choice.
+inline ChoiceResult choose_move(Ctx& c, int s, const MoveChoice& choice) {
   forget_present(c);
   using Error = ChoiceResult::Error;
   Battle& b = c.b;
   Side& side = b.sides[size_t(s)];
+  const bool terastallize_ = choice.terastallize;
   if (request_state(b, s) != RequestState::Move) {
     return refuse(c, s, {.error = Error::NeedResponse, .state = request_state(b, s), .for_move = true});
   }
   const Ref r = active_of(b, s);
   Pokemon& p = b.at(r);
-  const bool auto_choose = number == 0;
+  const bool auto_choose = !choice.named && choice.number == 0 && !choice.literal;
   // chooseMove makes the request's data again.
   const Request request = get_move_request_data(c, r);
-  int slot = auto_choose ? 0 : number - 1;
-  if (slot < 0 || slot >= request.n_moves) return refuse(c, s, {.error = Error::NoSuchMove, .pokemon = r, .number = slot + 1});
-  Move chosen = request.moves[size_t(slot)].id;
+  int slot = -1;
+  Move chosen = Move::None;
+  bool test_fight = false;
+  // The kind of target the request shows for the move; a move shown bare (one
+  // the Pokémon is locked into) shows none, and one found by its id is then
+  // taken for a `normal` move.
+  Target target_type = Target::Normal;
+  bool has_target_type = true;
+  if (!choice.named) {
+    slot = auto_choose ? 0 : choice.number - 1;
+    if (slot < 0 || slot >= request.n_moves) return refuse(c, s, {.error = Error::NoSuchMove, .pokemon = r, .number = slot + 1});
+    target_type = request.moves[size_t(slot)].target;
+    has_target_type = !request.moves[size_t(slot)].bare;
+  } else {
+    for (int i = 0; i < request.n_moves && slot < 0; i++) {
+      if (id_of(request.moves[size_t(i)].id) != choice.id) continue;
+      slot = i;
+      target_type = request.moves[size_t(i)].bare ? Target::Normal : request.moves[size_t(i)].target;
+    }
+    if (slot < 0) {
+      if (choice.id != "testfight") return refuse(c, s, {.error = Error::NoMoveMatching, .pokemon = r});
+      test_fight = true;
+    }
+  }
+  if (slot >= 0) chosen = request.moves[size_t(slot)].id;
   std::array<ListedMove, MOVE_SLOTS> moves;
   const int n_moves = get_moves(c, r, moves);
   if (auto_choose) {
@@ -597,8 +662,22 @@ inline ChoiceResult choose_move(Ctx& c, int s, int number, bool terastallize_) {
       if (i < n_moves && request.moves[size_t(i)].id == moves[size_t(i)].id && moves[size_t(i)].disabled) continue;
       chosen = request.moves[size_t(i)].id;
       slot = i;
+      target_type = request.moves[size_t(i)].target;
+      has_target_type = !request.moves[size_t(i)].bare;
       break;
     }
+  }
+  // A target is only for a move that can be aimed, and must be a slot it
+  // can reach: in singles the foe's, or for a move that can be used on its
+  // user, its own.
+  int target_loc = choice.target_loc;
+  if (auto_choose || test_fight) {
+    target_loc = 0;
+  } else if (has_target_type && (target_type == Target::Normal || target_type == Target::Any || target_type == Target::AdjacentAlly ||
+                                 target_type == Target::AdjacentAllyOrSelf || target_type == Target::AdjacentFoe)) {
+    if (!valid_target_loc(target_loc, target_type)) return refuse(c, s, {.error = Error::InvalidTarget, .move = chosen});
+  } else if (target_loc) {
+    return refuse(c, s, {.error = Error::NoTargetToChoose, .move = chosen});
   }
   // getLockedMove() || getSemiLockedMove(): nothing in Gen 9 semi-locks.
   const Move locked = get_locked_move(c, r);
@@ -623,6 +702,13 @@ inline ChoiceResult choose_move(Ctx& c, int s, int number, bool terastallize_) {
     side.choice.move = Move::Struggle;
     return {};
   }
+  if (test_fight) {
+    // The Fight button of a Pokémon that may be locked into a move: the
+    // request is corrected and sent again, and nothing is chosen.
+    if (!p.maybe_locked) return refuse(c, s, {.error = Error::FightSafe, .pokemon = r});
+    update_disabled_request(b, s);
+    return refuse(c, s, {.error = Error::TestFight, .updated = true, .silent = true});
+  }
   bool enabled = false;
   for (int i = 0; i < n_moves; i++) {
     if (moves[size_t(i)].id == chosen && !moves[size_t(i)].disabled) {
@@ -634,11 +720,7 @@ inline ChoiceResult choose_move(Ctx& c, int s, int number, bool terastallize_) {
     // The request is corrected (updateDisabledRequest, and the first of its
     // moves with that id), and sent again if that changed anything.
     Request& sent = b.requests[size_t(s)];
-    bool updated = false;
-    if (p.maybe_locked) p.maybe_locked = sent.maybe_locked = false, updated = true;
-    bool all_disabled = true;
-    for (int i = 0; i < sent.n_moves; i++) all_disabled &= sent.moves[size_t(i)].disabled || sent.moves[size_t(i)].id == Move::Struggle;
-    if (all_disabled && sent.can_terastallize != Type::None) sent.can_terastallize = Type::None, updated = true;
+    bool updated = update_disabled_request(b, s);
     for (int i = 0; i < sent.n_moves; i++) {
       RequestMove& m = sent.moves[size_t(i)];
       if (m.id != chosen) continue;
@@ -651,14 +733,45 @@ inline ChoiceResult choose_move(Ctx& c, int s, int number, bool terastallize_) {
   if (terastallize_ && p.can_terastallize != CanTera::Yes) return refuse(c, s, {.error = Error::CantTerastallize, .pokemon = r});
   side.choice.action = ChoiceState::Kind::Move;
   side.choice.move = chosen;
+  side.choice.target_loc = int8_t(target_loc);
   side.choice.terastallize = terastallize_;
   if (p.maybe_disabled) side.choice.cant_undo = true;
   return {};
 }
+// The move in a place of the request's list (from 1; 0 is a default choice),
+// with no target given, as singles needs none.
+inline ChoiceResult choose_move(Ctx& c, int s, int number, bool terastallize_) {
+  return choose_move(c, s, MoveChoice{.number = number, .terastallize = terastallize_});
+}
+
+// Side.choosePass (side.ts).
+inline ChoiceResult choose_pass(Ctx& c, int s) {
+  forget_present(c);
+  using Error = ChoiceResult::Error;
+  Battle& b = c.b;
+  Side& side = b.sides[size_t(s)];
+  const Ref r = active_of(b, s);
+  switch (request_state(b, s)) {
+  case RequestState::Switch:
+    if (b.at(r).switch_flag) {
+      if (!side.choice.forced_passes_left) return refuse(c, s, {.error = Error::MustSwitch, .pokemon = r});
+      side.choice.forced_passes_left--;
+    }
+    break;
+  case RequestState::Move:
+    if (!b.at(r).fainted && !volatile_state(b, r, Condition::Commanding)) return refuse(c, s, {.error = Error::MustMove, .pokemon = r});
+    break;
+  default: return refuse(c, s, {.error = Error::PassNotAsked});
+  }
+  side.choice.action = ChoiceState::Kind::Pass;
+  return {};
+}
 
 // Side.chooseSwitch (side.ts) to the Pokémon at a place of the side's list
-// (from 1; 0 is a default choice).
-inline ChoiceResult choose_switch(Ctx& c, int s, int number) {
+// (from 1; 0 is a default choice). `literal`: the number is one a player
+// wrote, and a 0 is not a default choice: Showdown takes what is no place for
+// a name, and has no Pokémon of that name (but see Stream::choose).
+inline ChoiceResult choose_switch(Ctx& c, int s, int number, bool literal = false) {
   forget_present(c);
   using Error = ChoiceResult::Error;
   Battle& b = c.b;
@@ -671,27 +784,20 @@ inline ChoiceResult choose_switch(Ctx& c, int s, int number) {
   Pokemon& active = b.at(r);
   const bool reviving = slot_condition_state(b, s, Condition::RevivalBlessing) != nullptr;
   int position;
-  if (number == 0) {
-    if (state != RequestState::Switch) unported("a default switch for a move request");
+  if (number == 0 && !literal) {
+    if (state != RequestState::Switch) return refuse(c, s, {.error = Error::NeedSelect});
     if (reviving) {
       position = 0;
       while (!side.pokemon[index_at(side, position)].fainted) position++;
     } else {
-      if (!side.choice.forced_switches_left) {
-        // choosePass
-        if (active.switch_flag) {
-          if (!side.choice.forced_passes_left) return refuse(c, s, {.error = Error::MustSwitch, .pokemon = r});
-          side.choice.forced_passes_left--;
-        }
-        side.choice.action = ChoiceState::Kind::Pass;
-        return {};
-      }
+      if (!side.choice.forced_switches_left) return choose_pass(c, s);
       position = 1;
       while ((side.choice.switch_ins >> position & 1) || side.pokemon[index_at(side, position)].fainted) position++;
     }
   } else {
     position = number - 1;
   }
+  if (position < 0) return refuse(c, s, {.error = Error::NoSuchName});
   if (position >= side.size) return refuse(c, s, {.error = Error::NoSuchSlot, .number = position + 1});
   if (position < 1 && !reviving) return refuse(c, s, {.error = Error::SwitchToActive});
   if (side.choice.switch_ins >> position & 1) return refuse(c, s, {.error = Error::SwitchInOnce, .number = position + 1});
@@ -728,7 +834,9 @@ inline ChoiceResult choose_switch(Ctx& c, int s, int number) {
 
 // Side.chooseTeam (side.ts): the order of the team, as the places of the
 // side's list (from 1) to come first; the rest follow in their order. An
-// empty list is a default choice.
+// empty list is a default choice. NOT_A_NUMBER stands for what JavaScript's
+// parseInt made nothing of.
+inline constexpr int NOT_A_NUMBER = INT32_MIN;
 inline ChoiceResult choose_team(Ctx& c, int s, std::span<const int> numbers) {
   forget_present(c);
   using Error = ChoiceResult::Error;
@@ -739,7 +847,7 @@ inline ChoiceResult choose_team(Ctx& c, int s, std::span<const int> numbers) {
   int n = 0;
   for (const int number : numbers) {
     if (n == side.size) break;
-    positions[size_t(n++)] = number - 1;
+    positions[size_t(n++)] = number == NOT_A_NUMBER ? NOT_A_NUMBER : number - 1;
   }
   for (int i = 0; i < side.size && n < side.size; i++) {
     bool there = false;
@@ -747,9 +855,11 @@ inline ChoiceResult choose_team(Ctx& c, int s, std::span<const int> numbers) {
     if (!there) positions[size_t(n++)] = i;
   }
   for (int i = 0; i < n; i++) {
-    if (positions[size_t(i)] < 0 || positions[size_t(i)] >= side.size) return refuse(c, s, {.error = Error::NoSuchSlot, .number = positions[size_t(i)] + 1});
+    const int position = positions[size_t(i)];
+    if (position == NOT_A_NUMBER) return refuse(c, s, {.error = Error::TeamNoSuchSlot, .nan = true});
+    if (position < 0 || position >= side.size) return refuse(c, s, {.error = Error::TeamNoSuchSlot, .number = position + 1});
     for (int k = 0; k < i; k++) {
-      if (positions[size_t(k)] == positions[size_t(i)]) unported("a team order that names a Pokémon twice");
+      if (positions[size_t(k)] == position) return refuse(c, s, {.error = Error::TeamSwitchInOnce, .number = position + 1});
     }
   }
   side.choice.action = ChoiceState::Kind::Team;
@@ -758,9 +868,62 @@ inline ChoiceResult choose_team(Ctx& c, int s, std::span<const int> numbers) {
   return {};
 }
 
+// Battle.undoChoice (battle.ts): the side takes its choice back. `updated`
+// says the request changed and is sent again; nothing is refused but an undo
+// that would tell the player something.
+inline ChoiceResult undo_choice(Ctx& c, int s) {
+  forget_present(c);
+  Battle& b = c.b;
+  Side& side = b.sides[size_t(s)];
+  const RequestState state = request_state(b, s);
+  if (state == RequestState::None) return {};
+  if (side.choice.cant_undo) return refuse(c, s, {.error = ChoiceResult::Error::CantUndo});
+  const bool updated = state == RequestState::Move && side.choice.action == ChoiceState::Kind::Move && update_disabled_request(b, s);
+  clear_choice(c, s);
+  return {.updated = updated};
+}
+
+// JavaScript's parseInt of a text: spaces, a sign, then digits, or hex digits
+// after `0x`; whatever follows is left. False if there is no number in it.
+inline bool parse_int(std::string_view text, int64_t& value) {
+  size_t at = 0;
+  while (at < text.size() && (text[at] == ' ' || text[at] == '\t' || text[at] == '\n' || text[at] == '\r')) at++;
+  bool negative = false;
+  if (at < text.size() && (text[at] == '+' || text[at] == '-')) negative = text[at++] == '-';
+  int base = 10;
+  if (at + 1 < text.size() && text[at] == '0' && (text[at + 1] == 'x' || text[at + 1] == 'X')) base = 16, at += 2;
+  const auto digit = [&](char ch) {
+    if (ch >= '0' && ch <= '9') return ch - '0';
+    if (base == 16 && ch >= 'a' && ch <= 'f') return ch - 'a' + 10;
+    if (base == 16 && ch >= 'A' && ch <= 'F') return ch - 'A' + 10;
+    return -1;
+  };
+  size_t digits = 0;
+  value = 0;
+  for (; at < text.size() && digit(text[at]) >= 0; at++, digits++) {
+    if (digits == 15) unported("a number of sixteen digits in a choice");
+    value = value * base + digit(text[at]);
+  }
+  if (negative) value = -value;
+  return digits > 0;
+}
+// Showdown's toID of plain text: its letters in lower case and its digits.
+inline std::string choice_id(std::string_view text) {
+  std::string id;
+  for (const char ch : text) {
+    if (uint8_t(ch) >= 0x80) unported("a choice by a name that is not ASCII");
+    if (ch >= 'A' && ch <= 'Z') id += char(ch - 'A' + 'a');
+    else if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9')) id += ch;
+  }
+  return id;
+}
+
 // A choice as a player sends it: `move 2`, `move 1 terastallize`, `switch 3`,
-// `team 312456`, `default`. Battle.choose and Side.choose: once every side
-// is done the turn runs.
+// `team 312456`, `default`, and the rest of what Side.choose reads: a move
+// by its id, a move aimed (`move 1 +1`), a Pokémon by its species, `pass`.
+// Battle.choose and Side.choose: once every side is done the turn runs.
+// (A Pokémon chosen by its nickname is read by Stream::choose, which has the
+// nicknames.)
 inline ChoiceResult choose(Ctx& c, int s, std::string_view input) {
   forget_present(c);
   using Error = ChoiceResult::Error;
@@ -770,39 +933,124 @@ inline ChoiceResult choose(Ctx& c, int s, std::string_view input) {
   if (state == RequestState::None) return refuse(c, s, {.error = b.ended ? Error::GameOver : Error::NotYourTurn});
   if (side.choice.cant_undo) return refuse(c, s, {.error = Error::CantUndo});
   clear_choice(c, s);
-  const auto number_of = [](std::string_view text) {
-    int n = 0;
-    for (const char ch : text) {
-      if (ch < '0' || ch > '9') unported("a choice that names its move or Pokémon");
-      n = n * 10 + (ch - '0');
-    }
-    return n;
+  // Several choices, one for each Pokémon out (a team order is one choice,
+  // commas and all).
+  if (!input.starts_with("team ")) {
+    const int pieces = 1 + int(std::count(input.begin(), input.end(), ','));
+    if (pieces > 1) return refuse(c, s, {.error = Error::TooManyChoices, .number = pieces});
+  }
+  const auto trim = [](std::string_view text) {
+    const auto space = [](char ch) { return ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r'; };
+    while (!text.empty() && space(text.front())) text.remove_prefix(1);
+    while (!text.empty() && space(text.back())) text.remove_suffix(1);
+    return text;
   };
+  const auto digits = [](std::string_view text) {
+    if (text.empty()) return false;
+    for (const char ch : text) {
+      if (ch < '0' || ch > '9') return false;
+    }
+    return true;
+  };
+  // Utils.splitFirst(choiceString.trim(), ' '), and the data trimmed.
+  const std::string_view piece = trim(input);
+  const size_t space = piece.find(' ');
+  const std::string_view type = piece.substr(0, space);
+  std::string_view data = space == std::string_view::npos ? std::string_view() : trim(piece.substr(space + 1));
   ChoiceResult result;
-  if (input == "default" || input == "auto") {
+  if (type == "default" || type == "auto") {
+    // Side.autoChoose, whatever follows the word.
     if (state == RequestState::TeamPreview) result = choose_team(c, s, {});
     else if (state == RequestState::Switch) result = choose_switch(c, s, 0);
     else result = choose_move(c, s, 0, false);
-  } else if (input.starts_with("move ")) {
-    std::string_view rest = input.substr(5);
-    bool tera = false;
-    for (const std::string_view suffix : {std::string_view(" terastallize"), std::string_view(" terastal")}) {
-      if (rest.ends_with(suffix)) tera = true, rest.remove_suffix(suffix.size());
+  } else if (type == "move") {
+    bool tera = false, aimed = false;
+    int target_loc = 0;
+    std::string id;
+    while (true) {
+      // A slot at the end is the target: a space, a sign or none, and 1 to 3
+      // (`Conversion 2` is a move, not Conversion aimed at slot 2).
+      const size_t n = data.size();
+      const bool digit = n >= 2 && data[n - 1] >= '1' && data[n - 1] <= '3';
+      const auto blank = [](char ch) { return ch == ' ' || ch == '\t'; };
+      const bool signed_ = digit && n >= 3 && (data[n - 2] == '+' || data[n - 2] == '-') && blank(data[n - 3]);
+      if (digit && (blank(data[n - 2]) || signed_) && (id = choice_id(data)) != "conversion2") {
+        if (aimed) return refuse(c, s, {.error = Error::Conflicting});
+        aimed = true;
+        target_loc = (data[n - 1] - '0') * (data[n - 2] == '-' ? -1 : 1);
+        data = trim(data.substr(0, n - 2));
+      } else if (data.ends_with(" terastal") || data.ends_with(" terastallize")) {
+        if (tera) return refuse(c, s, {.error = Error::Conflicting});
+        tera = true;
+        data.remove_suffix(data.ends_with(" terastal") ? 9 : 13);
+      } else {
+        break;
+      }
     }
-    result = choose_move(c, s, number_of(rest), tera);
-  } else if (input.starts_with("switch ")) {
-    result = choose_switch(c, s, number_of(input.substr(7)));
-  } else if (input.starts_with("team ")) {
+    for (const std::string_view event : {" mega", " megax", " megay", " zmove", " ultra", " dynamax", " gigantamax", " max"}) {
+      if (data.ends_with(event)) unported("a move chosen with what Gen 9 lacks:" + std::string(event));
+    }
+    if (data.empty()) {
+      result = choose_move(c, s, MoveChoice{.terastallize = tera});
+    } else if (digits(data)) {
+      if (data.size() > 9) unported("a number of ten digits in a choice");
+      int number = 0;
+      for (const char ch : data) number = number * 10 + (ch - '0');
+      result = choose_move(c, s, MoveChoice{.number = number, .literal = true, .target_loc = target_loc, .terastallize = tera});
+    } else {
+      id = choice_id(data);
+      if (id.starts_with("hiddenpower")) id = "hiddenpower";
+      result = choose_move(c, s, MoveChoice{.named = true, .id = id, .target_loc = target_loc, .terastallize = tera});
+    }
+  } else if (type == "switch") {
+    // parseInt, and failing a place a Pokémon of that species.
+    int64_t number = 0;
+    if (data.empty()) {
+      result = choose_switch(c, s, 0);
+    } else if (parse_int(data, number) && number >= 1) {
+      result = choose_switch(c, s, int(std::min<int64_t>(number, 1 << 20)), true);
+    } else {
+      int place = 0;
+      const std::string id = choice_id(data);
+      for (int position = 0; position < side.size && !place; position++) {
+        if (id_of(side.pokemon[index_at(side, position)].species) == id) place = position + 1;
+      }
+      result = choose_switch(c, s, place, true);
+    }
+  } else if (type == "team") {
+    // parseInt of each character, or of each piece between commas.
     std::array<int, TEAM_SIZE> numbers{};
     int n = 0;
-    for (const char ch : input.substr(5)) {
-      if (ch == ',' || ch == ' ') continue;
-      if (ch < '1' || ch > '9' || n == TEAM_SIZE) unported("a team order that is not digits");
-      numbers[size_t(n++)] = ch - '0';
+    if (data.starts_with("[")) unported("a team order in brackets");
+    const auto number_of = [&](std::string_view text) {
+      int64_t value = 0;
+      if (!parse_int(text, value)) return NOT_A_NUMBER;
+      return int(std::clamp<int64_t>(value, -(1 << 20), 1 << 20));
+    };
+    if (data.find(',') != std::string_view::npos) {
+      for (size_t at = 0; at <= data.size() && n < TEAM_SIZE;) {
+        const size_t comma = std::min(data.find(',', at), data.size());
+        numbers[size_t(n++)] = number_of(data.substr(at, comma - at));
+        at = comma + 1;
+      }
+    } else {
+      for (size_t i = 0; i < data.size() && n < TEAM_SIZE; i++) {
+        if (uint8_t(data[i]) >= 0x80) unported("a team order that is not ASCII");
+        numbers[size_t(n++)] = data[i] >= '0' && data[i] <= '9' ? data[i] - '0' : NOT_A_NUMBER;
+      }
     }
     result = choose_team(c, s, std::span<const int>(numbers.data(), size_t(n)));
+  } else if (type == "pass" || type == "skip") {
+    if (!data.empty()) return refuse(c, s, {.error = Error::PassData});
+    result = choose_pass(c, s);
+  } else if (type == "shift") {
+    if (!data.empty()) unported("a shift with something after it");
+    return refuse(c, s, {.error = state == RequestState::Move ? Error::ShiftNotTriples : Error::ShiftNotMove});
+  } else if (type == "testfight") {
+    // The word alone is `move testfight`, whatever follows it.
+    result = choose_move(c, s, MoveChoice{.named = true, .id = "testfight"});
   } else {
-    unported("a choice the engine does not read: " + std::string(input));
+    return refuse(c, s, {.error = Error::Unrecognized});
   }
   if (!result) return result;
   if (!is_choice_done(b, s)) unported("an incomplete choice");

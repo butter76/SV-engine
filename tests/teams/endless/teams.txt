@@ -1,0 +1,96 @@
+=== harvest leppa ===
+
+Exeggutor @ Leppa Berry
+Ability: Harvest
+- Recycle
+- Protect
+- Rest
+- Heal Pulse
+
+
+=== trick leppa ===
+
+Blissey @ Leppa Berry
+Ability: Natural Cure
+- Trick
+- Soft-Boiled
+- Heal Pulse
+- Recycle
+
+Chansey @ Leppa Berry
+Ability: Natural Cure
+- Switcheroo
+- Soft-Boiled
+- Protect
+- Fling
+
+
+=== fling leppa ===
+
+Slowbro @ Leppa Berry
+Ability: Regenerator
+- Fling
+- Slack Off
+- Recycle
+- Heal Pulse
+
+Trevenant @ Sitrus Berry
+Ability: Harvest
+- Rest
+- Protect
+- Floral Healing
+- Pain Split
+
+
+=== pickup ===
+
+Ambipom @ Leppa Berry
+Ability: Pickup
+- Fling
+- Protect
+- Rest
+- Recycle
+
+
+=== plain wall ===
+
+Umbreon @ Leftovers
+Ability: Synchronize
+- Rest
+- Protect
+- Heal Pulse
+- Recycle
+
+
+=== plain wall 2 ===
+
+Toxapex @ Black Sludge
+Ability: Regenerator
+- Recover
+- Baneful Bunker
+- Heal Pulse
+- Pollen Puff
+
+Clefable @ Leppa Berry
+Ability: Magic Guard
+- Moonlight
+- Protect
+- Heal Pulse
+- Trick
+
+
+=== trappers ===
+
+Dugtrio @ Leppa Berry
+Ability: Arena Trap
+- Recycle
+- Protect
+- Rest
+- Heal Pulse
+
+Gothitelle @ Leppa Berry
+Ability: Shadow Tag
+- Recycle
+- Protect
+- Rest
+- Trick

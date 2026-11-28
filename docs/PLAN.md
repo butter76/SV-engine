@@ -156,14 +156,34 @@ What `ctest` runs, from fixtures kept in the repository:
 | `replay_switches` | 6 games in which both players switch whenever they can |
 | `replay_random`, `replay_randbats`, `replay_ou` | 8, 6 and 4 whole games of each source of teams |
 | `replay_targeted` | 40 games between the teams of `tests/teams/`, two of each directory |
+| `replay_wild` | 16 games of 25 turns with choices a client would not send, or sends another way, between teams of odd shapes (see below) |
+| `replay_endless` | 4 games of berry-cycling teams that the Endless Battle Clause ends: for one side, for the other, as a tie |
 | `replay_regressions` | the 6 whole games that once differed |
-| `masks_random`, `masks_targeted`, `masks_regressions` | the same games with `SV_CHECK_MASKS`: no event that the masks end early had a handler |
+| `masks_random`, `masks_targeted`, `masks_wild`, `masks_regressions` | the same games with `SV_CHECK_MASKS`: no event that the masks end early had a handler |
 
 `tests/teams/` holds, beside the sample OU teams, a directory of teams for
 each batch of handlers: sets written so that every handler of the batch has a
 game that reaches it. `REPLAY_COVERAGE=FILE` makes the checker write how often
 each handler ran in games that matched, and `tools/unported.cjs --uncovered`
 lists the ones that never did.
+
+A recorder that only sends what its request offers, between two teams of six
+with four moves each, leaves most of `Side.choose` and some of the battle
+untried. Two switches widen it:
+
+- `--wild N`: one choice in N is one a client would not send for its request
+  or sends another way: a move or a Pokémon it may not have, by number, by id
+  or by name; a move aimed at a slot (`move 1 +1`, which takes the draw of a
+  random target away); `pass`, `shift`, `testfight`; a team order of any
+  length, with repeats, commas, or what is no number; several choices at
+  once; words Showdown does not know. The sides choose in either order, and
+  a side that has chosen may choose again or `undo` before the other has.
+- `--shape 1`: teams of one to six Pokémon, sets of one to four moves, a
+  species twice, nicknames (another species' name, one too long, one with
+  punctuation or outside ASCII) and Poké Balls.
+
+`tests/teams/endless` are teams that cycle berries and heal each other, for
+the Endless Battle Clause; `--choices switch` plays to the turn limit.
 
 Beyond the fixtures, `tools/soak.cjs` records fresh games and checks them
 through a pipe. The last runs, every game whole and with any choice:
@@ -239,6 +259,17 @@ to be wrong again.
   except for a Pokémon with Stalwart or Propeller Tail, which follows the
   "original target" and hits itself. One game in 500,000.
 
+- **A number in a choice is what `parseInt` makes of it, and a place that
+  is none is a name.** `move 0` is a move the Pokémon lacks, not the default
+  move; `switch 0` looks for a Pokémon *named* "0" (and finds one, if a
+  nickname is "0"); `switch 2abc` is the second Pokémon and `switch 0x2` too;
+  `team 1 2` has a Pokémon in slot NaN. Nothing but `--wild` sends these.
+- **`default` is not `switch` or `move` with nothing after it everywhere.**
+  A bare `switch` at a move request is refused ("You need to select a
+  Pokémon"); `default` there is a move.
+- **A Pokémon locked into a move takes any move choice**, with whatever
+  event or target it was sent: the checks for those come after.
+
 ## Open
 
 - **Ten handlers are not ported, none of which Gen 9 can run:** the
@@ -256,9 +287,13 @@ to be wrong again.
   its end: 24 queued actions, 28 volatiles, 16 side conditions, 48 handlers
   of one event, 12 parts of a log line, 24 moves in use within one action.
   No recorded game has reached one.
-- **Choices are read as a client sends them by number**: `move 2`,
-  `move 1 terastallize`, `switch 3`, `team 312456`, `default`. A move or a
-  Pokémon chosen by name is not read.
+- **A few choices are not read**, and stop the battle rather than be taken
+  for something else: a move chosen with what Gen 9 lacks (`mega`, `zmove`,
+  `dynamax` and the like), a team order in brackets, and a Pokémon chosen by
+  a name outside ASCII in another case than its own (JavaScript's
+  `toLowerCase` knows more letters than the engine). Everything else
+  `Side.choose` reads is read, and refused in Showdown's words where Showdown
+  refuses it. `>forcewin`, `>forcelose` and `>forcetie` are not there.
 - **`[Gen 9] Custom Game`** would need every `debug()` line of Showdown's
   source and its other `trunc`.
 - **Speed has had one pass**: the masks of design point 12, which made the
@@ -298,7 +333,7 @@ The Node tools need `SHOWDOWN`, a built checkout of the pinned commit:
 | Tool | What it does |
 |---|---|
 | `tests/replay.cpp` (`replay FILE [--complete]`) | compares a recorded trace with the engine, line by line; `-` reads a pipe. `replay_masks` is the same built with `SV_CHECK_MASKS` |
-| `tools/trace.cjs` | records games (`--teams DIR`, `random` or `randbats`, `--only FILE`, `--focus FILE`, `--out FILE` or `-`, `--games`, `--first`, `--turns N`, `--choices switch` or `move`, `--opening 1`, `--brief 1`, `--sites 1`) |
+| `tools/trace.cjs` | records games (`--teams DIR`, `random` or `randbats`, `--only FILE`, `--focus FILE`, `--out FILE` or `-`, `--games`, `--first`, `--list FILE`, `--turns N`, `--choices switch` or `move`, `--wild N`, `--shape 1`, `--opening 1`, `--brief 1`, `--sites 1`) |
 | `tools/soak.cjs` | records and checks games through a pipe, in parallel (`--replay PATH` picks the checker) |
 | `tools/dump_dex.cjs` | the data as JSON and the checklist, to `build/dex/` |
 | `tools/gen_tables.cjs` | writes `src/data/`; stops on a field it has no place for |

@@ -18,7 +18,7 @@ const {spawn} = require('child_process');
 
 const root = path.join(__dirname, '..');
 const opts = {games: 1000, first: 1, jobs: Math.max(1, os.cpus().length - 2), chunk: 500, turns: 0,
-  replay: path.join(root, 'build/release/replay'), out: '', only: '', choices: '', focus: ''};
+  replay: path.join(root, 'build/release/replay'), out: '', only: '', choices: '', focus: '', wild: '', shape: ''};
 for (let i = 2; i < process.argv.length; i += 2) opts[process.argv[i].slice(2)] = process.argv[i + 1];
 for (const k of ['games', 'first', 'jobs', 'chunk', 'turns']) opts[k] = +opts[k];
 if (!opts.teams) throw new Error('--teams DIR|random|randbats');
@@ -39,7 +39,8 @@ function run(from, count) {
     const record = ['node', quote(path.join(__dirname, 'trace.cjs')), '--teams', quote(opts.teams), '--first', from,
       '--games', count, '--turns', opts.turns, '--out', '-']
       .concat(opts.only ? ['--only', quote(opts.only)] : [], opts.focus ? ['--focus', quote(opts.focus)] : [],
-        opts.choices ? ['--choices', opts.choices] : []).join(' ');
+        opts.choices ? ['--choices', opts.choices] : [], opts.wild ? ['--wild', opts.wild] : [],
+        opts.shape ? ['--shape', opts.shape] : []).join(' ');
     const child = spawn('/bin/sh', ['-c', `${record} 2>/dev/null | ${quote(opts.replay)} - ${opts.partial ? '' : '--complete'}`],
       {stdio: ['ignore', 'pipe', 'pipe']});
     let out = '', err = '';

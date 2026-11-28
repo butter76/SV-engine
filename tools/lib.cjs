@@ -72,16 +72,23 @@ function pools({Dex}, only) {
 // moves, an ability (three times in four one of its own), any item or none,
 // a Tera type or none, and any level, nature, EVs and IVs. `rnd` is the
 // game's generator.
-function randomTeam(S, rnd, only, focus) {
+// With `shape` a team is also of any size from one to six, a set of one to
+// four moves, a species may be there twice, and some have a nickname: another
+// species' name, one too long, one with punctuation.
+const NICKNAMES = ['Bob', 'Pikachu', 'Mr. Mime', 'a', 'The Longest Name Anyone Has Ever Given', 'Type: Null', 'x, y', 'Ünïcödé',
+  'p2a', 'Great-Tusk', 'Clodsire?', '  spaced  ', '0', 'Flabébé', "Farfetch'd", 'tera:Fire', 'L50', 'M', 'shiny'];
+function randomTeam(S, rnd, only, focus, shape) {
   const pool = pools(S, only);
   const want = focus ? focusNames(S, focus) : null;
   const pick = list => list[rnd(list.length)];
   const stats = each => ({hp: each(), atk: each(), def: each(), spa: each(), spd: each(), spe: each()});
   const toID = text => String(text).toLowerCase().replace(/[^a-z0-9]+/g, '');
   const team = [];
-  while (team.length < 6) {
+  const size = shape ? [1, 1, 2, 2, 3, 3, 4, 5, 6, 6, 6, 6][rnd(12)] : 6;
+  while (team.length < size) {
     const species = pick(pool.species);
-    if (team.some(set => set.species === species.name)) continue;
+    if (team.some(set => set.species === species.name) && !(shape && !rnd(3))) continue;
+    const nMoves = shape && !rnd(3) ? 1 + rnd(4) : 4;
     const moves = [];
     // With a focus, two of the four moves are of it (if it has two).
     while (want && want.moves.length && moves.length < Math.min(2, want.moves.length)) {
@@ -92,6 +99,7 @@ function randomTeam(S, rnd, only, focus) {
       const move = pick(pool.moves);
       if (!moves.includes(move)) moves.push(move);
     }
+    moves.length = nMoves;
     // In any order.
     for (let i = moves.length - 1; i > 0; i--) {
       const k = rnd(i + 1);
@@ -107,13 +115,14 @@ function randomTeam(S, rnd, only, focus) {
     if (want && want.abilities.length && rnd(4)) ability = pick(want.abilities);
     if (want && want.items.length && rnd(4)) item = pick(want.items);
     team.push({
-      name: species.baseSpecies, species: species.name, gender: rnd(8) ? '' : pick(['M', 'F', 'N']),
+      name: shape && !rnd(4) ? pick(NICKNAMES) : species.baseSpecies, species: species.name, gender: rnd(8) ? '' : pick(['M', 'F', 'N']),
       item,
       ability,
       moves, nature: pick(pool.natures),
       evs: stats(() => rnd(64) * 4), ivs: stats(() => rnd(4) ? 31 : rnd(32)),
       level: rnd(2) ? 100 : 1 + rnd(100), shiny: !rnd(8), happiness: rnd(4) ? 255 : rnd(256),
       teraType: rnd(6) ? pick(pool.types) : undefined,
+      ...(shape && !rnd(4) ? {pokeball: pick(['ultraball', 'masterball', 'cherishball', 'pokeball', 'beastball'])} : {}),
     });
   }
   return team;
@@ -147,8 +156,8 @@ function legalTeam({Teams}, rnd) {
 // Where a game's two teams come from: a directory of team files, `random`
 // (anything Gen 9 has, or what `only` lists) or `randbats` (legal sets). The
 // result takes the game's generator.
-function teamSource(S, teams, only, focus) {
-  if (teams === 'random') return rnd => [randomTeam(S, rnd, only, focus), randomTeam(S, rnd, only, focus)];
+function teamSource(S, teams, only, focus, shape) {
+  if (teams === 'random') return rnd => [randomTeam(S, rnd, only, focus, shape), randomTeam(S, rnd, only, focus, shape)];
   if (teams === 'randbats') return rnd => [legalTeam(S, rnd), legalTeam(S, rnd)];
   const loaded = loadTeams(S.Teams, teams);
   return rnd => [loaded[rnd(loaded.length)], loaded[rnd(loaded.length)]];
@@ -200,6 +209,53 @@ function optionsFor(side, choices) {
   return options;
 }
 
+// A choice a client would not send for the request it has, or would send
+// another way: a move or a Pokémon it may not have, by number, by id or by
+// name; a move aimed at a slot; the wrong kind of choice for the request; an
+// order of the team of any length; words Showdown does not know.
+function wildChoice(rnd, side) {
+  const pick = list => list[rnd(list.length)];
+  const tera = () => (rnd(3) ? '' : pick([' terastallize', ' terastal']));
+  const aim = () => (rnd(3) ? '' : pick([' 1', ' +1', ' -1', ' 2', ' -2', ' 3', ' +3']));
+  const r = side.activeRequest || {};
+  const moves = r.active && r.active[0] ? r.active[0].moves : [];
+  const ascii = text => /^[\x20-\x7e]*$/.test(text);
+  switch (rnd(24)) {
+  case 0: case 1: return 'move ' + rnd(6) + tera();
+  case 2: return 'move ' + (1 + rnd(4)) + aim() + tera();
+  case 3: case 4: return 'switch ' + rnd(8);
+  case 5: return pick(['default', 'auto', 'default now', 'move', 'switch', 'team']);
+  case 6: return pick(['pass', 'skip', 'pass x', 'shift']);
+  case 7: return 'team ' + (1 + rnd(7));
+  case 8: {
+    let order = '';
+    for (let k = 1 + rnd(6); k > 0; k--) order += 1 + rnd(7);
+    return 'team ' + order;
+  }
+  case 9: return 'move ' + (1 + rnd(4)) + ' terastallize';
+  case 10: return 'switch ' + (1 + rnd(6));
+  // A move by its id or its name, one the Pokémon has or not.
+  case 11: case 12: case 13: {
+    const m = moves.length ? pick(moves) : {id: 'tackle', move: 'Tackle'};
+    return 'move ' + pick([m.id, m.move, m.id.toUpperCase()]) + aim() + tera();
+  }
+  case 14: return 'move ' + pick(['testfight', 'tackle', 'struggle', 'recharge', 'hiddenpowerfire', 'Conversion 2', 'conversion 2', '!!!', 'metronome']) + aim() + tera();
+  case 15: return pick(['testfight', 'move 1 terastallize terastal', 'move 1 1 2', 'move 1 +1 terastallize', 'move 2 terastal -1']);
+  // A Pokémon by its name or its species, or by what parseInt makes a number of.
+  case 16: case 17: case 18: {
+    const p = pick(side.pokemon);
+    const names = [p.species.id, p.species.name, p.baseSpecies.name];
+    if (ascii(p.name)) names.push(p.name, p.name.toUpperCase(), p.name.toLowerCase());
+    return 'switch ' + pick(names);
+  }
+  case 19: return 'switch ' + pick(['bob', '0x2', '2abc', '-1', '+3', '3.7', '00', 'pikachu', '0']);
+  case 20: return 'team ' + pick(['1,2', '3, 1', '0', '-1,2', 'a', '1 2', '2,x', '6,5,4,3,2,1', '1,1', '10,2', '']);
+  case 21: return pick(['foo', '', 'move 1,move 2', 'move 1, switch 2', ' move 1 ', 'move  2', 'switch  2', 'MOVE 1', 'forfeit']);
+  case 22: return 'move ' + (1 + rnd(4)) + aim();
+  default: return 'switch ' + (1 + rnd(6));
+  }
+}
+
 // Plays one battle through `battle.choose`, as a client would, and returns
 // what a replay has to reproduce, in the order it happened:
 //
@@ -221,7 +277,7 @@ function optionsFor(side, choices) {
 //
 // As BattleStream does after each chunk it is written, `sendUpdates` runs
 // after the players are set and after every choice.
-function record({Battle, Teams}, {format, seed, teams, rnd, site, turns, choices}) {
+function record({Battle, Teams}, {format, seed, teams, rnd, site, turns, choices, wild}) {
   const out = [`G ${format} ${seed}`];
   const battle = new Battle({
     formatid: format, seed,
@@ -268,26 +324,45 @@ function record({Battle, Teams}, {format, seed, teams, rnd, site, turns, choices
   let updates = 0;
   // `turns` stops the game once that many turns have been played; `choices`
   // of 'switch' picks a switch whenever one is offered, and 'move' never does.
+  // `wild` N: one choice in N is a wild one (wildChoice), the sides choose in
+  // either order, and a side that has chosen may choose again before the
+  // other has.
   while (!battle.ended && !(turns && battle.turn > turns)) {
     let chose = false;
-    for (const side of battle.sides) {
+    const order = wild && rnd(2) ? [battle.sides[1], battle.sides[0]] : battle.sides;
+    for (const side of order) {
       const r = side.activeRequest;
       if (battle.ended || !r || r.wait || side.isChoiceDone()) continue;
-      let options = optionsFor(side, choices);
       const turn = battle.turn, sent = battle.log.length;
-      let done = false;
-      for (let tries = 0; tries < 32 && options.length && !done; tries++) {
-        const pick = options[rnd(options.length)];
+      const attempt = () => {
+        let options = optionsFor(side, choices);
+        let done = false;
+        for (let tries = 0; tries < 32 && options.length && !done; tries++) {
+          let pick = options[rnd(options.length)];
+          if (wild && !rnd(wild)) pick = wildChoice(rnd, side);
+          out.push(`c ${side.id} ${pick}`);
+          done = battle.choose(side.id, pick);
+          battle.sendUpdates();
+          // A refusal may have changed the request: what is offered now.
+          if (!done) options = optionsFor(side, choices === 'switch' ? '' : choices);
+        }
+        if (!done) {
+          out.push(`c ${side.id} default`);
+          if (!battle.choose(side.id, 'default')) throw new Error('no choice accepted at turn ' + battle.turn);
+          battle.sendUpdates();
+        }
+      };
+      attempt();
+      // A change of mind, while the other side has yet to choose.
+      for (let again = 0; wild && again < 3 && !battle.ended && side.activeRequest === r && side.isChoiceDone() && !rnd(wild); again++) {
+        const options = optionsFor(side, choices);
+        const pick = !rnd(4) ? 'undo' : rnd(3) && options.length ? options[rnd(options.length)] : wildChoice(rnd, side);
         out.push(`c ${side.id} ${pick}`);
-        done = battle.choose(side.id, pick);
+        // `>p1 undo` is not a choice: BattleStream gives it to undoChoice.
+        if (pick === 'undo') battle.undoChoice(side.id);
+        else battle.choose(side.id, pick);
         battle.sendUpdates();
-        // A refusal may have changed the request: what is offered now.
-        if (!done) options = optionsFor(side, choices === 'switch' ? '' : choices);
-      }
-      if (!done) {
-        out.push(`c ${side.id} default`);
-        if (!battle.choose(side.id, 'default')) throw new Error('no choice accepted at turn ' + battle.turn);
-        battle.sendUpdates();
+        if (!battle.ended && side.activeRequest && !side.activeRequest.wait && !side.isChoiceDone()) attempt();
       }
       chose = true;
       if (battle.turn !== turn || battle.log.length !== sent || battle.ended) updates++;

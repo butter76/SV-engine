@@ -76,6 +76,16 @@ add_test(NAME replay_ou COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/ou-4.t
 # Two games of 25 turns from each directory of teams written to reach what
 # random games seldom do (tests/teams/*).
 add_test(NAME replay_targeted COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace --complete)
+# Games in which one choice in four is one a client would not send for its
+# request, or sends another way (a move by its id or aimed at a slot, a
+# Pokémon by its name, `pass`, `undo`, an order of the team of any length,
+# words Showdown does not know), the sides choose in either order and change
+# their minds; between teams of one to six Pokémon with one to four moves,
+# nicknames and a species twice. 25 turns of each.
+add_test(NAME replay_wild COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/wild-16.trace --complete)
+# Berry-cycling teams (tests/teams/endless) past turn 100: the Endless Battle
+# Clause ending the game for one side, for the other, and as a tie.
+add_test(NAME replay_endless COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/endless-4.trace --complete)
 # Whole games that once differed: Synchronize passing a status to Comatose,
 # a terrain set while the turn's end was counting the last one down, Flower
 # Veil stopping what Synchronize passes on (twice) and what Dire Claw's
@@ -91,6 +101,7 @@ target_link_libraries(replay_masks PRIVATE sv_strict)
 target_compile_definitions(replay_masks PRIVATE SV_CHECK_MASKS)
 add_test(NAME masks_random COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/random-8.trace --complete)
 add_test(NAME masks_targeted COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace --complete)
+add_test(NAME masks_wild COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/wild-16.trace --complete)
 add_test(NAME masks_regressions COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/regressions.trace --complete)
 
 # Not a test: how fast the engine plays the choices of a recorded trace.

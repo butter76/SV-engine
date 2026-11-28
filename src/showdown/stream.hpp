@@ -13,7 +13,7 @@
 namespace sv::showdown {
 
 // Side.emitChoiceError's message for a refused choice.
-inline std::string error_text(const ChoiceResult& r, const Battle& b, const Names& names) {
+inline std::string error_text(const ChoiceResult& r, const Battle& b, const Names& names, std::string_view input = {}) {
   using Error = ChoiceResult::Error;
   const auto name = [&](Ref p) { return names.teams[p.side].names[p.index]; };
   const auto state = [](RequestState s) {
@@ -26,6 +26,18 @@ inline std::string error_text(const ChoiceResult& r, const Battle& b, const Name
     return "";
   };
   (void)b;
+  // What followed the choice's first word, as Side.choose trims it.
+  const auto data = [&] {
+    const auto trim = [](std::string_view text) {
+      while (!text.empty() && (text.front() == ' ' || text.front() == '\t')) text.remove_prefix(1);
+      while (!text.empty() && (text.back() == ' ' || text.back() == '\t')) text.remove_suffix(1);
+      return text;
+    };
+    const std::string_view piece = trim(input);
+    const size_t space = piece.find(' ');
+    return std::string(space == std::string_view::npos ? std::string_view() : trim(piece.substr(space + 1)));
+  };
+  const std::string number = r.nan ? "NaN" : std::to_string(r.number);
   switch (r.error) {
   case Error::None: break;
   case Error::NotYourTurn: return "Can't do anything: It's not your turn";
@@ -43,6 +55,45 @@ inline std::string error_text(const ChoiceResult& r, const Battle& b, const Name
   case Error::NotFainted: return "Can't switch: You have to pass to a fainted Pokémon";
   case Error::NotTeamPreview: return "Can't choose for Team Preview: You're not in a Team Preview phase";
   case Error::SwitchInOnce: return "Can't switch: The Pokémon in slot " + std::to_string(r.number) + " can only switch in once";
+  case Error::NoSuchName: return "Can't switch: You do not have a Pokémon named \"" + data() + "\" to switch to";
+  case Error::NeedSelect: return "Can't switch: You need to select a Pokémon to switch in";
+  case Error::TeamNoSuchSlot: return "Can't choose for Team Preview: You do not have a Pokémon in slot " + number;
+  case Error::TeamSwitchInOnce: return "Can't choose for Team Preview: The Pokémon in slot " + number + " can only switch in once";
+  case Error::MustMove: return "Can't pass: Your " + name(r.pokemon) + " must make a move (or switch)";
+  case Error::PassNotAsked: return "Can't pass: Not a move or switch request";
+  case Error::PassData: return "Unrecognized data after \"pass\": " + data();
+  case Error::ShiftNotMove: return "Can't shift: You can only shift during a move phase";
+  case Error::ShiftNotTriples: return "Can't shift: You can only shift to the center in triples";
+  case Error::TooManyChoices: return "Can't make choices: You sent choices for " + number + " Pokémon, but this is a singles game!";
+  case Error::Unrecognized: return "Unrecognized choice: " + std::string(input);
+  case Error::NoMoveMatching: {
+    // The id of what followed `move`, less its target and its event.
+    std::string text = data();
+    for (bool more = true; more;) {
+      more = false;
+      const size_t n = text.size();
+      const auto blank = [](char ch) { return ch == ' ' || ch == '\t'; };
+      const bool digit = n >= 2 && text[n - 1] >= '1' && text[n - 1] <= '3';
+      const bool signed_ = digit && n >= 3 && (text[n - 2] == '+' || text[n - 2] == '-') && blank(text[n - 3]);
+      if (digit && (blank(text[n - 2]) || signed_) && to_id(text) != "conversion2") {
+        text.resize(n - 2), more = true;
+        while (!text.empty() && blank(text.back())) text.pop_back();
+        while (!text.empty() && blank(text.front())) text.erase(0, 1);
+      } else if (text.ends_with(" terastal")) {
+        text.resize(n - 9), more = true;
+      } else if (text.ends_with(" terastallize")) {
+        text.resize(n - 13), more = true;
+      }
+    }
+    std::string id = to_id(text);
+    if (id.starts_with("hiddenpower")) id = "hiddenpower";
+    return "Can't move: Your " + name(r.pokemon) + " doesn't have a move matching " + id;
+  }
+  case Error::InvalidTarget: return "Can't move: Invalid target for " + std::string(name_of(r.move));
+  case Error::NoTargetToChoose: return "Can't move: You can't choose a target for " + std::string(name_of(r.move));
+  case Error::Conflicting: return "Conflicting arguments for \"move\": " + data();
+  case Error::FightSafe: return "Can't move: " + name(r.pokemon) + "'s Fight button is known to be safe";
+  case Error::TestFight: break;
   }
   return "";
 }
@@ -96,11 +147,63 @@ struct Stream {
   // `>p1 switch 3`: Battle.choose, then the updates.
   void choose(int side, std::string_view text) {
     lines.push_back("c " + side_id(side) + " " + std::string(text));
-    const ChoiceResult result = sv::choose(ctx, side, text);
+    // `>p1 undo`: Battle.undoChoice.
+    if (text == "undo") {
+      const ChoiceResult result = undo_choice(ctx, side);
+      if (!result) lines.push_back("s " + side_id(side) + " |error|[Invalid choice] " + error_text(result, battle, names, text));
+      else if (result.updated) send_request(side);
+      send_updates();
+      return;
+    }
+    // A switch to what is no place (`switch 0`, `switch bob`) is to Showdown
+    // a switch to the first Pokémon of that name, whatever its case, or of
+    // that species. The names are kept here: the place is found here, and
+    // chosen by its number.
+    std::string by_name;
+    {
+      const auto trim = [](std::string_view t) {
+        while (!t.empty() && (t.front() == ' ' || t.front() == '\t')) t.remove_prefix(1);
+        while (!t.empty() && (t.back() == ' ' || t.back() == '\t')) t.remove_suffix(1);
+        return t;
+      };
+      const std::string_view piece = trim(text);
+      const size_t space = piece.find(' ');
+      const std::string_view slot = space == std::string_view::npos ? std::string_view() : trim(piece.substr(space + 1));
+      int64_t number = 0;
+      if (piece.substr(0, space) == "switch" && !slot.empty() && text.find(',') == std::string_view::npos &&
+          !(parse_int(slot, number) && number >= 1)) {
+        const auto lower = [](std::string_view t) {
+          std::string out(t);
+          for (char& ch : out) {
+            if (ch >= 'A' && ch <= 'Z') ch = char(ch - 'A' + 'a');
+          }
+          return out;
+        };
+        const auto ascii = [](std::string_view t) {
+          for (const char ch : t) {
+            if (uint8_t(ch) >= 0x80) return false;
+          }
+          return true;
+        };
+        const Side& s = battle.sides[size_t(side)];
+        for (int position = 0; by_name.empty() && position < s.size; position++) {
+          const uint8_t index = index_at(s, position);
+          const std::string& name = names.teams[size_t(side)].names[index];
+          const bool same = lower(slot) == lower(name);
+          // Two names that differ may still be one to toLowerCase, which
+          // knows more letters than these.
+          if (!same && !ascii(slot) && !ascii(name)) throw Unported{"a Pokémon chosen by a name that is not ASCII"};
+          if (same || (ascii(slot) && to_id(slot) == id_of(s.pokemon[index].species))) by_name = "switch " + std::to_string(position + 1);
+        }
+      }
+    }
+    const ChoiceResult result = sv::choose(ctx, side, by_name.empty() ? text : std::string_view(by_name));
     if (!result) {
       // Side.emitChoiceError (side.ts:527).
-      lines.push_back("s " + side_id(side) + " |error|[" + (result.updated ? "Unavailable" : "Invalid") + " choice] " +
-                      error_text(result, battle, names));
+      if (!result.silent) {
+        lines.push_back("s " + side_id(side) + " |error|[" + (result.updated ? "Unavailable" : "Invalid") + " choice] " +
+                        error_text(result, battle, names, text));
+      }
       if (result.updated) send_request(side);
     }
     send_updates();
