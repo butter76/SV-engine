@@ -165,6 +165,7 @@ struct EffectState {
   bool from_booster = false, checked_anger_shell = false, checked_berserk = false, berry_weaken = false;
   bool inactive = false, lost_focus = false, libero = false, protean = false, started = false, resisted = false;
   Ref locked, counterpart;
+  bool has_boosts = false; // `boosts` is there, even with nothing in it (Opportunist, Mirror Herb)
 };
 
 // A volatile of a Pokémon (Pokemon.volatiles), kept in the order they were
