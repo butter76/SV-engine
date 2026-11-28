@@ -1,0 +1,399 @@
+=== hazard control ===
+
+Hatterene
+Ability: Magic Bounce
+- Calm Mind
+- Draining Kiss
+- Mystical Fire
+- Psyshock
+
+
+Clefable
+Ability: Magic Guard
+- Soft-Boiled
+- Moonblast
+- Steel Beam
+- Substitute
+
+
+Corviknight
+Ability: Mirror Armor
+- Defog
+- Roost
+- Brave Bird
+- U-turn
+
+
+Great Tusk
+Ability: Ball Fetch
+- Rapid Spin
+- Stealth Rock
+- Earthquake
+- Close Combat
+
+
+Glimmora
+Ability: Toxic Debris
+- Mortal Spin
+- Spikes
+- Stealth Rock
+- Power Gem
+
+
+Cinderace
+Ability: Ball Fetch
+- Court Change
+- Pyro Ball
+- U-turn
+- Sticky Web
+
+
+=== hazard setters ===
+
+Maushold
+Ability: Ball Fetch
+- Tidy Up
+- Population Bomb
+- Encore
+- Substitute
+
+
+Skarmory
+Ability: Sturdy
+- Spikes
+- Stealth Rock
+- Whirlwind
+- Roost
+
+
+Ribombee
+Ability: Ball Fetch
+- Sticky Web
+- Moonblast
+- Stun Spore
+- U-turn
+
+
+Kleavor
+Ability: Sharpness
+- Stone Axe
+- X-Scissor
+- U-turn
+- Close Combat
+
+
+Volcarona @ Heavy-Duty Boots
+Ability: Ball Fetch
+- Quiver Dance
+- Fiery Dance
+- Bug Buzz
+- Roost
+
+
+Mew
+Ability: Wimp Out
+- First Impression
+- Liquidation
+- Spikes
+- Leech Life
+
+
+=== callers ===
+
+Clefairy
+Ability: Ball Fetch
+- Metronome
+- Copycat
+- Sleep Talk
+- Rest
+
+
+Snorlax
+Ability: Ball Fetch
+- Rest
+- Sleep Talk
+- Snore
+- Curse
+
+
+Oricorio
+Ability: Dancer
+- Instruct
+- Copycat
+- Revelation Dance
+- Roost
+
+
+Komala
+Ability: Ball Fetch
+- Rest
+- Sleep Talk
+- Rollout
+- Substitute
+
+
+Smeargle
+Ability: Ball Fetch
+- Sketch
+- Transform
+- Mimic
+- Baton Pass
+
+
+Whimsicott
+Ability: Prankster
+- Copycat
+- Encore
+- Substitute
+- Spite
+
+
+=== sub C ===
+
+Dragapult
+Ability: Infiltrator
+- Dragon Darts
+- Shadow Ball
+- Will-O-Wisp
+- Substitute
+
+
+Blissey
+Ability: Ball Fetch
+- Substitute
+- Baton Pass
+- Stockpile
+- Swallow
+
+
+Mew
+Ability: Parental Bond
+- Rollout
+- Double-Edge
+- Drain Punch
+- Seismic Toss
+
+
+Gholdengo
+Ability: Good as Gold
+- Make It Rain
+- Shadow Ball
+- Recover
+- Substitute
+
+
+Jumpluff
+Ability: Infiltrator
+- Leech Seed
+- Substitute
+- Encore
+- Strength Sap
+
+
+Dusknoir
+Ability: Pressure
+- Curse
+- Pain Split
+- Night Shade
+- Substitute
+
+
+=== grounding ===
+
+Gyarados
+Ability: Ball Fetch
+- Bounce
+- Waterfall
+- Dragon Dance
+- Smack Down
+
+
+Magnezone
+Ability: Sturdy
+- Magnet Rise
+- Flash Cannon
+- Thunderbolt
+- Steel Beam
+
+
+Golem
+Ability: Ball Fetch
+- Smack Down
+- Gravity
+- Earthquake
+- Stone Edge
+
+
+Indeedee
+Ability: Psychic Surge
+- Expanding Force
+- Psychic Terrain
+- Steel Roller
+- Rising Voltage
+
+
+Weezing-Galar
+Ability: Misty Surge
+- Misty Terrain
+- Strange Steam
+- Steel Roller
+- Will-O-Wisp
+
+
+Thundurus
+Ability: Ball Fetch
+- Rising Voltage
+- Electric Terrain
+- Fly
+- Thunder Wave
+
+
+=== status ===
+
+Umbreon
+Ability: Synchronize
+- Yawn
+- Toxic
+- Foul Play
+- Protect
+
+
+Blissey
+Ability: Natural Cure
+- Safeguard
+- Yawn
+- Soft-Boiled
+- Seismic Toss
+
+
+Gliscor @ Toxic Orb
+Ability: Poison Heal
+- Protect
+- Earthquake
+- Roost
+- Spikes
+
+
+Toxapex
+Ability: Regenerator
+- Baneful Bunker
+- Toxic Spikes
+- Recover
+- Scald
+
+
+Mew
+Ability: Stance Change
+- Detect
+- Shadow Sneak
+- Sacred Sword
+- Substitute
+
+
+Gouging Fire
+Ability: Ball Fetch
+- Burning Bulwark
+- Flare Blitz
+- Dragon Dance
+- Outrage
+
+
+=== abilities C ===
+
+Corviknight
+Ability: Pressure
+- Roost
+- Body Press
+- Spite
+- U-turn
+
+
+Mew
+Ability: Synchronize
+- Transform
+- Spite
+- Soak
+- Speed Swap
+
+
+Porygon2
+Ability: Trace
+- Recover
+- Tri Attack
+- Role Play
+- Skill Swap
+
+
+Slaking
+Ability: Truant
+- Slack Off
+- Giga Impact
+- Skill Swap
+- Simple Beam
+
+
+Weezing
+Ability: Neutralizing Gas
+- Will-O-Wisp
+- Sludge Bomb
+- Role Play
+- Pain Split
+
+
+Mimikyu
+Ability: Wandering Spirit
+- Shadow Sneak
+- Play Rough
+- Swords Dance
+- Substitute
+
+
+=== abilities D ===
+
+Haxorus
+Ability: Mold Breaker
+- Round
+- Stone Axe
+- Smack Down
+- Outrage
+
+
+Azumarill
+Ability: Huge Power
+- Belly Drum
+- Aqua Jet
+- Play Rough
+- Substitute
+
+
+Mew
+Ability: Mummy
+- Stealth Rock
+- Earthquake
+- Shadow Claw
+- Skill Swap
+
+
+Dragonite
+Ability: Multiscale
+- Roost
+- Extreme Speed
+- Dragon Dance
+- Stomping Tantrum
+
+
+Lokix
+Ability: Tinted Lens
+- Silk Trap
+- First Impression
+- U-turn
+- Spiky Shield
+
+
+Sableye
+Ability: Prankster
+- Spite
+- Will-O-Wisp
+- Recover
+- Soak
+
