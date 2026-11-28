@@ -7,6 +7,7 @@
 
 namespace sv {
 
+namespace m4 {
 // `effect.secondaries` of an event's effect: the move in use's, or the
 // move's own when the effect is a move by name; nothing else has any.
 inline bool effect_has_secondaries(Ctx& c, Effect e) {
@@ -32,6 +33,7 @@ constexpr bool berry_has_on_eat(Item item) {
   }
   return true;
 }
+} // namespace m4
 
 // --- magneticflux ---
 SV_HANDLER(Move, MagneticFlux, onHitSide) {
@@ -95,7 +97,7 @@ SV_HANDLER(Condition, MaxGuard, onTryHit) {
   } else {
     add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Max Guard")});
   }
-  protect_ends_locked_move(c, source);
+  m4::protect_ends_locked_move(c, source);
   return relay::not_fail;
 }
 
@@ -139,6 +141,7 @@ SV_HANDLER(Move, MeteorBeam, onTryMove) {
 }
 
 // --- metronome ---
+namespace m4 {
 // The moves Metronome can call: every move that is standard in Gen 9 or
 // marked Unobtainable and has the `metronome` flag, by number. The tables
 // leave out what Showdown marks nonstandard, the four Unobtainable moves
@@ -167,8 +170,9 @@ inline constexpr MetronomeMoves METRONOME_MOVES = [] {
   return out;
 }();
 static_assert(METRONOME_MOVES.n == 581);
+} // namespace m4
 SV_HANDLER(Move, Metronome, onHit) {
-  const Move random_move = METRONOME_MOVES.list[random(c, uint32_t(METRONOME_MOVES.n))];
+  const Move random_move = m4::METRONOME_MOVES.list[random(c, uint32_t(m4::METRONOME_MOVES.n))];
   if (random_move == Move::None) unported("Metronome calling a move Gen 9 marks Unobtainable (Cut, Hold Back, Burn Up, Corrosive Gas)");
   use_move(c, random_move, t.pokemon);
   return relay::undefined;
@@ -256,7 +260,7 @@ SV_HANDLER(Condition, Mist, onTryBoost) {
         show_msg = true;
       }
     }
-    if (show_msg && !effect_has_secondaries(c, source_effect)) {
+    if (show_msg && !m4::effect_has_secondaries(c, source_effect)) {
       add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Mist")});
     }
     return relay::boosts(b);
@@ -298,7 +302,7 @@ SV_HANDLER(Condition, MistyTerrain, onTryAddVolatile) {
   const Ref target = t.pokemon;
   if (is_grounded(c, target) <= 0 || is_semi_invulnerable(c, target)) return relay::undefined;
   if (value.effect().is(Condition::Confusion)) {
-    if (source_effect.is_move() && !effect_has_secondaries(c, source_effect)) {
+    if (source_effect.is_move() && !m4::effect_has_secondaries(c, source_effect)) {
       add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Misty Terrain")});
     }
     return relay::null;
@@ -325,6 +329,7 @@ SV_HANDLER(Condition, MistyTerrain, onFieldEnd) {
 }
 
 // --- moonlight, morningsun ---
+namespace m4 {
 inline Relay heal_by_weather(Ctx& c, Ref pokemon) {
   double factor = 0.5;
   switch (effective_weather(c, pokemon)) {
@@ -344,10 +349,12 @@ inline Relay heal_by_weather(Ctx& c, Ref pokemon) {
   }
   return relay::yes;
 }
-SV_HANDLER(Move, Moonlight, onHit) { return heal_by_weather(c, t.pokemon); }
-SV_HANDLER(Move, MorningSun, onHit) { return heal_by_weather(c, t.pokemon); }
+} // namespace m4
+SV_HANDLER(Move, Moonlight, onHit) { return m4::heal_by_weather(c, t.pokemon); }
+SV_HANDLER(Move, MorningSun, onHit) { return m4::heal_by_weather(c, t.pokemon); }
 
 // --- mortalspin, rapidspin ---
+namespace m4 {
 // onAfterHit(target, pokemon, move) and onAfterSubDamage(damage, target,
 // pokemon, move): the user is the event's source. After a substitute took
 // the hit, each step also asks that the user has HP.
@@ -367,20 +374,21 @@ inline void spin_away(Ctx& c, Ref pokemon, const ActiveMove& move, bool needs_hp
     remove_volatile(c, pokemon, Condition::Partiallytrapped);
   }
 }
+} // namespace m4
 SV_HANDLER(Move, MortalSpin, onAfterHit) {
-  spin_away(c, source, *c.event.move, false, "[from] move: Mortal Spin");
+  m4::spin_away(c, source, *c.event.move, false, "[from] move: Mortal Spin");
   return relay::undefined;
 }
 SV_HANDLER(Move, MortalSpin, onAfterSubDamage) {
-  spin_away(c, source, *c.event.move, true, "[from] move: Mortal Spin");
+  m4::spin_away(c, source, *c.event.move, true, "[from] move: Mortal Spin");
   return relay::undefined;
 }
 SV_HANDLER(Move, RapidSpin, onAfterHit) {
-  spin_away(c, source, *c.event.move, false, "[from] move: Rapid Spin");
+  m4::spin_away(c, source, *c.event.move, false, "[from] move: Rapid Spin");
   return relay::undefined;
 }
 SV_HANDLER(Move, RapidSpin, onAfterSubDamage) {
-  spin_away(c, source, *c.event.move, true, "[from] move: Rapid Spin");
+  m4::spin_away(c, source, *c.event.move, true, "[from] move: Rapid Spin");
   return relay::undefined;
 }
 
@@ -422,7 +430,7 @@ SV_HANDLER(Condition, Obstruct, onTryHit) {
   } else {
     add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Protect")});
   }
-  protect_ends_locked_move(c, source);
+  m4::protect_ends_locked_move(c, source);
   if (check_move_makes_contact(c, move, source, target)) {
     // this.boost({def: -2}, source, target, this.dex.getActiveMove("Obstruct")):
     // the effect is a move the tables do not have.
@@ -556,7 +564,7 @@ SV_HANDLER(Move, Pluck, onHit) {
       if (item == Item::LeppaBerry) mon(c, target).staleness = Staleness::External;
     }
     // `item.onEat`: a berry whose onEat is `false` has none.
-    if (berry_has_on_eat(item)) mon(c, source).ate_berry = true;
+    if (m4::berry_has_on_eat(item)) mon(c, source).ate_berry = true;
   }
   return relay::undefined;
 }
@@ -629,24 +637,26 @@ SV_HANDLER(Move, PowerSwap, onHit) {
 }
 
 // --- powertrick ---
+namespace m4 {
 inline void power_trick_swap(Pokemon& p) {
   const uint16_t newatk = p.stored_stats.def;
   const uint16_t newdef = p.stored_stats.atk;
   p.stored_stats.atk = newatk;
   p.stored_stats.def = newdef;
 }
+} // namespace m4
 SV_HANDLER(Condition, PowerTrick, onStart) {
   add(c, {part::text("-start"), part::pokemon(c.b, t.pokemon), part::text("Power Trick")});
-  power_trick_swap(mon(c, t.pokemon));
+  m4::power_trick_swap(mon(c, t.pokemon));
   return relay::undefined;
 }
 SV_HANDLER(Condition, PowerTrick, onCopy) {
-  power_trick_swap(mon(c, t.pokemon));
+  m4::power_trick_swap(mon(c, t.pokemon));
   return relay::undefined;
 }
 SV_HANDLER(Condition, PowerTrick, onEnd) {
   add(c, {part::text("-end"), part::pokemon(c.b, t.pokemon), part::text("Power Trick")});
-  power_trick_swap(mon(c, t.pokemon));
+  m4::power_trick_swap(mon(c, t.pokemon));
   return relay::undefined;
 }
 SV_HANDLER(Condition, PowerTrick, onRestart) {
@@ -698,7 +708,7 @@ SV_HANDLER(Condition, Protect, onTryHit) {
   } else {
     add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Protect")});
   }
-  protect_ends_locked_move(c, source);
+  m4::protect_ends_locked_move(c, source);
   return relay::not_fail;
 }
 
@@ -709,13 +719,15 @@ SV_HANDLER(Move, Psyblade, onBasePower) {
 }
 
 // --- psychicfangs, ragingbull ---
+namespace m4 {
 inline void break_screens(Ctx& c, Ref pokemon) {
   remove_side_condition(c, pokemon.side, Condition::Reflect);
   remove_side_condition(c, pokemon.side, Condition::LightScreen);
   remove_side_condition(c, pokemon.side, Condition::AuroraVeil);
 }
+} // namespace m4
 SV_HANDLER(Move, PsychicFangs, onTryHit) {
-  break_screens(c, t.pokemon);
+  m4::break_screens(c, t.pokemon);
   return relay::undefined;
 }
 
@@ -801,7 +813,7 @@ SV_HANDLER(Condition, QuickGuard, onTryHit) {
   if (move.priority <= 0.1) return relay::undefined;
   if (check_move_bypasses_protect(c, move, source, target)) return relay::undefined;
   add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Quick Guard")});
-  protect_ends_locked_move(c, source);
+  m4::protect_ends_locked_move(c, source);
   return relay::not_fail;
 }
 
@@ -832,7 +844,7 @@ SV_HANDLER(Condition, RagePowder, onFoeRedirectTarget) {
 
 // --- ragingbull ---
 SV_HANDLER(Move, RagingBull, onTryHit) {
-  break_screens(c, t.pokemon);
+  m4::break_screens(c, t.pokemon);
   return relay::undefined;
 }
 SV_HANDLER(Move, RagingBull, onModifyType) {
