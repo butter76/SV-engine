@@ -1,0 +1,134 @@
+=== formes: Ice Face, Hunger Switch, Gulp Missile, Illusion, Imposter, Libero ===
+Eiscue @ Icy Rock
+Ability: Ice Face
+Tera Type: Water
+- Snowscape
+- Sunny Day
+- Icicle Spear
+- Liquidation
+
+Morpeko
+Ability: Hunger Switch
+Tera Type: Electric
+- Thunderbolt
+- Crunch
+- Snarl
+- Volt Switch
+
+Cramorant
+Ability: Gulp Missile
+Tera Type: Flying
+- Surf
+- Brave Bird
+- Whirlwind
+- Roar
+
+Zoroark
+Ability: Illusion
+Tera Type: Fire
+- Dark Pulse
+- Flamethrower
+- U-turn
+- Nasty Plot
+
+Ditto
+Ability: Imposter
+- Tackle
+
+Cinderace
+Ability: Libero
+Tera Type: Fighting
+- Pyro Ball
+- U-turn
+- Zen Headbutt
+- Bulk Up
+
+=== formes: snow and physical hits ===
+Eiscue
+Ability: Ice Face
+Level: 80
+- Snowscape
+- Surf
+- Zen Headbutt
+- Whirlwind
+
+Glalie @ Icy Rock
+Ability: Ice Body
+- Snowscape
+- Surf
+- Roar
+- Icy Wind
+
+Gyarados
+Ability: Intimidate
+- Waterfall
+- Crunch
+- Dragon Dance
+- Dragon Tail
+
+Cramorant
+Ability: Gulp Missile
+Level: 60
+- Surf
+- Aerial Ace
+- U-turn
+- Scald
+
+Zoroark-Hisui
+Ability: Illusion
+Tera Type: Ghost
+- Shadow Ball
+- Bitter Malice
+- U-turn
+- Hyper Voice
+
+Morpeko
+Ability: Hunger Switch
+- Wild Charge
+- Crunch
+- U-turn
+- Rain Dance
+
+=== formes: copies and disguises ===
+Ditto
+Ability: Imposter
+Level: 90
+- Tackle
+- Pound
+
+Zoroark
+Ability: Illusion
+Level: 70
+- Night Daze
+- Sludge Bomb
+- Snarl
+- Roar
+
+Mew
+Ability: Imposter
+- Psychic
+- Thunder Wave
+- U-turn
+- Will-O-Wisp
+
+Eiscue-Noice
+Ability: Ice Face
+- Snowscape
+- Icicle Crash
+- Liquidation
+- Sunny Day
+
+Greninja
+Ability: Libero
+Tera Type: Dark
+- Surf
+- Dark Pulse
+- U-turn
+- Ice Beam
+
+Staraptor
+Ability: Intimidate
+- Brave Bird
+- Close Combat
+- U-turn
+- Double-Edge
