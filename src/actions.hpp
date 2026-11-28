@@ -1157,6 +1157,8 @@ inline void run_move_object(Ctx& c, ActiveMove& base, Ref pokemon, int target_lo
   // A move run with no source effect has none: the effect in progress is not it.
   use.source_effect_null = !source_effect && !c.effect;
   const bool did_something = use_move_object(c, *base_move, pokemon, use).truthy();
+  // lastMove is the move object itself: what its use changed of it shows there.
+  if (!external && user.last_move == base_move->id) user.last_move_target = base_move->target;
   c.b.last_successful_move_this_turn = did_something && c.active_move ? c.active_move->id : Move::None;
   if (c.active_move) move = c.active_move;
   SV_SINGLE(c, "AfterMove", move->own(), nullptr, on(pokemon), target, *move);

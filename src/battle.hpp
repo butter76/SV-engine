@@ -277,6 +277,9 @@ struct Pokemon {
   uint8_t n_attacked_by = 0;
   uint16_t times_attacked = 0;
   uint16_t active_turns = 0, previously_switched_in = 0, active_move_actions = 0;
+  // Pokemon.lastMove.target: the target of the last move as its use left it
+  // (a handler may have changed it), which Mimic gives the slot it makes.
+  Target last_move_target = Target::Normal;
 };
 
 // What a side has chosen so far (Side.choice, side.ts). In singles a side

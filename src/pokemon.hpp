@@ -529,6 +529,7 @@ inline int deduct_pp(Ctx& c, Ref r, Move move, int amount) {
 inline void move_used(Ctx& c, Ref r, const ActiveMove& move, int target_loc) {
   Pokemon& p = c.b.at(r);
   p.last_move = move.id;
+  p.last_move_target = move.target;
   p.last_move_target_loc = int8_t(target_loc);
   p.move_this_turn = move.id;
 }
