@@ -1,0 +1,910 @@
+// Showdown's event system (battle.ts): gathering the handlers of an event,
+// ranking and sorting them, and calling them. The order handlers are
+// gathered in, the sort and its shuffle of ties are all part of what a
+// battle's draws depend on, so each function here follows the one it ports.
+
+#pragma once
+
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cmath>
+#include <memory>
+#include <span>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
+#include "active_move.hpp"
+#include "log.hpp"
+
+namespace sv {
+
+// Something was reached that has not been ported: a handler, or a branch
+// that needs what the engine does not have. This is how a replay stops,
+// naming what it needs; it is never counted as a match.
+struct Unported {
+  std::string what;
+};
+[[noreturn]] inline void unported(std::string what) { throw Unported{std::move(what)}; }
+
+// What handlers return and events pass along (Showdown's relayVar).
+struct Relay {
+  enum class Kind : uint8_t {
+    Undefined,
+    Null,
+    False,
+    True,
+    NotFail, // Showdown's NOT_FAIL, the empty string: falsy, and not a failure
+    Number,
+    Boosts,  // a SparseBoostsTable
+    Effect,  // a status, a condition, an ability or an item
+    Type,    // a type's name
+    Types,   // a list of types
+    Pokemon, // a target
+    Move,    // a move's id (LockMove, OverrideAction)
+  } kind = Kind::Undefined;
+  double number = 0;
+  SparseBoosts stages;
+  sv::Effect effect_value;
+  TypeList type_list;
+  Ref pokemon;
+
+  constexpr bool undefined() const { return kind == Kind::Undefined; }
+  constexpr bool is_null() const { return kind == Kind::Null; }
+  constexpr bool is_false() const { return kind == Kind::False; }
+  constexpr bool is_true() const { return kind == Kind::True; }
+  constexpr bool not_fail() const { return kind == Kind::NotFail; }
+  constexpr bool is_number() const { return kind == Kind::Number; }
+  constexpr SparseBoosts boosts() const { return kind == Kind::Boosts ? stages : SparseBoosts{}; }
+  constexpr sv::Effect effect() const { return kind == Kind::Effect ? effect_value : sv::Effect{}; }
+  constexpr Type type() const { return kind == Kind::Type ? type_list.list[0] : Type::None; }
+  constexpr TypeList types() const { return kind == Kind::Types ? type_list : TypeList{}; }
+  constexpr sv::Move move() const { return kind == Kind::Move ? sv::Move(effect_value.id) : sv::Move::None; }
+  constexpr bool truthy() const {
+    switch (kind) {
+    case Kind::Undefined:
+    case Kind::Null:
+    case Kind::False:
+    case Kind::NotFail: return false;
+    case Kind::Number: return number != 0;
+    case Kind::Pokemon: return bool(pokemon);
+    case Kind::True:
+    case Kind::Boosts:
+    case Kind::Effect:
+    case Kind::Type:
+    case Kind::Types:
+    case Kind::Move: break;
+    }
+    return true;
+  }
+  // `x || x === 0`: what a hit step keeps a target for.
+  constexpr bool truthy_or_zero() const { return truthy() || kind == Kind::Number; }
+  constexpr bool operator==(const Relay& o) const {
+    if (kind != o.kind) return false;
+    switch (kind) {
+    case Kind::Number: return number == o.number;
+    case Kind::Boosts: return stages == o.stages;
+    case Kind::Effect:
+    case Kind::Move: return effect_value == o.effect_value;
+    case Kind::Type:
+    case Kind::Types: return type_list == o.type_list;
+    case Kind::Pokemon: return pokemon == o.pokemon;
+    default: break;
+    }
+    return true;
+  }
+};
+namespace relay {
+constexpr Relay of(Relay::Kind kind) {
+  Relay r;
+  r.kind = kind;
+  return r;
+}
+inline constexpr Relay undefined{};
+inline constexpr Relay yes = of(Relay::Kind::True);
+inline constexpr Relay no = of(Relay::Kind::False);
+inline constexpr Relay null = of(Relay::Kind::Null);
+inline constexpr Relay not_fail = of(Relay::Kind::NotFail);
+constexpr Relay number(double v) {
+  Relay r = of(Relay::Kind::Number);
+  r.number = v;
+  return r;
+}
+constexpr Relay boolean(bool v) { return v ? yes : no; }
+constexpr Relay boosts(const SparseBoosts& b) {
+  Relay r = of(Relay::Kind::Boosts);
+  r.stages = b;
+  return r;
+}
+constexpr Relay effect(Effect e) {
+  Relay r = of(Relay::Kind::Effect);
+  r.effect_value = e;
+  return r;
+}
+constexpr Relay type(Type t) {
+  Relay r = of(Relay::Kind::Type);
+  r.type_list.list[0] = t, r.type_list.n = 1;
+  return r;
+}
+constexpr Relay types(const TypeList& t) {
+  Relay r = of(Relay::Kind::Types);
+  r.type_list = t;
+  return r;
+}
+constexpr Relay pokemon(Ref p) {
+  Relay r = of(Relay::Kind::Pokemon);
+  r.pokemon = p;
+  return r;
+}
+constexpr Relay move(Move m) {
+  Relay r = of(Relay::Kind::Move);
+  r.effect_value = sv::effect(m);
+  return r;
+}
+} // namespace relay
+
+// What an event is run on, and what holds a handler's effect.
+struct Subject {
+  HolderKind kind = HolderKind::None;
+  Ref pokemon;      // kind Pokemon
+  uint8_t side = 0; // kind Side
+  constexpr bool operator==(const Subject&) const = default;
+  constexpr bool is_pokemon() const { return kind == HolderKind::Pokemon; }
+};
+constexpr Subject on(Ref r) { return r ? Subject{HolderKind::Pokemon, r, r.side} : Subject{}; }
+constexpr Subject on_side(int side) { return {HolderKind::Side, {}, uint8_t(side)}; }
+inline constexpr Subject FIELD{HolderKind::Field, {}, 0};
+inline constexpr Subject BATTLE{HolderKind::Battle, {}, 0};
+
+// An event's source effect: an effect, and the move in use when it is one.
+struct SourceEffect {
+  Effect effect;
+  ActiveMove* move = nullptr;
+  constexpr SourceEffect() = default;
+  constexpr SourceEffect(Effect e) : effect(e) {}
+  constexpr SourceEffect(Move m) : effect(sv::effect(m)) {}
+  constexpr SourceEffect(Ability a) : effect(sv::effect(a)) {}
+  constexpr SourceEffect(Item i) : effect(sv::effect(i)) {}
+  constexpr SourceEffect(Condition c) : effect(sv::effect(c)) {}
+  SourceEffect(ActiveMove& m) : effect(sv::effect(m.id)), move(&m) {}
+  SourceEffect(ActiveMove* m) : effect(m ? sv::effect(m->id) : Effect{}), move(m) {}
+  constexpr explicit operator bool() const { return bool(effect); }
+};
+
+// The engine's working state while it runs: Showdown's `this.effect`,
+// `this.effectState`, `this.event`, `this.eventDepth`, and the move in use
+// with its user and target (`activeMove`, `activePokemon`, `activeTarget`).
+struct Ctx {
+  Ctx(Battle& battle, Out& output) : b(battle), out(output) {}
+  Battle& b;
+  Out& out;
+  Effect effect;
+  EffectState* effect_state = nullptr;
+  struct Event {
+    std::string_view id;
+    Subject target;
+    Ref source;
+    Effect effect;
+    ActiveMove* move = nullptr; // the event's effect, when it is a move in use
+    double modifier = 1;
+  } event;
+  int event_depth = 0;
+  ActiveMove* active_move = nullptr;
+  Ref active_pokemon, active_target;
+  // What an event passes that a Relay does not carry. ModifySecondaries: the
+  // list of secondaries, which a handler filters in place. Effectiveness: the
+  // defending type asked about (the event's `type` argument).
+  struct Secondaries {
+    std::array<HitEffect, MAX_SECONDARIES> list{};
+    int n = 0;
+  };
+  Secondaries* secondaries = nullptr;
+  Type event_type = Type::None;
+  // The moves in use while one action runs. Showdown's ActiveMove objects
+  // outlive the call that made them (battle.activeMove still points at a
+  // called move after the call returns), so they are kept here until the
+  // action is over.
+  std::array<ActiveMove, 24> move_pool;
+  int moves_in_use = 0;
+  ActiveMove& new_move(Move id) {
+    if (moves_in_use == int(move_pool.size())) unported("more than 24 moves in use in one action");
+    ActiveMove& m = move_pool[size_t(moves_in_use++)];
+    m = get_active_move(id);
+    return m;
+  }
+};
+
+// A handler: (relay, target, source, sourceEffect), with the handler's own
+// effect and state in c.effect and c.effect_state, and the move in use (when
+// the event's effect is one) in c.event.move.
+using Fn = Relay (*)(Ctx&, Relay, Subject, Ref source, Effect source_effect);
+
+inline constexpr Callback NO_CALLBACK = Callback(0xFF);
+
+// The callback named "on" + prefix + event, if Gen 9 has that name. Looked
+// up by the compiler: a name is never matched while a battle runs.
+consteval Callback callback(std::string_view prefix, std::string_view event) {
+  for (int i = 0; i < CALLBACKS; i++) {
+    const std::string_view name = CALLBACK_NAMES[i];
+    if (name.size() == 2 + prefix.size() + event.size() && name.starts_with("on") &&
+        name.substr(2, prefix.size()) == prefix && name.substr(2 + prefix.size()) == event) {
+      return Callback(i);
+    }
+  }
+  return NO_CALLBACK;
+}
+
+// The names an event is looked for under.
+struct EventNames {
+  std::string_view id;
+  Callback on, ally, foe, any, source, side, field;
+  // What runEvent asks of the event's name, answered once.
+  bool prefixed = true;       // looked for under the Ally, Foe, Any and Source names too
+  bool left_to_right = false; // sorted by order and priority alone, with no shuffle
+  bool weather = false;       // the Weather event itself
+  bool residual = false, end = false, start = false, switch_in = false, take_item = false, update = false;
+  bool set_ability = false, damaging_hit = false;
+};
+consteval EventNames event(std::string_view id) {
+  EventNames e{id, callback("", id), callback("Ally", id), callback("Foe", id), callback("Any", id),
+               callback("Source", id), callback("Side", id), callback("Field", id)};
+  e.prefixed = id != "BeforeTurn" && id != "Update" && id != "Weather" && id != "WeatherChange" && id != "TerrainChange";
+  e.left_to_right = id == "Invulnerability" || id == "TryHit" || id == "DamagingHit" || id == "EntryHazard";
+  e.weather = id == "Weather";
+  e.residual = id == "Residual", e.end = id == "End", e.start = id == "Start", e.switch_in = id == "SwitchIn";
+  e.take_item = id == "TakeItem", e.update = id == "Update", e.set_ability = id == "SetAbility";
+  e.damaging_hit = id == "DamagingHit";
+  return e;
+}
+
+namespace detail {
+inline constexpr int MASK_WORDS = (CALLBACKS + 63) / 64;
+using Mask = std::array<uint64_t, MASK_WORDS>;
+constexpr bool test(const Mask& m, Callback c) { return m[uint8_t(c) >> 6] >> (uint8_t(c) & 63) & 1; }
+constexpr void set(Mask& m, Callback c) { m[uint8_t(c) >> 6] |= uint64_t{1} << (uint8_t(c) & 63); }
+constexpr int below(const Mask& m, Callback c) {
+  int n = 0;
+  const unsigned word = uint8_t(c) >> 6;
+  for (unsigned w = 0; w < word; w++) n += std::popcount(m[w]);
+  return n + std::popcount(m[word] & ((uint64_t{1} << (uint8_t(c) & 63)) - 1));
+}
+// Every effect's rows of the handler table, found without hashing: for each
+// effect a bit for each callback that has a row, and where its rows begin.
+struct Index {
+  static constexpr int SIZES[] = {MOVES, ABILITYS, ITEMS, CONDITIONS, RULES};
+  static constexpr int BASE[] = {0, MOVES, MOVES + ABILITYS, MOVES + ABILITYS + ITEMS, MOVES + ABILITYS + ITEMS + CONDITIONS};
+  static constexpr int EFFECTS = MOVES + ABILITYS + ITEMS + CONDITIONS + RULES;
+  static constexpr int index(Effect e) { return BASE[uint8_t(e.kind)] + e.id; }
+};
+struct Of {
+  Mask mask{};    // the callbacks that have a row
+  Mask handled{}; // of those, the ones Showdown has a handler for
+  uint16_t first = 0;
+};
+inline constexpr int ROWS = int(std::size(HANDLERS));
+struct Table {
+  std::array<Of, Index::EFFECTS> of{};
+  std::array<uint16_t, ROWS> row{}; // an entry's row of HANDLERS
+};
+constexpr Table make_table() {
+  Table out;
+  for (const Handler& h : HANDLERS) {
+    Of& o = out.of[size_t(Index::index({h.kind, h.id}))];
+    set(o.mask, h.callback);
+    if (h.handled) set(o.handled, h.callback);
+  }
+  int next = 0;
+  for (Of& o : out.of) {
+    o.first = uint16_t(next);
+    for (const uint64_t word : o.mask) next += std::popcount(word);
+  }
+  for (int i = 0; i < ROWS; i++) {
+    const Handler& h = HANDLERS[i];
+    const Of& o = out.of[size_t(Index::index({h.kind, h.id}))];
+    out.row[size_t(o.first + below(o.mask, h.callback))] = uint16_t(i);
+  }
+  return out;
+}
+inline constexpr Table TABLE = make_table();
+// The entry of an effect's row under a callback's name, or -1.
+constexpr int entry(Effect e, Callback c) {
+  if (!e || c == NO_CALLBACK) return -1;
+  const Of& o = TABLE.of[size_t(Index::index(e))];
+  if (!test(o.mask, c)) return -1;
+  return o.first + below(o.mask, c);
+}
+// The ports of the handlers, by entry: written here as each is defined
+// (SV_HANDLER, callbacks/).
+inline std::array<Fn, ROWS> FN{};
+} // namespace detail
+
+// Whether Showdown has a handler of the effect under the name.
+constexpr bool has(Effect e, Callback c) {
+  return e && c != NO_CALLBACK && detail::test(detail::TABLE.of[size_t(detail::Index::index(e))].handled, c);
+}
+// The ranks an effect gives under a name, whether or not it has a handler there.
+constexpr const Handler* ranks(Effect e, Callback c) {
+  const int at = detail::entry(e, c);
+  return at < 0 ? nullptr : &HANDLERS[detail::TABLE.row[size_t(at)]];
+}
+
+// Registers the port of a handler. The effect must have that handler in
+// Showdown: a name that is not in the handler table does not compile.
+struct Registrar {
+  Registrar(int entry, Fn fn) { detail::FN[size_t(entry)] = fn; }
+};
+consteval int handler_entry(Effect e, Callback c) {
+  const int at = detail::entry(e, c);
+  if (at < 0 || !has(e, c)) throw "Showdown has no such handler";
+  return at;
+}
+#define SV_HANDLER(Kind, Ident, name)                                                                                \
+  inline Relay h_##Kind##_##Ident##_##name(Ctx& c, Relay value, Subject t, Ref source, Effect source_effect);        \
+  inline const Registrar r_##Kind##_##Ident##_##name{handler_entry(effect(Kind::Ident), Callback::name),             \
+                                                     &h_##Kind##_##Ident##_##name};                                  \
+  inline Relay h_##Kind##_##Ident##_##name([[maybe_unused]] Ctx& c, [[maybe_unused]] Relay value,                    \
+                                           [[maybe_unused]] Subject t, [[maybe_unused]] Ref source,                  \
+                                           [[maybe_unused]] Effect source_effect)
+// A handler that is another's, as Showdown has two names for one function.
+#define SV_SAME_HANDLER(Kind, Ident, name, OtherKind, OtherIdent, other_name)                                        \
+  inline const Registrar r_##Kind##_##Ident##_##name{handler_entry(effect(Kind::Ident), Callback::name),             \
+                                                     &h_##OtherKind##_##OtherIdent##_##other_name};
+
+// A handler found for a name: which of the effect's handlers answers.
+struct Found {
+  Effect effect;
+  Callback actual = NO_CALLBACK; // the handler that runs; NO_CALLBACK: none
+  constexpr explicit operator bool() const { return actual != NO_CALLBACK; }
+};
+
+inline constexpr Callback ON_SWITCH_IN = callback("", "SwitchIn");
+inline constexpr Callback ON_ANY_SWITCH_IN = callback("Any", "SwitchIn");
+inline constexpr Callback ON_START = callback("", "Start");
+
+// Battle.getCallback (battle.ts:1025). For a Pokémon's `onSwitchIn` an
+// ability's or an item's `onStart` stands in.
+constexpr Found get_callback(bool on_pokemon, Effect e, Callback name) {
+  Found found{e, has(e, name) ? name : NO_CALLBACK};
+  if (on_pokemon && name == ON_SWITCH_IN && (e.kind == EffectKind::Ability || e.kind == EffectKind::Item)) {
+    if (!found && !has(e, ON_ANY_SWITCH_IN) && has(e, ON_START)) found.actual = ON_START;
+  }
+  return found;
+}
+
+inline std::string describe(Effect e, Callback name) {
+  static constexpr const char* KIND[] = {"move", "ability", "item", "condition", "rule"};
+  return std::string(KIND[uint8_t(e.kind)]) + " " + std::string(id_of(e)) + " " + std::string(CALLBACK_NAMES[uint8_t(name)]);
+}
+
+// Calls a found handler.
+inline Relay call(Ctx& c, Found f, Relay value, Subject t, Ref source, Effect source_effect) {
+  const int at = detail::entry(f.effect, f.actual);
+  if (at < 0 || !detail::FN[size_t(at)]) unported(describe(f.effect, f.actual));
+  return detail::FN[size_t(at)](c, value, t, source, source_effect);
+}
+// Whether a handler has been ported.
+inline bool ported(Effect e, Callback name) {
+  const int at = detail::entry(e, name);
+  return at >= 0 && detail::FN[size_t(at)];
+}
+
+// Showdown's effectType, as far as events tell them apart.
+enum class EffectType : uint8_t { Move, Ability, Item, Condition, Status, Weather, Terrain, Rule, Pokemon };
+constexpr EffectType type_of(Effect e) {
+  switch (e.kind) {
+  case EffectKind::Move: return EffectType::Move;
+  case EffectKind::Ability: return EffectType::Ability;
+  case EffectKind::Item: return EffectType::Item;
+  case EffectKind::Rule: return EffectType::Rule;
+  case EffectKind::Condition: break;
+  }
+  // A species answers through the condition of its id.
+  if (e.is(Condition::Arceus) || e.is(Condition::Silvally)) return EffectType::Pokemon;
+  switch (CONDITION_DATA[e.id].kind) {
+  case ConditionKind::Status: return EffectType::Status;
+  case ConditionKind::Weather: return EffectType::Weather;
+  case ConditionKind::Terrain: return EffectType::Terrain;
+  case ConditionKind::Condition: break;
+  }
+  return EffectType::Condition;
+}
+
+// Engine functions the event system calls (pokemon.hpp, field.hpp).
+inline bool ignoring_ability(Ctx& c, Ref r);
+inline bool ignoring_item(Ctx& c, Ref r, bool is_fling = false);
+inline bool suppressing_ability(Ctx& c, Ref target);
+inline bool suppressing_weather(Ctx& c);
+inline bool resolve_faints(Ctx& c);
+inline EffectState* volatile_state(Battle& b, Ref r, Condition id);
+inline bool remove_volatile(Ctx& c, Ref r, Condition id);
+inline bool clear_status(Ctx& c, Ref r);
+inline bool remove_side_condition(Ctx& c, int side, Condition id);
+inline bool remove_slot_condition(Ctx& c, int side, Condition id);
+inline bool remove_pseudo_weather(Ctx& c, Effect id);
+inline bool clear_weather(Ctx& c);
+inline bool clear_terrain(Ctx& c);
+inline double get_stat(Ctx& c, Ref r, Stat stat, bool unboosted = false, bool unmodified = false);
+inline EffectState* side_condition_state(Battle& b, int side, Condition id);
+inline EffectState* slot_condition_state(Battle& b, int side, Condition id);
+inline EffectState* pseudo_weather_state(Battle& b, Effect id);
+
+// Battle.initEffectState (battle.ts): a new state, which has an effect order
+// when it is the state of something with an id that is in play.
+inline EffectState init_effect_state(Battle& b, bool has_id, HolderKind target = HolderKind::None, Ref pokemon = {},
+                                     int side = 0) {
+  EffectState state;
+  state.stamp = ++b.stamps;
+  state.target = target;
+  state.target_pokemon = pokemon;
+  state.target_side = uint8_t(side);
+  const bool ordered = has_id && target != HolderKind::None && (target != HolderKind::Pokemon || b.at(pokemon).is_active);
+  state.effect_order = ordered ? b.effect_order++ : 0;
+  return state;
+}
+// Battle.clearEffectState: everything goes but the target, and it is still
+// the same object.
+inline void clear_effect_state(EffectState& state) {
+  EffectState cleared;
+  cleared.stamp = state.stamp;
+  cleared.target = state.target, cleared.target_pokemon = state.target_pokemon, cleared.target_side = state.target_side;
+  state = cleared;
+}
+
+// Where a gathered handler's state lives, to tell later whether it is still
+// the state of that effect, and to end the effect when its duration runs out.
+enum class Where : uint8_t { None, Status, Volatile, Ability, Item, Species, SlotCondition, SideCondition, PseudoWeather, Weather, Terrain, Format };
+
+// A gathered handler (Showdown's EventListener).
+struct Listener {
+  Found callback;
+  EffectState* state = nullptr;
+  uint32_t stamp = 0;
+  Subject holder;
+  Where where = Where::None;
+  Ref owner;       // the Pokémon whose status, volatile, ability or item it is
+  uint8_t side = 0; // of a side or slot condition
+  bool ends = false; // Showdown's `end`: the effect can be ended when its duration runs out
+  double order = 0; // 0 sorts last
+  double priority = 0;
+  double speed = 0;
+  double sub_order = 0;
+  uint32_t effect_order = 0;
+};
+struct Listeners {
+  std::array<Listener, 48> list;
+  int n = 0;
+  Listener& push(const Listener& l) {
+    if (n == int(list.size())) unported("more than 48 handlers of one event");
+    return list[size_t(n++)] = l;
+  }
+};
+
+// Battle.comparePriority (battle.ts:409): less than 0 when a goes first.
+template <typename A, typename B> constexpr double compare_priority(const A& a, const B& b) {
+  const double order = double(a.order ? a.order : 4294967296.0) - double(b.order ? b.order : 4294967296.0);
+  if (order != 0) return order;
+  if (b.priority != a.priority) return double(b.priority) - double(a.priority);
+  if (b.speed != a.speed) return b.speed - a.speed;
+  if constexpr (requires { a.sub_order; }) {
+    if (a.sub_order != b.sub_order) return double(a.sub_order) - double(b.sub_order);
+    if (a.effect_order != b.effect_order) return double(a.effect_order) - double(b.effect_order);
+  }
+  return 0;
+}
+
+// Battle.speedSort (battle.ts:434): a selection sort that shuffles each run
+// of ties with the battle's PRNG.
+template <typename T, typename Compare> void speed_sort(Ctx& c, std::span<T> list, Compare compare) {
+  if (list.size() < 2) return;
+  size_t sorted = 0;
+  std::array<size_t, 64> next;
+  while (sorted + 1 < list.size()) {
+    size_t ties = 1;
+    next[0] = sorted;
+    for (size_t i = sorted + 1; i < list.size(); i++) {
+      const double delta = compare(list[next[0]], list[i]);
+      if (delta < 0) continue;
+      if (delta > 0) ties = 0;
+      next[ties++] = i;
+    }
+    for (size_t i = 0; i < ties; i++) {
+      if (next[i] != sorted + i) std::swap(list[sorted + i], list[next[i]]);
+    }
+    // PRNG.shuffle(list, sorted, sorted + ties).
+    for (size_t start = sorted, end = sorted + ties; ties > 1 && start + 1 < end; start++) {
+      const size_t at = random(c.b, c.out, uint32_t(start), uint32_t(end));
+      if (at != start) std::swap(list[start], list[at]);
+    }
+    sorted += ties;
+  }
+}
+inline void speed_sort(Ctx& c, Listeners& l) {
+  speed_sort(c, std::span<Listener>(l.list.data(), size_t(l.n)),
+             [](const Listener& a, const Listener& b) { return compare_priority(a, b); });
+}
+
+// Which callback names end in SwitchIn or in RedirectTarget.
+struct NameFlags {
+  std::array<bool, CALLBACKS> switch_in{}, redirect{};
+};
+inline constexpr NameFlags NAME_FLAGS = [] {
+  NameFlags f;
+  for (int i = 0; i < CALLBACKS; i++) {
+    f.switch_in[size_t(i)] = CALLBACK_NAMES[i].ends_with("SwitchIn");
+    f.redirect[size_t(i)] = CALLBACK_NAMES[i].ends_with("RedirectTarget");
+  }
+  return f;
+}();
+inline constexpr Callback ON_ALLY_TRY_HIT_SIDE = callback("Ally", "TryHitSide");
+
+// Battle.resolvePriority (battle.ts:957): a handler's ranks. The ranks are
+// the effect's under the name the handler was looked for, whichever of its
+// handlers answers.
+inline void resolve_priority(Ctx& c, Listener& l, Callback name) {
+  const Effect e = l.callback.effect;
+  if (const Handler* row = ranks(e, name)) {
+    l.order = row->order;
+    l.priority = row->priority;
+    l.sub_order = row->sub_order;
+  }
+  if (!l.sub_order) {
+    switch (type_of(e)) {
+    case EffectType::Condition:
+      l.sub_order = 2;
+      if (l.state && l.state->target == HolderKind::Side) l.sub_order = l.state->is_slot_condition ? 3 : 4;
+      else if (l.state && l.state->target == HolderKind::Field) l.sub_order = 5;
+      break;
+    case EffectType::Weather:
+    case EffectType::Rule: l.sub_order = 5; break;
+    case EffectType::Ability:
+      l.sub_order = 7;
+      if (e.is(Ability::PoisonTouch) || e.is(Ability::PerishBody)) l.sub_order = 6;
+      else if (e.is(Ability::Stall)) l.sub_order = 9;
+      break;
+    case EffectType::Item: l.sub_order = 8; break;
+    case EffectType::Move:
+    case EffectType::Status:
+    case EffectType::Terrain:
+    case EffectType::Pokemon: break;
+    }
+  }
+  const bool switch_in = NAME_FLAGS.switch_in[uint8_t(name)];
+  if ((switch_in || NAME_FLAGS.redirect[uint8_t(name)]) && l.state) l.effect_order = l.state->effect_order;
+  if (l.holder.kind == HolderKind::Pokemon) {
+    const Pokemon& p = c.b.at(l.holder.pokemon);
+    l.speed = p.speed;
+    if (e.is(Ability::MagicBounce) && name == ON_ALLY_TRY_HIT_SIDE) l.speed = get_stat(c, l.holder.pokemon, Stat::Spe, true, true);
+    if (switch_in) {
+      // Speeds were settled before the handlers: a Pokémon's place in that
+      // order lowers its handlers' speed by a fraction.
+      int place = -1;
+      for (int i = 0; i < c.b.speed_orders; i++) {
+        if (c.b.speed_order[size_t(i)] == l.holder.pokemon.side) place = i;
+      }
+      l.speed -= double(place) / 2;
+    }
+  }
+}
+inline Listener& gather(Ctx& c, Listeners& out, Found f, EffectState* state, Subject holder, Callback name) {
+  Listener& l = out.push({.callback = f, .state = state, .stamp = state ? state->stamp : 0, .holder = holder});
+  resolve_priority(c, l, name);
+  return l;
+}
+
+// The condition through which a species answers events (Arceus's onType).
+constexpr Condition species_condition(Species base_species) {
+  return data(base_species).base_species == Species::Arceus ? Condition::Arceus : Condition::None;
+}
+
+// Battle.findPokemonEventHandlers (battle.ts:1111): the status, the
+// volatiles in the order they were added, the ability, the item, the
+// species, the slot conditions.
+// With `by_duration` (fieldEvent's Residual) an effect that has a duration is
+// gathered whether or not it has the handler.
+inline void find_pokemon_event_handlers(Ctx& c, Ref r, Callback name, Listeners& out, bool by_duration = false) {
+  if (name == NO_CALLBACK && !by_duration) return;
+  Pokemon& p = c.b.at(r);
+  const Subject holder = on(r);
+  const auto add = [&](Effect e, EffectState* state, Where where) -> Listener* {
+    if (!e) return nullptr; // none, or a volatile that was removed
+    const Found f = name == NO_CALLBACK ? Found{e} : get_callback(true, e, name);
+    if (!f && !(by_duration && state->duration)) return nullptr;
+    Listener& l = gather(c, out, {e, f.actual}, state, holder, name);
+    l.ends = true, l.where = where, l.owner = r;
+    return &l;
+  };
+  add(effect(p.status), &p.status_state, Where::Status);
+  for (int i = 0; i < p.n_volatiles; i++) add(effect(p.volatiles[size_t(i)].id), &p.volatiles[size_t(i)].state, Where::Volatile);
+  add(effect(p.ability), &p.ability_state, Where::Ability);
+  add(effect(p.item), &p.item_state, Where::Item);
+  if (const Condition species = species_condition(p.base_species); species != Condition::None) {
+    // A species' handlers have no duration to gather them by.
+    if (name != NO_CALLBACK && has(effect(species), name)) {
+      Listener& l = gather(c, out, {effect(species), name}, &p.species_state, holder, name);
+      l.where = Where::Species, l.owner = r;
+    }
+  }
+  // The conditions of the Pokémon's slot, held by the Pokémon.
+  Side& side = c.b.sides[r.side];
+  for (int i = 0; p.position == 0 && i < side.n_slot_conditions; i++) {
+    SideCondition& sc = side.slot_conditions[size_t(i)];
+    if (Listener* l = add(effect(sc.id), &sc.state, Where::SlotCondition)) l->side = r.side;
+  }
+}
+
+// Battle.findSideEventHandlers (battle.ts:1230): the side's conditions, in
+// the order they were added.
+inline void find_side_event_handlers(Ctx& c, int side, Callback name, Listeners& out, bool by_duration = false,
+                                     Subject custom_holder = {}) {
+  if (name == NO_CALLBACK && !by_duration) return;
+  const bool own = custom_holder.kind == HolderKind::None;
+  const Subject holder = own ? on_side(side) : custom_holder;
+  Side& s = c.b.sides[size_t(side)];
+  for (int i = 0; i < s.n_side_conditions; i++) {
+    SideCondition& sc = s.side_conditions[size_t(i)];
+    if (sc.id == Condition::None) continue; // removed
+    const Found f = name == NO_CALLBACK ? Found{effect(sc.id)} : get_callback(false, effect(sc.id), name);
+    if (!f && !(by_duration && sc.state.duration)) continue;
+    Listener& l = gather(c, out, {effect(sc.id), f.actual}, &sc.state, holder, name);
+    l.ends = own, l.where = Where::SideCondition, l.side = uint8_t(side);
+  }
+}
+
+// Battle.findFieldEventHandlers (battle.ts:1195): the pseudo-weathers, the
+// weather, the terrain.
+inline void find_field_event_handlers(Ctx& c, Callback name, Listeners& out, bool by_duration = false, Subject custom_holder = {}) {
+  if (name == NO_CALLBACK && !by_duration) return;
+  const bool own = custom_holder.kind == HolderKind::None;
+  const Subject holder = own ? FIELD : custom_holder;
+  const auto add = [&](Effect e, EffectState* state, Where where) {
+    if (!e) return;
+    const Found f = name == NO_CALLBACK ? Found{e} : get_callback(false, e, name);
+    if (!f && !(by_duration && state->duration)) return;
+    Listener& l = gather(c, out, {e, f.actual}, state, holder, name);
+    l.ends = own, l.where = where;
+  };
+  Field& field = c.b.field;
+  for (int i = 0; i < field.pseudo_weathers; i++) add(field.pseudo_weather[size_t(i)].effect, &field.pseudo_weather[size_t(i)].state, Where::PseudoWeather);
+  add(effect(field.weather), &field.weather_state, Where::Weather);
+  add(effect(field.terrain), &field.terrain_state, Where::Terrain);
+}
+
+// Battle.findBattleEventHandlers (battle.ts:1172): the format.
+inline void find_battle_event_handlers(Ctx& c, Callback name, Listeners& out, Subject custom_holder = {}) {
+  if (name == NO_CALLBACK) return;
+  const Effect format = effect(c.b.format_data().format);
+  if (!has(format, name)) return;
+  Listener& l = gather(c, out, {format, name}, nullptr, custom_holder.kind == HolderKind::None ? BATTLE : custom_holder, name);
+  l.where = Where::Format;
+}
+
+// Side.allies() and Side.foes() (side.ts) in singles: the side's active
+// Pokémon, if it has HP.
+inline Ref ally_with_hp(const Battle& b, int side) {
+  const Ref r = active_of(b, side);
+  return r && b.at(r).hp ? r : Ref{};
+}
+
+// Battle.findEventHandlers (battle.ts:1049).
+inline void find_event_handlers(Ctx& c, Subject t, const EventNames& e, Ref source, Listeners& out) {
+  const bool prefixed = e.prefixed;
+  const bool bubble_down = t.kind == HolderKind::Side;
+  int target_side = t.kind == HolderKind::Side ? t.side : -1;
+  if (t.kind == HolderKind::Pokemon && (c.b.at(t.pokemon).is_active || (source && c.b.at(source).is_active))) {
+    const Ref self = t.pokemon;
+    find_pokemon_event_handlers(c, self, e.on, out);
+    if (prefixed) {
+      if (const Ref ally = ally_with_hp(c.b, self.side)) {
+        find_pokemon_event_handlers(c, ally, e.ally, out);
+        find_pokemon_event_handlers(c, ally, e.any, out);
+      }
+      if (const Ref foe = ally_with_hp(c.b, self.side ^ 1)) {
+        find_pokemon_event_handlers(c, foe, e.foe, out);
+        find_pokemon_event_handlers(c, foe, e.any, out);
+      }
+    }
+    target_side = self.side;
+  }
+  if (source && prefixed) find_pokemon_event_handlers(c, source, e.source, out);
+  for (int side = 0; target_side >= 0 && side < 2; side++) {
+    if (bubble_down) {
+      if (const Ref active = active_of(c.b, side)) {
+        if (side == target_side) find_pokemon_event_handlers(c, active, e.on, out);
+        else if (prefixed) find_pokemon_event_handlers(c, active, e.foe, out);
+        if (prefixed) find_pokemon_event_handlers(c, active, e.any, out);
+      }
+    }
+    if (side == target_side) find_side_event_handlers(c, side, e.on, out);
+    else if (prefixed) find_side_event_handlers(c, side, e.foe, out);
+    if (prefixed) find_side_event_handlers(c, side, e.any, out);
+  }
+  find_field_event_handlers(c, e.on, out);
+  find_battle_event_handlers(c, e.on, out);
+}
+
+// Battle.trunc: JavaScript's `>>> 0`, which keeps the low 32 bits.
+constexpr double trunc(double v) { return double(uint32_t(int64_t(v))); }
+constexpr double trunc(double v, int bits) { return double(uint32_t(int64_t(v)) % (uint64_t{1} << bits)); }
+
+// Battle.modify (battle.ts:2348).
+constexpr double modify(double value, double numerator, double denominator = 1) {
+  const double modifier = trunc(numerator * 4096 / denominator);
+  return trunc((trunc(value * modifier) + 2048 - 1) / 4096);
+}
+// Battle.chainModify (battle.ts:2337).
+inline void chain_modify(Ctx& c, double numerator, double denominator = 1) {
+  const double previous = trunc(c.event.modifier * 4096);
+  const double next = trunc(numerator * 4096 / denominator);
+  c.event.modifier = double((int64_t(previous * next + 2048)) >> 12) / 4096;
+}
+// Battle.chain (battle.ts): two modifiers as one.
+constexpr double chain(double previous, double next) {
+  const double p = trunc(previous * 4096), n = trunc(next * 4096);
+  return double((int64_t(p * n + 2048)) >> 12) / 4096;
+}
+// Battle.finalModify.
+inline double final_modify(Ctx& c, double value) {
+  value = modify(value, c.event.modifier);
+  c.event.modifier = 1;
+  return value;
+}
+
+// Battle.singleEvent (battle.ts:578): one effect's handler for a name.
+// `t` is the event's target; a handler `custom` runs in place of the
+// effect's own under the name.
+inline Relay single_event(Ctx& c, const EventNames& e, Callback name, Effect effect, EffectState* state, Subject t,
+                          Ref source = {}, SourceEffect source_effect = {}, Relay value = relay::undefined, Found custom = {}) {
+  const bool has_relay = !value.undefined();
+  if (!has_relay) value = relay::yes;
+  if (!effect) return value;
+  if (c.event_depth >= 8) unported("an event stack eight deep");
+  const EffectType type = type_of(effect);
+  const bool on_pokemon = t.kind == HolderKind::Pokemon;
+  if (type == EffectType::Status && on_pokemon && c.b.at(t.pokemon).status != Condition(effect.id)) return value;
+  if (e.switch_in && type == EffectType::Ability && has_flag(Ability(effect.id), AbilityFlag::Breakable) && on_pokemon &&
+      suppressing_ability(c, t.pokemon)) {
+    return value;
+  }
+  if (!e.start && !e.take_item && !e.set_ability && type == EffectType::Item && on_pokemon && ignoring_item(c, t.pokemon)) return value;
+  if (!e.end && type == EffectType::Ability && on_pokemon && ignoring_ability(c, t.pokemon)) return value;
+  if (type == EffectType::Weather && e.id != "FieldStart" && e.id != "FieldResidual" && e.id != "FieldEnd" && suppressing_weather(c)) {
+    return value;
+  }
+  const Found f = custom ? custom : Found{effect, has(effect, name) ? name : NO_CALLBACK};
+  if (!f) return value;
+
+  const auto parent_effect = c.effect;
+  const auto parent_state = c.effect_state;
+  const auto parent_event = c.event;
+  EffectState fresh;
+  c.effect = effect;
+  c.effect_state = state ? state : &fresh;
+  c.event = {e.id, t, source, source_effect.effect, source_effect.move, 1};
+  c.event_depth++;
+  const Relay returned = call(c, f, has_relay ? value : relay::undefined, t, source, source_effect.effect);
+  c.event_depth--;
+  c.effect = parent_effect;
+  c.effect_state = parent_state;
+  c.event = parent_event;
+  return returned.undefined() ? value : returned;
+}
+// A single event by name: SINGLE(c, "TryHit", effect, state, target, ...).
+#define SV_SINGLE(c, id, ...) ::sv::single_event(c, ::sv::event_of<id>(), ::sv::event_of<id>().on, __VA_ARGS__)
+
+// An event's names, made once for each name used.
+template <size_t N> struct EventId {
+  char text[N];
+  consteval EventId(const char (&t)[N]) { std::copy_n(t, N, text); }
+};
+template <EventId Id> inline constexpr EventNames EVENT = event(std::string_view(Id.text, sizeof(Id.text) - 1));
+template <EventId Id> constexpr const EventNames& event_of() { return EVENT<Id>; }
+
+// Battle.runEvent (battle.ts:765). A falsy return ends the event; with
+// fast_exit (priorityEvent) any return does. With `as_array` the event is
+// run as Showdown runs one whose target is a list of one Pokémon: a handler's
+// answer is kept only if it is falsy, and the result is not modified.
+inline Relay run_event(Ctx& c, const EventNames& e, Subject t, Ref source = {}, SourceEffect source_effect = {},
+                       Relay value = relay::undefined, bool on_effect = false, bool fast_exit = false, bool as_array = false) {
+  if (c.event_depth >= 8) unported("an event stack eight deep");
+  if (t.kind == HolderKind::None) t = BATTLE;
+  Listeners handlers;
+  if (on_effect && has(source_effect.effect, e.on)) gather(c, handlers, {source_effect.effect, e.on}, nullptr, t, e.on);
+  find_event_handlers(c, t, e, source, handlers);
+
+  // Four events are sorted left to right, and a priority event by its own
+  // order; neither shuffles ties, and JavaScript's sort keeps their order.
+  const auto stable_sort = [&](auto less) {
+    for (int i = 1; i < handlers.n; i++) {
+      for (int k = i; k > 0 && less(handlers.list[size_t(k)], handlers.list[size_t(k - 1)]); k--) {
+        std::swap(handlers.list[size_t(k)], handlers.list[size_t(k - 1)]);
+      }
+    }
+  };
+  if (handlers.n < 2) {
+    // Nothing to put in order, and so nothing drawn.
+  } else if (e.left_to_right) {
+    // Battle.compareLeftToRightOrder: order, then priority; one target, so
+    // no index to tell them apart.
+    stable_sort([](const Listener& a, const Listener& b) {
+      const double oa = a.order ? a.order : 4294967296.0, ob = b.order ? b.order : 4294967296.0;
+      return oa != ob ? oa < ob : a.priority > b.priority;
+    });
+  } else if (fast_exit) {
+    // Battle.compareRedirectOrder: priority, speed, then the holders'
+    // abilities in the order they came into effect.
+    stable_sort([&](const Listener& a, const Listener& b) {
+      if (a.priority != b.priority) return a.priority > b.priority;
+      if (a.speed != b.speed) return a.speed > b.speed;
+      if (a.holder.kind != HolderKind::Pokemon || b.holder.kind != HolderKind::Pokemon) return false;
+      return c.b.at(a.holder.pokemon).ability_state.effect_order < c.b.at(b.holder.pokemon).ability_state.effect_order;
+    });
+  } else {
+    speed_sort(c, handlers);
+  }
+
+  const bool has_relay = !value.undefined() && !value.is_null();
+  if (!has_relay) value = relay::yes;
+  Relay kept = value; // the list's one value (targetRelayVars[0])
+  const auto parent_event = c.event;
+  c.event = {e.id, t, source, source_effect.effect, source_effect.move, 1};
+  c.event_depth++;
+  for (int i = 0; i < handlers.n; i++) {
+    const Listener& h = handlers.list[size_t(i)];
+    if (as_array) {
+      if (!kept.truthy() && !(kept.is_number() && e.damaging_hit)) continue;
+      value = kept;
+    }
+    const Effect he = h.callback.effect;
+    const EffectType type = type_of(he);
+    const bool on_pokemon = h.holder.kind == HolderKind::Pokemon;
+    if (type == EffectType::Status && on_pokemon && c.b.at(h.holder.pokemon).status != Condition(he.id)) continue;
+    if (type == EffectType::Ability && has_flag(Ability(he.id), AbilityFlag::Breakable) && on_pokemon &&
+        suppressing_ability(c, h.holder.pokemon)) {
+      continue;
+    }
+    if (!e.start && !e.switch_in && !e.take_item && type == EffectType::Item && on_pokemon && ignoring_item(c, h.holder.pokemon)) {
+      continue;
+    } else if (!e.end && type == EffectType::Ability && on_pokemon && ignoring_ability(c, h.holder.pokemon)) {
+      continue;
+    }
+    if ((type == EffectType::Weather || e.weather) && !e.residual && !e.end && suppressing_weather(c)) continue;
+    const auto parent_effect = c.effect;
+    const auto parent_state = c.effect_state;
+    EffectState fresh;
+    c.effect = he;
+    c.effect_state = h.state ? h.state : &fresh;
+    c.effect_state->target = h.holder.kind;
+    c.effect_state->target_pokemon = h.holder.pokemon;
+    if (h.holder.kind == HolderKind::Side) c.effect_state->target_side = h.holder.side;
+    const Relay returned = call(c, h.callback, has_relay ? value : relay::undefined, t, source, source_effect.effect);
+    c.effect = parent_effect;
+    c.effect_state = parent_state;
+    if (!returned.undefined()) {
+      value = returned;
+      if (!value.truthy() || fast_exit) {
+        if (as_array) kept = value;
+        break;
+      }
+    }
+  }
+  c.event_depth--;
+  if (as_array) {
+    c.event = parent_event;
+    return kept;
+  }
+  if (value.is_number() && value.number >= 0 && value.number == std::floor(value.number)) {
+    value.number = modify(value.number, c.event.modifier);
+  }
+  c.event = parent_event;
+  return value;
+}
+// Battle.priorityEvent.
+inline Relay priority_event(Ctx& c, const EventNames& e, Subject t, Ref source = {}, SourceEffect source_effect = {},
+                            Relay value = relay::undefined, bool on_effect = false) {
+  return run_event(c, e, t, source, source_effect, value, on_effect, true);
+}
+#define SV_EVENT(c, id, ...) ::sv::run_event(c, ::sv::event_of<id>(), __VA_ARGS__)
+
+} // namespace sv
