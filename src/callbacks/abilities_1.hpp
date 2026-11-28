@@ -134,8 +134,6 @@ SV_HANDLER(Ability, AngerShell, onAfterMoveSecondary) {
   if (!source || source == target || !p.hp || !move.total_damage) return relay::undefined;
   const Attacker* last_attacked_by = get_last_attacked_by(c.b, target);
   if (!last_attacked_by) return relay::undefined;
-  // A damage that is no number makes the sum no number, and the test false.
-  if (!move.multihit[0] && !last_attacked_by->damage_is_number) return relay::undefined;
   const double dmg = move.multihit[0] ? move.total_damage : last_attacked_by->damage;
   if (p.hp <= double(p.maxhp) / 2 && p.hp + dmg > double(p.maxhp) / 2) {
     boost(c, sparse({{ATK, 1}, {SPA, 1}, {SPE, 1}, {DEF, -1}, {SPD, -1}}), target, target);
@@ -361,10 +359,7 @@ SV_HANDLER(Ability, Berserk, onAfterMoveSecondary) {
   if (!source || source == target || !p.hp || !move.total_damage) return relay::undefined;
   const Attacker* last_attacked_by = get_last_attacked_by(c.b, target);
   if (!last_attacked_by) return relay::undefined;
-  const bool total = move.multihit[0] && move.smart_target != Tri::True;
-  // A damage that is no number makes the sum no number, and the test false.
-  if (!total && !last_attacked_by->damage_is_number) return relay::undefined;
-  const double dmg = total ? move.total_damage : last_attacked_by->damage;
+  const double dmg = move.multihit[0] && move.smart_target != Tri::True ? move.total_damage : last_attacked_by->damage;
   if (p.hp <= double(p.maxhp) / 2 && p.hp + dmg > double(p.maxhp) / 2) boost(c, sparse({{SPA, 1}}), target, target);
   return relay::undefined;
 }
