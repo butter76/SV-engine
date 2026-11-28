@@ -1,8 +1,9 @@
-Teams for the handlers of abilities from adaptability to emergencyexit that need what other batches port: berries,
-Skill Swap, and the conditions of Attract, Disable, Charge and Electric Terrain. (Text before the first team is not read.)
+Teams for the handlers of abilities from adaptability to emergencyexit that need what other batches port: Sitrus and
+Lum Berry, Bug Bite, Taunt, Skill Swap, and the conditions of Attract, Disable, Charge and Electric Terrain. They were
+played against local ports of those (not committed) and matched. (Text before the first team is not read.)
 
 === contact conditions ===
-Clefable
+Clefable (F)
 Ability: Cute Charm
 Tera Type: Fairy
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
@@ -12,7 +13,7 @@ Hardy Nature
 - Soft-Boiled
 - Thunder Wave
 
-Dragapult
+Dragapult (M)
 Ability: Cursed Body
 Tera Type: Ghost
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
@@ -22,7 +23,7 @@ Hardy Nature
 - U-turn
 - Will-O-Wisp
 
-Bellibolt
+Bellibolt (F)
 Ability: Electromorphosis
 Tera Type: Electric
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
@@ -32,7 +33,7 @@ Hardy Nature
 - Slack Off
 - Discharge
 
-Pincurchin
+Pincurchin (M) @ Terrain Extender
 Ability: Electric Surge
 Tera Type: Electric
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
@@ -42,7 +43,7 @@ Hardy Nature
 - Recover
 - Thunderbolt
 
-Gengar
+Gengar (F)
 Ability: Cursed Body
 Tera Type: Ghost
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
@@ -52,7 +53,7 @@ Hardy Nature
 - Thunderbolt
 - Will-O-Wisp
 
-Wigglytuff
+Wigglytuff (M)
 Ability: Cute Charm
 Tera Type: Normal
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
@@ -62,8 +63,70 @@ Hardy Nature
 - Sing
 - Hyper Voice
 
+=== contact conditions 2 ===
+Azumarill (F)
+Ability: Cute Charm
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Close Combat
+- Quick Attack
+- U-turn
+- Ice Punch
+
+Froslass (F)
+Ability: Cursed Body
+Tera Type: Ice
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Ice Beam
+- Shadow Ball
+- Will-O-Wisp
+- Thunder Wave
+
+Tadbulb (M)
+Ability: Electromorphosis
+Level: 50
+Tera Type: Electric
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Thunderbolt
+- Muddy Water
+- Discharge
+- Spark
+
+Pawmot
+Ability: Electric Surge
+Tera Type: Electric
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Thunderbolt
+- U-turn
+- Dazzling Gleam
+- Wild Charge
+
+Alcremie (F)
+Ability: Aroma Veil
+Tera Type: Fairy
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Moonblast
+- Taunt
+- Calm Mind
+- Draining Kiss
+
+Breloom (M)
+Ability: Effect Spore
+Tera Type: Grass
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Mach Punch
+- Seed Bomb
+- Spore
+- Bug Bite
+
 === berries ===
-Klawf @ Sitrus Berry
+Klawf (M) @ Sitrus Berry
 Ability: Anger Shell
 Tera Type: Rock
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
@@ -73,7 +136,7 @@ Hardy Nature
 - Swords Dance
 - High Horsepower
 
-Kommo-o @ Sitrus Berry
+Kommo-o (F) @ Sitrus Berry
 Ability: Berserk
 Tera Type: Normal
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
@@ -83,7 +146,7 @@ Hardy Nature
 - Flamethrower
 - Dragon Pulse
 
-Greedent @ Sitrus Berry
+Greedent (M) @ Sitrus Berry
 Ability: Cheek Pouch
 Tera Type: Normal
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
@@ -91,9 +154,9 @@ Hardy Nature
 - Body Slam
 - Earthquake
 - Swords Dance
-- Crunch
+- Bug Bite
 
-Farigiraf @ Sitrus Berry
+Farigiraf (F) @ Sitrus Berry
 Ability: Cud Chew
 Tera Type: Psychic
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
@@ -103,7 +166,7 @@ Hardy Nature
 - Energy Ball
 - Thunderbolt
 
-Skwovet @ Oran Berry
+Skwovet (M) @ Lum Berry
 Ability: Cheek Pouch
 Level: 50
 Tera Type: Normal
@@ -111,10 +174,10 @@ EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
 Hardy Nature
 - Body Slam
 - Bite
-- Tail Whip
+- Bug Bite
 - Tackle
 
-Tauros @ Lum Berry
+Tauros (M) @ Lum Berry
 Ability: Cud Chew
 Tera Type: Normal
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
@@ -122,7 +185,7 @@ Hardy Nature
 - Head Smash
 - Earthquake
 - Close Combat
-- Swords Dance
+- Taunt
 
 === unnerve ===
 Calyrex-Ice @ Sitrus Berry
@@ -143,9 +206,113 @@ Hardy Nature
 - Astral Barrage
 - Psyshock
 - Toxic
-- Pluck
+- Bug Bite
 
-Tatsugiri
+Tatsugiri (M) @ Sitrus Berry
+Ability: Commander
+Tera Type: Dragon
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Draco Meteor
+- Surf
+- Taunt
+- Nasty Plot
+
+Oranguru (F) @ Sitrus Berry
+Ability: Cud Chew
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Taunt
+- Psychic
+- Thunder Wave
+- Hyper Voice
+
+Scizor (M) @ Sitrus Berry
+Ability: Emergency Exit
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Bullet Punch
+- Bug Bite
+- U-turn
+- Swords Dance
+
+Breloom (F) @ Lum Berry
+Ability: Effect Spore
+Tera Type: Grass
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Mach Punch
+- Seed Bomb
+- Spore
+- Bug Bite
+
+=== berries 2 ===
+Klawf (F) @ Lum Berry
+Ability: Anger Shell
+Level: 70
+Tera Type: Rock
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Rock Blast
+- Crabhammer
+- Bug Bite
+- Rock Tomb
+
+Dragonite (M) @ Sitrus Berry
+Ability: Berserk
+Level: 70
+Tera Type: Dragon
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Dragon Darts
+- Scale Shot
+- Twister
+- Dragon Tail
+
+Cloyster (F) @ Sitrus Berry
+Ability: Anger Shell
+Tera Type: Ice
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Icicle Spear
+- Rock Blast
+- Pin Missile
+- Surf
+
+Blissey (F) @ Sitrus Berry
+Ability: Cud Chew
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Body Slam
+- Milk Drink
+- Thunder Wave
+- Bug Bite
+
+Mimikyu (F) @ Sitrus Berry
+Ability: Disguise
+Tera Type: Ghost
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Shadow Claw
+- Play Rough
+- Taunt
+- Bug Bite
+
+Komala (M) @ Lum Berry
+Ability: Comatose
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Wood Hammer
+- U-turn
+- Play Rough
+- Bug Bite
+
+=== skill swap ===
+Tatsugiri (M)
 Ability: Commander
 Tera Type: Dragon
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
@@ -155,32 +322,52 @@ Hardy Nature
 - Skill Swap
 - Nasty Plot
 
-Oranguru @ Sitrus Berry
-Ability: Cud Chew
+Oranguru (F)
+Ability: Cloud Nine
 Tera Type: Normal
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
 Hardy Nature
 - Skill Swap
 - Psychic
-- Thunder Wave
+- Rain Dance
 - Hyper Voice
 
-Scizor @ Sitrus Berry
-Ability: Emergency Exit
+Rayquaza
+Ability: Air Lock
+Tera Type: Dragon
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Skill Swap
+- Dragon Ascent
+- Sunny Day
+- Extreme Speed
+
+Calyrex-Ice
+Ability: As One (Glastrier)
+Tera Type: Ice
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Skill Swap
+- Glacial Lance
+- High Horsepower
+- Close Combat
+
+Zamazenta
+Ability: Dauntless Shield
+Tera Type: Fighting
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Skill Swap
+- Body Press
+- Crunch
+- Roar
+
+Kyogre
+Ability: Delta Stream
 Tera Type: Water
 EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
 Hardy Nature
-- Liquidation
-- Leech Life
-- Aqua Jet
-- Swords Dance
-
-Breloom @ Toxic Orb
-Ability: Effect Spore
-Tera Type: Grass
-EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
-Hardy Nature
-- Mach Punch
-- Seed Bomb
-- Spore
-- Bug Bite
+- Skill Swap
+- Surf
+- Ice Beam
+- Calm Mind
