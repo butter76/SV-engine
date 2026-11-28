@@ -50,20 +50,6 @@ inline std::string pack_name(std::string_view text) {
   return out;
 }
 
-// JavaScript's `text.substr(0, units)`: a prefix of that many UTF-16 units.
-inline std::string_view utf16_prefix(std::string_view text, int units) {
-  size_t at = 0;
-  while (at < text.size()) {
-    const unsigned char c = static_cast<unsigned char>(text[at]);
-    const size_t bytes = c < 0x80 ? 1 : c < 0xE0 ? 2 : c < 0xF0 ? 3 : 4;
-    const int cost = bytes == 4 ? 2 : 1;
-    if (cost > units) break; // half of a pair is not kept, where JavaScript keeps it
-    units -= cost;
-    at += bytes;
-  }
-  return text.substr(0, at);
-}
-
 // parseInt: the digits a text begins with, after a sign; `0x` begins
 // hexadecimal ones. No digits is NaN, which is nothing.
 inline std::optional<long> parse_int(std::string_view text) {
@@ -163,7 +149,7 @@ inline std::optional<Team> parse_export(std::string_view text, TeamNames& names,
       // Pokémon of such a set is named for its base species (pokemon.ts:350).
       const std::string_view species_name = name_of(set.species);
       if (name.empty() || exports::pack_name(name) == exports::pack_name(species_name)) name = name_of(data(set.species).base_species);
-      names.names[team.size] = std::string(exports::utf16_prefix(name, 20));
+      names.names[team.size] = std::string(utf16_prefix(name, 20));
       team.size++;
       continue;
     }
