@@ -211,7 +211,7 @@ SV_HANDLER(Condition, Safeguard, onSetStatus) {
   const ActiveMove* move = source_effect.is_move() ? c.event.move : nullptr;
   if (source_effect.is_move() && move && move->infiltrates && !is_ally(target, source)) return relay::undefined;
   if (target != source) {
-    const bool no_secondaries = source_effect.is_move() && (move ? !move->n_secondaries : !data(source_effect.move()).n_secondaries);
+    const bool no_secondaries = source_effect.is_move() && (move ? !move->has_secondaries() : !data(source_effect.move()).n_secondaries);
     if (source_effect.is(Ability::Synchronize) || no_secondaries) {
       add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Safeguard")});
     }
@@ -227,7 +227,7 @@ SV_HANDLER(Condition, Safeguard, onTryAddVolatile) {
   if (source_effect.is_move() && move && move->infiltrates && !is_ally(target, source)) return relay::undefined;
   const Condition status = value.effect().condition();
   if ((status == Condition::Confusion || status == Condition::Yawn) && target != source) {
-    const bool no_secondaries = source_effect.is_move() && (move ? !move->n_secondaries : !data(source_effect.move()).n_secondaries);
+    const bool no_secondaries = source_effect.is_move() && (move ? !move->has_secondaries() : !data(source_effect.move()).n_secondaries);
     if (no_secondaries) add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Safeguard")});
     return relay::null;
   }

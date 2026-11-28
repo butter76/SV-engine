@@ -243,7 +243,7 @@ SV_HANDLER(Condition, ElectricTerrain, onSetStatus) {
   const Ref target = t.pokemon;
   if (value.effect().is(Condition::Slp) && is_grounded(c, target) > 0 && !is_semi_invulnerable(c, target)) {
     // `effect.effectType === 'Move' && !effect.secondaries`: of the move in use, or of the move's data.
-    const bool plain_move = source_effect.is_move() && !(c.event.move ? c.event.move->n_secondaries : data(source_effect.move()).n_secondaries);
+    const bool plain_move = source_effect.is_move() && !(c.event.move ? c.event.move->has_secondaries() : data(source_effect.move()).n_secondaries > 0);
     if (source_effect.is(Condition::Yawn) || plain_move) {
       add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Electric Terrain")});
     }
@@ -642,6 +642,10 @@ SV_HANDLER(Move, Fling, onPrepareHit) {
     move.flung = item;
     move.on_hit = &fling_on_hit;
   } else {
+    // `if (!move.secondaries) move.secondaries = []`, whether or not anything
+    // is then put in it: Safeguard and the like say nothing of a status they
+    // stop for a move "with secondaries" (Gulp Missile's, after a Fling).
+    if (!move.n_secondaries) move.empty_secondaries = true;
     HitEffect secondary;
     secondary.present = true;
     if (d.fling.status != Condition::None) {

@@ -159,7 +159,7 @@ What `ctest` runs, from fixtures kept in the repository:
 | `replay_wild` | 16 games of 25 turns with choices a client would not send, or sends another way, between teams of odd shapes (see below) |
 | `replay_forced` | 3 of those games that are ended from outside: a forced win, a tie, a loss |
 | `replay_endless` | 4 games of berry-cycling teams that the Endless Battle Clause ends: for one side, for the other, as a tie |
-| `replay_regressions` | the 6 whole games that once differed |
+| `replay_regressions` | the 7 whole games that once differed |
 | `masks_random`, `masks_targeted`, `masks_wild`, `masks_regressions` | the same games with `SV_CHECK_MASKS`: no event that the masks end early had a handler |
 
 `tests/teams/` holds, beside the sample OU teams, a directory of teams for
@@ -261,6 +261,11 @@ to be wrong again.
   except for a Pokémon with Stalwart or Propeller Tail, which follows the
   "original target" and hits itself. One game in 500,000.
 
+- **An empty list is still a list.** Fling writes `move.secondaries = []`
+  before it looks at what the item gives, and for most items puts nothing in
+  it. `if (!effect.secondaries)` is then false, so Safeguard, the terrains
+  and Flower Veil say nothing when they stop a status that names that Fling
+  as its effect (Gulp Missile's paralysis). One game in 600,000.
 - **A number in a choice is what `parseInt` makes of it, and a place that
   is none is a name.** `move 0` is a move the Pokémon lacks, not the default
   move; `switch 0` looks for a Pokémon *named* "0" (and finds one, if a

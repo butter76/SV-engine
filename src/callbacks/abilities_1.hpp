@@ -368,7 +368,7 @@ SV_HANDLER(Ability, Berserk, onAfterMoveSecondary) {
 // came from: whether the ability that stopped the boost says so.
 inline bool a1_boost_block_shown(Ctx& c, Effect e) {
   bool secondaries = false;
-  if (e.is_move()) secondaries = c.event.move && c.event.move->id == e.move() ? c.event.move->n_secondaries != 0 : data(e.move()).n_secondaries != 0;
+  if (e.is_move()) secondaries = c.event.move && c.event.move->id == e.move() ? c.event.move->has_secondaries() : data(e.move()).n_secondaries != 0;
   return !secondaries && id_of(e) != "octolock";
 }
 

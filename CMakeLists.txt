@@ -92,8 +92,8 @@ add_test(NAME replay_endless COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/e
 # Whole games that once differed: Synchronize passing a status to Comatose,
 # a terrain set while the turn's end was counting the last one down, Flower
 # Veil stopping what Synchronize passes on (twice) and what Dire Claw's
-# secondary gives, and Stalwart following a locked Petal Dance back to its
-# user.
+# secondary gives, Stalwart following a locked Petal Dance back to its user,
+# and Safeguard silent on what Gulp Missile gives after a Fling.
 add_test(NAME replay_regressions COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/regressions.trace --complete)
 
 # An event that nothing in play has a handler for ends on one test of a mask

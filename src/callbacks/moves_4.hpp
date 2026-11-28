@@ -12,7 +12,7 @@ namespace m4 {
 // move's own when the effect is a move by name; nothing else has any.
 inline bool effect_has_secondaries(Ctx& c, Effect e) {
   if (!e.is_move()) return false;
-  if (c.event.move && c.event.move->id == e.move()) return c.event.move->n_secondaries > 0;
+  if (c.event.move && c.event.move->id == e.move()) return c.event.move->has_secondaries();
   return data(e.move()).n_secondaries > 0;
 }
 

@@ -40,6 +40,11 @@ struct ActiveMove {
   HitEffect hit;
   std::array<HitEffect, MAX_SECONDARIES> secondaries{};
   uint8_t n_secondaries = 0;
+  // `move.secondaries = []`: a list with nothing in it, which JavaScript
+  // still takes for secondaries where it asks `if (move.secondaries)`. Fling
+  // leaves one when the item flung gives nothing.
+  bool empty_secondaries = false;
+  constexpr bool has_secondaries() const { return n_secondaries > 0 || empty_secondaries; }
   HitEffect self;
   SparseBoosts self_boost;
   int32_t damage = 0; // a fixed amount

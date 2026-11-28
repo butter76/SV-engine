@@ -483,8 +483,9 @@ SV_HANDLER(Ability, ShedSkin, onResidual) {
 // --- sheerforce ---
 SV_HANDLER(Ability, SheerForce, onModifyMove) {
   ActiveMove& move = *c.event.move;
-  if (move.n_secondaries && !data(move.id).has_sheer_force_boost) {
+  if (move.has_secondaries() && !data(move.id).has_sheer_force_boost) {
     move.n_secondaries = 0;
+    move.empty_secondaries = false;
     move.self = HitEffect{};
     // Clangorous Soulblaze, whose selfBoost would go too, is a Z-Move.
     move.has_sheer_force = true;

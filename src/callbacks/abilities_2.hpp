@@ -11,7 +11,7 @@ namespace sv {
 // when it has none; nothing else has one.
 inline bool a2_has_secondaries(Ctx& c, Effect e) {
   if (!e.is_move()) return false;
-  if (c.event.move && c.event.move->id == e.move()) return c.event.move->n_secondaries > 0;
+  if (c.event.move && c.event.move->id == e.move()) return c.event.move->has_secondaries();
   return data(e.move()).n_secondaries > 0;
 }
 // `effect.status` of an event's effect: the status a move gives.

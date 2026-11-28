@@ -17,7 +17,7 @@ inline bool effect_gives_status(Ctx& c, Effect source_effect) {
 }
 // `effect.secondaries`: a move with secondaries; nothing else has any.
 inline bool effect_has_secondaries(Ctx& c, Effect source_effect) {
-  if (c.event.move) return c.event.move->n_secondaries > 0;
+  if (c.event.move) return c.event.move->has_secondaries();
   return source_effect.is_move() && data(source_effect.move()).n_secondaries > 0;
 }
 // Whether a move's id is one of a list of ids, some of which Gen 9 has no move for.

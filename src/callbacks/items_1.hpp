@@ -325,7 +325,7 @@ SV_HANDLER(Item, ClearAmulet, onTryBoost) {
     }
   }
   // `effect.secondaries`: only a move has any.
-  const bool secondaries = c.event.move ? c.event.move->n_secondaries > 0 : source_effect.is_move() && data(source_effect.move()).n_secondaries > 0;
+  const bool secondaries = c.event.move ? c.event.move->has_secondaries() : source_effect.is_move() && data(source_effect.move()).n_secondaries > 0;
   if (show_msg && !secondaries && !(source_effect && id_of(source_effect) == "octolock")) {
     add(c, {part::text("-fail"), part::pokemon(c.b, target), part::text("unboost"), part::text("[from] item: Clear Amulet"), part::of(c.b, target)});
   }
