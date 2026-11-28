@@ -201,15 +201,18 @@ SV_HANDLER(Condition, Safeguard, durationCallback) {
   return relay::number(5);
 }
 SV_HANDLER(Condition, Safeguard, onSetStatus) {
-  // onSetStatus(status, target, source, effect)
+  // onSetStatus(status, target, source, effect). `if (!effect || !source)
+  // return` never returns: setStatus gives the event the Pokémon itself for
+  // want of a source, and for want of an effect the effect in progress, which
+  // is always an object, if one with no id (a secondary's onHit). Such an
+  // effect is no move: the status is stopped, and nothing is written.
   const Ref target = t.pokemon;
-  if (!source_effect || !source) return relay::undefined;
-  if (id_of(source_effect) == "yawn") return relay::undefined;
+  if (source_effect && id_of(source_effect) == "yawn") return relay::undefined;
   const ActiveMove* move = source_effect.is_move() ? c.event.move : nullptr;
   if (source_effect.is_move() && move && move->infiltrates && !is_ally(target, source)) return relay::undefined;
   if (target != source) {
-    const bool no_secondaries = move ? !move->n_secondaries : !data(source_effect.move()).n_secondaries;
-    if (source_effect.is(Ability::Synchronize) || (source_effect.is_move() && no_secondaries)) {
+    const bool no_secondaries = source_effect.is_move() && (move ? !move->n_secondaries : !data(source_effect.move()).n_secondaries);
+    if (source_effect.is(Ability::Synchronize) || no_secondaries) {
       add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Safeguard")});
     }
     return relay::null;
@@ -217,15 +220,15 @@ SV_HANDLER(Condition, Safeguard, onSetStatus) {
   return relay::undefined;
 }
 SV_HANDLER(Condition, Safeguard, onTryAddVolatile) {
-  // onTryAddVolatile(status, target, source, effect)
+  // onTryAddVolatile(status, target, source, effect). As in onSetStatus,
+  // `if (!effect || !source) return` never returns.
   const Ref target = t.pokemon;
-  if (!source_effect || !source) return relay::undefined;
   const ActiveMove* move = source_effect.is_move() ? c.event.move : nullptr;
   if (source_effect.is_move() && move && move->infiltrates && !is_ally(target, source)) return relay::undefined;
   const Condition status = value.effect().condition();
   if ((status == Condition::Confusion || status == Condition::Yawn) && target != source) {
-    const bool no_secondaries = move ? !move->n_secondaries : !data(source_effect.move()).n_secondaries;
-    if (source_effect.is_move() && no_secondaries) add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Safeguard")});
+    const bool no_secondaries = source_effect.is_move() && (move ? !move->n_secondaries : !data(source_effect.move()).n_secondaries);
+    if (no_secondaries) add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Safeguard")});
     return relay::null;
   }
   return relay::undefined;
