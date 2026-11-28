@@ -1,0 +1,63 @@
+A team that waits for Skill Swap, which gives an ability to a Pokémon already out (Commander's, Air Lock's, Cloud
+Nine's, As One's and Delta Stream's onStart and onEnd outside a switch). (Text before the first team is not read.)
+
+=== skill swap ===
+Tatsugiri (M)
+Ability: Commander
+Tera Type: Dragon
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Draco Meteor
+- Surf
+- Skill Swap
+- Nasty Plot
+
+Oranguru (F)
+Ability: Cloud Nine
+Tera Type: Normal
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Skill Swap
+- Psychic
+- Rain Dance
+- Hyper Voice
+
+Rayquaza
+Ability: Air Lock
+Tera Type: Dragon
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Skill Swap
+- Dragon Ascent
+- Sunny Day
+- Extreme Speed
+
+Calyrex-Ice
+Ability: As One (Glastrier)
+Tera Type: Ice
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Skill Swap
+- Glacial Lance
+- High Horsepower
+- Close Combat
+
+Zamazenta
+Ability: Dauntless Shield
+Tera Type: Fighting
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Skill Swap
+- Body Press
+- Crunch
+- Roar
+
+Kyogre
+Ability: Delta Stream
+Tera Type: Water
+EVs: 84 HP / 84 Atk / 84 Def / 84 SpA / 84 SpD / 84 Spe
+Hardy Nature
+- Skill Swap
+- Surf
+- Ice Beam
+- Calm Mind

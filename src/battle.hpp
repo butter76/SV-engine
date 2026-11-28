@@ -167,6 +167,10 @@ struct EffectState {
   Ref locked, counterpart;
   double multiplier_real = 0; // `multiplier` when it is no whole number (Helping Hand's 1.5)
   bool has_boosts = false; // `boosts` is there, even with nothing in it (Opportunist, Mirror Herb)
+  // checkedAngerShell and checkedBerserk are undefined until a handler first
+  // sets them, and onTryEatItem returns them as they are: undefined lets the
+  // item be eaten, false does not.
+  bool checked_anger_shell_defined = false, checked_berserk_defined = false;
 };
 
 // A volatile of a Pokémon (Pokemon.volatiles), kept in the order they were
@@ -299,6 +303,9 @@ struct ChoiceState {
   // A team choice: the team indexes in the order chosen.
   std::array<uint8_t, TEAM_SIZE> team{};
   uint8_t n_team = 0;
+  // Choice.switchIns: the places in `side.pokemon` of the Pokémon chosen or
+  // already queued to switch in, a bit each. None of them can be chosen again.
+  uint8_t switch_ins = 0;
 };
 
 // A condition of a side (Side.sideConditions), in the order they were added.

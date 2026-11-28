@@ -42,6 +42,7 @@ inline std::string error_text(const ChoiceResult& r, const Battle& b, const Name
   case Error::MustSwitch: return "Can't pass: You need to switch in a Pokémon to replace " + name(r.pokemon);
   case Error::NotFainted: return "Can't switch: You have to pass to a fainted Pokémon";
   case Error::NotTeamPreview: return "Can't choose for Team Preview: You're not in a Team Preview phase";
+  case Error::SwitchInOnce: return "Can't switch: The Pokémon in slot " + std::to_string(r.number) + " can only switch in once";
   }
   return "";
 }
