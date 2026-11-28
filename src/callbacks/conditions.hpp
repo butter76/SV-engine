@@ -11,7 +11,8 @@ namespace sv {
 // `[from] ability: Name` and `[of] source`, as a status's onStart writes them
 // when an ability gave it.
 inline void status_start(Ctx& c, Ref target, Ref source, Effect source_effect, std::string_view status) {
-  if (source_effect.is_ability()) {
+  // An object made up with an ability's id (Synchronize's) is no ability.
+  if (source_effect.is_ability() && c.event.made_up_status == Condition::None) {
     add(c, {part::text("-status"), part::pokemon(c.b, target), part::text(status), part::from(source_effect), part::of(c.b, source)});
   } else {
     add(c, {part::text("-status"), part::pokemon(c.b, target), part::text(status)});

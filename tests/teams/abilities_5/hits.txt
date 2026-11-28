@@ -1,0 +1,257 @@
+=== absorbers ===
+Lanturn
+Ability: Volt Absorb
+- Thunderbolt
+- Scald
+- Thunder Wave
+- Volt Switch
+
+Vaporeon
+Ability: Water Absorb
+- Surf
+- Ice Beam
+- Charm
+- Water Gun
+
+Gastrodon
+Ability: Storm Drain
+- Earth Power
+- Muddy Water
+- Recover
+- Mud Shot
+
+Dachsbun
+Ability: Well-Baked Body
+- Play Rough
+- Body Press
+- Roar
+- Fire Fang
+
+Shiftry
+Ability: Wind Rider
+- Leaf Blade
+- Twister
+- Whirlwind
+- Heat Wave
+
+Sableye
+Ability: Wonder Guard
+- Shadow Sneak
+- X-Scissor
+- Will-O-Wisp
+- Swords Dance
+
+=== wind and water ===
+Kilowattrel
+Ability: Wind Power
+- Air Slash
+- Thunderbolt
+- Gust
+- Fairy Wind
+
+Bramblin
+Ability: Wind Rider
+- Bullet Seed
+- Petal Blizzard
+- Icy Wind
+- Power Whip
+
+Sandaconda
+Ability: Water Compaction
+- Earthquake
+- Water Gun
+- Glare
+- Coil
+
+Regieleki
+Ability: Transistor
+- Thunderbolt
+- Thunder Cage
+- Volt Switch
+- Extreme Speed
+
+Mamoswine
+Ability: Thick Fat
+- Earthquake
+- Icicle Crash
+- Ice Shard
+- Fire Fang
+
+Pelipper
+Ability: Swift Swim
+- Rain Dance
+- Hydro Pump
+- Twister
+- U-turn
+
+=== sturdy and ohko ===
+Garganacl
+Ability: Sturdy
+- Stone Edge
+- Body Press
+- Recover
+- Fissure
+
+Skarmory
+Ability: Sturdy
+- Brave Bird
+- Whirlwind
+- Iron Defense
+- Guillotine
+
+Magnezone
+Ability: Sturdy
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Zap Cannon
+
+Excadrill
+Ability: Teravolt
+- Horn Drill
+- Earthquake
+- Iron Head
+- Rock Blast
+
+Lapras
+Ability: Water Absorb
+- Sheer Cold
+- Surf
+- Thunderbolt
+- Sing
+
+Cinccino
+Ability: Technician
+- Tail Slap
+- Bullet Seed
+- Rock Blast
+- U-turn
+
+=== ruin ===
+Chien-Pao
+Ability: Sword of Ruin
+- Icicle Crash
+- Crunch
+- Sacred Sword
+- Swords Dance
+
+Wo-Chien
+Ability: Tablets of Ruin
+- Giga Drain
+- Foul Play
+- Body Press
+- Stun Spore
+
+Ting-Lu
+Ability: Vessel of Ruin
+- Earthquake
+- Whirlwind
+- Body Press
+- Stone Edge
+
+Weavile
+Ability: Sword of Ruin
+- Ice Shard
+- Night Slash
+- Low Sweep
+- Swords Dance
+
+Kyurem-Black
+Ability: Teravolt
+- Icicle Spear
+- Dragon Tail
+- Earth Power
+- Roar
+
+Kyurem-White
+Ability: Turboblaze
+- Ice Beam
+- Draco Meteor
+- Circle Throw
+- Flamethrower
+
+=== contact ===
+Dugtrio-Alola
+Ability: Tangling Hair
+- Earthquake
+- Iron Head
+- Night Slash
+- Rock Slide
+
+Dusknoir
+Ability: Wandering Spirit
+- Earthquake
+- Shadow Claw
+- Toxic
+- Body Press
+
+Metagross @ Protective Pads
+Ability: Tough Claws
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Hammer Arm
+
+Glimmora
+Ability: Toxic Debris
+- Sludge Wave
+- Power Gem
+- Earth Power
+- Mud Shot
+
+Lokix @ Protective Pads
+Ability: Tinted Lens
+- U-turn
+- Leech Life
+- Night Slash
+- Double Kick
+
+Comfey
+Ability: Triage
+- Draining Kiss
+- Giga Drain
+- Moonblast
+- Calm Mind
+
+=== boosts and drops ===
+Quagsire
+Ability: Unaware
+- Earthquake
+- Scald
+- Recover
+- Mud-Slap
+
+Clefable
+Ability: Unaware
+- Moonblast
+- Calm Mind
+- Soft-Boiled
+- Double Team
+
+Torkoal
+Ability: White Smoke
+- Overheat
+- Earth Power
+- Growl
+- Rock Tomb
+
+Hydrapple
+Ability: Supersweet Syrup
+- Leaf Storm
+- Draco Meteor
+- Sweet Scent
+- Dragon Tail
+
+Arcanine
+Ability: White Smoke
+- Close Combat
+- Snarl
+- Scary Face
+- Charm
+
+Blissey
+Ability: Triage
+- Soft-Boiled
+- Seismic Toss
+- Sand Attack
+- Screech
