@@ -1,0 +1,42 @@
+=== acid: Gastro Acid on what will pass it on (Baton Pass is of another batch) ===
+Arbok
+Ability: Run Away
+Level: 100
+EVs: 252 HP / 252 Spe
+Timid Nature
+- Gastro Acid
+- Baton Pass
+
+Arceus
+Ability: Multitype
+Level: 100
+- Gastro Acid
+- Baton Pass
+
+Weezing
+Ability: Levitate
+Level: 100
+- Gastro Acid
+- Baton Pass
+- Earthquake
+
+=== passers ===
+Umbreon
+Ability: Honey Gather
+Level: 100
+EVs: 252 HP / 252 Def
+- Baton Pass
+- Gastro Acid
+
+Mew
+Ability: RKS System
+Level: 100
+- Baton Pass
+- Tackle
+
+Oricorio
+Ability: Dancer
+Level: 100
+- Baton Pass
+- Gastro Acid
+- Victory Dance

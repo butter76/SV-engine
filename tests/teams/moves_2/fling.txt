@@ -1,0 +1,64 @@
+=== orbs: Fling of an item that gives a status (the orbs' own handlers are of the items' batches) ===
+Sableye @ Flame Orb
+Ability: Honey Gather
+Level: 100
+EVs: 252 HP
+- Fling
+
+Gligar @ Toxic Orb
+Ability: Run Away
+Level: 100
+EVs: 252 HP
+- Fling
+
+Blissey
+Ability: Honey Gather
+Level: 100
+EVs: 252 HP / 252 Def
+- Fling
+- Recover
+
+=== berries: Fling of a berry and of a herb (their handlers are of the items' batches) ===
+Snorlax @ Oran Berry
+Ability: Run Away
+Level: 100
+EVs: 252 HP
+- Fling
+- Encore
+
+Munchlax @ Pomeg Berry
+Ability: Honey Gather
+Level: 100
+EVs: 252 HP
+- Fling
+- Disable
+
+Lilligant @ Mental Herb
+Ability: Run Away
+Level: 100
+EVs: 252 HP
+- Fling
+- Encore
+- Disable
+
+=== plain: Fling of an item with a power and nothing more, and of none ===
+Lucario @ Rare Bone
+Ability: Honey Gather
+Level: 100
+EVs: 252 HP
+- Fling
+- Encore
+
+Meowth @ Big Nugget
+Ability: Run Away
+Level: 100
+EVs: 252 HP
+- Fling
+- Disable
+
+Chansey @ Poke Ball
+Ability: Honey Gather
+Level: 100
+EVs: 252 HP / 252 Def
+- Fling
+- Tackle

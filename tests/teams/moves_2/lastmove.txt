@@ -1,0 +1,82 @@
+=== lock: Encore, Disable and Eerie Spell against moves that charge, recharge and call themselves again ===
+Gardevoir
+Ability: Honey Gather
+Level: 100
+EVs: 252 HP / 252 Spe
+- Encore
+- Disable
+- Eerie Spell
+- Endure
+
+Whimsicott
+Ability: Run Away
+Level: 100
+EVs: 252 Spe
+Timid Nature
+- Encore
+- Disable
+- Fake Out
+- Focus Punch
+
+=== charge: what Encore and Disable are used on ===
+Archaludon
+Ability: Honey Gather
+Level: 100
+EVs: 252 HP
+- Electro Shot
+- Rain Dance
+- Hyper Beam
+- Freeze Shock
+
+Dragonite
+Ability: Run Away
+Level: 100
+EVs: 252 HP
+- Fly
+- Outrage
+- Fury Cutter
+- Echoed Voice
+
+Breloom
+Ability: Honey Gather
+Level: 50
+EVs: 252 HP
+- Focus Punch
+- Endure
+- Endeavor
+- Final Gambit
+
+=== abilities: Doodle and Entrainment among the abilities that can and cannot be copied ===
+Smeargle
+Ability: Dancer
+Level: 100
+EVs: 252 HP
+- Doodle
+- Entrainment
+- Gastro Acid
+- Fillet Away
+
+Arceus
+Ability: Multitype
+Level: 100
+- Doodle
+- Entrainment
+- False Swipe
+- Fell Stinger
+
+Slaking
+Ability: Levitate
+Level: 100
+EVs: 252 HP
+- Doodle
+- Entrainment
+- Facade
+- Glaive Rush
+
+Mew
+Ability: RKS System
+Level: 100
+- Doodle
+- Entrainment
+- Dream Eater
+- Spore

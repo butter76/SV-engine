@@ -1,0 +1,169 @@
+Teams for the abilities of abilities_4 whose handlers random games of ported effects do not reach.
+They use moves, items and an ability of other batches (Reflect, Light Screen, Stealth Rock, Yawn,
+Heal Bell, the terrains, Booster Energy, Leftovers, three berries, Intimidate): until those are
+ported a replay of these games stops at them.
+
+=== screens and side moves: Soundproof, Sap Sipper, Screen Cleaner, Scrappy, Rattled against Intimidate ===
+Grimmsnarl @ Light Clay
+Ability: Soundproof
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Reflect
+- Light Screen
+- Heal Bell
+- Hyper Voice
+
+Sawsbuck
+Ability: Sap Sipper
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Reflect
+- Stealth Rock
+- Leaf Blade
+- Light Screen
+
+Espathra
+Ability: Screen Cleaner
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Psychic
+- Yawn
+- Stealth Rock
+- Reflect
+
+Gyarados
+Ability: Intimidate
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Waterfall
+- Yawn
+- Heal Bell
+- Bite
+
+Dunsparce
+Ability: Rattled
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Body Slam
+- Yawn
+- Bite
+- Light Screen
+
+Ursaring
+Ability: Scrappy
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Double-Edge
+- Shadow Claw
+- Reflect
+- Heal Bell
+
+=== Yawn and status: Purifying Salt, Shields Down; Quark Drive by terrain and by Booster Energy; Ripen and its berries ===
+Garganacl
+Ability: Purifying Salt
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Rock Slide
+- Yawn
+- Recover
+- Stealth Rock
+
+Minior
+Ability: Shields Down
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Power Gem
+- Yawn
+- Thunder Wave
+- Light Screen
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+EVs: 4 Atk / 252 SpA / 252 Spe
+Naive Nature
+- Moonblast
+- Close Combat
+- Electric Terrain
+- Yawn
+
+Iron Bundle
+Ability: Quark Drive
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Hydro Pump
+- Ice Beam
+- Electric Terrain
+- Flamethrower
+
+Appletun @ Sitrus Berry
+Ability: Ripen
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Apple Acid
+- Recover
+- Yawn
+- Reflect
+
+Flapple @ Occa Berry
+Ability: Ripen
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Seed Bomb
+- Dragon Rush
+- Grassy Terrain
+
+=== terrains, priority and the rest: Psychic Surge, Seed Sower, Queenly Majesty, Receiver, Ripen with Leftovers and a pinch berry ===
+Indeedee
+Ability: Psychic Surge
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Psychic
+- Hyper Voice
+- Quick Attack
+- Yawn
+
+Arboliva
+Ability: Seed Sower
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Energy Ball
+- Earth Power
+- Earthquake
+- Flamethrower
+
+Tsareena
+Ability: Queenly Majesty
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Power Whip
+- Trop Kick
+- Aqua Jet
+- Fire Fang
+
+Passimian
+Ability: Receiver
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Close Combat
+- Mach Punch
+- Extreme Speed
+- Flare Blitz
+
+Dipplin @ Leftovers
+Ability: Ripen
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Dragon Pulse
+- Recover
+- Giga Drain
+- Fire Punch
+
+Hydrapple @ Liechi Berry
+Ability: Ripen
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Seed Bomb
+- Dragon Tail
+- Fire Fang
+- Stealth Rock

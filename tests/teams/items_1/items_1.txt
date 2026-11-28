@@ -1,0 +1,257 @@
+=== origin: what only one species may keep, held by that species ===
+Dialga-Origin @ Adamant Crystal
+Ability: Ball Fetch
+- Knock Off
+- Bug Bite
+- Low Kick
+- Substitute
+
+Arceus-Dragon @ Draco Plate
+Ability: Multitype
+- Knock Off
+- Electric Terrain
+- Attract
+- Ice Beam
+
+Arceus-Dark @ Dread Plate
+Ability: Multitype
+- Knock Off
+- Grassy Terrain
+- Simple Beam
+- Powder Snow
+
+Iron Valiant @ Booster Energy
+Ability: Ball Fetch
+- Knock Off
+- Bug Bite
+- Low Kick
+- Ice Punch
+
+Ogerpon-Cornerstone (F) @ Cornerstone Mask
+Ability: Ball Fetch
+- Knock Off
+- Attract
+- Substitute
+- Ice Fang
+
+Gallade (M) @ Destiny Knot
+Ability: Run Away
+- Attract
+- Knock Off
+- Substitute
+- Simple Beam
+
+=== plates: Arceus with three more, and what weight, a berry and a balloon answer ===
+Arceus-Ground @ Earth Plate
+Ability: Multitype
+- Knock Off
+- Bug Bite
+- Attract
+- Ice Beam
+
+Arceus-Fighting @ Fist Plate
+Ability: Multitype
+- Knock Off
+- Low Kick
+- Simple Beam
+- Electric Terrain
+
+Arceus-Fire @ Flame Plate
+Ability: Multitype
+- Knock Off
+- Grassy Terrain
+- Substitute
+- Bug Bite
+
+Snorlax (M) @ Float Stone
+Ability: Ball Fetch
+- Low Kick
+- Knock Off
+- Attract
+- Ice Punch
+
+Gardevoir (F) @ Grepa Berry
+Ability: Ball Fetch
+- Bug Bite
+- Attract
+- Substitute
+- Ice Beam
+
+Pikachu (F) @ Air Balloon
+Ability: Run Away
+- Substitute
+- Knock Off
+- Low Kick
+- Electric Terrain
+
+=== seeds: the shield, the seeds, and the one-species items on others ===
+Blissey (F) @ Ability Shield
+Ability: Ball Fetch
+- Simple Beam
+- Knock Off
+- Substitute
+- Attract
+
+Tauros (M) @ Electric Seed
+Ability: Run Away
+- Electric Terrain
+- Low Kick
+- Bug Bite
+- Knock Off
+
+Vaporeon (F) @ Grassy Seed
+Ability: Honey Gather
+- Grassy Terrain
+- Low Kick
+- Bug Bite
+- Attract
+
+Garchomp (M) @ Aspear Berry
+Ability: Ball Fetch
+- Powder Snow
+- Ice Fang
+- Knock Off
+- Bug Bite
+
+Conkeldurr (M) @ Adamant Crystal
+Ability: Ball Fetch
+- Low Kick
+- Knock Off
+- Substitute
+- Ice Punch
+
+Lucario (M) @ Booster Energy
+Ability: Ball Fetch
+- Low Kick
+- Bug Bite
+- Simple Beam
+- Ice Punch
+
+=== loose: plates and a mask on Pokémon that may lose them ===
+Tyranitar (F) @ Draco Plate
+Ability: Ball Fetch
+- Knock Off
+- Low Kick
+- Ice Beam
+- Attract
+
+Umbreon (F) @ Dread Plate
+Ability: Run Away
+- Knock Off
+- Simple Beam
+- Substitute
+- Attract
+
+Hippowdon (M) @ Earth Plate
+Ability: Ball Fetch
+- Knock Off
+- Ice Fang
+- Low Kick
+- Grassy Terrain
+
+Hariyama (M) @ Fist Plate
+Ability: Ball Fetch
+- Low Kick
+- Knock Off
+- Bug Bite
+- Ice Punch
+
+Arcanine (M) @ Flame Plate
+Ability: Ball Fetch
+- Bug Bite
+- Electric Terrain
+- Knock Off
+- Attract
+
+Dragonite (F) @ Cornerstone Mask
+Ability: Ball Fetch
+- Knock Off
+- Ice Beam
+- Low Kick
+- Substitute
+
+=== frost: Aspear Berries in the way of what freezes ===
+Dragonite (M) @ Aspear Berry
+Ability: Ball Fetch
+- Ice Beam
+- Powder Snow
+- Attract
+- Substitute
+
+Salamence (F) @ Aspear Berry
+Ability: Run Away
+- Ice Beam
+- Ice Fang
+- Knock Off
+- Bug Bite
+
+Flygon (M) @ Air Balloon
+Ability: Ball Fetch
+- Substitute
+- Powder Snow
+- Ice Punch
+- Electric Terrain
+
+Meowscarada (F) @ Grepa Berry
+Ability: Ball Fetch
+- Bug Bite
+- Grassy Terrain
+- Ice Punch
+- Low Kick
+
+Rillaboom (M) @ Destiny Knot
+Ability: Honey Gather
+- Attract
+- Grassy Terrain
+- Low Kick
+- Knock Off
+
+Raichu (F) @ Float Stone
+Ability: Ball Fetch
+- Electric Terrain
+- Low Kick
+- Ice Punch
+- Attract
+
+=== paradox: Booster Energy with the abilities it feeds ===
+Great Tusk @ Booster Energy
+Ability: Protosynthesis
+- Sunny Day
+- Knock Off
+- Ice Fang
+- Simple Beam
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+- Electric Terrain
+- Knock Off
+- Ice Punch
+- Low Kick
+
+Roaring Moon @ Booster Energy
+Ability: Protosynthesis
+- Knock Off
+- Sunny Day
+- Rain Dance
+- Ice Fang
+
+Iron Moth @ Booster Energy
+Ability: Quark Drive
+- Electric Terrain
+- Grassy Terrain
+- Bug Bite
+- Ice Beam
+
+Flutter Mane @ Booster Energy
+Ability: Protosynthesis
+- Sunny Day
+- Ice Beam
+- Substitute
+- Simple Beam
+
+Iron Hands @ Booster Energy
+Ability: Quark Drive
+- Electric Terrain
+- Low Kick
+- Ice Punch
+- Knock Off

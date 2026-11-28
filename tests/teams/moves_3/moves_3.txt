@@ -1,0 +1,80 @@
+=== instruct: makes the foe use last turn's Pledge before the one it chose; Ice Spinner against a Substitute on terrain ===
+Blissey
+Ability: Natural Cure
+Level: 100
+EVs: 252 HP / 252 SpD / 4 Spe
+Timid Nature
+- Instruct
+- Ice Spinner
+- Grassy Terrain
+
+Chansey
+Ability: Natural Cure
+Level: 100
+EVs: 252 HP / 252 Def / 4 Spe
+Timid Nature
+- Instruct
+- Ice Spinner
+- Grassy Terrain
+
+=== pledges: slow, so that Instruct comes first ===
+Slowbro
+Ability: No Ability
+Level: 60
+EVs: 252 HP / 252 SpA
+IVs: 0 Spe
+Quiet Nature
+- Grass Pledge
+- Water Pledge
+- Fire Pledge
+- Substitute
+
+Torkoal
+Ability: No Ability
+Level: 60
+EVs: 252 HP / 252 SpA
+IVs: 0 Spe
+Quiet Nature
+- Grass Pledge
+- Water Pledge
+- Fire Pledge
+- Substitute
+
+=== gravity: brings down what flies ===
+Clefable
+Ability: No Ability
+Level: 100
+EVs: 252 HP / 252 Def / 4 Spe
+Timid Nature
+- Gravity
+- Grav Apple
+- Earthquake
+- High Jump Kick
+
+Golurk
+Ability: No Ability
+Level: 100
+EVs: 252 HP / 252 Atk
+- Gravity
+- High Jump Kick
+- Bulldoze
+- Hurricane
+
+=== fliers: Fly, Bounce and Magnet Rise, for Gravity to end ===
+Skarmory
+Ability: No Ability
+Level: 100
+EVs: 252 HP / 252 SpD
+- Fly
+- Bounce
+- Magnet Rise
+- High Jump Kick
+
+Magnezone
+Ability: Levitate
+Level: 100
+EVs: 252 HP / 252 SpD
+- Fly
+- Bounce
+- Magnet Rise
+- Heal Pulse
