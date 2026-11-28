@@ -368,6 +368,16 @@ inline Relay skill_swap(Ctx& c, Ref source, Ref target) {
   return relay::undefined;
 }
 
+// Battle.checkMoveBypassesProtect (battle.ts:1314). Nothing in Gen 9 listens
+// for HitProtect, and no move is Z- or Max-powered.
+inline bool check_move_bypasses_protect(Ctx& c, ActiveMove& move, Ref attacker, Ref defender, bool block_status) {
+  if ((move.category != Category::Status || block_status) && move.has_flag(MoveFlag::Protect) &&
+      SV_EVENT(c, "HitProtect", on(attacker), defender, move).truthy()) {
+    return false;
+  }
+  return true;
+}
+
 // ---------------------------------------------------------------------------
 // Switching: who can come in.
 // ---------------------------------------------------------------------------
