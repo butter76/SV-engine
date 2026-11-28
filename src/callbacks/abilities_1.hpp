@@ -113,10 +113,15 @@ SV_HANDLER(Ability, AngerPoint, onHit) {
 // --- angershell ---
 SV_HANDLER(Ability, AngerShell, onDamage) {
   c.effect_state->checked_anger_shell = !(a1_is_single_hit_move(c, source_effect) && !suppressing_secondaries(c));
+  c.effect_state->checked_anger_shell_defined = true;
   return relay::undefined;
 }
 SV_HANDLER(Ability, AngerShell, onTryEatItem) {
-  if (a1_is_healing_item(value.effect().item())) return relay::boolean(c.effect_state->checked_anger_shell);
+  if (a1_is_healing_item(value.effect().item())) {
+    // `return this.effectState.checked...`, which is undefined until it is first set.
+    if (!c.effect_state->checked_anger_shell_defined) return relay::undefined;
+    return relay::boolean(c.effect_state->checked_anger_shell);
+  }
   return relay::yes;
 }
 SV_HANDLER(Ability, AngerShell, onAfterMoveSecondary) {
@@ -125,6 +130,7 @@ SV_HANDLER(Ability, AngerShell, onAfterMoveSecondary) {
   const ActiveMove& move = *c.event.move;
   Pokemon& p = mon(c, target);
   c.effect_state->checked_anger_shell = true;
+  c.effect_state->checked_anger_shell_defined = true;
   if (!source || source == target || !p.hp || !move.total_damage) return relay::undefined;
   const Attacker* last_attacked_by = get_last_attacked_by(c.b, target);
   if (!last_attacked_by) return relay::undefined;
@@ -334,10 +340,15 @@ SV_HANDLER(Ability, BeastBoost, onSourceAfterFaint) {
 // --- berserk ---
 SV_HANDLER(Ability, Berserk, onDamage) {
   c.effect_state->checked_berserk = !(a1_is_single_hit_move(c, source_effect) && !suppressing_secondaries(c));
+  c.effect_state->checked_berserk_defined = true;
   return relay::undefined;
 }
 SV_HANDLER(Ability, Berserk, onTryEatItem) {
-  if (a1_is_healing_item(value.effect().item())) return relay::boolean(c.effect_state->checked_berserk);
+  if (a1_is_healing_item(value.effect().item())) {
+    // `return this.effectState.checked...`, which is undefined until it is first set.
+    if (!c.effect_state->checked_berserk_defined) return relay::undefined;
+    return relay::boolean(c.effect_state->checked_berserk);
+  }
   return relay::yes;
 }
 SV_HANDLER(Ability, Berserk, onAfterMoveSecondary) {
@@ -346,6 +357,7 @@ SV_HANDLER(Ability, Berserk, onAfterMoveSecondary) {
   const ActiveMove& move = *c.event.move;
   Pokemon& p = mon(c, target);
   c.effect_state->checked_berserk = true;
+  c.effect_state->checked_berserk_defined = true;
   if (!source || source == target || !p.hp || !move.total_damage) return relay::undefined;
   const Attacker* last_attacked_by = get_last_attacked_by(c.b, target);
   if (!last_attacked_by) return relay::undefined;
