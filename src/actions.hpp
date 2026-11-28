@@ -301,7 +301,8 @@ inline void apply_recoil_damage(Ctx& c, double damage_dealt, ActiveMove& move, R
   if (move.struggle_recoil) {
     direct_damage(c, recoil, pokemon, pokemon, effect(Condition::Strugglerecoil));
   } else {
-    damage(c, recoil, pokemon, pokemon, effect(move.mind_blown_recoil ? Condition::Mindblown : Condition::Recoil));
+    // Mind Blown and Steel Beam: `conditions.get(move.name)`, a condition made up by the move's name.
+    damage(c, recoil, pokemon, pokemon, effect(move.mind_blown_recoil ? condition_of(move.id) : Condition::Recoil));
   }
   SV_EVENT(c, "EmergencyExit", on(pokemon), pokemon, {}, relay::number(hp_before));
 }
@@ -409,7 +410,22 @@ inline Relay run_move_effects(Ctx& c, Relay damage, HitTarget& t, Ref source, Ac
         }
       } else {
         if (is_move) {
-          if (has(own, Callback::onHit) && !move.no_on_hit) {
+          if (move.on_hit) {
+            // singleEvent('Hit', move, ...) of an onHit a handler gave the move.
+            const auto parent_effect = c.effect;
+            const auto parent_state = c.effect_state;
+            const auto parent_event = c.event;
+            EffectState fresh;
+            c.effect = own;
+            c.effect_state = &fresh;
+            c.event = {"Hit", on(target), source, own, &move, 1};
+            c.event_depth++;
+            hit_result = move.on_hit(c, relay::undefined, on(target), source, own);
+            c.event_depth--;
+            c.effect = parent_effect, c.effect_state = parent_state, c.event = parent_event;
+            if (hit_result.undefined()) hit_result = relay::yes;
+            did_something = combine_results(did_something, hit_result);
+          } else if (has(own, Callback::onHit) && !move.no_on_hit) {
             hit_result = SV_SINGLE(c, "Hit", own, nullptr, on(target), source, move);
             did_something = combine_results(did_something, hit_result);
           }
@@ -979,6 +995,7 @@ inline Relay use_move_inner(Ctx& c, ActiveMove& move, Ref pokemon, UseMoveOption
   }
   if (source_effect && (source_effect.effect.is(Item::CustapBerry) || id_of(source_effect.effect) == "instruct")) source_effect = SourceEffect();
   user.last_move_used = move.id;
+  user.last_move_used_type = move.type;
   if (c.active_move) {
     move.priority = c.active_move->priority;
     if (!move.has_bounced) move.prankster_boosted = c.active_move->prankster_boosted;
@@ -1000,6 +1017,7 @@ inline Relay use_move_inner(Ctx& c, ActiveMove& move, Ref pokemon, UseMoveOption
   if (base_target != move.target) target = get_random_target(c, pokemon, move.id, move.target);
   SV_EVENT(c, "ModifyType", on(pokemon), target, move, relay::yes);
   const Relay still_a_move = SV_EVENT(c, "ModifyMove", on(pokemon), target, move, relay::yes);
+  user.last_move_used_type = move.type; // lastMoveUsed is this move, as the events have left it
   if (base_target != move.target) target = get_random_target(c, pokemon, move.id, move.target);
   if (!still_a_move.truthy() || user.fainted) return relay::no;
 
@@ -1138,7 +1156,9 @@ inline void run_move_object(Ctx& c, ActiveMove& base, Ref pokemon, int target_lo
     const Move locked = get_locked_move(c, pokemon);
     if (locked == Move::None) {
       if (!deduct_pp(c, pokemon, base_move->id) && move->id != Move::Struggle) {
-        add(c, {part::text("cant"), part::pokemon(c.b, pokemon), part::text("nopp"), part::move(move->id)});
+        // `recharge` is no move of Showdown's data: its name there is its id.
+        add(c, {part::text("cant"), part::pokemon(c.b, pokemon), part::text("nopp"),
+                move->id == Move::Recharge ? part::text("recharge") : part::move(move->id)});
         clear_active_move(c, true);
         user.move_this_turn_result = MoveResult::False;
         return;

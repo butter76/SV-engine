@@ -41,6 +41,7 @@ struct Part {
     Fullname,   // an effect's full name: `move: Wrap`, `ability: Static`, `Wrap`
     Name,       // an effect's name: `Wrap`
     Id,         // an effect's id: `wrap`
+    Nickname,   // a Pokémon's name alone (`pokemon.name`): `Name`
   } kind = Kind::Text;
   // What is written before the part, in the same field: `[from] `, `[of] `,
   // `[move] ` and so on. A literal of the source.
@@ -162,6 +163,13 @@ inline Part pokemon(const Battle& b, Ref r) {
   Part out;
   out.kind = Part::Kind::Pokemon, out.active = p.is_active;
   out.big.who = {r, p.illusion ? p.illusion : r, Species::None, 0, 0};
+  return out;
+}
+// `pokemon.name`: the Pokémon's own name, whatever it is disguised as.
+inline Part nickname(Ref r) {
+  Part out;
+  out.kind = Part::Kind::Nickname;
+  out.big.who = {r, r, Species::None, 0, 0};
   return out;
 }
 // `[of] ${pokemon}`.

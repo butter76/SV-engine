@@ -11,7 +11,8 @@ namespace sv {
 // `[from] ability: Name` and `[of] source`, as a status's onStart writes them
 // when an ability gave it.
 inline void status_start(Ctx& c, Ref target, Ref source, Effect source_effect, std::string_view status) {
-  if (source_effect.is_ability()) {
+  // An object made up with an ability's id (Synchronize's) is no ability.
+  if (source_effect.is_ability() && c.event.made_up_status == Condition::None) {
     add(c, {part::text("-status"), part::pokemon(c.b, target), part::text(status), part::from(source_effect), part::of(c.b, source)});
   } else {
     add(c, {part::text("-status"), part::pokemon(c.b, target), part::text(status)});
@@ -620,11 +621,13 @@ SV_HANDLER(Condition, Commanding, onBeforeTurn) {
 }
 
 // --- the species that answer events ---
-// Arceus: the type of its plate, which Gen 9 has none of, so Normal.
+// Arceus: the type of its plate (`pokemon.getItem().onPlate`), or Normal.
 SV_HANDLER(Condition, Arceus, onType) {
   const Pokemon& p = mon(c, t.pokemon);
   if (p.transformed || p.ability != Ability::Multitype) return value;
-  return relay::types(types_of({Type::Normal}));
+  Type type = Type::Normal;
+  if (has(effect(p.item), Callback::onPlate)) type = call(c, {effect(p.item), Callback::onPlate}, relay::undefined, t, {}, {}).type();
+  return relay::types(types_of({type}));
 }
 // Zacian and Zamazenta holding their rusted item start the battle crowned,
 // with Iron Head turned into their own move.

@@ -162,6 +162,9 @@ inline constexpr Subject BATTLE{HolderKind::Battle, {}, 0};
 struct SourceEffect {
   Effect effect;
   ActiveMove* move = nullptr;
+  // An object made up of an id and a status alone (Synchronize's
+  // `{status, id: 'synchronize'}`): `effect` is the id's, and it has no type.
+  Condition made_up_status = Condition::None;
   constexpr SourceEffect() = default;
   constexpr SourceEffect(Effect e) : effect(e) {}
   constexpr SourceEffect(Move m) : effect(sv::effect(m)) {}
@@ -189,6 +192,7 @@ struct Ctx {
     Effect effect;
     ActiveMove* move = nullptr; // the event's effect, when it is a move in use
     double modifier = 1;
+    Condition made_up_status = Condition::None; // SourceEffect::made_up_status of the event's effect
   } event;
   int event_depth = 0;
   ActiveMove* active_move = nullptr;
@@ -784,7 +788,7 @@ inline Relay single_event(Ctx& c, const EventNames& e, Callback name, Effect eff
   EffectState fresh;
   c.effect = effect;
   c.effect_state = state ? state : &fresh;
-  c.event = {e.id, t, source, source_effect.effect, source_effect.move, 1};
+  c.event = {e.id, t, source, source_effect.effect, source_effect.move, 1, source_effect.made_up_status};
   c.event_depth++;
   const Relay returned = call(c, f, has_relay ? value : relay::undefined, t, source, source_effect.effect);
   c.event_depth--;
@@ -853,7 +857,7 @@ inline Relay run_event(Ctx& c, const EventNames& e, Subject t, Ref source = {}, 
   if (!has_relay) value = relay::yes;
   Relay kept = value; // the list's one value (targetRelayVars[0])
   const auto parent_event = c.event;
-  c.event = {e.id, t, source, source_effect.effect, source_effect.move, 1};
+  c.event = {e.id, t, source, source_effect.effect, source_effect.move, 1, source_effect.made_up_status};
   c.event_depth++;
   for (int i = 0; i < handlers.n; i++) {
     const Listener& h = handlers.list[size_t(i)];

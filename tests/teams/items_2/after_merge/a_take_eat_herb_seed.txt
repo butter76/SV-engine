@@ -1,0 +1,343 @@
+=== knock off ===
+Weavile
+Ability: Run Away
+- Knock Off
+- Ice Shard
+
+Tinkaton @ Leftovers
+Ability: Run Away
+- Knock Off
+- Play Rough
+- Trick
+
+=== knock off: alone ===
+Krookodile
+Ability: Run Away
+- Knock Off
+
+=== what cannot be taken ===
+Giratina-Origin @ Griseous Core
+Ability: Run Away
+- Shadow Ball
+- Dragon Pulse
+- Trick
+
+Palkia-Origin @ Lustrous Globe
+Ability: Run Away
+- Surf
+- Spacial Rend
+- Trick
+
+Ogerpon-Hearthflame @ Hearthflame Mask
+Ability: Run Away
+Tera Type: Fairy
+- Power Whip
+- Flare Blitz
+- Trick
+
+=== what cannot be taken: the other formes ===
+Giratina @ Griseous Core
+Ability: Run Away
+- Shadow Sneak
+- Knock Off
+
+Palkia @ Lustrous Globe
+Ability: Run Away
+- Water Pulse
+- Knock Off
+
+Ogerpon @ Hearthflame Mask
+Ability: Run Away
+Tera Type: Fairy
+- Wood Hammer
+- Knock Off
+
+=== plates Arceus keeps ===
+Arceus-Ice @ Icicle Plate
+Ability: Multitype
+- Ice Beam
+- Trick
+- Knock Off
+
+Arceus-Bug @ Insect Plate
+Ability: Multitype
+- X-Scissor
+- Trick
+
+Arceus-Steel @ Iron Plate
+Ability: Multitype
+- Iron Head
+- Bug Bite
+
+=== more plates Arceus keeps ===
+Arceus-Grass @ Meadow Plate
+Ability: Multitype
+- Energy Ball
+- Trick
+
+Arceus-Psychic @ Mind Plate
+Ability: Multitype
+- Psychic
+- Trick
+
+Arceus-Fairy @ Pixie Plate
+Ability: Multitype
+- Moonblast
+- Knock Off
+
+=== the same things, on those that can lose them ===
+Dragapult @ Griseous Core
+Ability: Run Away
+- Shadow Ball
+- Trick
+
+Kingdra @ Lustrous Globe
+Ability: Run Away
+- Surf
+- Trick
+
+Arcanine @ Hearthflame Mask
+Ability: Run Away
+- Flare Blitz
+- Trick
+
+Glalie @ Icicle Plate
+Ability: Run Away
+- Ice Beam
+- Trick
+
+Clefable @ Pixie Plate
+Ability: Run Away
+- Moonblast
+- Trick
+
+Espeon @ Mind Plate
+Ability: Run Away
+- Psychic
+- Trick
+
+=== tricksters with nothing, and Arceus without a plate ===
+Gardevoir
+Ability: Run Away
+- Trick
+- Psychic
+
+Arceus
+Ability: Multitype
+- Trick
+- Extreme Speed
+
+Giratina
+Ability: Run Away
+- Trick
+- Shadow Sneak
+
+Palkia
+Ability: Run Away
+- Trick
+- Water Pulse
+
+Venusaur @ Meadow Plate
+Ability: Run Away
+- Giga Drain
+- Trick
+
+Scizor @ Insect Plate
+Ability: Run Away
+- Bug Bite
+- Trick
+
+=== bug bite ===
+Scizor
+Ability: Run Away
+- Bug Bite
+- Bullet Punch
+
+Heracross @ Metronome
+Ability: Run Away
+- Bug Bite
+
+Volcarona @ Life Orb
+Ability: Run Away
+- Bug Bite
+- Fiery Dance
+
+=== berries to bite: no use, PP, HP ===
+Azumarill @ Hondew Berry
+Ability: Run Away
+- Aqua Jet
+- Play Rough
+
+Furret @ Kelpsy Berry
+Ability: Run Away
+- Quick Attack
+- Slam
+
+Blissey @ Leppa Berry
+Ability: Run Away
+- Soft-Boiled
+- Seismic Toss
+
+Snorlax @ Oran Berry
+Ability: Run Away
+- Body Slam
+- Night Shade
+
+Chansey @ Iapapa Berry
+Ability: Run Away
+Lonely Nature
+- Seismic Toss
+- Bug Bite
+
+Dunsparce @ Mago Berry
+Ability: Run Away
+Brave Nature
+- Night Shade
+- Bug Bite
+
+=== berries to bite: the rest ===
+Gyarados @ Lum Berry
+Ability: Run Away
+- Waterfall
+- Toxic
+- Bug Bite
+
+Lucario @ Liechi Berry
+Ability: Run Away
+- Close Combat
+- Bug Bite
+
+Lapras @ Micle Berry
+Ability: Run Away
+- Sheer Cold
+- Hydro Pump
+- Bug Bite
+
+Copperajah @ Jaboca Berry
+Ability: Run Away
+- Iron Tail
+- Bug Bite
+
+Avalugg @ Kee Berry
+Ability: Run Away
+- Icicle Crash
+- Bug Bite
+
+Goodra @ Maranga Berry
+Ability: Run Away
+- Dragon Pulse
+- Bug Bite
+
+=== berries to bite: still more ===
+Breloom @ Pecha Berry
+Ability: Run Away
+- Poison Powder
+- Mach Punch
+- Bug Bite
+
+Persian @ Persim Berry
+Ability: Run Away
+- Swagger
+- Bug Bite
+
+Gardevoir @ Petaya Berry
+Ability: Run Away
+- Psychic
+- Bug Bite
+
+Abomasnow @ Occa Berry
+Ability: Run Away
+- Power Whip
+- Bug Bite
+
+Dragonite @ Haban Berry
+Ability: Run Away
+- Dragon Claw
+- Bug Bite
+
+Zangoose @ Lansat Berry
+Ability: Run Away
+- Extreme Speed
+- Bug Bite
+
+=== mental herb ===
+Slowbro (M) @ Mental Herb
+Ability: Run Away
+- Scald
+- Slack Off
+- Taunt
+- Attract
+
+Mienshao (F) @ Mental Herb
+Ability: Run Away
+- Attract
+- Taunt
+- Body Slam
+- Charm
+
+Whimsicott (F) @ Mental Herb
+Ability: Run Away
+- Taunt
+- Attract
+- Moonblast
+- Cotton Guard
+
+=== taunt and attract ===
+Tornadus (M)
+Ability: Run Away
+- Taunt
+- Attract
+- Air Slash
+- Nasty Plot
+
+Gallade (M) @ Mental Herb
+Ability: Run Away
+- Taunt
+- Attract
+- Sacred Sword
+- Swords Dance
+
+Vespiquen (F) @ Mental Herb
+Ability: Run Away
+- Attract
+- Taunt
+- Attack Order
+- Defend Order
+
+=== misty terrain ===
+Florges @ Misty Seed
+Ability: Run Away
+- Misty Terrain
+- Moonblast
+
+Weezing-Galar @ Misty Seed
+Ability: Levitate
+- Misty Terrain
+- Strange Steam
+- Toxic
+
+Corviknight @ Misty Seed
+Ability: Run Away
+- Brave Bird
+- U-turn
+- Misty Terrain
+
+=== misty terrain: seeds against it ===
+Azumarill @ Misty Seed
+Ability: Run Away
+- Aqua Jet
+- Misty Terrain
+- Knock Off
+
+Dragonite @ Lum Berry
+Ability: Run Away
+- Dragon Claw
+- Toxic
+- Confuse Ray
+- Misty Terrain
+
+Sylveon @ Misty Seed
+Ability: Run Away
+- Trick
+- Moonblast
+- Misty Terrain

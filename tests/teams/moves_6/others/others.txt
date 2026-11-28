@@ -1,0 +1,117 @@
+=== stockpile: Swallow after Stockpile (the handlers of Stockpile's condition are another batch's) ===
+Swalot
+Ability: Run Away
+- Stockpile
+- Swallow
+
+Drifblim
+Ability: Run Away
+- Stockpile
+- Swallow
+- Tackle
+
+Pelipper
+Ability: Run Away
+- Stockpile
+- Swallow
+- Pound
+
+Snorlax
+Ability: Run Away
+- Stockpile
+- Swallow
+- Scratch
+
+Cetitan
+Ability: Run Away
+- Stockpile
+- Swallow
+- Swift
+
+Seviper
+Ability: Run Away
+- Stockpile
+- Swallow
+- Tackle
+
+=== herbs: Torment and Taunt ended by a Mental Herb, Teatime with berries (the items are another batch's) ===
+Grimmsnarl @ Mental Herb
+Ability: Run Away
+- Torment
+- Taunt
+- Teatime
+- Tackle
+
+Sableye @ Mental Herb
+Ability: Run Away
+- Torment
+- Taunt
+- Pound
+- Teatime
+
+Polteageist @ Oran Berry
+Ability: Run Away
+- Teatime
+- Torment
+- Taunt
+- Swift
+
+Sinistcha @ Oran Berry
+Ability: Run Away
+- Teatime
+- Taunt
+- Scratch
+- Super Fang
+
+Tornadus @ Mental Herb
+Ability: Run Away
+- Taunt
+- Torment
+- Teatime
+- Super Fang
+
+Meowscarada @ Oran Berry
+Ability: Run Away
+- Torment
+- Teatime
+- Taunt
+- Thief
+
+=== terrain: Terrain Pulse on Electric Terrain, grounded and not (the terrain's handlers are another batch's) ===
+Pincurchin
+Ability: Run Away
+- Electric Terrain
+- Terrain Pulse
+- Yawn
+
+Clawitzer
+Ability: Run Away
+- Terrain Pulse
+- Electric Terrain
+- Thunder
+
+Zapdos
+Ability: Run Away
+- Terrain Pulse
+- Electric Terrain
+- Yawn
+
+Rotom
+Ability: Levitate
+- Terrain Pulse
+- Electric Terrain
+- Uproar
+
+Raichu
+Ability: Run Away
+- Terrain Pulse
+- Electric Terrain
+- Sing
+
+Terapagos-Terastal
+Ability: Teraform Zero
+Tera Type: Stellar
+- Tera Starstorm
+- Electric Terrain
+- Rain Dance
+- Terrain Pulse

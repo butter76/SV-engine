@@ -1,0 +1,171 @@
+=== synchronize ===
+Espeon
+Ability: Synchronize
+- Psychic
+- Will-O-Wisp
+- Toxic
+- Calm Mind
+
+Umbreon
+Ability: Synchronize
+- Foul Play
+- Toxic
+- Thunder Wave
+- Snarl
+
+Gallade
+Ability: Synchronize
+- Psyshock
+- Glare
+- Poison Powder
+- Recover
+
+Pecharunt
+Ability: Toxic Chain
+- Malignant Chain
+- Shadow Ball
+- Nasty Plot
+- Recover
+
+Okidogi
+Ability: Toxic Chain
+- Drain Punch
+- Gunk Shot
+- Bulk Up
+- Double Kick
+
+Breloom
+Ability: Toxic Boost
+- Spore
+- Mach Punch
+- Seed Bomb
+- Stun Spore
+
+=== burn and sleep immunities ===
+Floatzel
+Ability: Water Veil
+- Liquidation
+- Will-O-Wisp
+- Ice Punch
+- Aqua Jet
+
+Araquanid
+Ability: Water Bubble
+- Liquidation
+- Leech Life
+- Scald
+- Hypnosis
+
+Baxcalibur
+Ability: Thermal Exchange
+- Dragon Claw
+- Icicle Crash
+- Sacred Fire
+- Dragon Dance
+
+Primeape
+Ability: Vital Spirit
+- Close Combat
+- Sleep Powder
+- U-turn
+- Inferno
+
+Alcremie
+Ability: Sweet Veil
+- Dazzling Gleam
+- Sing
+- Calm Mind
+- Mystical Fire
+
+Rotom-Heat
+Ability: Trace
+- Overheat
+- Will-O-Wisp
+- Volt Switch
+- Thunder Wave
+
+=== fire and status spam ===
+Torkoal
+Ability: White Smoke
+- Lava Plume
+- Will-O-Wisp
+- Inferno
+- Shell Smash
+
+Ninetales
+Ability: Synchronize
+- Flamethrower
+- Will-O-Wisp
+- Hypnosis
+- Confuse Ray
+
+Amoonguss
+Ability: Synchronize
+- Spore
+- Sludge Bomb
+- Giga Drain
+- Stun Spore
+
+Arcanine
+Ability: Vital Spirit
+- Flare Blitz
+- Will-O-Wisp
+- Extreme Speed
+- Roar
+
+Volcarona
+Ability: Water Veil
+- Fiery Dance
+- Bug Buzz
+- Quiver Dance
+- Sleep Powder
+
+Skuntank
+Ability: Stench
+- Poison Jab
+- Crunch
+- Toxic
+- Slash
+
+=== accuracy ===
+Venomoth
+Ability: Wonder Skin
+- Sleep Powder
+- Bug Buzz
+- Quiver Dance
+- Supersonic
+
+Dodrio
+Ability: Tangled Feet
+- Brave Bird
+- Drill Run
+- Swords Dance
+- Thrash
+
+Cinderace
+Ability: Victory Star
+- Blue Flare
+- Bolt Strike
+- Zap Cannon
+- Inferno
+
+Hawlucha @ Blunder Policy
+Ability: Unburden
+- Dynamic Punch
+- Zap Cannon
+- Brave Bird
+- Fissure
+
+Oranguru @ Blunder Policy
+Ability: Symbiosis
+- Hypnosis
+- Focus Blast
+- Inferno
+- Sing
+
+Dunsparce
+Ability: Tangled Feet
+- Teeter Dance
+- Swagger
+- Flatter
+- Sweet Kiss

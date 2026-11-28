@@ -1,0 +1,42 @@
+=== wishers: nothing here does damage, so a game outlasts the 255th turn, where a Wish never comes true (record with --turns 300: later the PP runs out) ===
+Blissey
+Ability: Run Away
+- Wish
+- Tailwind
+- Teleport
+- Take Heart
+
+Umbreon
+Ability: Run Away
+- Wish
+- Trick Room
+- Topsy-Turvy
+- Tailwind
+
+Sylveon
+Ability: Run Away
+- Wish
+- Wonder Room
+- Take Heart
+- Teleport
+
+Alomomola
+Ability: Run Away
+- Wish
+- Wide Guard
+- Tidy Up
+- Topsy-Turvy
+
+Clefable
+Ability: Run Away
+- Wish
+- Take Heart
+- Teatime
+- Tailwind
+
+Jirachi
+Ability: Run Away
+- Wish
+- Tidy Up
+- Teleport
+- Topsy-Turvy

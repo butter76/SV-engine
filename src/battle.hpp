@@ -165,6 +165,7 @@ struct EffectState {
   bool from_booster = false, checked_anger_shell = false, checked_berserk = false, berry_weaken = false;
   bool inactive = false, lost_focus = false, libero = false, protean = false, started = false, resisted = false;
   Ref locked, counterpart;
+  double multiplier_real = 0; // `multiplier` when it is no whole number (Helping Hand's 1.5)
 };
 
 // A volatile of a Pokémon (Pokemon.volatiles), kept in the order they were
@@ -277,6 +278,9 @@ struct Pokemon {
   uint8_t n_attacked_by = 0;
   uint16_t times_attacked = 0;
   uint16_t active_turns = 0, previously_switched_in = 0, active_move_actions = 0;
+  // Pokemon.lastMoveUsed.type: the type that move had as it was used, which
+  // its own data may not give (Conversion 2 reads it).
+  Type last_move_used_type = Type::None;
   // Pokemon.lastMove.target: the target of the last move as its use left it
   // (a handler may have changed it), which Mimic gives the slot it makes.
   Target last_move_target = Target::Normal;

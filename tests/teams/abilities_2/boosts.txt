@@ -1,0 +1,129 @@
+=== boosts: drops refused ===
+Crawdaunt
+Ability: Hyper Cutter
+- Crabhammer
+- Growl
+- Charm
+- X-Scissor
+
+Braviary
+Ability: Keen Eye
+- Sand Attack
+- Smokescreen
+- Mud-Slap
+- Air Slash
+
+Lanturn
+Ability: Illuminate
+- Mud Shot
+- Icy Wind
+- Thunderbolt
+- Sand Attack
+
+Solgaleo
+Ability: Full Metal Body
+- Sunsteel Strike
+- Screech
+- Tickle
+- Snarl
+
+Mabosstiff
+Ability: Guard Dog
+- Crunch
+- Roar
+- Fire Fang
+- Play Rough
+
+Dragonite
+Ability: Inner Focus
+- Extreme Speed
+- Dragon Tail
+- Air Slash
+- Iron Head
+
+=== boosts: Intimidate and what answers it ===
+Gyarados
+Ability: Intimidate
+- Waterfall
+- Circle Throw
+- Dragon Tail
+- Whirlwind
+
+Arcanine
+Ability: Intimidate
+- Flare Blitz
+- Extreme Speed
+- Roar
+- Snarl
+
+Landorus-Therian
+Ability: Intimidate
+- Earthquake
+- U-turn
+- Rock Slide
+- Bulldoze
+
+Okidogi
+Ability: Guard Dog
+- Drain Punch
+- Gunk Shot
+- Bulk Up
+- Poison Jab
+
+Venusaur
+Ability: Flower Veil
+- Giga Drain
+- Tickle
+- Feather Dance
+- Sweet Scent
+
+Kleavor
+Ability: Hyper Cutter
+- Leaf Blade
+- Smart Strike
+- Sacred Sword
+- Fake Tears
+
+=== boosts: hits that raise ===
+Spectrier
+Ability: Grim Neigh
+- Shadow Ball
+- Dark Pulse
+- Nasty Plot
+- Will-O-Wisp
+
+Zacian
+Ability: Intrepid Sword
+- Play Rough
+- Close Combat
+- Wild Charge
+- U-turn
+
+Terrakion
+Ability: Justified
+- Close Combat
+- Stone Edge
+- Earthquake
+- Swords Dance
+
+Raichu
+Ability: Lightning Rod
+- Thunderbolt
+- Volt Switch
+- Nuzzle
+- Thunder Wave
+
+Hydreigon
+Ability: Justified
+- Dark Pulse
+- Crunch
+- Snarl
+- U-turn
+
+Rhydon
+Ability: Lightning Rod
+Level: 60
+- Earthquake
+- Rock Blast
+- Megahorn
+- Roar
