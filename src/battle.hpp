@@ -165,6 +165,10 @@ struct EffectState {
   bool from_booster = false, checked_anger_shell = false, checked_berserk = false, berry_weaken = false;
   bool inactive = false, lost_focus = false, libero = false, protean = false, started = false, resisted = false;
   Ref locked, counterpart;
+  // checkedAngerShell and checkedBerserk are undefined until a handler first
+  // sets them, and onTryEatItem returns them as they are: undefined lets the
+  // item be eaten, false does not.
+  bool checked_anger_shell_defined = false, checked_berserk_defined = false;
 };
 
 // A volatile of a Pokémon (Pokemon.volatiles), kept in the order they were
