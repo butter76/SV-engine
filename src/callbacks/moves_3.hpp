@@ -591,9 +591,10 @@ SV_HANDLER(Move, JawLock, onHit) {
 
 // --- judgment ---
 SV_HANDLER(Move, Judgment, onModifyType) {
-  // onModifyType(move, pokemon): the type of the user's Plate. Gen 9 has no
-  // Plates, so no item has an `onPlate` and the type stays.
+  // onModifyType(move, pokemon): the type of the user's Plate (`item.onPlate`).
   if (ignoring_item(c, t.pokemon)) return relay::undefined;
+  const Item item = mon(c, t.pokemon).item;
+  if (has(effect(item), Callback::onPlate)) c.event.move->type = call(c, {effect(item), Callback::onPlate}, relay::undefined, t, {}, {}).type();
   return relay::undefined;
 }
 
