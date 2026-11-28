@@ -613,7 +613,12 @@ inline Relay fling_on_hit(Ctx& c, Relay value, Subject t, Ref source, Effect sou
     SV_EVENT(c, "EatItem", on(foe), source, move, relay::effect(effect(item)));
     if (item == Item::LeppaBerry) mon(c, foe).staleness = Staleness::External;
   }
-  if (has(effect(item), Callback::onEat)) mon(c, foe).ate_berry = true;
+  // `if (item.onEat)`: an onEat that is `false` is none.
+  bool on_eat = has(effect(item), Callback::onEat);
+  for (const Item berry : {Item::GrepaBerry, Item::HondewBerry, Item::KelpsyBerry, Item::PomegBerry, Item::QualotBerry, Item::TamatoBerry}) {
+    if (item == berry) on_eat = false;
+  }
+  if (on_eat) mon(c, foe).ate_berry = true;
   return relay::undefined;
 }
 SV_HANDLER(Move, Fling, onPrepareHit) {
