@@ -7,24 +7,25 @@
 
 namespace sv {
 
-// What many items of this file share.
+// What many items of this file share. (The names begin `i3_` because every
+// batch's file is included into the one namespace.)
 //
 // onBasePower(basePower, user, target, move) of an item that strengthens the
 // moves of one type.
-inline Relay type_boost(Ctx& c, Type type) {
+inline Relay i3_type_boost(Ctx& c, Type type) {
   if (c.event.move->type == type) chain_modify(c, 4915, 4096);
   return relay::undefined;
 }
 // onTakeItem(item, pokemon, source) of an item that the species with this
 // number keeps.
-inline Relay kept_by(Ctx& c, Ref pokemon, Ref source, int num) {
+inline Relay i3_kept_by(Ctx& c, Ref pokemon, Ref source, int num) {
   if ((source && data(mon(c, source).base_species).num == num) || data(mon(c, pokemon).base_species).num == num) return relay::no;
   return relay::yes;
 }
 // onSourceModifyDamage(damage, source, target, move) of a berry that halves
 // the damage of a super-effective move of one type. The holder is the move's
 // target, which is the event's source.
-inline Relay resist_berry(Ctx& c, Ref target, Type type) {
+inline Relay i3_resist_berry(Ctx& c, Ref target, Type type) {
   ActiveMove& move = *c.event.move;
   if (move.type == type && move.hit_data_of(target).type_mod > 0) {
     const bool hit_sub = has_volatile(c.b, target, Condition::Substitute) && !move.has_flag(MoveFlag::Bypasssub) && !move.infiltrates;
@@ -38,7 +39,7 @@ inline Relay resist_berry(Ctx& c, Ref target, Type type) {
 }
 // onUpdate(pokemon) of a berry eaten at a quarter of the HP, or at half with
 // Gluttony.
-inline Relay pinch_berry(Ctx& c, Ref pokemon) {
+inline Relay i3_pinch_berry(Ctx& c, Ref pokemon) {
   const Pokemon& p = mon(c, pokemon);
   if (p.hp <= double(p.maxhp) / 4 || (p.hp <= double(p.maxhp) / 2 && has_ability(c, pokemon, Ability::Gluttony) && p.ability_state.gluttony)) {
     eat_item(c, pokemon);
@@ -47,7 +48,7 @@ inline Relay pinch_berry(Ctx& c, Ref pokemon) {
 }
 
 // --- poisonbarb ---
-SV_HANDLER(Item, PoisonBarb, onBasePower) { return type_boost(c, Type::Poison); }
+SV_HANDLER(Item, PoisonBarb, onBasePower) { return i3_type_boost(c, Type::Poison); }
 
 // --- pomegberry ---
 SV_HANDLER(Item, PomegBerry, onEat) { return relay::no; }
@@ -171,7 +172,7 @@ SV_HANDLER(Item, RedCard, onAfterMoveSecondary) {
 }
 
 // --- rindoberry ---
-SV_HANDLER(Item, RindoBerry, onSourceModifyDamage) { return resist_berry(c, source, Type::Grass); }
+SV_HANDLER(Item, RindoBerry, onSourceModifyDamage) { return i3_resist_berry(c, source, Type::Grass); }
 SV_HANDLER(Item, RindoBerry, onEat) { return relay::undefined; }
 
 // --- ringtarget ---
@@ -197,7 +198,7 @@ SV_HANDLER(Item, RoomService, onAnyPseudoWeatherChange) {
 }
 
 // --- roseliberry ---
-SV_HANDLER(Item, RoseliBerry, onSourceModifyDamage) { return resist_berry(c, source, Type::Fairy); }
+SV_HANDLER(Item, RoseliBerry, onSourceModifyDamage) { return i3_resist_berry(c, source, Type::Fairy); }
 SV_HANDLER(Item, RoseliBerry, onEat) { return relay::undefined; }
 
 // --- rowapberry ---
@@ -214,8 +215,8 @@ SV_HANDLER(Item, RowapBerry, onDamagingHit) {
 SV_HANDLER(Item, RowapBerry, onEat) { return relay::undefined; }
 
 // --- rustedshield, rustedsword ---
-SV_HANDLER(Item, RustedShield, onTakeItem) { return kept_by(c, t.pokemon, source, 889); }
-SV_HANDLER(Item, RustedSword, onTakeItem) { return kept_by(c, t.pokemon, source, 888); }
+SV_HANDLER(Item, RustedShield, onTakeItem) { return i3_kept_by(c, t.pokemon, source, 889); }
+SV_HANDLER(Item, RustedSword, onTakeItem) { return i3_kept_by(c, t.pokemon, source, 888); }
 
 // --- safetygoggles ---
 SV_HANDLER(Item, SafetyGoggles, onImmunity) {
@@ -235,7 +236,7 @@ SV_HANDLER(Item, SafetyGoggles, onTryHit) {
 }
 
 // --- salacberry ---
-SV_HANDLER(Item, SalacBerry, onUpdate) { return pinch_berry(c, t.pokemon); }
+SV_HANDLER(Item, SalacBerry, onUpdate) { return i3_pinch_berry(c, t.pokemon); }
 SV_HANDLER(Item, SalacBerry, onEat) {
   boost(c, sparse({{SPE, 1}}));
   return relay::undefined;
@@ -245,7 +246,7 @@ SV_HANDLER(Item, SalacBerry, onEat) {
 SV_HANDLER(Item, ScopeLens, onModifyCritRatio) { return relay::number(value.number + 1); }
 
 // --- sharpbeak ---
-SV_HANDLER(Item, SharpBeak, onBasePower) { return type_boost(c, Type::Flying); }
+SV_HANDLER(Item, SharpBeak, onBasePower) { return i3_type_boost(c, Type::Flying); }
 
 // --- shedshell ---
 SV_HANDLER(Item, ShedShell, onTrapPokemon) {
@@ -267,12 +268,12 @@ SV_HANDLER(Item, ShellBell, onAfterMoveSecondarySelf) {
 }
 
 // --- shucaberry ---
-SV_HANDLER(Item, ShucaBerry, onSourceModifyDamage) { return resist_berry(c, source, Type::Ground); }
+SV_HANDLER(Item, ShucaBerry, onSourceModifyDamage) { return i3_resist_berry(c, source, Type::Ground); }
 SV_HANDLER(Item, ShucaBerry, onEat) { return relay::undefined; }
 
 // --- silkscarf, silverpowder ---
-SV_HANDLER(Item, SilkScarf, onBasePower) { return type_boost(c, Type::Normal); }
-SV_HANDLER(Item, SilverPowder, onBasePower) { return type_boost(c, Type::Bug); }
+SV_HANDLER(Item, SilkScarf, onBasePower) { return i3_type_boost(c, Type::Normal); }
+SV_HANDLER(Item, SilverPowder, onBasePower) { return i3_type_boost(c, Type::Bug); }
 
 // --- sitrusberry ---
 SV_HANDLER(Item, SitrusBerry, onUpdate) {
@@ -293,8 +294,8 @@ SV_HANDLER(Item, SitrusBerry, onEat) {
 
 // --- skyplate ---
 SV_HANDLER(Item, SkyPlate, onPlate) { return relay::type(Type::Flying); }
-SV_HANDLER(Item, SkyPlate, onBasePower) { return type_boost(c, Type::Flying); }
-SV_HANDLER(Item, SkyPlate, onTakeItem) { return kept_by(c, t.pokemon, source, 493); }
+SV_HANDLER(Item, SkyPlate, onBasePower) { return i3_type_boost(c, Type::Flying); }
+SV_HANDLER(Item, SkyPlate, onTakeItem) { return i3_kept_by(c, t.pokemon, source, 493); }
 
 // --- snowball ---
 SV_HANDLER(Item, Snowball, onDamagingHit) {
@@ -303,7 +304,7 @@ SV_HANDLER(Item, Snowball, onDamagingHit) {
 }
 
 // --- softsand ---
-SV_HANDLER(Item, SoftSand, onBasePower) { return type_boost(c, Type::Ground); }
+SV_HANDLER(Item, SoftSand, onBasePower) { return i3_type_boost(c, Type::Ground); }
 
 // --- souldew ---
 SV_HANDLER(Item, SoulDew, onBasePower) {
@@ -315,20 +316,20 @@ SV_HANDLER(Item, SoulDew, onBasePower) {
 }
 
 // --- spelltag ---
-SV_HANDLER(Item, SpellTag, onBasePower) { return type_boost(c, Type::Ghost); }
+SV_HANDLER(Item, SpellTag, onBasePower) { return i3_type_boost(c, Type::Ghost); }
 
 // --- splashplate ---
 SV_HANDLER(Item, SplashPlate, onPlate) { return relay::type(Type::Water); }
-SV_HANDLER(Item, SplashPlate, onBasePower) { return type_boost(c, Type::Water); }
-SV_HANDLER(Item, SplashPlate, onTakeItem) { return kept_by(c, t.pokemon, source, 493); }
+SV_HANDLER(Item, SplashPlate, onBasePower) { return i3_type_boost(c, Type::Water); }
+SV_HANDLER(Item, SplashPlate, onTakeItem) { return i3_kept_by(c, t.pokemon, source, 493); }
 
 // --- spookyplate ---
 SV_HANDLER(Item, SpookyPlate, onPlate) { return relay::type(Type::Ghost); }
-SV_HANDLER(Item, SpookyPlate, onBasePower) { return type_boost(c, Type::Ghost); }
-SV_HANDLER(Item, SpookyPlate, onTakeItem) { return kept_by(c, t.pokemon, source, 493); }
+SV_HANDLER(Item, SpookyPlate, onBasePower) { return i3_type_boost(c, Type::Ghost); }
+SV_HANDLER(Item, SpookyPlate, onTakeItem) { return i3_kept_by(c, t.pokemon, source, 493); }
 
 // --- starfberry ---
-SV_HANDLER(Item, StarfBerry, onUpdate) { return pinch_berry(c, t.pokemon); }
+SV_HANDLER(Item, StarfBerry, onUpdate) { return i3_pinch_berry(c, t.pokemon); }
 SV_HANDLER(Item, StarfBerry, onEat) {
   const Pokemon& p = mon(c, t.pokemon);
   std::array<int, BOOST_STATS> stats{};
@@ -363,14 +364,14 @@ SV_HANDLER(Item, StickyBarb, onHit) {
 
 // --- stoneplate ---
 SV_HANDLER(Item, StonePlate, onPlate) { return relay::type(Type::Rock); }
-SV_HANDLER(Item, StonePlate, onBasePower) { return type_boost(c, Type::Rock); }
-SV_HANDLER(Item, StonePlate, onTakeItem) { return kept_by(c, t.pokemon, source, 493); }
+SV_HANDLER(Item, StonePlate, onBasePower) { return i3_type_boost(c, Type::Rock); }
+SV_HANDLER(Item, StonePlate, onTakeItem) { return i3_kept_by(c, t.pokemon, source, 493); }
 
 // --- tamatoberry ---
 SV_HANDLER(Item, TamatoBerry, onEat) { return relay::no; }
 
 // --- tangaberry ---
-SV_HANDLER(Item, TangaBerry, onSourceModifyDamage) { return resist_berry(c, source, Type::Bug); }
+SV_HANDLER(Item, TangaBerry, onSourceModifyDamage) { return i3_resist_berry(c, source, Type::Bug); }
 SV_HANDLER(Item, TangaBerry, onEat) { return relay::undefined; }
 
 // --- throatspray ---
@@ -388,39 +389,39 @@ SV_HANDLER(Item, ToxicOrb, onResidual) {
 
 // --- toxicplate ---
 SV_HANDLER(Item, ToxicPlate, onPlate) { return relay::type(Type::Poison); }
-SV_HANDLER(Item, ToxicPlate, onBasePower) { return type_boost(c, Type::Poison); }
-SV_HANDLER(Item, ToxicPlate, onTakeItem) { return kept_by(c, t.pokemon, source, 493); }
+SV_HANDLER(Item, ToxicPlate, onBasePower) { return i3_type_boost(c, Type::Poison); }
+SV_HANDLER(Item, ToxicPlate, onTakeItem) { return i3_kept_by(c, t.pokemon, source, 493); }
 
 // --- twistedspoon ---
-SV_HANDLER(Item, TwistedSpoon, onBasePower) { return type_boost(c, Type::Psychic); }
+SV_HANDLER(Item, TwistedSpoon, onBasePower) { return i3_type_boost(c, Type::Psychic); }
 
 // --- utilityumbrella ---
 // The weathers the umbrella hides from its holder.
-inline bool umbrella_weather(Ctx& c) {
+inline bool i3_umbrella_weather(Ctx& c) {
   return is_weather(c, {Condition::Sunnyday, Condition::Raindance, Condition::Desolateland, Condition::Primordialsea});
 }
 SV_HANDLER(Item, UtilityUmbrella, onStart) {
   const Ref pokemon = t.pokemon;
   if (!ignoring_item(c, pokemon)) return relay::undefined;
-  if (umbrella_weather(c)) SV_EVENT(c, "WeatherChange", on(pokemon), pokemon, c.effect);
+  if (i3_umbrella_weather(c)) SV_EVENT(c, "WeatherChange", on(pokemon), pokemon, c.effect);
   return relay::undefined;
 }
 SV_HANDLER(Item, UtilityUmbrella, onUpdate) {
   const Ref pokemon = t.pokemon;
   if (!c.effect_state->inactive) return relay::undefined;
   c.effect_state->inactive = false;
-  if (umbrella_weather(c)) SV_EVENT(c, "WeatherChange", on(pokemon), pokemon, c.effect);
+  if (i3_umbrella_weather(c)) SV_EVENT(c, "WeatherChange", on(pokemon), pokemon, c.effect);
   return relay::undefined;
 }
 SV_HANDLER(Item, UtilityUmbrella, onEnd) {
   const Ref pokemon = t.pokemon;
-  if (umbrella_weather(c)) SV_EVENT(c, "WeatherChange", on(pokemon), pokemon, c.effect);
+  if (i3_umbrella_weather(c)) SV_EVENT(c, "WeatherChange", on(pokemon), pokemon, c.effect);
   c.effect_state->inactive = true;
   return relay::undefined;
 }
 
 // --- wacanberry ---
-SV_HANDLER(Item, WacanBerry, onSourceModifyDamage) { return resist_berry(c, source, Type::Electric); }
+SV_HANDLER(Item, WacanBerry, onSourceModifyDamage) { return i3_resist_berry(c, source, Type::Electric); }
 SV_HANDLER(Item, WacanBerry, onEat) { return relay::undefined; }
 
 // --- weaknesspolicy ---
@@ -448,7 +449,7 @@ SV_HANDLER(Item, WellspringMask, onTakeItem) {
 
 // --- whiteherb ---
 // onStart(pokemon), which the item's other handlers call with its holder.
-inline Relay white_herb_start(Ctx& c, Ref pokemon) {
+inline Relay i3_white_herb_start(Ctx& c, Ref pokemon) {
   c.effect_state->boosts = SparseBoosts{};
   bool ready = false;
   const Pokemon& p = mon(c, pokemon);
@@ -480,11 +481,11 @@ SV_HANDLER(Item, WhiteHerb, flingEffect) {
   }
   return relay::undefined;
 }
-SV_HANDLER(Item, WhiteHerb, onStart) { return white_herb_start(c, t.pokemon); }
-SV_HANDLER(Item, WhiteHerb, onAnySwitchIn) { return white_herb_start(c, holder(c)); }
-SV_HANDLER(Item, WhiteHerb, onAnyAfterMega) { return white_herb_start(c, holder(c)); }
-SV_HANDLER(Item, WhiteHerb, onAnyAfterMove) { return white_herb_start(c, holder(c)); }
-SV_HANDLER(Item, WhiteHerb, onResidual) { return white_herb_start(c, t.pokemon); }
+SV_HANDLER(Item, WhiteHerb, onStart) { return i3_white_herb_start(c, t.pokemon); }
+SV_HANDLER(Item, WhiteHerb, onAnySwitchIn) { return i3_white_herb_start(c, holder(c)); }
+SV_HANDLER(Item, WhiteHerb, onAnyAfterMega) { return i3_white_herb_start(c, holder(c)); }
+SV_HANDLER(Item, WhiteHerb, onAnyAfterMove) { return i3_white_herb_start(c, holder(c)); }
+SV_HANDLER(Item, WhiteHerb, onResidual) { return i3_white_herb_start(c, t.pokemon); }
 SV_HANDLER(Item, WhiteHerb, onUse) {
   set_boost(c, t.pokemon, c.effect_state->boosts);
   add(c, {part::text("-clearnegativeboost"), part::pokemon(c.b, t.pokemon), part::text("[silent]")});
@@ -498,7 +499,7 @@ SV_HANDLER(Item, WideLens, onSourceModifyAccuracy) {
 }
 
 // --- wikiberry ---
-SV_HANDLER(Item, WikiBerry, onUpdate) { return pinch_berry(c, t.pokemon); }
+SV_HANDLER(Item, WikiBerry, onUpdate) { return i3_pinch_berry(c, t.pokemon); }
 SV_HANDLER(Item, WikiBerry, onTryEatItem) {
   // onTryEatItem(item, pokemon)
   const Ref pokemon = t.pokemon;
@@ -519,13 +520,13 @@ SV_HANDLER(Item, WiseGlasses, onBasePower) {
 }
 
 // --- yacheberry ---
-SV_HANDLER(Item, YacheBerry, onSourceModifyDamage) { return resist_berry(c, source, Type::Ice); }
+SV_HANDLER(Item, YacheBerry, onSourceModifyDamage) { return i3_resist_berry(c, source, Type::Ice); }
 SV_HANDLER(Item, YacheBerry, onEat) { return relay::undefined; }
 
 // --- zapplate ---
 SV_HANDLER(Item, ZapPlate, onPlate) { return relay::type(Type::Electric); }
-SV_HANDLER(Item, ZapPlate, onBasePower) { return type_boost(c, Type::Electric); }
-SV_HANDLER(Item, ZapPlate, onTakeItem) { return kept_by(c, t.pokemon, source, 493); }
+SV_HANDLER(Item, ZapPlate, onBasePower) { return i3_type_boost(c, Type::Electric); }
+SV_HANDLER(Item, ZapPlate, onTakeItem) { return i3_kept_by(c, t.pokemon, source, 493); }
 
 // --- zoomlens ---
 SV_HANDLER(Item, ZoomLens, onSourceModifyAccuracy) {
