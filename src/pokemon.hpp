@@ -50,6 +50,9 @@ inline EffectState& push_volatile(Ctx& c, Ref r, Condition id) {
   Volatile& v = p.volatiles[p.n_volatiles++];
   v.id = id;
   v.state = EffectState{};
+  // Something new is in play: what was known of who hears which event
+  // (Ctx::Present) is to be made anew.
+  c.b.stamps++;
   return v.state;
 }
 
@@ -1181,6 +1184,7 @@ template <size_t N> EffectState& push_condition(Ctx& c, std::array<SideCondition
   }
   list[n].id = id;
   list[n].state = EffectState{};
+  c.b.stamps++; // as push_volatile
   return list[n++].state;
 }
 // Side.addSideCondition.

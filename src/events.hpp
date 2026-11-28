@@ -9,6 +9,10 @@
 #include <array>
 #include <bit>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <type_traits>
 #include <memory>
 #include <span>
 #include <string>
@@ -218,7 +222,33 @@ struct Ctx {
     m = get_active_move(id);
     return m;
   }
+  // The names that anything now in play has a handler under: for each
+  // Pokémon out, each side and the field, a bit a callback. Most events find
+  // no handler anywhere, and with this they find that out by a test each
+  // (`present`, `find_event_handlers`). It is made anew when what it was made
+  // from has changed, which the key tells.
+  struct Present {
+    // Laid out with no gaps, so that two are compared as bytes.
+    struct Key {
+      uint32_t stamps = 0;
+      std::array<uint8_t, 2> active{0xFF, 0xFF};
+      uint8_t format = 0, valid = 0;
+      Condition weather{}, terrain{};
+      uint8_t pseudo_weathers = 0;
+      std::array<uint8_t, 2> n_side_conditions{}, n_slot_conditions{}, n_volatiles{};
+      uint8_t unused = 0;
+      std::array<Condition, 2> status{};
+      std::array<Ability, 2> ability{};
+      std::array<Item, 2> item{};
+      std::array<Species, 2> base_species{};
+    } key;
+    using Mask = std::array<uint64_t, (CALLBACKS + 63) / 64>;
+    std::array<Mask, 2> pokemon{}, side{};
+    Mask field{};
+    Mask any{}; // all of them, and the format
+  } present;
 };
+static_assert(sizeof(Ctx::Present::Key) == 36 && std::has_unique_object_representations_v<Ctx::Present::Key>);
 
 // A handler: (relay, target, source, sourceEffect), with the handler's own
 // effect and state in c.effect and c.effect_state, and the move in use (when
@@ -240,29 +270,6 @@ consteval Callback callback(std::string_view prefix, std::string_view event) {
   return NO_CALLBACK;
 }
 
-// The names an event is looked for under.
-struct EventNames {
-  std::string_view id;
-  Callback on, ally, foe, any, source, side, field;
-  // What runEvent asks of the event's name, answered once.
-  bool prefixed = true;       // looked for under the Ally, Foe, Any and Source names too
-  bool left_to_right = false; // sorted by order and priority alone, with no shuffle
-  bool weather = false;       // the Weather event itself
-  bool residual = false, end = false, start = false, switch_in = false, take_item = false, update = false;
-  bool set_ability = false, damaging_hit = false;
-};
-consteval EventNames event(std::string_view id) {
-  EventNames e{id, callback("", id), callback("Ally", id), callback("Foe", id), callback("Any", id),
-               callback("Source", id), callback("Side", id), callback("Field", id)};
-  e.prefixed = id != "BeforeTurn" && id != "Update" && id != "Weather" && id != "WeatherChange" && id != "TerrainChange";
-  e.left_to_right = id == "Invulnerability" || id == "TryHit" || id == "DamagingHit" || id == "EntryHazard";
-  e.weather = id == "Weather";
-  e.residual = id == "Residual", e.end = id == "End", e.start = id == "Start", e.switch_in = id == "SwitchIn";
-  e.take_item = id == "TakeItem", e.update = id == "Update", e.set_ability = id == "SetAbility";
-  e.damaging_hit = id == "DamagingHit";
-  return e;
-}
-
 namespace detail {
 inline constexpr int MASK_WORDS = (CALLBACKS + 63) / 64;
 using Mask = std::array<uint64_t, MASK_WORDS>;
@@ -274,6 +281,40 @@ constexpr int below(const Mask& m, Callback c) {
   for (unsigned w = 0; w < word; w++) n += std::popcount(m[w]);
   return n + std::popcount(m[word] & ((uint64_t{1} << (uint8_t(c) & 63)) - 1));
 }
+} // namespace detail
+
+// The names an event is looked for under.
+struct EventNames {
+  std::string_view id;
+  Callback on, ally, foe, any, source, side, field;
+  // What runEvent asks of the event's name, answered once.
+  bool prefixed = true;       // looked for under the Ally, Foe, Any and Source names too
+  bool left_to_right = false; // sorted by order and priority alone, with no shuffle
+  bool weather = false;       // the Weather event itself
+  bool residual = false, end = false, start = false, switch_in = false, take_item = false, update = false;
+  bool set_ability = false, damaging_hit = false;
+  // The names runEvent looks under, a bit each: if nothing in play has a
+  // handler under any of them, nobody hears the event.
+  detail::Mask heard{};
+};
+consteval EventNames event(std::string_view id) {
+  EventNames e{id, callback("", id), callback("Ally", id), callback("Foe", id), callback("Any", id),
+               callback("Source", id), callback("Side", id), callback("Field", id)};
+  e.prefixed = id != "BeforeTurn" && id != "Update" && id != "Weather" && id != "WeatherChange" && id != "TerrainChange";
+  e.left_to_right = id == "Invulnerability" || id == "TryHit" || id == "DamagingHit" || id == "EntryHazard";
+  e.weather = id == "Weather";
+  e.residual = id == "Residual", e.end = id == "End", e.start = id == "Start", e.switch_in = id == "SwitchIn";
+  e.take_item = id == "TakeItem", e.update = id == "Update", e.set_ability = id == "SetAbility";
+  e.damaging_hit = id == "DamagingHit";
+  for (const Callback name : {e.on, e.ally, e.foe, e.any, e.source}) {
+    if (name != NO_CALLBACK && (name == e.on || e.prefixed)) detail::set(e.heard, name);
+  }
+  // An ability's or an item's onStart can stand in for onSwitchIn.
+  if (e.switch_in && callback("", "Start") != NO_CALLBACK) detail::set(e.heard, callback("", "Start"));
+  return e;
+}
+
+namespace detail {
 // Every effect's rows of the handler table, found without hashing: for each
 // effect a bit for each callback that has a row, and where its rows begin.
 struct Index {
@@ -612,13 +653,111 @@ constexpr Condition species_condition(Species base_species) {
   return data(base_species).base_species == Species::Arceus ? Condition::Arceus : Condition::None;
 }
 
+// What is in play that could answer an event (Ctx::Present), made anew if
+// anything it was made from has changed. Nothing comes into play without
+// changing the key: which Pokémon are out, their statuses, abilities, items
+// and species, the weather and the terrain are in it, wherever they are
+// written; a volatile, a side's or a slot's condition and a pseudo-weather
+// are counted, and adding one raises `stamps` as well (push_volatile,
+// push_condition, init_effect_state), so that a list put in order and then
+// added to is not taken for the list it was. What has gone out of play may
+// still be counted, which costs a look and nothing else.
+inline const Ctx::Present& present(Ctx& c) {
+  Ctx::Present& known = c.present;
+  Ctx::Present::Key key;
+  key.valid = 1;
+  key.stamps = c.b.stamps;
+  key.format = c.b.format;
+  for (size_t s = 0; s < 2; s++) {
+    const Side& side = c.b.sides[s];
+    key.active[s] = side.active;
+    key.n_side_conditions[s] = side.n_side_conditions, key.n_slot_conditions[s] = side.n_slot_conditions;
+    if (side.active == 0xFF) continue;
+    const Pokemon& p = side.pokemon[side.active];
+    key.n_volatiles[s] = p.n_volatiles, key.status[s] = p.status, key.ability[s] = p.ability, key.item[s] = p.item;
+    key.base_species[s] = p.base_species;
+  }
+  key.weather = c.b.field.weather, key.terrain = c.b.field.terrain, key.pseudo_weathers = uint8_t(c.b.field.pseudo_weathers);
+  if (!std::memcmp(&key, &known.key, sizeof key)) return known;
+  known.key = key;
+  const auto add = [](Ctx::Present::Mask& mask, Effect e) {
+    if (!e) return;
+    const detail::Mask& handled = detail::TABLE.of[size_t(detail::Index::index(e))].handled;
+    for (size_t w = 0; w < mask.size(); w++) mask[w] |= handled[w];
+  };
+  for (int s = 0; s < 2; s++) {
+    const Side& side = c.b.sides[size_t(s)];
+    Ctx::Present::Mask& own = known.side[size_t(s)];
+    own = {};
+    for (int i = 0; i < side.n_side_conditions; i++) add(own, effect(side.side_conditions[size_t(i)].id));
+    Ctx::Present::Mask& mask = known.pokemon[size_t(s)];
+    mask = {};
+    if (side.active == 0xFF) continue;
+    const Pokemon& p = side.pokemon[side.active];
+    add(mask, effect(p.status));
+    for (int i = 0; i < p.n_volatiles; i++) add(mask, effect(p.volatiles[size_t(i)].id));
+    add(mask, effect(p.ability));
+    add(mask, effect(p.item));
+    add(mask, effect(species_condition(p.base_species)));
+    for (int i = 0; i < side.n_slot_conditions; i++) add(mask, effect(side.slot_conditions[size_t(i)].id));
+  }
+  known.field = {};
+  const Field& field = c.b.field;
+  for (int i = 0; i < field.pseudo_weathers; i++) add(known.field, field.pseudo_weather[size_t(i)].effect);
+  add(known.field, effect(field.weather));
+  add(known.field, effect(field.terrain));
+  known.any = {};
+  add(known.any, effect(c.b.format_data().format));
+  for (size_t w = 0; w < known.any.size(); w++) {
+    known.any[w] |= known.pokemon[0][w] | known.pokemon[1][w] | known.side[0][w] | known.side[1][w] | known.field[w];
+  }
+  return known;
+}
+// What is known is of the battle as the last event found it. Whoever holds
+// the battle may have put another in its place between two calls of the
+// engine (a search that copies battles and keeps one context), and two
+// battles can have the same key and different volatiles; so each call into
+// the engine begins by forgetting.
+inline void forget_present(Ctx& c) { c.present.key.valid = 0; }
+// Whether nothing in play has a handler under any name runEvent would look
+// under for this event. It is only known when the Pokémon the event is of
+// and the one it is from are ones out, which `known` was made from.
+inline bool nobody_hears(const Ctx::Present& known, Subject t, const EventNames& e, Ref source) {
+  if (t.kind == HolderKind::Pokemon && known.key.active[t.pokemon.side] != t.pokemon.index) return false;
+  if (source && known.key.active[source.side] != source.index) return false;
+  uint64_t heard = 0;
+  for (size_t w = 0; w < known.any.size(); w++) heard |= known.any[w] & e.heard[w];
+  return !heard;
+}
+// Whether a gathering that `known` says finds nothing is to be left out. With
+// SV_CHECK_MASKS it is made all the same, and must find nothing.
+#ifdef SV_CHECK_MASKS
+inline constexpr bool CHECK_MASKS = true;
+#else
+inline constexpr bool CHECK_MASKS = false;
+#endif
+inline void check_nothing_gathered(bool expected_nothing, int before, const Listeners& out) {
+  if (CHECK_MASKS && expected_nothing && out.n != before) {
+    std::fputs("a handler was gathered where the masks say there is none\n", stderr);
+    std::abort();
+  }
+}
+
 // Battle.findPokemonEventHandlers (battle.ts:1111): the status, the
 // volatiles in the order they were added, the ability, the item, the
 // species, the slot conditions.
 // With `by_duration` (fieldEvent's Residual) an effect that has a duration is
 // gathered whether or not it has the handler.
-inline void find_pokemon_event_handlers(Ctx& c, Ref r, Callback name, Listeners& out, bool by_duration = false) {
+// `known`, when given, is what `present` says is in play now.
+inline void find_pokemon_event_handlers(Ctx& c, Ref r, Callback name, Listeners& out, bool by_duration = false,
+                                        const Ctx::Present* known = nullptr) {
   if (name == NO_CALLBACK && !by_duration) return;
+  // An ability's or an item's onStart can stand in for onSwitchIn.
+  const bool nothing = known && !by_duration && known->key.active[r.side] == r.index &&
+                       !detail::test(known->pokemon[r.side], name) &&
+                       !(name == ON_SWITCH_IN && detail::test(known->pokemon[r.side], ON_START));
+  if (nothing && !CHECK_MASKS) return;
+  const int before = out.n;
   Pokemon& p = c.b.at(r);
   const Subject holder = on(r);
   const auto add = [&](Effect e, EffectState* state, Where where) -> Listener* {
@@ -646,13 +785,17 @@ inline void find_pokemon_event_handlers(Ctx& c, Ref r, Callback name, Listeners&
     SideCondition& sc = side.slot_conditions[size_t(i)];
     if (Listener* l = add(effect(sc.id), &sc.state, Where::SlotCondition)) l->side = r.side;
   }
+  check_nothing_gathered(nothing, before, out);
 }
 
 // Battle.findSideEventHandlers (battle.ts:1230): the side's conditions, in
 // the order they were added.
 inline void find_side_event_handlers(Ctx& c, int side, Callback name, Listeners& out, bool by_duration = false,
-                                     Subject custom_holder = {}) {
+                                     Subject custom_holder = {}, const Ctx::Present* known = nullptr) {
   if (name == NO_CALLBACK && !by_duration) return;
+  const bool nothing = known && !by_duration && !detail::test(known->side[size_t(side)], name);
+  if (nothing && !CHECK_MASKS) return;
+  const int before = out.n;
   const bool own = custom_holder.kind == HolderKind::None;
   const Subject holder = own ? on_side(side) : custom_holder;
   Side& s = c.b.sides[size_t(side)];
@@ -664,12 +807,17 @@ inline void find_side_event_handlers(Ctx& c, int side, Callback name, Listeners&
     Listener& l = gather(c, out, {effect(sc.id), f.actual}, &sc.state, holder, name);
     l.ends = own, l.where = Where::SideCondition, l.side = uint8_t(side);
   }
+  check_nothing_gathered(nothing, before, out);
 }
 
 // Battle.findFieldEventHandlers (battle.ts:1195): the pseudo-weathers, the
 // weather, the terrain.
-inline void find_field_event_handlers(Ctx& c, Callback name, Listeners& out, bool by_duration = false, Subject custom_holder = {}) {
+inline void find_field_event_handlers(Ctx& c, Callback name, Listeners& out, bool by_duration = false, Subject custom_holder = {},
+                                      const Ctx::Present* known = nullptr) {
   if (name == NO_CALLBACK && !by_duration) return;
+  const bool nothing = known && !by_duration && !detail::test(known->field, name);
+  if (nothing && !CHECK_MASKS) return;
+  const int before = out.n;
   const bool own = custom_holder.kind == HolderKind::None;
   const Subject holder = own ? FIELD : custom_holder;
   const auto add = [&](Effect e, EffectState* state, Where where) {
@@ -683,6 +831,7 @@ inline void find_field_event_handlers(Ctx& c, Callback name, Listeners& out, boo
   for (int i = 0; i < field.pseudo_weathers; i++) add(field.pseudo_weather[size_t(i)].effect, &field.pseudo_weather[size_t(i)].state, Where::PseudoWeather);
   add(effect(field.weather), &field.weather_state, Where::Weather);
   add(effect(field.terrain), &field.terrain_state, Where::Terrain);
+  check_nothing_gathered(nothing, before, out);
 }
 
 // Battle.findBattleEventHandlers (battle.ts:1172): the format.
@@ -702,39 +851,41 @@ inline Ref ally_with_hp(const Battle& b, int side) {
 }
 
 // Battle.findEventHandlers (battle.ts:1049).
-inline void find_event_handlers(Ctx& c, Subject t, const EventNames& e, Ref source, Listeners& out) {
+inline void find_event_handlers(Ctx& c, Subject t, const EventNames& e, Ref source, Listeners& out, const Ctx::Present* known) {
   const bool prefixed = e.prefixed;
   const bool bubble_down = t.kind == HolderKind::Side;
   int target_side = t.kind == HolderKind::Side ? t.side : -1;
+  const auto pokemon = [&](Ref r, Callback name) { find_pokemon_event_handlers(c, r, name, out, false, known); };
+  const auto side_handlers = [&](int side, Callback name) { find_side_event_handlers(c, side, name, out, false, {}, known); };
   if (t.kind == HolderKind::Pokemon && (c.b.at(t.pokemon).is_active || (source && c.b.at(source).is_active))) {
     const Ref self = t.pokemon;
-    find_pokemon_event_handlers(c, self, e.on, out);
+    pokemon(self, e.on);
     if (prefixed) {
       if (const Ref ally = ally_with_hp(c.b, self.side)) {
-        find_pokemon_event_handlers(c, ally, e.ally, out);
-        find_pokemon_event_handlers(c, ally, e.any, out);
+        pokemon(ally, e.ally);
+        pokemon(ally, e.any);
       }
       if (const Ref foe = ally_with_hp(c.b, self.side ^ 1)) {
-        find_pokemon_event_handlers(c, foe, e.foe, out);
-        find_pokemon_event_handlers(c, foe, e.any, out);
+        pokemon(foe, e.foe);
+        pokemon(foe, e.any);
       }
     }
     target_side = self.side;
   }
-  if (source && prefixed) find_pokemon_event_handlers(c, source, e.source, out);
+  if (source && prefixed) pokemon(source, e.source);
   for (int side = 0; target_side >= 0 && side < 2; side++) {
     if (bubble_down) {
       if (const Ref active = active_of(c.b, side)) {
-        if (side == target_side) find_pokemon_event_handlers(c, active, e.on, out);
-        else if (prefixed) find_pokemon_event_handlers(c, active, e.foe, out);
-        if (prefixed) find_pokemon_event_handlers(c, active, e.any, out);
+        if (side == target_side) pokemon(active, e.on);
+        else if (prefixed) pokemon(active, e.foe);
+        if (prefixed) pokemon(active, e.any);
       }
     }
-    if (side == target_side) find_side_event_handlers(c, side, e.on, out);
-    else if (prefixed) find_side_event_handlers(c, side, e.foe, out);
-    if (prefixed) find_side_event_handlers(c, side, e.any, out);
+    if (side == target_side) side_handlers(side, e.on);
+    else if (prefixed) side_handlers(side, e.foe);
+    if (prefixed) side_handlers(side, e.any);
   }
-  find_field_event_handlers(c, e.on, out);
+  find_field_event_handlers(c, e.on, out, false, {}, known);
   find_battle_event_handlers(c, e.on, out);
 }
 
@@ -827,7 +978,22 @@ inline Relay run_event(Ctx& c, const EventNames& e, Subject t, Ref source = {}, 
   if (on_effect && !(source_effect.move && source_effect.move->detached) && has(source_effect.effect, e.on)) {
     gather(c, handlers, {source_effect.effect, e.on}, nullptr, t, e.on);
   }
-  find_event_handlers(c, t, e, source, handlers);
+  // Most events are heard by nobody, and end here.
+  const Ctx::Present& known = present(c);
+  const bool nobody = nobody_hears(known, t, e, source);
+  if (!nobody || CHECK_MASKS) {
+    const int before = handlers.n;
+    find_event_handlers(c, t, e, source, handlers, &known);
+    check_nothing_gathered(nobody, before, handlers);
+  }
+  if (!handlers.n) {
+    // What the rest of this function comes to with no handler to call.
+    if (value.undefined() || value.is_null()) return relay::yes;
+    if (!as_array && value.is_number() && value.number >= 0 && value.number == std::floor(value.number)) {
+      value.number = modify(value.number, 1);
+    }
+    return value;
+  }
 
   // Four events are sorted left to right, and a priority event by its own
   // order; neither shuffles ties, and JavaScript's sort keeps their order.

@@ -144,7 +144,10 @@ SV_HANDLER(Ability, FlowerVeil, onAllyTryBoost) {
 }
 SV_HANDLER(Ability, FlowerVeil, onAllySetStatus) {
   const Ref target = t.pokemon;
-  if (has_type(c, target, Type::Grass) && source && target != source && source_effect && id_of(source_effect) != "yawn") {
+  // `effect &&` is always so: for want of an effect setStatus gives the event
+  // the effect in progress, which is an object even when it has no id (a
+  // secondary's onHit: Dire Claw, Tri Attack).
+  if (has_type(c, target, Type::Grass) && source && target != source && id_of(source_effect) != "yawn") {
     // `effect.name === 'Synchronize'` is never so: Synchronize passes its
     // status on from an object made up with an id and no name (Safeguard asks
     // for the id, and does write its line).

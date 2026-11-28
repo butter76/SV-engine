@@ -78,9 +78,20 @@ add_test(NAME replay_ou COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/ou-4.t
 add_test(NAME replay_targeted COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace --complete)
 # Whole games that once differed: Synchronize passing a status to Comatose,
 # a terrain set while the turn's end was counting the last one down, Flower
-# Veil stopping what Synchronize passes on (twice), and Stalwart following a
-# locked Petal Dance back to its user.
+# Veil stopping what Synchronize passes on (twice) and what Dire Claw's
+# secondary gives, and Stalwart following a locked Petal Dance back to its
+# user.
 add_test(NAME replay_regressions COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/regressions.trace --complete)
+
+# An event that nothing in play has a handler for ends on one test of a mask
+# (Ctx::Present). Built with SV_CHECK_MASKS the handlers are looked for all
+# the same, and finding one where the mask says there is none aborts.
+add_executable(replay_masks tests/replay.cpp)
+target_link_libraries(replay_masks PRIVATE sv_strict)
+target_compile_definitions(replay_masks PRIVATE SV_CHECK_MASKS)
+add_test(NAME masks_random COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/random-8.trace --complete)
+add_test(NAME masks_targeted COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace --complete)
+add_test(NAME masks_regressions COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/regressions.trace --complete)
 
 # Not a test: how fast the engine plays the choices of a recorded trace.
 add_executable(engine_bench smoke/engine_bench.cpp)

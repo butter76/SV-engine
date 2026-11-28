@@ -51,6 +51,7 @@ inline void make_pokemon(Ctx& c, Ref r, const Set& set) {
 
 // Battle.setPlayer: the side and its line. The battle starts when both are set.
 inline void set_player(Ctx& c, int s, const Team& team) {
+  forget_present(c);
   Side& side = c.b.sides[size_t(s)];
   side = Side{};
   side.size = team.size;
@@ -62,6 +63,7 @@ inline void set_player(Ctx& c, int s, const Team& team) {
 // Battle's constructor (battle.ts): the game type's line. No rule of the
 // format has a handler that would put it on the field.
 inline void construct(Ctx& c) {
+  forget_present(c);
   add(c, {part::text("gametype"), part::text("singles")});
   const FormatData& format = c.b.format_data();
   for (int i = 0; i < format.n_rules; i++) {
@@ -83,6 +85,7 @@ inline void turn_loop(Ctx& c);
 
 // Battle.start (battle.ts:1922), once both players are set.
 inline void start(Ctx& c) {
+  forget_present(c);
   Battle& b = c.b;
   b.started = true;
   const FormatData& format = b.format_data();
@@ -489,6 +492,7 @@ inline bool is_choice_done(Battle& b, int s) {
 // Battle.commitChoices (battle.ts): the chosen actions are queued and sorted,
 // ahead of whatever the turn still had queued, and the turn goes on.
 inline void commit_choices(Ctx& c) {
+  forget_present(c);
   Battle& b = c.b;
   update_all_speeds(c);
   const Queue old = b.queue;
@@ -570,6 +574,7 @@ inline ChoiceResult refuse(Ctx& c, int s, ChoiceResult result) {
 // Side.chooseMove (side.ts) for the move in a place of the request's list
 // (from 1; 0 is a default choice), with no target given, as singles needs none.
 inline ChoiceResult choose_move(Ctx& c, int s, int number, bool terastallize_) {
+  forget_present(c);
   using Error = ChoiceResult::Error;
   Battle& b = c.b;
   Side& side = b.sides[size_t(s)];
@@ -654,6 +659,7 @@ inline ChoiceResult choose_move(Ctx& c, int s, int number, bool terastallize_) {
 // Side.chooseSwitch (side.ts) to the Pokémon at a place of the side's list
 // (from 1; 0 is a default choice).
 inline ChoiceResult choose_switch(Ctx& c, int s, int number) {
+  forget_present(c);
   using Error = ChoiceResult::Error;
   Battle& b = c.b;
   Side& side = b.sides[size_t(s)];
@@ -724,6 +730,7 @@ inline ChoiceResult choose_switch(Ctx& c, int s, int number) {
 // side's list (from 1) to come first; the rest follow in their order. An
 // empty list is a default choice.
 inline ChoiceResult choose_team(Ctx& c, int s, std::span<const int> numbers) {
+  forget_present(c);
   using Error = ChoiceResult::Error;
   Battle& b = c.b;
   Side& side = b.sides[size_t(s)];
@@ -755,6 +762,7 @@ inline ChoiceResult choose_team(Ctx& c, int s, std::span<const int> numbers) {
 // `team 312456`, `default`. Battle.choose and Side.choose: once every side
 // is done the turn runs.
 inline ChoiceResult choose(Ctx& c, int s, std::string_view input) {
+  forget_present(c);
   using Error = ChoiceResult::Error;
   Battle& b = c.b;
   Side& side = b.sides[size_t(s)];
