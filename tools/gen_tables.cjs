@@ -40,7 +40,8 @@ const byNum = list => list.map((e, i) => [e, i]).sort((a, b) => a[0].num - b[0].
 const species = unique('species', byNum(plain.species).map(e => ({...e, ident: ident(e.name)})));
 // `recharge` is no move of Showdown's data, but the turn after Hyper Beam a
 // Pokémon is locked into the move of that id: an empty move, last in the list.
-const RECHARGE = {id: 'recharge', name: 'Recharge', num: 100000, type: '???', category: 'Status', basePower: 0, accuracy: true,
+// (Showdown's object for it is named for its id and has no category: here Physical, as what is not Status.)
+const RECHARGE = {id: 'recharge', name: 'recharge', num: 100000, type: '???', category: 'Physical', basePower: 0, accuracy: true,
   pp: 0, priority: 0, target: 'normal', critRatio: 1, flags: {}, ignoreImmunity: true, secondaries: null, secondary: null};
 // `confused` is the move Showdown makes up for the damage a confused Pokémon
 // does itself: a move to whatever asks, with nothing in it.
@@ -60,13 +61,17 @@ const types = typeNames.map(name => ({id: toID(name) || 'unknown', name, ident: 
 const conditions = plain.condition.map(c => (c.outsideHolder ?
   {...c, ident: ident(c.name), holder: c.outsideHolder} : {...c, ident: ident(c.id), holder: 'Standalone'}));
 const conditionIds = new Set(conditions.map(c => c.id));
-for (const [kind, list] of [['Move', moves], ['Ability', abilities], ['Item', items]]) {
+// Those with a condition written out first: an id is the condition of
+// whichever of a move, an ability and an item carries one (the item
+// Metronome's, not the move's).
+for (const written of [true, false]) for (const [kind, list] of [['Move', moves], ['Ability', abilities], ['Item', items]]) {
   for (const e of list) {
-    if (conditionIds.has(e.id)) continue;
+    if (conditionIds.has(e.id) || !!e.condition !== written) continue;
     const flagged = kind === 'Move' && e.flags && (e.flags.charge || e.flags.cantusetwice);
     const nested = callbacks.some(c => c.kind === kind.toLowerCase() && c.id === e.id && c.path.startsWith('condition.'));
     if (!e.condition && !flagged && !nested && !named.has(e.id)) continue;
-    conditions.push({...(e.condition || {}), id: e.id, name: e.name, ident: ident(e.name), holder: kind, bare: !e.condition});
+    // With no condition written out, Showdown makes an empty one named for its id.
+    conditions.push({...(e.condition || {}), id: e.id, name: e.condition ? e.name : e.id, ident: ident(e.name), holder: kind, bare: !e.condition});
     conditionIds.add(e.id);
   }
 }

@@ -127,9 +127,9 @@ function focusNames({Dex}, file) {
   const dex = Dex.mod('gen9');
   const f = JSON.parse(fs.readFileSync(file, 'utf8'));
   const out = {
-    moves: (f.moves || []).map(id => dex.moves.get(id)).filter(m => m.exists && m.id !== 'struggle').map(m => m.name),
-    abilities: (f.abilities || []).map(id => dex.abilities.get(id)).filter(a => a.exists).map(a => a.name),
-    items: (f.items || []).map(id => dex.items.get(id)).filter(i => i.exists).map(i => i.name),
+    moves: (f.moves || []).map(id => dex.moves.get(id)).filter(m => m.exists && !m.isNonstandard && m.id !== 'struggle').map(m => m.name),
+    abilities: (f.abilities || []).map(id => dex.abilities.get(id)).filter(a => a.exists && !a.isNonstandard).map(a => a.name),
+    items: (f.items || []).map(id => dex.items.get(id)).filter(i => i.exists && !i.isNonstandard).map(i => i.name),
   };
   focusCache.set(file, out);
   return out;

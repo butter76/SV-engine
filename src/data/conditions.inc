@@ -50,22 +50,18 @@
   {.holder = Holder::Move, .duration = 5}, // mist
   {.holder = Holder::Move, .duration = 1, .no_copy = true}, // counter
   {.holder = Holder::Move}, // leechseed
-  {.holder = Holder::Move, .bare = true}, // solarbeam
   {.holder = Holder::Move, .duration = 2}, // dig
   {.holder = Holder::Move, .no_copy = true}, // minimize
   {.holder = Holder::Move, .no_copy = true}, // defensecurl
   {.holder = Holder::Move, .duration = 5}, // lightscreen
   {.holder = Holder::Move, .duration = 5}, // reflect
   {.holder = Holder::Move}, // focusenergy
-  {.holder = Holder::Move, .bare = true}, // metronome
-  {.holder = Holder::Move, .bare = true}, // skyattack
   {.holder = Holder::Move}, // substitute
   {.holder = Holder::Move}, // curse
   {.holder = Holder::Move, .duration = 1}, // protect
   {.holder = Holder::Move}, // spikes
   {.holder = Holder::Move, .no_copy = true}, // destinybond
   {.holder = Holder::Move, .duration = 4}, // perishsong
-  {.holder = Holder::Move, .bare = true}, // detect
   {.holder = Holder::Move, .duration = 2, .no_copy = true}, // lockon
   {.holder = Holder::Move, .duration = 1}, // endure
   {.holder = Holder::Move, .duration = 1}, // rollout
@@ -113,8 +109,6 @@
   {.holder = Holder::Move, .duration = 4}, // waterpledge
   {.holder = Holder::Move, .duration = 4}, // firepledge
   {.holder = Holder::Move, .duration = 4}, // grasspledge
-  {.holder = Holder::Move, .bare = true}, // freezeshock
-  {.holder = Holder::Move, .bare = true}, // iceburn
   {.holder = Holder::Move}, // stickyweb
   {.holder = Holder::Move, .duration = 2}, // phantomforce
   {.holder = Holder::Move, .kind = ConditionKind::Terrain, .duration = 5}, // grassyterrain
@@ -123,44 +117,54 @@
   {.holder = Holder::Move, .duration = 1}, // spikyshield
   {.holder = Holder::Move, .kind = ConditionKind::Terrain, .duration = 5}, // electricterrain
   {.holder = Holder::Move, .duration = 1}, // banefulbunker
-  {.holder = Holder::Move, .bare = true}, // sparklingaria
-  {.holder = Holder::Move, .bare = true}, // solarblade
   {.holder = Holder::Move, .duration = 2}, // throatchop
   {.holder = Holder::Move, .kind = ConditionKind::Terrain, .duration = 5}, // psychicterrain
   {.holder = Holder::Move, .duration = 1}, // beakblast
   {.holder = Holder::Move, .duration = 5}, // auroraveil
   {.holder = Holder::Move}, // noretreat
   {.holder = Holder::Move}, // tarshot
-  {.holder = Holder::Move, .bare = true}, // meteorbeam
   {.holder = Holder::Move, .duration = 1}, // silktrap
   {.holder = Holder::Move, .no_copy = true}, // glaiverush
   {.holder = Holder::Move, .duration = 1}, // revivalblessing
   {.holder = Holder::Move, .no_copy = true}, // saltcure
   {.holder = Holder::Move, .duration = 1}, // chillyreception
-  {.holder = Holder::Move, .bare = true}, // gigatonhammer
-  {.holder = Holder::Move, .bare = true}, // bloodmoon
   {.holder = Holder::Move, .duration = 4, .no_copy = true}, // syrupbomb
-  {.holder = Holder::Move, .bare = true}, // electroshot
   {.holder = Holder::Move, .duration = 1}, // burningbulwark
   {.holder = Holder::Move}, // dragoncheer
   {.holder = Holder::Ability, .no_copy = true}, // flashfire
   {.holder = Holder::Ability}, // truant
   {.holder = Holder::Ability}, // unburden
-  {.holder = Holder::Ability, .bare = true}, // slowstart
   {.holder = Holder::Ability}, // zenmode
   {.holder = Holder::Ability, .no_copy = true}, // protosynthesis
   {.holder = Holder::Ability, .no_copy = true}, // quarkdrive
   {.holder = Holder::Item, .duration = 2}, // micleberry
+  {.holder = Holder::Item}, // metronome
+  {.holder = Holder::Move, .bare = true}, // solarbeam
+  {.holder = Holder::Move, .bare = true}, // highjumpkick
+  {.holder = Holder::Move, .bare = true}, // skyattack
+  {.holder = Holder::Move, .bare = true}, // detect
+  {.holder = Holder::Move, .bare = true}, // skillswap
+  {.holder = Holder::Move, .bare = true}, // freezeshock
+  {.holder = Holder::Move, .bare = true}, // iceburn
+  {.holder = Holder::Move, .bare = true}, // sparklingaria
+  {.holder = Holder::Move, .bare = true}, // solarblade
+  {.holder = Holder::Move, .bare = true}, // steelbeam
+  {.holder = Holder::Move, .bare = true}, // meteorbeam
+  {.holder = Holder::Move, .bare = true}, // axekick
+  {.holder = Holder::Move, .bare = true}, // gigatonhammer
+  {.holder = Holder::Move, .bare = true}, // bloodmoon
+  {.holder = Holder::Move, .bare = true}, // electroshot
+  {.holder = Holder::Move, .bare = true}, // supercellslam
+  {.holder = Holder::Ability, .bare = true}, // slowstart
   {.holder = Holder::Standalone, .bare = true}, // substitutebroken
   {.holder = Holder::Standalone, .bare = true}, // partialtrappinglock
   {.holder = Holder::Standalone, .bare = true}, // fakepartiallytrapped
+  {.holder = Holder::Standalone, .bare = true}, // zpower
   {.holder = Holder::Standalone, .bare = true}, // recoil
   {.holder = Holder::Standalone, .bare = true}, // drain
   {.holder = Holder::Standalone, .bare = true}, // strugglerecoil
-  {.holder = Holder::Standalone, .bare = true}, // zpower
   {.holder = Holder::Standalone, .bare = true}, // typechange
   {.holder = Holder::Standalone, .bare = true}, // typeadd
-  {.holder = Holder::Standalone, .bare = true}, // skillswap
   {.holder = Holder::Standalone, .bare = true}, // fnt
   {.holder = Holder::Standalone, .bare = true}, // powder
   {.holder = Holder::Standalone, .bare = true}, // prankster

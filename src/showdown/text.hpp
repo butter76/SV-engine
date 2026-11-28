@@ -372,7 +372,7 @@ inline std::string request_json(const Battle& b, int s, const Names& names) {
       const RequestMove& m = r.moves[size_t(i)];
       if (i) out += ',';
       out += "{\"move\":";
-      append_json_string(out, MOVE_NAMES[uint16_t(m.id)].name);
+      append_json_string(out, m.id == Move::Recharge ? std::string_view("Recharge") : MOVE_NAMES[uint16_t(m.id)].name);
       out += ",\"id\":\"" + std::string(id_of(m.id)) + "\"";
       if (!m.bare) {
         if (m.id != Move::Struggle || m.maxpp) out += ",\"pp\":" + std::to_string(m.pp) + ",\"maxpp\":" + std::to_string(m.maxpp);

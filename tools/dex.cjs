@@ -95,6 +95,8 @@ function build(S, formatIds) {
     for (const m of text.matchAll(/(?:addVolatile|removeVolatile|getVolatile|addSideCondition|removeSideCondition|getSideCondition|addSlotCondition|removeSlotCondition|addPseudoWeather|removePseudoWeather|getPseudoWeather|isTerrain|setTerrain|isWeather|setWeather|setStatus|trySetStatus|hasVolatile)\(\s*(?:\w+,\s*)?["']([A-Za-z0-9 :-]+)["']/g)) named.add(toID(m[1]));
     for (const m of text.matchAll(/(?:volatiles|sideConditions|pseudoWeather|slotConditions\[[^\]]+\])\[["']([a-z0-9]+)["']\]/g)) named.add(m[1]);
     for (const m of text.matchAll(/(?:volatiles|sideConditions|pseudoWeather)\.([a-z0-9]+)\b/g)) named.add(m[1]);
+    // An effect made up by name: `this.dex.conditions.get('High Jump Kick')` for its crash.
+    for (const m of text.matchAll(/conditions\.get\(\s*["']([A-Za-z0-9 :'-]+)["']\s*\)/g)) named.add(toID(m[1]));
   };
   scan(core);
   for (const c of callbacks) scan(c.source);
