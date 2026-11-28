@@ -493,6 +493,7 @@ SV_HANDLER(Ability, Comatose, onSetStatus) {
   // onSetStatus(status, target, source, effect)
   SourceEffect effect_(source_effect);
   effect_.move = c.event.move;
+  effect_.made_up_status = c.event.made_up_status; // Synchronize's
   if (status_of(effect_) != Condition::None) {
     add(c, {part::text("-immune"), part::pokemon(c.b, t.pokemon), part::text("[from] ability: Comatose")});
   }

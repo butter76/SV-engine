@@ -255,7 +255,12 @@ function record({Battle, Teams}, {format, seed, teams, rnd, site, turns, choices
       (site ? ' ' + site() : ''));
     return result;
   };
-  teams.forEach((team, i) => out.push(`T p${i + 1} ${Teams.pack(team)}`));
+  // A battle is given its teams packed, as a stream gives them: a set whose
+  // name packs to its species' name (`Clodsire?`, `Great-Tusk`) is not the
+  // same Pokémon after that as the set written out.
+  const packed = teams.map(team => Teams.pack(team));
+  teams = packed.map(text => Teams.unpack(text));
+  packed.forEach((text, i) => out.push(`T p${i + 1} ${text}`));
   battle.setPlayer('p1', {name: 'A', team: teams[0]});
   battle.setPlayer('p2', {name: 'B', team: teams[1]});
   battle.sendUpdates();

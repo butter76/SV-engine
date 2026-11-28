@@ -12,6 +12,7 @@ namespace sv {
 inline bool effect_gives_status(Ctx& c, Effect source_effect) {
   SourceEffect e(source_effect);
   e.move = c.event.move;
+  e.made_up_status = c.event.made_up_status; // Synchronize's
   return status_of(e) != Condition::None;
 }
 // `effect.secondaries`: a move with secondaries; nothing else has any.
