@@ -291,8 +291,12 @@ SV_HANDLER(Condition, MistyTerrain, durationCallback) {
 SV_HANDLER(Condition, MistyTerrain, onSetStatus) {
   const Ref target = t.pokemon;
   if (is_grounded(c, target) <= 0 || is_semi_invulnerable(c, target)) return relay::undefined;
-  if (source_effect && (status_of(SourceEffect(c.event.move ? SourceEffect(c.event.move) : SourceEffect(source_effect))) != Condition::None ||
-                        id_of(source_effect) == "yawn")) {
+  // `effect.status`: of the move in use or the move by name, or of the
+  // object Synchronize makes up to pass a status on.
+  SourceEffect effect_(source_effect);
+  effect_.move = c.event.move;
+  effect_.made_up_status = c.event.made_up_status;
+  if (source_effect && (status_of(effect_) != Condition::None || id_of(source_effect) == "yawn")) {
     add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Misty Terrain")});
   }
   return relay::no;

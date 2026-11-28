@@ -80,3 +80,28 @@ Level: 80
 - Psyblade
 - Rising Voltage
 - Nuzzle
+
+=== synchronize ===
+Noctowl @ Terrain Extender
+Ability: Synchronize
+Level: 80
+- Misty Terrain
+- Thunder Wave
+- Toxic
+- Air Slash
+
+Gardevoir @ Air Balloon
+Ability: Synchronize
+Level: 80
+- Misty Terrain
+- Will-O-Wisp
+- Yawn
+- Psychic
+
+Umbreon
+Ability: Synchronize
+Level: 80
+- Misty Terrain
+- Toxic
+- Yawn
+- Foul Play
