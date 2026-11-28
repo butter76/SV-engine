@@ -637,6 +637,7 @@ inline bool try_trap(Ctx& c, Ref r, bool is_hidden) {
 // ---------------------------------------------------------------------------
 // The `status` of an event's source effect, when it is a move.
 inline Condition status_of(const SourceEffect& e) {
+  if (e.made_up_status != Condition::None) return e.made_up_status;
   if (e.move) return e.move->hit.status;
   if (e.effect.is_move()) return data(e.effect.move()).hit.status;
   return Condition::None;
