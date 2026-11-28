@@ -1138,7 +1138,9 @@ inline void run_move_object(Ctx& c, ActiveMove& base, Ref pokemon, int target_lo
     const Move locked = get_locked_move(c, pokemon);
     if (locked == Move::None) {
       if (!deduct_pp(c, pokemon, base_move->id) && move->id != Move::Struggle) {
-        add(c, {part::text("cant"), part::pokemon(c.b, pokemon), part::text("nopp"), part::move(move->id)});
+        // `recharge` is no move of Showdown's data: the object made for it is named for its id.
+        add(c, {part::text("cant"), part::pokemon(c.b, pokemon), part::text("nopp"),
+                move->id == Move::Recharge ? part::id(effect(move->id)) : part::move(move->id)});
         clear_active_move(c, true);
         user.move_this_turn_result = MoveResult::False;
         return;
