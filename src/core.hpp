@@ -64,8 +64,11 @@ inline void attr_last_move(Ctx& c, std::string_view attribute) {
       c.out.last_move_line = -1;
       return;
     }
-  } else if (still && line.n > 3) {
+  } else if (still) {
+    // parts[4] = '': a line that had no target gets an empty one.
+    while (line.n < 3) line.parts[line.n++] = part::text("");
     line.parts[3] = part::text("");
+    if (line.n < 4) line.n = 4;
   }
   if (line.n == LINE_PARTS) unported("a move line with more than twelve parts");
   line.parts[line.n++] = part::text(attribute);
