@@ -1,0 +1,691 @@
+=== leppa: one move, and no one to switch to ===
+Blissey @ Leppa Berry
+Ability: Run Away
+- Soft-Boiled
+
+=== leppa: two that heal ===
+Chansey @ Leppa Berry
+Ability: Run Away
+EVs: 252 HP / 252 Def
+- Milk Drink
+
+Slowking @ Leppa Berry
+Ability: Run Away
+- Recover
+- Sheer Cold
+
+=== light ball ===
+Pikachu @ Light Ball
+Ability: Run Away
+- Thunderbolt
+- Volt Tackle
+- Quick Attack
+- Surf
+
+Pikachu-Original @ Light Ball
+Ability: Run Away
+- Thunder Punch
+- Shock Wave
+- Play Rough
+- Nasty Plot
+
+Raichu @ Light Ball
+Ability: Run Away
+- Thunderbolt
+- Body Slam
+
+=== giratina ===
+Giratina-Origin @ Griseous Core
+Ability: Levitate
+- Shadow Ball
+- Dragon Pulse
+- Shadow Claw
+- Earth Power
+
+Giratina @ Griseous Orb
+Ability: Run Away
+- Shadow Sneak
+- Dragon Claw
+- Aura Sphere
+- Will-O-Wisp
+
+Dragapult @ Griseous Orb
+Ability: Run Away
+- Shadow Ball
+- Dragon Darts
+
+=== palkia ===
+Palkia-Origin @ Lustrous Globe
+Ability: Run Away
+- Surf
+- Spacial Rend
+- Fire Blast
+- Aqua Tail
+
+Palkia @ Lustrous Orb
+Ability: Run Away
+- Hydro Pump
+- Dragon Claw
+- Earth Power
+- Water Pulse
+
+Kingdra @ Lustrous Orb
+Ability: Run Away
+- Surf
+- Dragon Pulse
+
+=== arceus: plates ===
+Arceus-Ice @ Icicle Plate
+Ability: Multitype
+- Ice Beam
+- Icicle Crash
+- Earthquake
+- Recover
+
+Arceus-Bug @ Insect Plate
+Ability: Multitype
+- X-Scissor
+- Bug Buzz
+- Swords Dance
+- Stone Edge
+
+Arceus-Steel @ Iron Plate
+Ability: Multitype
+- Iron Head
+- Flash Cannon
+- Iron Defense
+- Body Press
+
+=== arceus: more plates ===
+Arceus-Grass @ Meadow Plate
+Ability: Multitype
+- Energy Ball
+- Seed Bomb
+- Calm Mind
+- Earth Power
+
+Arceus-Psychic @ Mind Plate
+Ability: Multitype
+- Psychic
+- Zen Headbutt
+- Cosmic Power
+- Aura Sphere
+
+Arceus-Fairy @ Pixie Plate
+Ability: Multitype
+- Moonblast
+- Play Rough
+- Dazzling Gleam
+- Recover
+
+=== arceus: a plate that is not its own ===
+Arceus @ Pixie Plate
+Ability: Multitype
+- Moonblast
+- Extreme Speed
+- Ice Beam
+
+Arceus-Fairy @ Icicle Plate
+Ability: Multitype
+- Moonblast
+- Ice Beam
+
+Arceus @ Meadow Plate
+Ability: Run Away
+- Energy Ball
+- Hyper Voice
+
+=== plates on others ===
+Glalie @ Icicle Plate
+Ability: Run Away
+- Ice Beam
+- Crunch
+
+Scizor @ Insect Plate
+Ability: Run Away
+- X-Scissor
+- Bullet Punch
+
+Metagross @ Iron Plate
+Ability: Run Away
+- Meteor Mash
+- Zen Headbutt
+
+Venusaur @ Meadow Plate
+Ability: Run Away
+- Giga Drain
+- Sludge Bomb
+
+Espeon @ Mind Plate
+Ability: Run Away
+- Psychic
+- Shadow Ball
+
+Clefable @ Pixie Plate
+Ability: Run Away
+- Moonblast
+- Flamethrower
+
+=== ogerpon ===
+Ogerpon-Hearthflame @ Hearthflame Mask
+Ability: Run Away
+Tera Type: Fairy
+- Power Whip
+- Flare Blitz
+- Play Rough
+- U-turn
+
+Ogerpon @ Hearthflame Mask
+Ability: Run Away
+Tera Type: Fairy
+- Power Whip
+- Wood Hammer
+
+Ogerpon-Hearthflame @ Hard Stone
+Ability: Run Away
+Tera Type: Fairy
+- Rock Tomb
+- Flare Blitz
+- Stone Edge
+
+=== metronome ===
+Snorlax @ Metronome
+Ability: Run Away
+- Body Slam
+
+Hariyama @ Metronome
+Ability: Run Away
+- Dynamic Punch
+- Cross Chop
+
+Magnezone @ Metronome
+Ability: Run Away
+- Zap Cannon
+- Thunder Wave
+- Flash Cannon
+
+=== metronome: alone ===
+Tyranitar @ Metronome
+Ability: Run Away
+- Stone Edge
+
+=== micle ===
+Rhyperior @ Micle Berry
+Ability: Run Away
+EVs: 252 HP
+- Fissure
+- Horn Drill
+- Stone Edge
+- Megahorn
+
+Lapras @ Micle Berry
+Ability: Run Away
+EVs: 252 HP
+- Sheer Cold
+- Hydro Pump
+- Sing
+- Ice Beam
+
+Blissey @ Micle Berry
+Ability: Run Away
+- Zap Cannon
+- Focus Blast
+- Swift
+- Seismic Toss
+
+=== chip ===
+Blissey @ Leftovers
+Ability: Run Away
+- Seismic Toss
+- Night Shade
+- Toxic
+- Soft-Boiled
+
+Dusclops @ Leftovers
+Ability: Run Away
+- Night Shade
+- Will-O-Wisp
+- Infestation
+- Confuse Ray
+
+Umbreon @ Leftovers
+Ability: Run Away
+- Foul Play
+- Toxic
+- Snarl
+- Sand Attack
+
+=== kings rock ===
+Cloyster @ King's Rock
+Ability: Run Away
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Razor Shell
+
+Jolteon @ King's Rock
+Ability: Run Away
+- Thunderbolt
+- Pin Missile
+- Bite
+- Thunder Wave
+
+Talonflame @ King's Rock
+Ability: Run Away
+- Rock Slide
+- Iron Head
+- Wing Attack
+- Dual Wingbeat
+
+=== loaded dice ===
+Maushold @ Loaded Dice
+Ability: Run Away
+- Population Bomb
+- Tail Slap
+- Bullet Seed
+- Double Hit
+
+Urshifu-Rapid-Strike @ Loaded Dice
+Ability: Run Away
+- Surging Strikes
+- Arm Thrust
+- Triple Dive
+- Rock Blast
+
+Baxcalibur @ Loaded Dice
+Ability: Run Away
+- Icicle Spear
+- Scale Shot
+- Dragon Darts
+- Fury Swipes
+
+=== iron ball ===
+Skarmory @ Iron Ball
+Ability: Run Away
+- Steel Wing
+- Drill Peck
+- Whirlwind
+- Iron Defense
+
+Zapdos @ Iron Ball
+Ability: Run Away
+- Thunderbolt
+- Air Slash
+- Heat Wave
+
+Bronzong @ Iron Ball
+Ability: Levitate
+- Flash Cannon
+- Earthquake
+- Psychic
+
+=== ground ===
+Garchomp @ Lagging Tail
+Ability: Run Away
+- Earthquake
+- Dragon Claw
+- Mud Shot
+- Bulldoze
+
+Excadrill @ Muscle Band
+Ability: Run Away
+- High Horsepower
+- Drill Run
+- Iron Head
+- Rock Slide
+
+Landorus @ Life Orb
+Ability: Run Away
+- Earth Power
+- Sludge Bomb
+- Focus Blast
+- Calm Mind
+
+=== gems ===
+Porygon-Z @ Normal Gem
+Ability: Run Away
+- Hyper Voice
+- Swift
+- Thunder Wave
+- Dark Pulse
+
+Snorlax @ Normal Gem
+Ability: Run Away
+- Fury Attack
+- Body Slam
+- Self-Destruct
+- Growl
+
+Ursaring @ Normal Gem
+Ability: Run Away
+- Boomburst
+- Extreme Speed
+- Giga Impact
+- Explosion
+
+=== ghosts and dragons with berries ===
+Dragonite @ Haban Berry
+Ability: Run Away
+- Dragon Claw
+- Dragon Dance
+- Extreme Speed
+
+Gengar @ Kasib Berry
+Ability: Run Away
+- Shadow Ball
+- Sludge Bomb
+- Dragon Pulse
+
+Mew @ Kasib Berry
+Ability: Run Away
+- Psychic
+- Shadow Claw
+- Dragon Breath
+
+Hydreigon @ Haban Berry
+Ability: Levitate
+- Dragon Pulse
+- Dark Pulse
+- Draco Meteor
+
+=== weak to poison, fire, water, psychic ===
+Sylveon @ Kebia Berry
+Ability: Run Away
+- Moonblast
+- Psyshock
+- Mystical Fire
+
+Abomasnow @ Occa Berry
+Ability: Run Away
+- Power Whip
+- Poison Jab
+- Flamethrower
+
+Arcanine @ Passho Berry
+Ability: Run Away
+- Flare Blitz
+- Surf
+- Psychic
+
+Toxicroak @ Payapa Berry
+Ability: Run Away
+- Gunk Shot
+- Cross Chop
+- Scald
+- Zen Headbutt
+
+Heatran @ Passho Berry
+Ability: Run Away
+- Lava Plume
+- Sludge Bomb
+- Hydro Pump
+- Extrasensory
+
+=== status berries ===
+Gyarados @ Lum Berry
+Ability: Run Away
+- Outrage
+- Waterfall
+- Toxic
+- Thunder Wave
+
+Breloom @ Pecha Berry
+Ability: Run Away
+- Spore
+- Poison Powder
+- Poison Gas
+- Mach Punch
+
+Persian @ Persim Berry
+Ability: Run Away
+- Teeter Dance
+- Thrash
+- Swagger
+- Sweet Kiss
+
+Noivern @ Lum Berry
+Ability: Run Away
+- Confuse Ray
+- Toxic
+- Poison Fang
+- Supersonic
+
+Salazzle @ Pecha Berry
+Ability: Corrosion
+- Toxic
+- Will-O-Wisp
+- Sludge Wave
+- Flatter
+
+=== pinch berries ===
+Blissey @ Iapapa Berry
+Ability: Run Away
+Lonely Nature
+- Seismic Toss
+- Night Shade
+
+Snorlax @ Mago Berry
+Ability: Run Away
+Brave Nature
+- Body Slam
+- Night Shade
+
+Chansey @ Iapapa Berry
+Ability: Run Away
+Bold Nature
+- Seismic Toss
+- Sing
+
+Dunsparce @ Mago Berry
+Ability: Run Away
+Timid Nature
+- Night Shade
+- Charm
+
+Lucario @ Liechi Berry
+Ability: Run Away
+EVs: 252 HP
+- Close Combat
+- Seismic Toss
+
+Gardevoir @ Petaya Berry
+Ability: Run Away
+EVs: 252 HP
+- Psychic
+- Night Shade
+
+=== hit and eat ===
+Avalugg @ Kee Berry
+Ability: Run Away
+- Icicle Crash
+- Body Press
+- Seismic Toss
+
+Goodra @ Maranga Berry
+Ability: Run Away
+- Dragon Pulse
+- Flamethrower
+- Night Shade
+
+Copperajah @ Jaboca Berry
+Ability: Run Away
+- Iron Tail
+- Earthquake
+- Seismic Toss
+
+Amoonguss @ Luminous Moss
+Ability: Run Away
+- Giga Drain
+- Rock Slide
+- Night Shade
+
+Garganacl @ Oran Berry
+Ability: Run Away
+Level: 20
+- Infestation
+- Rock Tomb
+- Night Shade
+
+Mudsdale @ Jaboca Berry
+Ability: Run Away
+- High Horsepower
+- Close Combat
+- Rock Slide
+
+=== mirror herb ===
+Smeargle @ Mirror Herb
+Ability: Run Away
+- Swagger
+- Flatter
+- Swords Dance
+- Tackle
+
+Annihilape @ Mirror Herb
+Ability: Run Away
+- Bulk Up
+- Drain Punch
+- Shadow Claw
+- U-turn
+
+Volcarona @ Mirror Herb
+Ability: Run Away
+- Quiver Dance
+- Fiery Dance
+- Bug Buzz
+- Flame Charge
+
+=== boosters ===
+Cloyster @ Mirror Herb
+Ability: Run Away
+- Shell Smash
+- Icicle Spear
+- Rock Blast
+
+Dragonite @ Leftovers
+Ability: Run Away
+- Dragon Dance
+- Dragon Claw
+- Flame Charge
+- Agility
+
+Ampharos @ Life Orb
+Ability: Run Away
+- Tail Glow
+- Thunderbolt
+- Energy Ball
+- Charge Beam
+
+Serperior @ Miracle Seed
+Ability: Run Away
+- Leaf Storm
+- Coil
+- Dragon Pulse
+- Glare
+
+=== boosters: alone ===
+Kingambit @ Mirror Herb
+Ability: Run Away
+- Swords Dance
+- Iron Defense
+- Kowtow Cleave
+- Play Nice
+
+=== type items ===
+Tyranitar @ Hard Stone
+Ability: Run Away
+- Stone Edge
+- Crunch
+- Rock Slide
+- Ancient Power
+
+Raikou @ Magnet
+Ability: Run Away
+- Thunderbolt
+- Shadow Ball
+- Volt Switch
+- Extrasensory
+
+Scizor @ Metal Coat
+Ability: Run Away
+- Bullet Punch
+- X-Scissor
+- Iron Head
+- U-turn
+
+Milotic @ Mystic Water
+Ability: Run Away
+- Surf
+- Ice Beam
+- Scald
+- Dragon Tail
+
+Mamoswine @ Never-Melt Ice
+Ability: Run Away
+- Icicle Crash
+- Earthquake
+- Ice Shard
+- Rock Slide
+
+Sceptile @ Miracle Seed
+Ability: Run Away
+- Leaf Blade
+- Dragon Pulse
+- Energy Ball
+- X-Scissor
+
+=== life orb ===
+Gengar @ Life Orb
+Ability: Run Away
+- Shadow Ball
+- Will-O-Wisp
+- Sludge Bomb
+- Toxic
+
+Flareon @ Life Orb
+Ability: Run Away
+- Flare Blitz
+- Double-Edge
+- Swords Dance
+
+Mienshao @ Life Orb
+Ability: Run Away
+- Close Combat
+- U-turn
+- Fury Swipes
+- Circle Throw
+
+=== seeds and herbs, with nothing yet to set them off ===
+Florges @ Misty Seed
+Ability: Run Away
+- Air Slash
+- Dazzling Gleam
+- Roar
+
+Slowbro @ Mental Herb
+Ability: Run Away
+- Scald
+- Psychic
+- Slack Off
+
+Regirock @ Lagging Tail
+Ability: Run Away
+- Rock Slide
+- Explosion
+- Hammer Arm
+
+=== berries with nothing to do ===
+Azumarill @ Hondew Berry
+Ability: Run Away
+- Aqua Jet
+- Play Rough
+
+Furret @ Kelpsy Berry
+Ability: Run Away
+- Quick Attack
+- Slam
+
+Zangoose @ Lansat Berry
+Ability: Run Away
+EVs: 252 HP
+- Extreme Speed
+- Seismic Toss
