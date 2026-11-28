@@ -343,6 +343,40 @@ inline bool check_move_bypasses_protect(Ctx& c, ActiveMove& move, Ref attacker, 
   return true;
 }
 
+// Battle.skillSwap (battle.ts:1325): false or null when it cannot be done,
+// nothing when it was.
+inline Relay skill_swap(Ctx& c, Ref source, Ref target) {
+  Pokemon& s = c.b.at(source);
+  Pokemon& t = c.b.at(target);
+  if (s.fainted || t.fainted) return relay::no;
+  if (has_volatile(c.b, source, Condition::Dynamax) || has_volatile(c.b, target, Condition::Dynamax)) return relay::no;
+  const Ability source_ability = s.ability, target_ability = t.ability;
+  if (has_flag(source_ability, AbilityFlag::Failskillswap) || has_flag(target_ability, AbilityFlag::Failskillswap)) return relay::no;
+  const Effect source_effect = effect(Condition::SkillSwap);
+  const Relay target_can_be_set = SV_EVENT(c, "SetAbility", on(target), source, source_effect, relay::effect(effect(source_ability)));
+  if (!target_can_be_set.truthy()) return target_can_be_set;
+  const Relay source_can_be_set = SV_EVENT(c, "SetAbility", on(source), source, source_effect, relay::effect(effect(target_ability)));
+  if (!source_can_be_set.truthy()) return source_can_be_set;
+  if (is_ally(source, target)) {
+    add(c, {part::text("-activate"), part::pokemon(c.b, source), part::text("Skill Swap"), part::text(""), part::text(""), part::of(c.b, target)});
+    hint(c, "Skill Swap does not announce the abilities of the Pokémon when used between allies.");
+  } else {
+    add(c, {part::text("-activate"), part::pokemon(c.b, source), part::text("Skill Swap"), part::ability(target_ability),
+            part::ability(source_ability), part::of(c.b, target)});
+  }
+  SV_SINGLE(c, "End", effect(source_ability), &s.ability_state, on(source));
+  SV_SINGLE(c, "End", effect(target_ability), &t.ability_state, on(target));
+  s.ability = target_ability;
+  t.ability = source_ability;
+  s.ability_state = init_effect_state(c.b, s.ability != Ability::None, HolderKind::Pokemon, source);
+  t.ability_state = init_effect_state(c.b, t.ability != Ability::None, HolderKind::Pokemon, target);
+  s.volatile_staleness = false;
+  if (!is_ally(source, target)) t.volatile_staleness = true;
+  SV_SINGLE(c, "Start", effect(source_ability), &t.ability_state, on(target));
+  SV_SINGLE(c, "Start", effect(target_ability), &s.ability_state, on(source));
+  return relay::undefined;
+}
+
 // ---------------------------------------------------------------------------
 // Switching: who can come in.
 // ---------------------------------------------------------------------------

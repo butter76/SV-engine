@@ -1,0 +1,128 @@
+=== status: weather cures and guards ===
+Vaporeon @ Damp Rock
+Ability: Hydration
+- Rain Dance
+- Scald
+- Roar
+- Toxic
+
+Leafeon @ Heat Rock
+Ability: Leaf Guard
+- Sunny Day
+- Leaf Blade
+- Swords Dance
+- X-Scissor
+
+Snorlax
+Ability: Immunity
+- Body Slam
+- Earthquake
+- Thunder Punch
+- Bulk Up
+
+Hypno
+Ability: Insomnia
+- Hypnosis
+- Psychic
+- Thunder Wave
+- Toxic
+
+Venusaur
+Ability: Flower Veil
+- Giga Drain
+- Sludge Bomb
+- Sleep Powder
+- Leer
+
+Gholdengo
+Ability: Good as Gold
+- Make It Rain
+- Shadow Ball
+- Thunder Wave
+- Nasty Plot
+
+=== status: givers ===
+Breloom
+Ability: Guts
+- Spore
+- Mach Punch
+- Bullet Seed
+- Toxic
+
+Toxapex
+Ability: Corrosion
+- Toxic
+- Poison Gas
+- Scald
+- Toxic Thread
+
+Rotom-Heat
+Ability: Levitate
+- Will-O-Wisp
+- Thunder Wave
+- Overheat
+- Volt Switch
+
+Vivillon
+Ability: Insomnia
+- Sleep Powder
+- Stun Spore
+- Poison Powder
+- Bug Buzz
+
+Torkoal
+Ability: Leaf Guard
+- Sunny Day
+- Lava Plume
+- Will-O-Wisp
+- Earth Power
+
+Politoed
+Ability: Hydration
+- Rain Dance
+- Hypnosis
+- Glare
+- Surf
+
+=== status: burns and heat ===
+Bronzong
+Ability: Heatproof
+- Flash Cannon
+- Psychic
+- Toxic
+- Earthquake
+
+Drifblim
+Ability: Flare Boost
+- Shadow Ball
+- Will-O-Wisp
+- Air Slash
+- Thunderbolt
+
+Heatran
+Ability: Flash Fire
+- Flamethrower
+- Earth Power
+- Will-O-Wisp
+- Flash Cannon
+
+Arcanine
+Ability: Flash Fire
+- Flare Blitz
+- Extreme Speed
+- Will-O-Wisp
+- Roar
+
+Talonflame
+Ability: Flame Body
+- Brave Bird
+- Flare Blitz
+- Aerial Ace
+- Will-O-Wisp
+
+Conkeldurr
+Ability: Guts
+- Mach Punch
+- Drain Punch
+- Ice Punch
+- Thunder Punch

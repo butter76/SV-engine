@@ -1,0 +1,168 @@
+=== later: Substitute and what it stops ===
+Eiscue
+Ability: Ice Face
+- Substitute
+- Snowscape
+- Liquidation
+- Icicle Crash
+
+Gyarados
+Ability: Intimidate
+- Substitute
+- Waterfall
+- Dragon Tail
+- Roar
+
+Dragapult
+Ability: Infiltrator
+- Dragon Darts
+- Shadow Ball
+- U-turn
+- Substitute
+
+Ditto
+Ability: Imposter
+- Tackle
+
+Zoroark
+Ability: Illusion
+- Substitute
+- Dark Pulse
+- U-turn
+- Hyper Voice
+
+Abomasnow
+Ability: Snow Warning
+- Substitute
+- Wood Hammer
+- Ice Punch
+- Icy Wind
+
+=== later: Mold Breaker against what it breaks ===
+Haxorus
+Ability: Mold Breaker
+- Dragon Claw
+- Earthquake
+- Fire Punch
+- Thunder Wave
+
+Excadrill
+Ability: Mold Breaker
+- Earthquake
+- Iron Head
+- Rock Slide
+- Toxic
+
+Tinkaton
+Ability: Mold Breaker
+- Gigaton Hammer
+- Play Rough
+- Thunder Wave
+- Screech
+
+Ampharos
+Ability: Mold Breaker
+- Thunderbolt
+- Thunder Wave
+- Volt Switch
+- Fire Punch
+
+Gyarados
+Ability: Mold Breaker
+- Waterfall
+- Sand Attack
+- Growl
+- Hypnosis
+
+Chandelure
+Ability: Mold Breaker
+- Flamethrower
+- Will-O-Wisp
+- Shadow Ball
+- Roar
+
+=== later: breakable abilities ===
+Heatran
+Ability: Flash Fire
+- Flamethrower
+- Earth Power
+- Substitute
+- Flash Cannon
+
+Raichu
+Ability: Lightning Rod
+- Thunderbolt
+- Volt Switch
+- Nuzzle
+- Substitute
+
+Gholdengo
+Ability: Good as Gold
+- Make It Rain
+- Shadow Ball
+- Thunder Wave
+- Nasty Plot
+
+Eiscue
+Ability: Ice Face
+- Snowscape
+- Liquidation
+- Icicle Crash
+- Zen Headbutt
+
+Snorlax
+Ability: Immunity
+- Body Slam
+- Earthquake
+- Substitute
+- Bulk Up
+
+Mabosstiff
+Ability: Guard Dog
+- Crunch
+- Roar
+- Fire Fang
+- Play Rough
+
+=== later: more breakable abilities ===
+Crawdaunt
+Ability: Hyper Cutter
+- Crabhammer
+- Growl
+- Charm
+- X-Scissor
+
+Braviary
+Ability: Keen Eye
+- Sand Attack
+- Smokescreen
+- Brave Bird
+- Air Slash
+
+Hypno
+Ability: Insomnia
+- Hypnosis
+- Psychic
+- Thunder Wave
+- Toxic
+
+Persian-Alola
+Ability: Fur Coat
+- Foul Play
+- U-turn
+- Nasty Plot
+- Dark Pulse
+
+Dragonite
+Ability: Inner Focus
+- Extreme Speed
+- Dragon Tail
+- Air Slash
+- Iron Head
+
+Bronzong
+Ability: Heatproof
+- Flash Cannon
+- Psychic
+- Toxic
+- Earthquake

@@ -1,0 +1,222 @@
+=== wimp out and truant ===
+Crawdaunt
+Ability: Wimp Out
+- Head Smash
+- Liquidation
+- U-turn
+- X-Scissor
+
+Clauncher
+Ability: Wimp Out
+Level: 90
+- Struggle Bug
+- Scald
+- Take Down
+- Flip Turn
+
+Slaking
+Ability: Truant
+- Giga Impact
+- Double-Edge
+- Slack Off
+- U-turn
+
+Porygon2
+Ability: Trace
+- Thunderbolt
+- Ice Beam
+- Recover
+- Thunder Wave
+
+Kingambit
+Ability: Supreme Overlord
+- Kowtow Cleave
+- Iron Head
+- Swords Dance
+- Night Slash
+
+Tyranitar
+Ability: Unnerve
+- Sandstorm
+- Rock Slide
+- Crunch
+- Dragon Tail
+
+=== wimp out and multi-hit ===
+Crawdaunt @ Blunder Policy
+Ability: Wimp Out
+- Wave Crash
+- Flip Turn
+- Rock Slide
+- Swords Dance
+
+Cloyster
+Ability: Weak Armor
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Surf
+
+Breloom
+Ability: Technician
+- Bullet Seed
+- Mach Punch
+- Spore
+- Drain Punch
+
+Toxapex
+Ability: Wimp Out
+- Toxic
+- Scald
+- Recover
+- Infestation
+
+Dragapult
+Ability: Wimp Out
+- Dragon Darts
+- U-turn
+- Will-O-Wisp
+- Shadow Ball
+
+Urshifu-Rapid-Strike
+Ability: Unseen Fist
+- Surging Strikes
+- Close Combat
+- Aqua Jet
+- U-turn
+
+=== truant and trace ===
+Slaking
+Ability: Truant
+- Hyper Beam
+- Thrash
+- Bulk Up
+- Hammer Arm
+
+Slakoth
+Ability: Truant
+Level: 100
+- Slack Off
+- Body Slam
+- Play Rough
+- Whirlwind
+
+Gardevoir
+Ability: Trace
+- Psychic
+- Moonblast
+- Will-O-Wisp
+- Calm Mind
+
+Porygon-Z
+Ability: Trace
+- Hyper Voice
+- Shadow Ball
+- Nasty Plot
+- Volt Switch
+
+Dusknoir
+Ability: Wandering Spirit
+- Earthquake
+- Shadow Claw
+- Will-O-Wisp
+- Body Press
+
+Vikavolt
+Ability: Truant
+- X-Scissor
+- Iron Head
+- U-turn
+- Hone Claws
+
+=== pivots and phazers ===
+Palafin
+Ability: Zero to Hero
+- Flip Turn
+- Jet Punch
+- Wave Crash
+- Bulk Up
+
+Palafin-Hero
+Ability: Zero to Hero
+- Flip Turn
+- Close Combat
+- Aqua Jet
+- Drain Punch
+
+Zekrom
+Ability: Teravolt
+- Bolt Strike
+- Dragon Tail
+- Roar
+- Outrage
+
+Reshiram
+Ability: Turboblaze
+- Blue Flare
+- Dragon Tail
+- Whirlwind
+- Fissure
+
+Clodsire
+Ability: Suction Cups
+- Giga Drain
+- Rock Slide
+- Toxic
+- Recover
+
+Crawdaunt
+Ability: Wimp Out
+- Liquidation
+- Leech Life
+- Aqua Jet
+- Circle Throw
+
+=== terapagos ===
+Terapagos
+Ability: Tera Shift
+Tera Type: Stellar
+- Earth Power
+- Dark Pulse
+- Calm Mind
+- Rain Dance
+
+Terapagos
+Ability: Tera Shift
+Tera Type: Stellar
+- Flamethrower
+- Ice Beam
+- Sunny Day
+- Roar
+
+Terapagos-Terastal
+Ability: Tera Shell
+Tera Type: Stellar
+- Hyper Voice
+- Thunderbolt
+- Sandstorm
+- Rock Polish
+
+Pelipper
+Ability: Teraform Zero
+Tera Type: Water
+- Rain Dance
+- Surf
+- U-turn
+- Air Slash
+
+Abomasnow
+Ability: Trace
+Tera Type: Ice
+- Snowscape
+- Ice Beam
+- Giga Drain
+- Ice Shard
+
+Ogerpon
+Ability: Tera Shift
+Tera Type: Grass
+- Power Whip
+- U-turn
+- Swords Dance
+- Play Rough

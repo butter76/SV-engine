@@ -1,0 +1,380 @@
+=== fling ===
+Slowbro (M) @ Mental Herb
+Ability: Run Away
+- Fling
+- Scald
+- Taunt
+
+Mienshao (F) @ Mental Herb
+Ability: Run Away
+- Fling
+- Attract
+- Encore
+- Drain Punch
+
+Sableye @ King's Rock
+Ability: Run Away
+- Fling
+- Torment
+- Disable
+- Psychic Noise
+
+=== fling: berries and the rest ===
+Greedent @ Leppa Berry
+Ability: Run Away
+- Fling
+- Stuff Cheeks
+- Body Slam
+
+Polteageist @ Lum Berry
+Ability: Run Away
+- Teatime
+- Fling
+- Shadow Ball
+
+Toxicroak @ Iron Ball
+Ability: Run Away
+- Fling
+- Gunk Shot
+- Taunt
+
+Hatterene (F) @ Oran Berry
+Ability: Run Away
+- Fling
+- Attract
+- Psychic Noise
+- Psychic
+
+Bellibolt @ Kelpsy Berry
+Ability: Run Away
+- Fling
+- Thunderbolt
+
+Sneasler @ Light Ball
+Ability: Run Away
+- Fling
+- Close Combat
+
+=== mental herb: the other four ===
+Gardevoir (F) @ Mental Herb
+Ability: Run Away
+- Encore
+- Torment
+- Disable
+- Psychic
+
+Grimmsnarl (M) @ Mental Herb
+Ability: Run Away
+- Torment
+- Taunt
+- Spirit Break
+- Bulk Up
+
+Mew @ Mental Herb
+Ability: Run Away
+- Psychic Noise
+- Encore
+- Recover
+- Torment
+
+=== taking and eating, the other ways ===
+Meowscarada @ Jaboca Berry
+Ability: Run Away
+- Thief
+- Covet
+- Switcheroo
+- Pluck
+
+Corviknight @ Hondew Berry
+Ability: Run Away
+- Pluck
+- Thief
+- Brave Bird
+
+Meowstic @ Pixie Plate
+Ability: Run Away
+- Covet
+- Switcheroo
+- Thief
+- Play Rough
+
+=== metronome: moves of two turns, and moves that call moves ===
+Dragonite @ Metronome
+Ability: Run Away
+- Fly
+- Dragon Rush
+
+Excadrill @ Metronome
+Ability: Run Away
+- Dig
+- Iron Head
+- Protect
+
+Venusaur @ Metronome
+Ability: Run Away
+- Solar Beam
+- Sleep Talk
+- Metronome
+- Copycat
+
+=== substitutes, Present and Future Sight ===
+Delibird @ Kee Berry
+Ability: Run Away
+- Present
+- Substitute
+
+Slowking @ Life Orb
+Ability: Run Away
+- Future Sight
+- Scald
+- Substitute
+- Chilly Reception
+
+Dragapult @ Haban Berry
+Ability: Infiltrator
+- Dragon Darts
+- Substitute
+- Shadow Ball
+
+Goodra @ Kasib Berry
+Ability: Run Away
+- Dragon Pulse
+- Substitute
+- Hyper Voice
+
+Avalugg @ Kee Berry
+Ability: Run Away
+- Present
+- Recover
+- Icicle Crash
+
+=== abilities that change what items do ===
+Conkeldurr @ Life Orb
+Ability: Sheer Force
+- Sludge Wave
+- Earth Power
+- Ice Beam
+- Poison Jab
+
+Blissey @ King's Rock
+Ability: Serene Grace
+- Air Slash
+- Dazzling Gleam
+- Tri Attack
+
+Cinccino @ Loaded Dice
+Ability: Skill Link
+- Tail Slap
+- Bullet Seed
+- Triple Axel
+- Rock Blast
+
+Tauros @ King's Rock
+Ability: Sheer Force
+- Body Slam
+- Rock Slide
+- Zen Headbutt
+
+Hitmonlee @ Loaded Dice
+Ability: Run Away
+- Triple Kick
+- Triple Axel
+- Population Bomb
+
+=== berries with Gluttony, Ripen, Cheek Pouch, Cud Chew, Harvest ===
+Snorlax @ Iapapa Berry
+Ability: Gluttony
+Lonely Nature
+- Belly Drum
+- Body Slam
+- Recycle
+
+Flapple @ Liechi Berry
+Ability: Ripen
+- Belly Drum
+- Grav Apple
+- Substitute
+
+Appletun @ Leppa Berry
+Ability: Ripen
+- Recycle
+- Apple Acid
+- Recover
+
+Dedenne @ Petaya Berry
+Ability: Cheek Pouch
+- Belly Drum
+- Nuzzle
+- Recycle
+
+Farigiraf @ Lum Berry
+Ability: Cud Chew
+- Rest
+- Psychic
+- Hyper Voice
+
+Trevenant @ Micle Berry
+Ability: Harvest
+- Belly Drum
+- Horn Leech
+- Substitute
+
+=== more of the same ===
+Alomomola @ Mago Berry
+Ability: Gluttony
+Brave Nature
+- Belly Drum
+- Liquidation
+
+Tropius @ Lansat Berry
+Ability: Harvest
+- Belly Drum
+- Leaf Blade
+- Focus Energy
+
+Tyranitar @ Passho Berry
+Ability: Unnerve
+- Rock Slide
+- Crunch
+- Surf
+
+Clefable @ Jaboca Berry
+Ability: Magic Guard
+- Moonblast
+- Play Rough
+- Belly Drum
+
+Sinistcha @ Oran Berry
+Ability: Run Away
+- Matcha Gotcha
+- Substitute
+- Strength Sap
+
+=== the ground, and who moves last ===
+Skarmory @ Iron Ball
+Ability: Run Away
+- Roost
+- Gravity
+- Drill Peck
+- Earthquake
+
+Landorus-Therian @ Lagging Tail
+Ability: Run Away
+- Smack Down
+- Earthquake
+- Gravity
+- Stone Edge
+
+Torterra @ Iron Ball
+Ability: Run Away
+- Ingrain
+- Earthquake
+- Wood Hammer
+- Trick Room
+
+Bronzong @ Lagging Tail
+Ability: Levitate
+- Trick Room
+- Earthquake
+- Gyro Ball
+- Trick
+
+Zapdos @ Iron Ball
+Ability: Run Away
+- Roost
+- Thunderbolt
+- Bulldoze
+- Magnet Rise
+
+=== mirrors ===
+Espathra @ Mirror Herb
+Ability: Opportunist
+- Calm Mind
+- Stored Power
+- Swagger
+- Baton Pass
+
+Kilowattrel @ Mirror Herb
+Ability: Run Away
+- Flatter
+- Thunderbolt
+- Tailwind
+- Power Swap
+
+Smeargle @ Mirror Herb
+Ability: Run Away
+- Shell Smash
+- Belly Drum
+- Clangorous Soul
+- Psych Up
+
+Blaziken @ Mirror Herb
+Ability: Speed Boost
+- Swords Dance
+- Protect
+- Flare Blitz
+- Power Trip
+
+Annihilape @ Mirror Herb
+Ability: Defiant
+- Rage Fist
+- Bulk Up
+- Parting Shot
+- Spicy Extract
+
+=== items that are not there ===
+Golduck @ Leftovers
+Ability: Klutz
+- Magic Room
+- Surf
+- Knock Off
+
+Indeedee @ Life Orb
+Ability: Run Away
+- Magic Room
+- Psychic
+- Hyper Voice
+
+Persian @ Metronome
+Ability: Klutz
+- Hyper Voice
+- Fling
+
+Weezing-Galar @ Misty Seed
+Ability: Misty Surge
+- Strange Steam
+- Protect
+- Toxic
+
+Florges @ Misty Seed
+Ability: Run Away
+- Misty Terrain
+- Magic Room
+- Moonblast
+
+Primarina @ Misty Seed
+Ability: Misty Surge
+- Surf
+- Moonblast
+
+=== gems and pledges ===
+Rillaboom @ Normal Gem
+Ability: Run Away
+- Grass Pledge
+- Fire Pledge
+- Fake Out
+- Hyper Voice
+
+Ursaluna @ Normal Gem
+Ability: Run Away
+- Facade
+- Double-Edge
+- Substitute
+- Swords Dance
+
+Porygon2 @ Normal Gem
+Ability: Normalize
+- Thunderbolt
+- Tri Attack
+- Explosion
+- Weather Ball

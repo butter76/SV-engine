@@ -1,0 +1,174 @@
+=== damage: contact and its price ===
+Forretress
+Ability: Iron Barbs
+- Power Whip
+- Bulldoze
+- Thunder Wave
+- Iron Head
+
+Goodra
+Ability: Gooey
+- Dragon Pulse
+- Flamethrower
+- Thunderbolt
+- Sludge Bomb
+
+Clodsire
+Ability: Innards Out
+Level: 30
+- Recover
+- Toxic
+- Tackle
+- Pound
+
+Ursaring
+Ability: Fluffy
+- Double-Edge
+- Close Combat
+- Ice Punch
+- Bulk Up
+
+Talonflame
+Ability: Flame Body
+- Brave Bird
+- Flare Blitz
+- U-turn
+- Swords Dance
+
+Cloyster @ Protective Pads
+Ability: Innards Out
+Level: 40
+- Icicle Spear
+- Rock Blast
+- Pin Missile
+- Shell Smash
+
+=== damage: many hits ===
+Cinccino
+Ability: Iron Fist
+- Tail Slap
+- Bullet Seed
+- Rock Blast
+- Double Hit
+
+Maushold
+Ability: Hustle
+- Population Bomb
+- Arm Thrust
+- Fury Swipes
+- Double Kick
+
+Urshifu-Rapid-Strike @ Protective Pads
+Ability: Iron Fist
+- Surging Strikes
+- Mach Punch
+- Ice Punch
+- Thunder Punch
+
+Dragapult
+Ability: Infiltrator
+- Dragon Darts
+- Shadow Ball
+- U-turn
+- Flamethrower
+
+Heracross
+Ability: Guts
+- Pin Missile
+- Rock Blast
+- Arm Thrust
+- Megahorn
+
+Scizor
+Ability: Hustle
+- X-Scissor
+- Iron Head
+- Superpower
+- Thunder Fang
+
+=== damage: modifiers ===
+Florges
+Ability: Fairy Aura
+- Moonblast
+- Dazzling Gleam
+- Play Rough
+- Draining Kiss
+
+Copperajah
+Ability: Filter
+- Iron Head
+- Rock Slide
+- Earthquake
+- Fire Punch
+
+Persian-Alola
+Ability: Fur Coat
+- Foul Play
+- U-turn
+- Nasty Plot
+- Dark Pulse
+
+Frosmoth
+Ability: Ice Scales
+- Bug Buzz
+- Ice Beam
+- Quiver Dance
+- Giga Drain
+
+Azumarill
+Ability: Huge Power
+- Aqua Jet
+- Play Rough
+- Liquidation
+- Superpower
+
+Golem-Alola
+Ability: Galvanize
+- Double-Edge
+- Explosion
+- Body Slam
+- Hyper Voice
+
+=== damage: locks, speed and the rest ===
+Mamoswine
+Ability: Gorilla Tactics
+- Icicle Crash
+- Flare Blitz
+- U-turn
+- Earthquake
+
+Talonflame
+Ability: Gale Wings
+- Brave Bird
+- Aerial Ace
+- Flare Blitz
+- Dual Wingbeat
+
+Rillaboom
+Ability: Gorilla Tactics
+- Wood Hammer
+- Drum Beating
+- U-turn
+- Swords Dance
+
+Lilligant @ Blunder Policy
+Ability: Klutz
+- Mega Kick
+- Dynamic Punch
+- Zap Cannon
+- Inferno
+
+Sylveon
+Ability: Galvanize
+Tera Type: Normal
+- Hyper Voice
+- Swift
+- Extreme Speed
+- Giga Impact
+
+Staraptor
+Ability: Frisk
+- Brave Bird
+- Close Combat
+- U-turn
+- Double-Edge

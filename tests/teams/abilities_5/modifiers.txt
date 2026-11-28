@@ -1,0 +1,128 @@
+=== pinch and weather ===
+Scizor
+Ability: Swarm
+- X-Scissor
+- Bug Buzz
+- U-turn
+- Double-Edge
+
+Samurott
+Ability: Torrent
+- Surf
+- Waterfall
+- Take Down
+- Wave Crash
+
+Zangoose
+Ability: Toxic Boost
+- Close Combat
+- Slash
+- Poison Jab
+- Double-Edge
+
+Kingdra
+Ability: Swift Swim
+- Rain Dance
+- Surf
+- Dragon Pulse
+- Sunny Day
+
+Araquanid
+Ability: Water Bubble
+- Liquidation
+- Surf
+- Flamethrower
+- Rain Dance
+
+Toxicroak
+Ability: Toxic Boost
+- Toxic
+- Poison Jab
+- Drain Punch
+- Sludge Bomb
+
+=== power ===
+Perrserker
+Ability: Steely Spirit
+- Iron Head
+- Flash Cannon
+- Meteor Mash
+- Bullet Punch
+
+Garchomp
+Ability: Strong Jaw
+- Crunch
+- Fire Fang
+- Ice Fang
+- Thunder Fang
+
+Honchkrow
+Ability: Super Luck
+- Night Slash
+- Slash
+- Stone Edge
+- Cross Chop
+
+Regieleki
+Ability: Transistor
+- Thunderbolt
+- Wild Charge
+- Volt Tackle
+- Thunder Wave
+
+Ambipom
+Ability: Technician
+- Double Hit
+- Fury Swipes
+- Aerial Ace
+- Mach Punch
+
+Lokix
+Ability: Tinted Lens
+- Bug Buzz
+- X-Scissor
+- Night Slash
+- Lunge
+
+=== walls ===
+Snorlax
+Ability: Thick Fat
+- Body Slam
+- Fire Punch
+- Ice Punch
+- Recover
+
+Coalossal
+Ability: Thermal Exchange
+- Flamethrower
+- Power Gem
+- Will-O-Wisp
+- Scald
+
+Palossand
+Ability: Water Compaction
+- Earth Power
+- Shadow Ball
+- Scald
+- Water Gun
+
+Skarmory
+Ability: Weak Armor
+- Brave Bird
+- Steel Wing
+- Rock Slide
+- Whirlwind
+
+Sinistcha
+Ability: Wonder Skin
+- Matcha Gotcha
+- Shadow Ball
+- Stun Spore
+- Calm Mind
+
+Gholdengo
+Ability: Unaware
+- Make It Rain
+- Shadow Ball
+- Nasty Plot
+- Thunder Wave
