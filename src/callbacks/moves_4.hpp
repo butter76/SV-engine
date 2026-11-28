@@ -40,10 +40,9 @@ SV_HANDLER(Move, MagneticFlux, onHitSide) {
   // side.allies(): in singles the side's active Pokémon, if it has HP.
   const Ref ally = ally_with_hp(c.b, t.side);
   ActiveMove& move = *c.event.move;
-  if (!ally || !has_ability(c, ally, {Ability::Plus, Ability::Minus}) ||
-      !(!has_volatile(c.b, ally, Condition::MaxGuard) || SV_EVENT(c, "TryHit", on(ally), source, move).truthy())) {
-    return relay::no;
-  }
+  const bool targeted = ally && has_ability(c, ally, {Ability::Plus, Ability::Minus}) &&
+                        (!has_volatile(c.b, ally, Condition::MaxGuard) || SV_EVENT(c, "TryHit", on(ally), source, move).truthy());
+  if (!targeted) return relay::no;
   bool did_something = false;
   did_something = boost(c, sparse({{DEF, 1}, {SPD, 1}}), ally, source, move, false, true).truthy() || did_something;
   return relay::boolean(did_something);
