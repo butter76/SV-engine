@@ -171,6 +171,7 @@ struct EffectState {
   // sets them, and onTryEatItem returns them as they are: undefined lets the
   // item be eaten, false does not.
   bool checked_anger_shell_defined = false, checked_berserk_defined = false;
+  bool got_hit = false; // Shell Trap
 };
 
 // A volatile of a Pokémon (Pokemon.volatiles), kept in the order they were
