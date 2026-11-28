@@ -333,6 +333,15 @@ inline bool check_move_makes_contact(Ctx& c, ActiveMove& move, Ref attacker, Ref
   }
   return move.has_flag(MoveFlag::Contact);
 }
+// Battle.checkMoveBypassesProtect (battle.ts:1314). Gen 9 has no Z or Max
+// move to mark as getting through.
+inline bool check_move_bypasses_protect(Ctx& c, ActiveMove& move, Ref attacker, Ref defender, bool block_status) {
+  if ((move.category != Category::Status || block_status) && move.has_flag(MoveFlag::Protect) &&
+      SV_EVENT(c, "HitProtect", on(attacker), defender, move).truthy()) {
+    return false;
+  }
+  return true;
+}
 
 // ---------------------------------------------------------------------------
 // Switching: who can come in.

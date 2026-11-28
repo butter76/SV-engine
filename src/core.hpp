@@ -210,6 +210,7 @@ inline bool resolve_faints(Ctx& c, bool last_faint_first, bool check_win_if_no_f
 inline bool check_win(Ctx& c);
 inline void win(Ctx& c, int side);
 inline bool check_move_makes_contact(Ctx& c, ActiveMove& move, Ref attacker, Ref defender, bool announce_pads = false);
+inline bool check_move_bypasses_protect(Ctx& c, ActiveMove& move, Ref attacker, Ref defender, bool block_status = true);
 inline double randomizer(Ctx& c, double base_damage);
 inline Ref get_random_target(Ctx& c, Ref pokemon, Move move, Target target);
 inline Ref get_random_switchable(Ctx& c, int side);
