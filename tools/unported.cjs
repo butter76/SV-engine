@@ -2,6 +2,7 @@
 // tools/dump_dex.cjs) that no SV_HANDLER under src/ registers, by kind.
 //
 // Usage: node tools/unported.cjs [--show ID ...] [--ported FILE] [--list KIND]
+//                               [--batch KIND FIRST LAST [FILE]] [--uncovered COVERAGE KIND FIRST LAST]
 //
 // --show prints Showdown's source of every callback of the effects named,
 // registered or not, with the SV_HANDLER line each is written under.
@@ -64,6 +65,44 @@ if (args[0] === '--show') {
     if ((nested ? 'condition' : c.kind) === args[1] && !isRegistered(c)) ids.add(c.id);
   }
   console.log([...ids].join('\n'));
+} else if (args[0] === '--batch') {
+  // --batch KIND FIRST LAST [FILE]: the ids of that kind from FIRST to LAST
+  // (in alphabetical order) that have handlers, with how many are left to
+  // port; with FILE, written as a focus for tools/trace.cjs --focus.
+  const [, kind, first, last, file] = args;
+  const outside = new Set(dex('condition').filter(c => c.outsideHolder).map(c => c.id));
+  const ids = new Map();
+  for (const c of callbacks) {
+    if (!handlerOf(c)) continue;
+    const k = c.kind === 'condition' ? (outside.has(c.id) ? 'move' : 'condition') : c.kind;
+    if (k !== kind || c.id < first || c.id > last) continue;
+    const e = ids.get(c.id) || {all: 0, left: 0};
+    e.all++;
+    if (!isRegistered(c)) e.left++;
+    ids.set(c.id, e);
+  }
+  const sorted = [...ids.keys()].sort();
+  console.log(sorted.map(id => `${id}${ids.get(id).left ? ` (${ids.get(id).left} of ${ids.get(id).all} left)` : ''}`).join('\n'));
+  console.log(`${sorted.length} ${kind}s, ${[...ids.values()].reduce((a, e) => a + e.left, 0)} of ${[...ids.values()].reduce((a, e) => a + e.all, 0)} handlers left`);
+  if (file) fs.writeFileSync(file, JSON.stringify({[kind === 'ability' ? 'abilities' : kind + 's']: sorted}));
+} else if (args[0] === '--uncovered') {
+  // --uncovered COVERAGE KIND FIRST LAST: the batch's registered handlers
+  // that did not run in the games behind a coverage file (REPLAY_COVERAGE).
+  const [, file, kind, first, last] = args;
+  const ran = new Set(fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => l.split(' ').slice(0, 3).join(' ')));
+  const outside = new Set(dex('condition').filter(c => c.outsideHolder).map(c => c.id));
+  const missing = [];
+  let all = 0;
+  for (const c of callbacks) {
+    const h = handlerOf(c);
+    if (!h || !registered.has(h.join(' '))) continue;
+    const k = c.kind === 'condition' ? (outside.has(c.id) ? 'move' : 'condition') : c.kind;
+    if (k !== kind || c.id < first || c.id > last) continue;
+    all++;
+    if (!ran.has(`${h[0].toLowerCase()} ${idents[h[0]][h[1]]} ${h[2]}`)) missing.push(`${c.id}.${c.path}`);
+  }
+  console.log(missing.join('\n'));
+  console.log(`${missing.length} of ${all} registered handlers of the batch did not run`);
 } else if (args[0] === '--ported') {
   const left = new Set(); // `kind id` with something unported
   for (const c of callbacks) if (!isRegistered(c)) left.add(`${c.path.startsWith('condition.') ? 'condition' : c.kind} ${c.id}`);

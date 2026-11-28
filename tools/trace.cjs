@@ -6,7 +6,9 @@
 //
 // --teams random gives each side six Pokémon of anything Gen 9 has, legal or
 // not, in place of teams from files (--only FILE narrows that to the ids the
-// file lists: tools/ported.cjs writes one of what the engine has ported);
+// file lists: tools/unported.cjs --ported writes one of what the engine has
+// ported; --focus FILE gives every Pokémon two moves, and most an ability and
+// an item, of those that file lists: tools/unported.cjs --batch writes one);
 // --teams randbats gives each side one of Showdown's Gen 9 random-battle
 // teams, which are legal.
 // --out - writes the trace to standard output, for tests/replay.cpp to read
@@ -31,13 +33,13 @@ const path = require('path');
 const crypto = require('crypto');
 const {showdown, teamSource, lcg, record, gen5, sodium, COMMIT} = require('./lib.cjs');
 
-const opts = {games: 100, first: 1, format: 'gen9ou', out: '', sites: '', brief: '', opening: '', turns: 0, choices: '', list: '', only: ''};
+const opts = {games: 100, first: 1, format: 'gen9ou', out: '', sites: '', brief: '', opening: '', turns: 0, choices: '', list: '', only: '', focus: ''};
 for (let i = 2; i < process.argv.length; i += 2) opts[process.argv[i].slice(2)] = process.argv[i + 1];
 opts.games = +opts.games;
 opts.first = +opts.first;
 
 const S = showdown();
-const pairOf = teamSource(S, opts.teams, opts.only);
+const pairOf = teamSource(S, opts.teams, opts.only, opts.focus);
 
 // A draw's call site, for reading a trace by eye: the first frame above the PRNG.
 const site = () => {

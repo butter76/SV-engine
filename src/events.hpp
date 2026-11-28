@@ -318,6 +318,8 @@ constexpr int entry(Effect e, Callback c) {
 // The ports of the handlers, by entry: written here as each is defined
 // (SV_HANDLER, callbacks/).
 inline std::array<Fn, ROWS> FN{};
+// How often each was called, for the tests' coverage (replay --coverage).
+inline std::array<uint32_t, ROWS> CALLS{};
 } // namespace detail
 
 // Whether Showdown has a handler of the effect under the name.
@@ -382,6 +384,7 @@ inline std::string describe(Effect e, Callback name) {
 inline Relay call(Ctx& c, Found f, Relay value, Subject t, Ref source, Effect source_effect) {
   const int at = detail::entry(f.effect, f.actual);
   if (at < 0 || !detail::FN[size_t(at)]) unported(describe(f.effect, f.actual));
+  detail::CALLS[size_t(at)]++;
   return detail::FN[size_t(at)](c, value, t, source, source_effect);
 }
 // Whether a handler has been ported.

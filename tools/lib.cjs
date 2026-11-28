@@ -72,8 +72,9 @@ function pools({Dex}, only) {
 // moves, an ability (three times in four one of its own), any item or none,
 // a Tera type or none, and any level, nature, EVs and IVs. `rnd` is the
 // game's generator.
-function randomTeam(S, rnd, only) {
+function randomTeam(S, rnd, only, focus) {
   const pool = pools(S, only);
+  const want = focus ? focusNames(S, focus) : null;
   const pick = list => list[rnd(list.length)];
   const stats = each => ({hp: each(), atk: each(), def: each(), spa: each(), spd: each(), spe: each()});
   const toID = text => String(text).toLowerCase().replace(/[^a-z0-9]+/g, '');
@@ -82,18 +83,32 @@ function randomTeam(S, rnd, only) {
     const species = pick(pool.species);
     if (team.some(set => set.species === species.name)) continue;
     const moves = [];
+    // With a focus, two of the four moves are of it (if it has two).
+    while (want && want.moves.length && moves.length < Math.min(2, want.moves.length)) {
+      const move = pick(want.moves);
+      if (!moves.includes(move)) moves.push(move);
+    }
     while (moves.length < 4) {
       const move = pick(pool.moves);
       if (!moves.includes(move)) moves.push(move);
+    }
+    // In any order.
+    for (let i = moves.length - 1; i > 0; i--) {
+      const k = rnd(i + 1);
+      [moves[i], moves[k]] = [moves[k], moves[i]];
     }
     let own = Object.values(species.abilities);
     if (pool.abilityIds) own = own.filter(a => pool.abilityIds.includes(toID(a)));
     const ownRoll = rnd(4);
     let ability = ownRoll && own.length ? pick(own) : pool.abilities.length ? pick(pool.abilities) : 'No Ability';
     if (!rnd(16)) ability = 'No Ability';
+    let item = rnd(5) && pool.items.length ? pick(pool.items) : '';
+    // With a focus, three in four have an ability of it, and an item of it.
+    if (want && want.abilities.length && rnd(4)) ability = pick(want.abilities);
+    if (want && want.items.length && rnd(4)) item = pick(want.items);
     team.push({
       name: species.baseSpecies, species: species.name, gender: rnd(8) ? '' : pick(['M', 'F', 'N']),
-      item: rnd(5) && pool.items.length ? pick(pool.items) : '',
+      item,
       ability,
       moves, nature: pick(pool.natures),
       evs: stats(() => rnd(64) * 4), ivs: stats(() => rnd(4) ? 31 : rnd(32)),
@@ -102,6 +117,22 @@ function randomTeam(S, rnd, only) {
     });
   }
   return team;
+}
+
+// The names of what a focus file lists (`{moves, abilities, items}`, as ids):
+// what random teams are to have more of than chance gives them.
+const focusCache = new Map();
+function focusNames({Dex}, file) {
+  if (focusCache.has(file)) return focusCache.get(file);
+  const dex = Dex.mod('gen9');
+  const f = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const out = {
+    moves: (f.moves || []).map(id => dex.moves.get(id)).filter(m => m.exists && m.id !== 'struggle').map(m => m.name),
+    abilities: (f.abilities || []).map(id => dex.abilities.get(id)).filter(a => a.exists).map(a => a.name),
+    items: (f.items || []).map(id => dex.items.get(id)).filter(i => i.exists).map(i => i.name),
+  };
+  focusCache.set(file, out);
+  return out;
 }
 
 // A legal team: one of Showdown's own Gen 9 random-battle teams, which are
@@ -116,8 +147,8 @@ function legalTeam({Teams}, rnd) {
 // Where a game's two teams come from: a directory of team files, `random`
 // (anything Gen 9 has, or what `only` lists) or `randbats` (legal sets). The
 // result takes the game's generator.
-function teamSource(S, teams, only) {
-  if (teams === 'random') return rnd => [randomTeam(S, rnd, only), randomTeam(S, rnd, only)];
+function teamSource(S, teams, only, focus) {
+  if (teams === 'random') return rnd => [randomTeam(S, rnd, only, focus), randomTeam(S, rnd, only, focus)];
   if (teams === 'randbats') return rnd => [legalTeam(S, rnd), legalTeam(S, rnd)];
   const loaded = loadTeams(S.Teams, teams);
   return rnd => [loaded[rnd(loaded.length)], loaded[rnd(loaded.length)]];

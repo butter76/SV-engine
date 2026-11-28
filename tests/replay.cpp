@@ -176,6 +176,16 @@ int main(int argc, char** argv) {
               static_cast<unsigned long long>(t.choices), static_cast<unsigned long long>(t.requests));
   for (const auto& [why, count] : t.stops) std::printf("  stopped %d: %s\n", count, why.c_str());
   for (const auto& [why, count] : t.skips) std::printf("  skipped %d: %s\n", count, why.c_str());
+  // With REPLAY_COVERAGE=FILE, how often each handler ran: `kind id callback count`.
+  if (const char* coverage = std::getenv("REPLAY_COVERAGE")) {
+    std::ofstream out(coverage);
+    for (int i = 0; i < detail::ROWS; i++) {
+      const uint32_t calls = detail::CALLS[size_t(i)];
+      if (!calls) continue;
+      const Handler& h = HANDLERS[detail::TABLE.row[size_t(i)]];
+      out << describe(Effect{h.kind, h.id}, h.callback) << ' ' << calls << '\n';
+    }
+  }
   if (complete && (t.stopped || t.skipped)) return 1;
   return t.failures || !(t.matched + t.stopped) ? 1 : 0;
 }
