@@ -1,14 +1,14 @@
 // Gen 9 as the pinned Showdown has it: the data tables, and the list of
 // callbacks a port has to carry.
 //
-// Usage: SHOWDOWN=... node tools/dump_dex.cjs [--format ID] [--out DIR] [--census FILE]
+// Usage: SHOWDOWN=... node tools/dump_dex.cjs [--format ID] [--out DIR]
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const {showdown, COMMIT, FORMATS} = require('./lib.cjs');
 const {build} = require('./dex.cjs');
 
-const opts = {format: 'gen9ou', out: 'build/dex', census: 'build/census.json'};
+const opts = {format: 'gen9ou', out: 'build/dex'};
 for (let i = 2; i < process.argv.length; i += 2) opts[process.argv[i].slice(2)] = process.argv[i + 1];
 
 const S = showdown();
@@ -65,26 +65,3 @@ const byName = {};
 for (const c of kept) byName[c.name] = (byName[c.name] || 0) + 1;
 const names = Object.entries(byName).sort((a, b) => b[1] - a[1]);
 console.log(`${names.length} callback names; the most used: ` + names.slice(0, 14).map(([n, k]) => `${n} ${k}`).join(', '));
-
-// With the census: how many dispatches are for events no reachable effect
-// listens to, under any prefix.
-if (fs.existsSync(opts.census)) {
-  const census = JSON.parse(fs.readFileSync(opts.census, 'utf8'));
-  const listened = new Set(kept.map(c => c.name));
-  const PREFIXES = ['', 'Ally', 'Foe', 'Any', 'Source', 'Side', 'Field'];
-  let all = 0, dead = 0;
-  const deadEvents = [];
-  for (const [event, r] of Object.entries(census.run)) {
-    all += r.calls;
-    if (!PREFIXES.some(p => listened.has('on' + p + event))) { dead += r.calls; deadEvents.push([event, r.calls]); }
-  }
-  deadEvents.sort((a, b) => b[1] - a[1]);
-  console.log(`runEvent: ${(100 * dead / all).toFixed(1)}% of dispatches are for ${deadEvents.length} events nothing reachable listens to: ` +
-    deadEvents.slice(0, 12).map(([e, n]) => `${e} ${(n / census.updates).toFixed(2)}`).join(', '));
-  let sAll = 0, sDead = 0;
-  for (const [event, r] of Object.entries(census.single)) {
-    sAll += r.calls;
-    if (!listened.has('on' + event)) sDead += r.calls;
-  }
-  console.log(`singleEvent: ${(100 * sDead / sAll).toFixed(1)}% of calls are for names nothing reachable defines`);
-}

@@ -1,0 +1,2584 @@
+Forty Gen 9 teams in Showdown's export text, written for this project: OU-style
+sets, and some that are here for how they are written (nicknames, formes,
+levels, the older words for a stat or an ability). tests/export_test.cpp reads
+them against tests/fixtures/sample-teams.packed, and they are teams for
+anything that needs a few (--teams tests/teams/ou).
+
+=== [gen9ou] Booster offense ===
+
+Great Tusk @ Booster Energy
+Ability: Protosynthesis
+Tera Type: Steel
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Headlong Rush
+- Ice Spinner
+- Rapid Spin
+- Knock Off
+
+Kingambit @ Leftovers
+Ability: Supreme Overlord
+Tera Type: Flying
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Swords Dance
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+
+Dragapult @ Choice Specs
+Ability: Infiltrator
+Tera Type: Ghost
+EVs: 4 Atk / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Draco Meteor
+- Flamethrower
+- U-turn
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+Tera Type: Fairy
+EVs: 4 Atk / 252 SpA / 252 Spe
+Naive Nature
+- Moonblast
+- Close Combat
+- Knock Off
+- Encore
+
+Ogerpon-Wellspring (F) @ Wellspring Mask
+Ability: Water Absorb
+Tera Type: Water
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Ivy Cudgel
+- Horn Leech
+- Swords Dance
+- Play Rough
+
+Rotom-Wash @ Leftovers
+Ability: Levitate
+Tera Type: Steel
+EVs: 252 HP / 212 Def / 44 Spe
+Bold Nature
+IVs: 0 Atk
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Pain Split
+
+=== [gen9ou] Tusk balance ===
+
+Mammoth (Great Tusk) @ Heavy-Duty Boots
+Ability: Protosynthesis
+Tera Type: Water
+EVs: 252 HP / 4 Atk / 252 Def
+Impish Nature
+- Earthquake
+- Rapid Spin
+- Knock Off
+- Stealth Rock
+
+Gholdengo @ Air Balloon
+Ability: Good as Gold
+Tera Type: Fairy
+EVs: 252 HP / 196 Def / 60 Spe
+Bold Nature
+IVs: 0 Atk
+- Nasty Plot
+- Recover
+- Make It Rain
+- Shadow Ball
+
+Slowking-Galar (M) @ Heavy-Duty Boots
+Ability: Regenerator
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 SpD
+Sassy Nature
+IVs: 0 Atk / 0 Spe
+- Sludge Bomb
+- Future Sight
+- Chilly Reception
+- Thunder Wave
+
+Sky Bus (Corviknight) @ Rocky Helmet
+Ability: Pressure
+Shiny: Yes
+Tera Type: Dragon
+EVs: 252 HP / 168 Def / 88 SpD
+Impish Nature
+- Body Press
+- U-turn
+- Roost
+- Defog
+
+Toxapex @ Black Sludge
+Ability: Regenerator
+Tera Type: Steel
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Surf
+- Recover
+- Toxic
+- Haze
+
+Dragapult @ Heavy-Duty Boots
+Ability: Clear Body
+Tera Type: Fairy
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Dragon Darts
+- Phantom Force
+- Tera Blast
+
+=== [gen9ou] Rain ===
+
+Pelipper (F) @ Damp Rock  
+Ability: Drizzle  
+Tera Type: Ground  
+EVs: 248 HP / 252 Def / 8 SpD  
+Bold Nature  
+- Surf  
+- Hurricane  
+- U-turn  
+- Roost  
+
+Barraskewda @ Choice Band  
+Ability: Swift Swim  
+Tera Type: Water  
+EVs: 252 Atk / 4 SpD / 252 Spe  
+Adamant Nature  
+- Liquidation  
+- Flip Turn  
+- Close Combat  
+- Aqua Jet  
+
+Archaludon @ Assault Vest  
+Ability: Stamina  
+Tera Type: Fairy  
+EVs: 252 HP / 252 SpA / 4 SpD  
+Modest Nature  
+- Electro Shot  
+- Flash Cannon  
+- Draco Meteor  
+- Body Press  
+
+Wushu (Urshifu-Rapid-Strike) @ Choice Band  
+Ability: Unseen Fist  
+Tera Type: Water  
+EVs: 252 Atk / 4 SpD / 252 Spe  
+Jolly Nature  
+- Surging Strikes  
+- Close Combat  
+- Aqua Jet  
+- U-turn  
+
+Walking Wake @ Choice Specs  
+Ability: Protosynthesis  
+Tera Type: Water  
+EVs: 252 SpA / 4 SpD / 252 Spe  
+Timid Nature  
+- Hydro Steam  
+- Draco Meteor  
+- Flamethrower  
+- Flip Turn  
+
+Iron Treads @ Leftovers  
+Ability: Quark Drive  
+Tera Type: Ghost  
+EVs: 252 HP / 4 Atk / 252 Spe  
+Jolly Nature  
+- Stealth Rock  
+- Earthquake  
+- Rapid Spin  
+- Knock Off  
+
+=== [gen9ou] Sun ===
+
+Smokey (Torkoal) (M) @ Heat Rock
+Ability: Drought
+Tera Type: Dragon
+EVs: 248 HP / 8 SpA / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Lava Plume
+- Stealth Rock
+- Rapid Spin
+- Yawn
+
+Venusaur @ Life Orb
+Ability: Chlorophyll
+Tera Type: Fire
+EVs: 4 Def / 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 Atk
+- Growth
+- Giga Drain
+- Sludge Bomb
+- Weather Ball
+
+Gouging Fire @ Heavy-Duty Boots
+Ability: Protosynthesis
+Tera Type: Fairy
+EVs: 252 HP / 4 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Heat Crash
+- Breaking Swipe
+- Morning Sun
+
+Walking Wake @ Choice Specs
+Ability: Protosynthesis
+Tera Type: Water
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Hydro Steam
+- Draco Meteor
+- Flamethrower
+- Flip Turn
+
+Roaring Moon @ Booster Energy
+Ability: Protosynthesis
+Tera Type: Flying
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Acrobatics
+- Knock Off
+- Earthquake
+
+Great Tusk @ Booster Energy
+Ability: Protosynthesis
+Tera Type: Fire
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Headlong Rush
+- Ice Spinner
+- Rapid Spin
+- Knock Off
+
+=== [gen9ou] Sand ===
+
+Tyranitar (M) @ Choice Band
+Ability: Sand Stream
+Tera Type: Rock
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Stone Edge
+- Crunch
+- Earthquake
+- Ice Punch
+
+Driller (Excadrill) @ Life Orb
+Ability: Sand Rush
+Level: 99
+Tera Type: Ground
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Swords Dance
+- Earthquake
+- Iron Head
+- Rapid Spin
+
+Hippowdon @ Leftovers
+Ability: Sand Stream
+Tera Type: Dragon
+EVs: 252 HP / 4 Def / 252 SpD
+Impish Nature
+- Stealth Rock
+- Earthquake
+- Slack Off
+- Whirlwind
+
+Landorus-Therian (M) @ Rocky Helmet
+Ability: Intimidate
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Stealth Rock
+- Earthquake
+- U-turn
+- Taunt
+
+Iron Crown @ Choice Specs
+Ability: Quark Drive
+Tera Type: Fighting
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 20 Atk
+- Tachyon Cutter
+- Psyshock
+- Focus Blast
+- Volt Switch
+
+Primarina (F) @ Heavy-Duty Boots
+Ability: Torrent
+Tera Type: Steel
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Moonblast
+- Surf
+- Psychic Noise
+- Flip Turn
+
+=== [gen9ou] Veil ===
+
+Ninetales-Alola (F) @ Light Clay
+Ability: Snow Warning
+Shiny: Yes
+Tera Type: Water
+EVs: 248 HP / 8 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Aurora Veil
+- Blizzard
+- Encore
+- Moonblast
+
+Kyurem @ Loaded Dice
+Ability: Pressure
+Tera Type: Electric
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Icicle Spear
+- Scale Shot
+- Tera Blast
+
+Dragonite @ Heavy-Duty Boots
+Ability: Multiscale
+Tera Type: Normal
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Extreme Speed
+- Earthquake
+- Roost
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+Tera Type: Steel
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Swords Dance
+- Spirit Break
+- Close Combat
+- Knock Off
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Tera Type: Fighting
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Make It Rain
+- Shadow Ball
+- Focus Blast
+- Trick
+
+Iron Boulder @ Booster Energy
+Ability: Quark Drive
+Tera Type: Fighting
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Swords Dance
+- Mighty Cleave
+- Zen Headbutt
+- Close Combat
+
+=== [gen9ou] Stall ===
+
+Blissey (F) @ Heavy-Duty Boots
+Trait: Natural Cure
+Tera Type: Fairy
+EVs: 252 HP / 252 Def / 4 SpD
+Bold nature
+IVs: 0 Atk
+~ Seismic Toss
+-Soft-Boiled
+- Stealth Rock
+- Thunder Wave
+
+Dondozo @ Leftovers
+Ability: Unaware
+Tera Type: Fairy
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Wave Crash
+- Rest
+- Sleep Talk
+- Body Press
+
+Toxapex @ Black Sludge
+Ability: Regenerator
+Pokeball: Dream Ball
+Tera Type: Steel
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Surf
+- Recover
+- Toxic
+- Haze
+
+Gliscor @ Toxic Orb
+Ability: Poison Heal
+Tera Type: Water
+EVs: 244 HP / 36 Def / 228 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- Spikes
+
+Corviknight @ Rocky Helmet
+Ability: Pressure
+Tera Type: Dragon
+EVs: 252 HP / 168 Def / 88 SpD
+Impish Nature
+- Body Press
+- U-turn
+- Roost
+- Defog
+
+Clodsire? (Clodsire) @ Heavy-Duty Boots
+Ability: Water Absorb
+Tera Type: Steel
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Earthquake
+- Recover
+- Toxic
+- Spikes
+
+=== [gen9ou] Fat balance ===
+
+Garganacl @ Leftovers
+Ability: Purifying Salt
+Tera Type: Water
+EVs: 252 HitPoints / 4 Def / 252 SpDefense
+Careful Nature
+- Salt Cure
+- Recover
+- Protect
+- Curse
+
+Wish Bone (Alomomola) @ Heavy-Duty Boots
+Ability: Regenerator
+Tera Type: Flying
+EVs: 4 HP / 252 Def / 252 SpD
+Relaxed Nature
+IVs: 0 Spe
+- Flip Turn
+- Wish
+- Protect
+- Scald
+
+Skeledirge @ Heavy-Duty Boots
+Ability: Unaware
+Tera Type: Fairy
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Torch Song
+- Slack Off
+- Will-O-Wisp
+- Hex
+
+Ting-Lu @ Leftovers
+Ability: Vessel of Ruin
+Tera Type: Water
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Spikes
+- Earthquake
+- Ruination
+- Whirlwind
+
+Moltres @ No Item
+Ability: Flame Body
+Happiness: 160
+Pokeball: Luxury Ball
+Tera Type: Fairy
+EVs: 248 HP / 248 Defense / 12 Speed
+Bold Nature
+- Flamethrower
+- Roost
+- Will-O-Wisp
+- U-turn
+
+Tinkaton (F) @ Leftovers
+Ability: Mold Breaker
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Gigaton Hammer
+- Knock Off
+- Stealth Rock
+- Thunder Wave
+
+=== [gen9ou] Hazard stack ===
+
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Tera Type: Ghost
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Stealth Rock
+- Mortal Spin
+- Earth Power
+- Power Gem
+
+Samurott-Hisui @ Heavy-Duty Boots
+Ability: Sharpness
+Tera Type: Poison
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Ceaseless Edge
+- Razor Shell
+- Knock Off
+- Aqua Jet
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Tera Type: Fighting
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Make It Rain
+- Shadow Ball
+- Focus Blast
+- Trick
+
+Ting-Lu @ Leftovers
+Ability: Vessel of Ruin
+Tera Type: Water
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Spikes
+- Earthquake
+- Ruination
+- Whirlwind
+
+Launcher (Dragapult) @ Heavy-Duty Boots
+Ability: Clear Body
+Tera Type: Fairy
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Dragon Darts
+- Phantom Force
+- Tera Blast
+
+Zamazenta @ Leftovers
+Ability: Dauntless Shield
+Tera Type: Fire
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Iron Defense
+- Body Press
+- Crunch
+- Roar
+
+=== [gen9ou] Webs ===
+
+Ribombee (F) @ Focus Sash
+Ability: Shield Dust
+Tera Type: Ghost
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Sticky Web
+- Moonblast
+- Stun Spore
+- U-turn
+
+Kingambit @ Black Glasses
+Ability: Supreme Overlord
+Tera Type: Dark
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Swords Dance
+- Sucker Punch
+- Kowtow Cleave
+- Low Kick
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+Tera Type: Fairy
+EVs: 4 Atk / 252 SpA / 252 Spe
+Naive Nature
+- Moonblast
+- Close Combat
+- Knock Off
+- Encore
+
+Iron Moth @ Booster Energy
+Ability: Quark Drive
+Tera Type: Grass
+EVs: 124 Def / 132 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Fiery Dance
+- Sludge Wave
+- Energy Ball
+- Dazzling Gleam
+
+Roaring Moon @ Booster Energy
+Ability: Protosynthesis
+Shiny: Yes
+Tera Type: Flying
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Acrobatics
+- Knock Off
+- Earthquake
+
+Ceruledge @ Leftovers
+Ability: Flash Fire
+Tera Type: Fairy
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Bitter Blade
+- Poltergeist
+- Shadow Sneak
+- Swords Dance
+
+=== [gen9ou] Ogerpon offense ===
+
+Ogerpon (F) @ Heavy-Duty Boots
+Ability: Defiant
+Tera Type: Grass
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Ivy Cudgel
+- U-turn
+- Knock Off
+- Spikes
+
+Stone Face (Ogerpon-Cornerstone) (F) @ Cornerstone Mask
+Ability: Sturdy
+Tera Type: Rock
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Ivy Cudgel
+- Power Whip
+- Superpower
+- Spikes
+
+Kingambit @ Leftovers
+Ability: Supreme Overlord
+Tera Type: Flying
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Swords Dance
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+
+Zapdos @ Heavy-Duty Boots
+Ability: Static
+Tera Type: Water
+EVs: 248 HP / 8 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Volt Switch
+- Hurricane
+- Roost
+- Discharge
+
+Landorus-Therian @ Rocky Helmet
+Ability: Intimidate
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Stealth Rock
+- Earthquake
+- U-turn
+- Taunt
+
+Rotom-Heat @ Heavy-Duty Boots
+Ability: Levitate
+Tera Type: Grass
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Overheat
+- Volt Switch
+- Thunder Wave
+- Pain Split
+
+=== [gen9ou] Bulky offense ===
+
+Heatran (M) @ Leftovers
+Ability: Flash Fire
+Tera Type: Grass
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Magma Storm
+- Earth Power
+- Stealth Rock
+- Taunt
+
+Gliscor (F) @ Toxic Orb
+Ability: Poison Heal
+Tera Type: Water
+EVs: 244 HP / 36 Def / 228 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- Spikes
+
+Hatterene (F) @ Leftovers
+Ability: Magic Bounce
+Tera Type: Water
+EVs: 252 HP / 204 Def / 52 Spe
+Bold Nature
+IVs: 0 Atk
+- Calm Mind
+- Draining Kiss
+- Psyshock
+- Nuzzle
+
+Dragapult @ Choice Specs
+Ability: Infiltrator
+Tera Type: Ghost
+EVs: 4 Atk / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Draco Meteor
+- Flamethrower
+- U-turn
+
+Weavile @ Heavy-Duty Boots
+Ability: Pressure
+Tera Type: Ice
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Swords Dance
+
+Zamazenta @ Leftovers
+Ability: Dauntless Shield
+Tera Type: Fire
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Iron Defense
+- Body Press
+- Crunch
+- Roar
+
+=== [gen9ou] Pivot spam ===
+
+Meowscarada @ Choice Band
+Ability: Protean
+Tera Type: Grass
+EVs: 252 Attack / 4 SpDef / 252 Spd
+Jolly Nature
+- Flower Trick
+- Knock Off
+- U-turn
+- Triple Axel
+
+Cinderace @ Heavy-Duty Boots
+Ability: Libero
+Tera Type: Ghost
+EVs: 252 Atk/4 SpD/252 Spe
+IVs: 31 HP / 30 SpAtk
+Jolly Nature
+- Pyro Ball
+- U-turn
+- Court Change
+- Will-O-Wisp
+
+Tornadus-Therian @ Heavy-Duty Boots
+Ability: Regenerator
+Tera Type: Steel
+EVs: 4 Atk / 252 SpA / 252 Spe
+Timid Nature
+- Bleakwind Storm
+- Focus Blast
+- U-turn
+- Knock Off
+
+Rotom-Wash @ Leftovers
+Ability: Levitate
+Tera Type: Steel
+EVs: 252 HP / 212 Def / 44 Spe
+Bold Nature
+IVs: 0 Atk
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Pain Split
+
+Landorus-Therian @ Choice Scarf
+Ability: Intimidate
+Tera Type: Flying
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Earthquake
+- U-turn
+- Stone Edge
+- Tera Blast
+
+Scizor (M) @ Choice Band
+Ability: Technician
+Tera Type: Steel
+EVs: 248 HP / 252 Atk / 8 SpD
+Adamant Nature
+- Bullet Punch
+- U-turn
+- Close Combat
+- Knock Off
+
+=== [gen9ou] Trick Room-ish ===
+
+Teddy (Ursaluna) @ Flame Orb
+Ability: Guts
+Happiness: 0
+Tera Type: Normal
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Swords Dance
+- Facade
+- Headlong Rush
+- Protect
+
+Hatterene @ Leftovers
+Ability: Magic Bounce
+Tera Type: Water
+EVs: 252 HP / 204 Def / 52 Spe
+Bold Nature
+IVs: 0 Atk
+- Calm Mind
+- Draining Kiss
+- Psyshock
+- Nuzzle
+
+Slowking-Galar @ Heavy-Duty Boots
+Ability: Regenerator
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 SpD
+Sassy Nature
+IVs: 0 Atk / 0 Spe
+- Sludge Bomb
+- Future Sight
+- Chilly Reception
+- Thunder Wave
+
+Ursaluna-Bloodmoon @ Leftovers
+Ability: Mind's Eye
+Tera Type: Poison
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Blood Moon
+- Earth Power
+- Calm Mind
+- Moonlight
+
+Archaludon @ Assault Vest
+Ability: Stamina
+Tera Type: Fairy
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Electro Shot
+- Flash Cannon
+- Draco Meteor
+- Body Press
+
+Amoonguss @ Rocky Helmet
+Ability: Regenerator
+Tera Type: Water
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Spore
+- Giga Drain
+- Sludge Bomb
+- Foul Play
+
+=== [gen9ou] Dragons ===
+
+Dragonite (F) @ Heavy-Duty Boots
+Ability: Multiscale
+Tera Type: Normal
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Extreme Speed
+- Earthquake
+- Roost
+
+Garchomp (M) @ Rocky Helmet
+Ability: Rough Skin
+Tera Type: Steel
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Stealth Rock
+- Earthquake
+- Dragon Tail
+- Spikes
+
+Dragapult @ Heavy-Duty Boots
+Ability: Clear Body
+Tera Type: Fairy
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Dragon Darts
+- Phantom Force
+- Tera Blast
+
+Kyurem @ Loaded Dice
+Ability: Pressure
+Tera Type: Electric
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Icicle Spear
+- Scale Shot
+- Tera Blast
+
+Raging Bolt @ Booster Energy
+Ability: Protosynthesis
+Tera Type: Fairy
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 20 Atk
+- Thunderclap
+- Draco Meteor
+- Calm Mind
+- Thunderbolt
+
+Seven Heads (Hydrapple) @ Heavy-Duty Boots
+Ability: Regenerator
+Tera Type: Fairy
+EVs: 244 HP / 252 SpA / 12 SpD
+Modest Nature
+IVs: 0 Atk
+- Fickle Beam
+- Giga Drain
+- Earth Power
+- Nasty Plot
+
+=== [gen9ou] Paradox past ===
+
+Great Tusk @ Booster Energy
+Ability: Protosynthesis
+Tera Type: Steel
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Headlong Rush
+- Ice Spinner
+- Rapid Spin
+- Knock Off
+
+Roaring Moon @ Booster Energy
+Ability: Protosynthesis
+Tera Type: Flying
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Acrobatics
+- Knock Off
+- Earthquake
+
+Raging Bolt @ Booster Energy
+Ability: Protosynthesis
+Tera Type: Fairy
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 20 Atk
+- Thunderclap
+- Draco Meteor
+- Calm Mind
+- Thunderbolt
+
+Gouging Fire @ Heavy-Duty Boots
+Ability: Protosynthesis
+Tera Type: Fairy
+EVs: 252 HP / 4 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Heat Crash
+- Breaking Swipe
+- Morning Sun
+
+Walking Wake @ Choice Specs
+Ability: Protosynthesis
+Tera Type: Water
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Hydro Steam
+- Draco Meteor
+- Flamethrower
+- Flip Turn
+
+Iron Boulder
+Ability: Quark Drive
+Tera Type: Fighting
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Swords Dance
+- Mighty Cleave
+- Zen Headbutt
+- Close Combat
+
+=== [gen9ou] Paradox future ===
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+Tera Type: Fairy
+EVs: 4 Atk / 252 SpA / 252 Spe
+Naive Nature
+- Moonblast
+- Close Combat
+- Knock Off
+- Encore
+
+Iron Moth @ Booster Energy
+Ability: Quark Drive
+Tera Type: Grass
+EVs: 124 Def / 132 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Fiery Dance
+- Sludge Wave
+- Energy Ball
+- Dazzling Gleam
+
+Iron Treads @ Leftovers
+Ability: Quark Drive
+Tera Type: Ghost
+EVs: 252 HP / 4 Atk / 252 Spe
+Jolly Nature
+- Stealth Rock
+- Earthquake
+- Rapid Spin
+- Knock Off
+
+Iron Crown @ Choice Specs
+Ability: Quark Drive
+Tera Type: Fighting
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 20 Atk
+- Tachyon Cutter
+- Psyshock
+- Focus Blast
+- Volt Switch
+
+Iron Boulder @ Booster Energy
+Ability: Quark Drive
+Tera Type: Fighting
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Swords Dance
+- Mighty Cleave
+- Zen Headbutt
+- Close Combat
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Tera Type: Fighting
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Make It Rain
+- Shadow Ball
+- Focus Blast
+- Trick
+
+=== [gen9ou] Legends ===
+
+Zapdos @ Heavy-Duty Boots
+Ability: Static
+Shiny: Yes
+Tera Type: Water
+EVs: 248 HP / 8 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Volt Switch
+- Hurricane
+- Roost
+- Discharge
+
+Moltres @ Heavy-Duty Boots
+Ability: Flame Body
+Tera Type: Fairy
+EVs: 248 HP / 248 Def / 12 Spe
+Bold Nature
+- Flamethrower
+- Roost
+- Will-O-Wisp
+- U-turn
+
+Heatran @ Leftovers
+Ability: Flash Fire
+Tera Type: Grass
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Magma Storm
+- Earth Power
+- Stealth Rock
+- Taunt
+
+Landorus-Therian @ Rocky Helmet
+Ability: Intimidate
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Stealth Rock
+- Earthquake
+- U-turn
+- Taunt
+
+Tornadus-Therian @ Heavy-Duty Boots
+Ability: Regenerator
+Tera Type: Steel
+EVs: 4 Atk / 252 SpA / 252 Spe
+Timid Nature
+- Bleakwind Storm
+- Focus Blast
+- U-turn
+- Knock Off
+
+Kyurem @ Loaded Dice
+Ability: Pressure
+Tera Type: Electric
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Icicle Spear
+- Scale Shot
+- Tera Blast
+
+=== [gen9ou] Regenerators ===
+
+Toxapex @ Black Sludge
+Ability: Regenerator
+Tera Type: Steel
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Surf
+- Recover
+- Toxic
+- Haze
+
+Slowking-Galar @ Heavy-Duty Boots
+Ability: Regenerator
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 SpD
+Sassy Nature
+IVs: 0 Atk / 0 Spe
+- Sludge Bomb
+- Future Sight
+- Chilly Reception
+- Thunder Wave
+
+Alomomola @ Heavy-Duty Boots
+Ability: Regenerator
+Tera Type: Flying
+EVs: 4 HP / 252 Def / 252 SpD
+Relaxed Nature
+IVs: 0 Spe
+- Flip Turn
+- Wish
+- Protect
+- Scald
+
+Amoonguss @ Rocky Helmet
+Ability: Regenerator
+Tera Type: Water
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Spore
+- Giga Drain
+- Sludge Bomb
+- Foul Play
+
+Tornadus-Therian @ Heavy-Duty Boots
+Ability: Regenerator
+Tera Type: Steel
+EVs: 4 Atk / 252 SpA / 252 Spe
+Timid Nature
+- Bleakwind Storm
+- Focus Blast
+- U-turn
+- Knock Off
+
+Hydrapple @ Heavy-Duty Boots
+Ability: Regenerator
+Tera Type: Fairy
+EVs: 244 HP / 252 SpA / 12 SpD
+Modest Nature
+IVs: 0 Atk
+- Fickle Beam
+- Giga Drain
+- Earth Power
+- Nasty Plot
+
+=== [gen9ou] Unaware core ===
+
+Big Fish (Dondozo) @ Leftovers
+Ability: Unaware
+Tera Type: Fairy
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Wave Crash
+- Rest
+- Sleep Talk
+- Body Press
+
+Skeledirge @ Heavy-Duty Boots
+Ability: Unaware
+Tera Type: Fairy
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Torch Song
+- Slack Off
+- Will-O-Wisp
+- Hex
+
+Clodsire @ Heavy-Duty Boots
+Ability: Water Absorb
+Tera Type: Steel
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Earthquake
+- Recover
+- Toxic
+- Spikes
+
+Blissey @ Heavy-Duty Boots
+Ability: Natural Cure
+Tera Type: Fairy
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Seismic Toss
+- Soft-Boiled
+- Stealth Rock
+- Thunder Wave
+
+Corviknight @ Rocky Helmet
+Ability: Pressure
+Tera Type: Dragon
+EVs: 252 HP / 168 Def / 88 SpD
+Impish Nature
+- Body Press
+- U-turn
+- Roost
+- Defog
+
+Gliscor @ Toxic Orb
+Ability: Poison Heal
+Tera Type: Water
+EVs: 244 HP / 36 Def / 228 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- Spikes
+
+=== [gen9ou] Tera abuse ===
+
+Dragonite @ Heavy-Duty Boots
+Ability: Multiscale
+Tera Type: Normal
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Extreme Speed
+- Earthquake
+- Roost
+
+Kyurem @ Loaded Dice
+Ability: Pressure
+Tera Type: Electric
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Icicle Spear
+- Scale Shot
+- Tera Blast
+
+Polteageist @ Focus Sash
+Ability: Weak Armor
+Tera Type: Fighting
+EVs: 4 Def / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Shell Smash
+- Shadow Ball
+- Stored Power
+- Tera Blast
+
+Volcarona @ Heavy-Duty Boots
+Ability: Flame Body
+Tera Type: Grass
+EVs: 248 HP / 8 Def / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Quiver Dance
+- Fiery Dance
+- Giga Drain
+- Morning Sun
+
+Enamorus (F) @ Choice Scarf
+Ability: Contrary
+Tera Type: Stellar
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Moonblast
+- Earth Power
+- Mystical Fire
+- Healing Wish
+
+Terapagos @ Leftovers
+Ability: Tera Shift
+Tera Type: Stellar
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+IVs: 15 Atk
+- Tera Starstorm
+- Calm Mind
+- Earth Power
+- Rapid Spin
+
+=== [gen9ou] Screens ===
+
+Deoxys-Speed @ Focus Sash
+Ability: Pressure
+Tera Type: Ghost
+EVs: 252 HP / 4 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Stealth Rock
+- Spikes
+- Taunt
+- Psycho Boost
+
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
+Tera Type: Water
+EVs: 248 HP / 8 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Aurora Veil
+- Blizzard
+- Encore
+- Moonblast
+
+Ursaluna @ Flame Orb
+Ability: Guts
+Tera Type: Normal
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Swords Dance
+- Facade
+- Headlong Rush
+- Protect
+
+Volcarona (F) @ Heavy-Duty Boots
+Ability: Flame Body
+Tera Type: Grass
+EVs: 248 HP / 8 Def / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Quiver Dance
+- Fiery Dance
+- Giga Drain
+- Morning Sun
+
+Azumarill @ Sitrus Berry
+Ability: Huge Power
+Tera Type: Water
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Belly Drum
+- Aqua Jet
+- Play Rough
+- Liquidation
+
+Polteageist @ Focus Sash
+Ability: Weak Armor
+Tera Type: Fighting
+EVs: 4 Def / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Shell Smash
+- Shadow Ball
+- Stored Power
+- Tera Blast
+
+=== [gen9ou] Priority ===
+
+Scizor @ Choice Band
+Ability: Technician
+Tera Type: Steel
+EVs: 248 HP / 252 Atk / 8 SpD
+Adamant Nature
+- Bullet Punch
+- U-turn
+- Close Combat
+- Knock Off
+
+Aqua Rabbit (Azumarill) (M) @ Sitrus Berry
+Ability: Huge Power
+Tera Type: Water
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Belly Drum
+- Aqua Jet
+- Play Rough
+- Liquidation
+
+Lokix @ Choice Band
+Ability: Tinted Lens
+Tera Type: Bug
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- First Impression
+- U-turn
+- Knock Off
+- Sucker Punch
+
+Breloom @ Focus Sash
+Ability: Technician
+Tera Type: Fighting
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Spore
+- Mach Punch
+- Bullet Seed
+- Swords Dance
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Tera Type: Ghost
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Swords Dance
+- Play Rough
+- Shadow Sneak
+- Shadow Claw
+
+Raging Bolt @ Booster Energy
+Ability: Protosynthesis
+Tera Type: Fairy
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 20 Atk
+- Thunderclap
+- Draco Meteor
+- Calm Mind
+- Thunderbolt
+
+=== [gen9ou] Knock Off spam ===
+
+Weavile (F) @ Heavy-Duty Boots
+Ability: Pressure
+Tera Type: Ice
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Swords Dance
+
+Meowscarada (M) @ Choice Band
+Ability: Protean
+Tera Type: Grass
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Flower Trick
+- Knock Off
+- U-turn
+- Triple Axel
+
+Samurott-Hisui @ Heavy-Duty Boots
+Ability: Sharpness
+Tera Type: Poison
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Ceaseless Edge
+- Razor Shell
+- Knock Off
+- Aqua Jet
+
+Great Tusk @ Heavy-Duty Boots
+Ability: Protosynthesis
+Tera Type: Water
+EVs: 252 HP / 4 Atk / 252 Def
+Impish Nature
+- Earthquake
+- Rapid Spin
+- Knock Off
+- Stealth Rock
+
+Tinkaton @ Leftovers
+Ability: Mold Breaker
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Gigaton Hammer
+- Knock Off
+- Stealth Rock
+- Thunder Wave
+
+Lokix @ Choice Band
+Ability: Tinted Lens
+Tera Type: Bug
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- First Impression
+- U-turn
+- Knock Off
+- Sucker Punch
+
+=== [gen9ou] Formes ===
+
+Gastrodon-East @ Leftovers
+Ability: Storm Drain
+Tera Type: Poison
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Earth Power
+- Recover
+- Clear Smog
+- Stealth Rock
+
+Dudunsparce-Three-Segment @ Leftovers
+Ability: Serene Grace
+Tera Type: Ghost
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Glare
+- Headbutt
+- Roost
+- Stealth Rock
+
+Maushold-Four @ Wide Lens
+Ability: Technician
+Tera Type: Normal
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Population Bomb
+- Tidy Up
+- Encore
+- Bite
+
+Vivillon-Pokeball (F) @ Focus Sash
+Ability: Compound Eyes
+Tera Type: Flying
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Sleep Powder
+- Hurricane
+- Quiver Dance
+- Bug Buzz
+
+Tatsugiri-Droopy @ Choice Specs
+Ability: Storm Drain
+Tera Type: Water
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Draco Meteor
+- Surf
+- Rapid Spin
+- Icy Wind
+
+Squawkabilly-Blue @ Flame Orb
+Ability: Guts
+Tera Type: Normal
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Facade
+- Brave Bird
+- U-turn
+- Parting Shot
+
+=== [gen9ou] More formes ===
+
+Basculegion-F @ Choice Scarf
+Ability: Adaptability
+Tera Type: Water
+EVs: 4 Def / 252 SpA / 252 Spe
+Modest Nature
+- Surf
+- Shadow Ball
+- Ice Beam
+- Flip Turn
+
+Indeedee-F @ Psychic Seed
+Ability: Psychic Surge
+Tera Type: Fairy
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Psychic
+- Healing Wish
+- Follow Me
+- Helping Hand
+
+Tauros-Paldea-Blaze @ Choice Scarf
+Ability: Intimidate
+Tera Type: Fire
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Raging Bull
+- Close Combat
+- Flare Blitz
+- Wild Charge
+
+Greninja-Bond (M) @ Life Orb
+Ability: Battle Bond
+Tera Type: Water
+EVs: 4 Atk / 252 SpA / 252 Spe
+Hasty Nature
+- Hydro Pump
+- Dark Pulse
+- Ice Beam
+- Gunk Shot
+
+Palafin @ Choice Band
+Ability: Zero to Hero
+Tera Type: Water
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Jet Punch
+- Wave Crash
+- Flip Turn
+- Close Combat
+
+Zoroark-Hisui @ Choice Specs
+Ability: Illusion
+Tera Type: Normal
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Bitter Malice
+- Hyper Voice
+- Focus Blast
+- U-turn
+
+=== [gen9ou] Little guys ===
+
+Pikachu (F) @ Light Ball
+Ability: Lightning Rod
+Level: 50
+Shiny: Yes
+Pokeball: Cherish Ball
+Tera Type: Electric
+EVs: 4 Atk / 252 SpA / 252 Spe
+Hasty Nature
+- Volt Tackle
+- Surf
+- Fake Out
+- Grass Knot
+
+Ribombee @ Focus Sash
+Ability: Shield Dust
+Level: 50
+Tera Type: Ghost
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Sticky Web
+- Moonblast
+- Stun Spore
+- U-turn
+
+Breloom @ Focus Sash
+Ability: Technician
+Level: 50
+Tera Type: Fighting
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Spore
+- Mach Punch
+- Bullet Seed
+- Swords Dance
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+Tera Type: Ghost
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Swords Dance
+- Play Rough
+- Shadow Sneak
+- Shadow Claw
+
+Azumarill @ Sitrus Berry
+Ability: Huge Power
+Level: 50
+Tera Type: Water
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Belly Drum
+- Aqua Jet
+- Play Rough
+- Liquidation
+
+Ditto @ Choice Scarf
+Ability: Imposter
+Level: 50
+Tera Type: Steel
+EVs: 248 HP / 8 Def / 252 Spe
+Relaxed Nature
+IVs: 30 Atk / 0 Spe
+- Transform
+
+=== [gen9ou] Ubers visitors ===
+
+Arceus-Fairy @ Pixie Plate
+Ability: Multitype
+Tera Type: Fairy
+EVs: 252 HP / 4 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Judgment
+- Calm Mind
+- Recover
+- Earth Power
+
+Zacian-Crowned @ Rusted Sword
+Ability: Intrepid Sword
+Tera Type: Fairy
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Behemoth Blade
+- Play Rough
+- Close Combat
+- Swords Dance
+
+Urshifu-Rapid-Strike @ Choice Band
+Ability: Unseen Fist
+Tera Type: Water
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Surging Strikes
+- Close Combat
+- Aqua Jet
+- U-turn
+
+Terapagos @ Leftovers
+Ability: Tera Shift
+Tera Type: Stellar
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+IVs: 15 Atk
+- Tera Starstorm
+- Calm Mind
+- Earth Power
+- Rapid Spin
+
+Ditto @ Choice Scarf
+Ability: Imposter
+Tera Type: Steel
+EVs: 248 HP / 8 Def / 252 Spe
+Relaxed Nature
+IVs: 30 Atk / 0 Spe
+- Transform
+
+Ting-Lu @ Leftovers
+Ability: Vessel of Ruin
+Tera Type: Water
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Spikes
+- Earthquake
+- Ruination
+- Whirlwind
+
+=== [gen9ou] Illusion ===
+
+Trickster (Zoroark-Hisui) @ Choice Specs
+Ability: Illusion
+Tera Type: Normal
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Bitter Malice
+- Hyper Voice
+- Focus Blast
+- U-turn
+
+Kingambit @ Leftovers
+Ability: Supreme Overlord
+Tera Type: Flying
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Swords Dance
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+
+Great Tusk @ Booster Energy
+Ability: Protosynthesis
+Tera Type: Steel
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Headlong Rush
+- Ice Spinner
+- Rapid Spin
+- Knock Off
+
+Dragapult @ Choice Specs
+Ability: Infiltrator
+Tera Type: Ghost
+EVs: 4 Atk / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Draco Meteor
+- Flamethrower
+- U-turn
+
+Pecharunt @ Heavy-Duty Boots
+Ability: Poison Puppeteer
+Tera Type: Dark
+EVs: 252 HP / 252 Def / 4 Spe
+Bold Nature
+IVs: 0 Atk
+- Malignant Chain
+- Hex
+- Parting Shot
+- Recover
+
+Sinistcha @ Heavy-Duty Boots
+Ability: Hospitality
+Tera Type: Poison
+EVs: 252 HP / 160 Def / 96 Spe
+Bold Nature
+IVs: 0 Atk
+- Matcha Gotcha
+- Shadow Ball
+- Calm Mind
+- Strength Sap
+
+=== [gen9ou] Poison ===
+
+Pecharunt @ Heavy-Duty Boots
+Ability: Poison Puppeteer
+Tera Type: Dark
+EVs: 252 HP / 252 Def / 4 Spe
+Bold Nature
+IVs: 0 Atk
+- Malignant Chain
+- Hex
+- Parting Shot
+- Recover
+
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Tera Type: Ghost
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Stealth Rock
+- Mortal Spin
+- Earth Power
+- Power Gem
+
+Clodsire @ Heavy-Duty Boots
+Ability: Water Absorb
+Tera Type: Steel
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Earthquake
+- Recover
+- Toxic
+- Spikes
+
+Toxapex @ Black Sludge
+Ability: Regenerator
+Tera Type: Steel
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Surf
+- Recover
+- Toxic
+- Haze
+
+Slowking-Galar @ Heavy-Duty Boots
+Ability: Regenerator
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 SpD
+Sassy Nature
+IVs: 0 Atk / 0 Spe
+- Sludge Bomb
+- Future Sight
+- Chilly Reception
+- Thunder Wave
+
+Iron Moth @ Booster Energy
+Ability: Quark Drive
+Tera Type: Grass
+EVs: 124 Def / 132 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Fiery Dance
+- Sludge Wave
+- Energy Ball
+- Dazzling Gleam
+
+=== [gen9ou] Steel ===
+
+Kingambit @ Leftovers
+Ability: Supreme Overlord
+Tera Type: Flying
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Swords Dance
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+
+Gholdengo @ Air Balloon
+Ability: Good as Gold
+Tera Type: Fairy
+EVs: 252 HP / 196 Def / 60 Spe
+Bold Nature
+IVs: 0 Atk
+- Nasty Plot
+- Recover
+- Make It Rain
+- Shadow Ball
+
+Corviknight @ Rocky Helmet
+Ability: Pressure
+Tera Type: Dragon
+EVs: 252 HP / 168 Def / 88 SpD
+Impish Nature
+- Body Press
+- U-turn
+- Roost
+- Defog
+
+Heatran @ Leftovers
+Ability: Flash Fire
+Tera Type: Grass
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Magma Storm
+- Earth Power
+- Stealth Rock
+- Taunt
+
+Scizor @ Choice Band
+Ability: Technician
+Tera Type: Steel
+EVs: 248 HP / 252 Atk / 8 SpD
+Adamant Nature
+- Bullet Punch
+- U-turn
+- Close Combat
+- Knock Off
+
+Archaludon @ Assault Vest
+Ability: Stamina
+Tera Type: Fairy
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Electro Shot
+- Flash Cannon
+- Draco Meteor
+- Body Press
+
+=== [gen9ou] Water ===
+
+Ogerpon-Wellspring @ Wellspring Mask
+Ability: Water Absorb
+Tera Type: Water
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Ivy Cudgel
+- Horn Leech
+- Swords Dance
+- Play Rough
+
+Urshifu-Rapid-Strike @ Choice Band
+Ability: Unseen Fist
+Tera Type: Water
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Surging Strikes
+- Close Combat
+- Aqua Jet
+- U-turn
+
+Rotom-Wash @ Leftovers
+Ability: Levitate
+Tera Type: Steel
+EVs: 252 HP / 212 Def / 44 Spe
+Bold Nature
+IVs: 0 Atk
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Pain Split
+
+Primarina @ Heavy-Duty Boots
+Ability: Torrent
+Tera Type: Steel
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Moonblast
+- Surf
+- Psychic Noise
+- Flip Turn
+
+Barraskewda @ Choice Band
+Ability: Swift Swim
+Tera Type: Water
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Liquidation
+- Flip Turn
+- Close Combat
+- Aqua Jet
+
+Dondozo @ Leftovers
+Ability: Unaware
+Tera Type: Fairy
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Wave Crash
+- Rest
+- Sleep Talk
+- Body Press
+
+=== [gen9ou] Fire ===
+
+Cinderace @ Heavy-Duty Boots
+Ability: Libero
+Tera Type: Ghost
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Pyro Ball
+- U-turn
+- Court Change
+- Will-O-Wisp
+
+Iron Moth @ Booster Energy
+Ability: Quark Drive
+Tera Type: Grass
+EVs: 124 Def / 132 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Fiery Dance
+- Sludge Wave
+- Energy Ball
+- Dazzling Gleam
+
+Rotom-Heat @ Heavy-Duty Boots
+Ability: Levitate
+Tera Type: Grass
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Overheat
+- Volt Switch
+- Thunder Wave
+- Pain Split
+
+Volcarona @ Heavy-Duty Boots
+Ability: Flame Body
+Tera Type: Grass
+EVs: 248 HP / 8 Def / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Quiver Dance
+- Fiery Dance
+- Giga Drain
+- Morning Sun
+
+Ceruledge @ Leftovers
+Ability: Flash Fire
+Tera Type: Fairy
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Bitter Blade
+- Poltergeist
+- Shadow Sneak
+- Swords Dance
+
+Gouging Fire @ Heavy-Duty Boots
+Ability: Protosynthesis
+Tera Type: Fairy
+EVs: 252 HP / 4 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Heat Crash
+- Breaking Swipe
+- Morning Sun
+
+=== [gen9ou] Ghost ===
+
+Dragapult @ Choice Specs
+Ability: Infiltrator
+Tera Type: Ghost
+EVs: 4 Atk / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Draco Meteor
+- Flamethrower
+- U-turn
+
+Gholdengo @ Air Balloon
+Ability: Good as Gold
+Tera Type: Fairy
+EVs: 252 HP / 196 Def / 60 Spe
+Bold Nature
+IVs: 0 Atk
+- Nasty Plot
+- Recover
+- Make It Rain
+- Shadow Ball
+
+Skeledirge @ Heavy-Duty Boots
+Ability: Unaware
+Tera Type: Fairy
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Torch Song
+- Slack Off
+- Will-O-Wisp
+- Hex
+
+Sinistcha @ Heavy-Duty Boots
+Ability: Hospitality
+Tera Type: Poison
+EVs: 252 HP / 160 Def / 96 Spe
+Bold Nature
+IVs: 0 Atk
+- Matcha Gotcha
+- Shadow Ball
+- Calm Mind
+- Strength Sap
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Tera Type: Ghost
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Swords Dance
+- Play Rough
+- Shadow Sneak
+- Shadow Claw
+
+Polteageist @ Focus Sash
+Ability: Weak Armor
+Tera Type: Fighting
+EVs: 4 Def / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Shell Smash
+- Shadow Ball
+- Stored Power
+- Tera Blast
+
+=== [gen9ou] Ground ===
+
+Great Tusk @ Booster Energy
+Ability: Protosynthesis
+Tera Type: Steel
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Headlong Rush
+- Ice Spinner
+- Rapid Spin
+- Knock Off
+
+Landorus-Therian @ Rocky Helmet
+Ability: Intimidate
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Stealth Rock
+- Earthquake
+- U-turn
+- Taunt
+
+Gliscor @ Toxic Orb
+Ability: Poison Heal
+Tera Type: Water
+EVs: 244 HP / 36 Def / 228 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- Spikes
+
+Garchomp @ Rocky Helmet
+Ability: Rough Skin
+Tera Type: Steel
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Stealth Rock
+- Earthquake
+- Dragon Tail
+- Spikes
+
+Ting-Lu @ Leftovers
+Ability: Vessel of Ruin
+Tera Type: Water
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Spikes
+- Earthquake
+- Ruination
+- Whirlwind
+
+Excadrill @ Life Orb
+Ability: Sand Rush
+Tera Type: Ground
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Swords Dance
+- Earthquake
+- Iron Head
+- Rapid Spin
+
+=== [gen9ou] Fairy ===
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+Tera Type: Fairy
+EVs: 4 Atk / 252 SpA / 252 Spe
+Naive Nature
+- Moonblast
+- Close Combat
+- Knock Off
+- Encore
+
+Enamorus @ Choice Scarf
+Ability: Contrary
+Tera Type: Stellar
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Moonblast
+- Earth Power
+- Mystical Fire
+- Healing Wish
+
+Hatterene @ Leftovers
+Ability: Magic Bounce
+Tera Type: Water
+EVs: 252 HP / 204 Def / 52 Spe
+Bold Nature
+IVs: 0 Atk
+- Calm Mind
+- Draining Kiss
+- Psyshock
+- Nuzzle
+
+Primarina @ Heavy-Duty Boots
+Ability: Torrent
+Tera Type: Steel
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Moonblast
+- Surf
+- Psychic Noise
+- Flip Turn
+
+Tinkaton @ Leftovers
+Ability: Mold Breaker
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Gigaton Hammer
+- Knock Off
+- Stealth Rock
+- Thunder Wave
+
+Azumarill @ Sitrus Berry
+Ability: Huge Power
+Tera Type: Water
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Belly Drum
+- Aqua Jet
+- Play Rough
+- Liquidation
+
+=== [gen9ou] Dark ===
+
+Kingambit @ Leftovers
+Ability: Supreme Overlord
+Tera Type: Flying
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Swords Dance
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+
+Roaring Moon @ Booster Energy
+Ability: Protosynthesis
+Tera Type: Flying
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Acrobatics
+- Knock Off
+- Earthquake
+
+Weavile @ Heavy-Duty Boots
+Ability: Pressure
+Tera Type: Ice
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Swords Dance
+
+Meowscarada @ Choice Band
+Ability: Protean
+Tera Type: Grass
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Flower Trick
+- Knock Off
+- U-turn
+- Triple Axel
+
+Tyranitar @ Choice Band
+Ability: Sand Stream
+Tera Type: Rock
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Stone Edge
+- Crunch
+- Earthquake
+- Ice Punch
+
+Bowl (Ting-Lu) @ Leftovers
+Ability: Vessel of Ruin
+Tera Type: Water
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Spikes
+- Earthquake
+- Ruination
+- Whirlwind
+
+=== [gen9ou] Scarfers ===
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Tera Type: Fighting
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Make It Rain
+- Shadow Ball
+- Focus Blast
+- Trick
+
+Landorus-Therian @ Choice Scarf
+Ability: Intimidate
+Tera Type: Flying
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Earthquake
+- U-turn
+- Stone Edge
+- Tera Blast
+
+Enamorus @ Choice Scarf
+Ability: Contrary
+Tera Type: Stellar
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Moonblast
+- Earth Power
+- Mystical Fire
+- Healing Wish
+
+Basculegion-F @ Choice Scarf
+Ability: Adaptability
+Tera Type: Water
+EVs: 4 Def / 252 SpA / 252 Spe
+Modest Nature
+- Surf
+- Shadow Ball
+- Ice Beam
+- Flip Turn
+
+Tauros-Paldea-Blaze @ Choice Scarf
+Ability: Intimidate
+Tera Type: Fire
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Raging Bull
+- Close Combat
+- Flare Blitz
+- Wild Charge
+
+Ditto @ Choice Scarf
+Ability: Imposter
+Tera Type: Steel
+EVs: 248 HP / 8 Def / 252 Spe
+Relaxed Nature
+IVs: 30 Atk / 0 Spe
+- Transform
+
+=== [gen9ou] Shiny six ===
+
+Great Tusk @ Booster Energy
+Ability: Protosynthesis
+Shiny: Yes
+Tera Type: Steel
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Headlong Rush
+- Ice Spinner
+- Rapid Spin
+- Knock Off
+
+Kingambit (F) @ Leftovers
+Ability: Supreme Overlord
+Shiny: Yes
+Tera Type: Flying
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Swords Dance
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+
+Dragapult @ Heavy-Duty Boots
+Ability: Clear Body
+Shiny: Yes
+Tera Type: Fairy
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Dragon Darts
+- Phantom Force
+- Tera Blast
+
+Rotom-Wash @ Leftovers
+Ability: Levitate
+Shiny: Yes
+Tera Type: Steel
+EVs: 252 HP / 212 Def / 44 Spe
+Bold Nature
+IVs: 0 Atk
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Pain Split
+
+Garganacl @ Leftovers
+Ability: Purifying Salt
+Shiny: Yes
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Salt Cure
+- Recover
+- Protect
+- Curse
+
+Zamazenta @ Leftovers
+Ability: Dauntless Shield
+Shiny: Yes
+Tera Type: Fire
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Iron Defense
+- Body Press
+- Crunch
+- Roar
+
+=== [gen9ou] Nicknames ===
+
+Great-Tusk (Great Tusk) @ Booster Energy
+Ability: Protosynthesis
+Tera Type: Steel
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Headlong Rush
+- Ice Spinner
+- Rapid Spin
+- Knock Off
+
+kingambit (Kingambit) @ Leftovers
+Ability: Supreme Overlord
+Tera Type: Flying
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Swords Dance
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+
+Wash (Rotom-Wash) @ Leftovers
+Ability: Levitate
+Tera Type: Steel
+EVs: 252 HP / 212 Def / 44 Spe
+Bold Nature
+IVs: 0 Atk
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Pain Split
+
+Ogerpon (Ogerpon-Wellspring) (F) @ Wellspring Mask
+Ability: Water Absorb
+Tera Type: Water
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Ivy Cudgel
+- Horn Leech
+- Swords Dance
+- Play Rough
+
+Ünïcödé ✓ (Dragonite) @ Heavy-Duty Boots
+Ability: Multiscale
+Tera Type: Normal
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Extreme Speed
+- Earthquake
+- Roost
+
+A name longer than twenty characters (Slowking-Galar) @ Heavy-Duty Boots
+Ability: Regenerator
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 SpD
+Sassy Nature
+IVs: 0 Atk / 0 Spe
+- Sludge Bomb
+- Future Sight
+- Chilly Reception
+- Thunder Wave

@@ -1,0 +1,85 @@
+=== items taken and used ===
+Muk-Alola @ Sitrus Berry
+Ability: Sticky Hold
+- Knock Off
+- Poison Jab
+- Trick
+- Toxic Spikes
+
+Hawlucha @ Sitrus Berry
+Ability: Unburden
+- Close Combat
+- Brave Bird
+- Knock Off
+- Tailwind
+
+Sceptile @ Air Balloon
+Ability: Unburden
+- Leaf Blade
+- Earthquake
+- Trick
+- X-Scissor
+
+Tyranitar @ Lum Berry
+Ability: Unnerve
+- Knock Off
+- Rock Slide
+- Thunder Wave
+- Toxic
+
+Oranguru @ Sitrus Berry
+Ability: Symbiosis
+- Psychic
+- Trick
+- Hypnosis
+- Focus Blast
+
+Gastrodon @ Lum Berry
+Ability: Sticky Hold
+- Scald
+- Earth Power
+- Toxic
+- Recover
+
+=== wind, spikes and shields ===
+Kilowattrel @ Sitrus Berry
+Ability: Wind Power
+- Tailwind
+- Thunderbolt
+- Air Slash
+- Charge
+
+Shiftry @ Lum Berry
+Ability: Wind Rider
+- Tailwind
+- Leaf Blade
+- Knock Off
+- Twister
+
+Glimmora @ Air Balloon
+Ability: Toxic Debris
+- Toxic Spikes
+- Sludge Wave
+- Power Gem
+- Earth Power
+
+Espeon @ Ability Shield
+Ability: Synchronize
+- Safeguard
+- Psychic
+- Will-O-Wisp
+- Toxic
+
+Porygon2 @ Ability Shield
+Ability: Trace
+- Thunderbolt
+- Toxic
+- Recover
+- Trick
+
+Dusknoir @ Sitrus Berry
+Ability: Wandering Spirit
+- Shadow Claw
+- Earthquake
+- Will-O-Wisp
+- Safeguard

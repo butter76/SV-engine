@@ -1,0 +1,231 @@
+=== weather: Thunder, Wildbolt Storm, Weather Ball and Synthesis under each weather ===
+Zapdos
+Ability: Run Away
+- Thunder
+- Rain Dance
+- Sunny Day
+- Weather Ball
+
+Thundurus
+Ability: Honey Gather
+- Wildbolt Storm
+- Rain Dance
+- Weather Ball
+- Sandstorm
+
+Venusaur @ Heat Rock
+Ability: Ball Fetch
+- Synthesis
+- Sunny Day
+- Weather Ball
+- Venoshock
+
+Abomasnow @ Icy Rock
+Ability: Run Away
+- Snowscape
+- Weather Ball
+- Synthesis
+- Thunder
+
+Tyranitar @ Smooth Rock
+Ability: Early Bird
+- Sandstorm
+- Weather Ball
+- Thunder
+- Synthesis
+
+Pelipper @ Damp Rock
+Ability: Run Away
+- Weather Ball
+- Rain Dance
+- Sunny Day
+- Snowscape
+
+=== tera: Tera Blast as a physical, a special and a Stellar move, and Tera Starstorm of each Terapagos ===
+Terapagos-Stellar
+Ability: Tera Shell
+Tera Type: Stellar
+EVs: 252 Atk
+Adamant Nature
+IVs: 0 SpA
+- Tera Starstorm
+- Tera Blast
+- Wide Guard
+- Tailwind
+
+Terapagos-Stellar
+Ability: Run Away
+Tera Type: Stellar
+EVs: 252 SpA
+Modest Nature
+- Tera Starstorm
+- Tera Blast
+- Earthquake
+- Taunt
+
+Terapagos-Terastal
+Ability: Tera Shell
+Tera Type: Stellar
+- Tera Starstorm
+- Tera Blast
+- Trick Room
+- Yawn
+
+Dragonite
+Ability: Run Away
+Tera Type: Stellar
+EVs: 252 Atk
+Adamant Nature
+IVs: 0 SpA
+- Tera Blast
+- Thief
+- Sucker Punch
+- Upper Hand
+
+Gardevoir
+Ability: Run Away
+Tera Type: Fire
+EVs: 252 SpA
+Modest Nature
+IVs: 0 Atk
+- Tera Blast
+- Tar Shot
+- Temper Flare
+- Wonder Room
+
+Conkeldurr
+Ability: Run Away
+Tera Type: Ghost
+EVs: 252 Atk
+Adamant Nature
+IVs: 0 SpA
+- Tera Blast
+- Body Press
+- Wonder Room
+- Super Fang
+
+=== sleep: Uproar against sleep, Yawn, and the moves that wait on the foe's ===
+Breloom
+Ability: Run Away
+- Spore
+- Uproar
+- Yawn
+- Thunderclap
+
+Toxtricity
+Ability: Early Bird
+- Uproar
+- Sing
+- Throat Chop
+- Hyper Voice
+
+Gengar
+Ability: Levitate
+- Hypnosis
+- Sucker Punch
+- Uproar
+- Torment
+
+Vileplume
+Ability: Natural Cure
+- Sleep Powder
+- Yawn
+- Venoshock
+- Synthesis
+
+Lucario
+Ability: Run Away
+- Extreme Speed
+- Upper Hand
+- Quick Attack
+- Mach Punch
+
+Kingambit
+Ability: Run Away
+- Sucker Punch
+- Taunt
+- Thunder Wave
+- Aqua Jet
+
+=== hazards: Toxic Spikes on each kind of Pokémon, Tidy Up, and the moves that hit all ===
+Toxapex
+Ability: Run Away
+- Toxic Spikes
+- Venoshock
+- Toxic
+- Wide Guard
+
+Skarmory @ Heavy-Duty Boots
+Ability: Run Away
+- Toxic Spikes
+- Whirlwind
+- Roar
+- Tidy Up
+
+Blissey @ Heavy-Duty Boots
+Ability: Natural Cure
+- Wish
+- Teleport
+- Toxic Spikes
+- Take Heart
+
+Maushold
+Ability: Run Away
+- Tidy Up
+- Super Fang
+- Triple Kick
+- Triple Axel
+
+Garchomp
+Ability: Run Away
+- Earthquake
+- Bulldoze
+- Rock Slide
+- Outrage
+
+Copperajah
+Ability: Corrosion
+- Toxic
+- Toxic Spikes
+- Dragon Tail
+- Wide Guard
+
+=== swaps: Trick, Switcheroo and Thief with and without items, Transform, Topsy-Turvy and Water Spout ===
+Gallade @ Light Clay
+Ability: Magnet Pull
+- Trick
+- Thief
+- Calm Mind
+- Topsy-Turvy
+
+Cetitan
+Ability: Run Away
+- Switcheroo
+- Thief
+- Swords Dance
+- Triple Axel
+
+Ditto @ Grip Claw
+Ability: Run Away
+- Transform
+
+Malamar @ Binding Band
+Ability: Run Away
+- Topsy-Turvy
+- Trick
+- Swords Dance
+- Growl
+
+Kyogre
+Ability: Run Away
+- Water Spout
+- Water Pledge
+- Thunder
+- Calm Mind
+
+Greninja
+Ability: Run Away
+- Water Shuriken
+- Switcheroo
+- Syrup Bomb
+- U-turn

@@ -1,0 +1,63 @@
+=== electric: sleep under Electric Terrain, grounded and not (Yawn is of another batch) ===
+Amoonguss @ Terrain Extender
+Ability: Honey Gather
+Level: 100
+EVs: 252 HP
+- Electric Terrain
+- Spore
+- Yawn
+- Dire Claw
+
+Weezing
+Ability: Levitate
+Level: 100
+EVs: 252 HP
+- Electric Terrain
+- Hypnosis
+- Yawn
+- Electro Ball
+
+Jolteon
+Ability: Run Away
+Level: 100
+- Electric Terrain
+- Sing
+- Electro Drift
+- Double Shock
+
+=== psychic: Expanding Force over Psychic Terrain (of another batch) ===
+Espeon @ Terrain Extender
+Ability: Honey Gather
+Level: 100
+EVs: 252 HP
+- Psychic Terrain
+- Expanding Force
+- Future Sight
+
+Bronzong
+Ability: Levitate
+Level: 100
+EVs: 252 HP
+- Psychic Terrain
+- Expanding Force
+- Doom Desire
+- Fake Out
+
+=== grassy: Floral Healing over Grassy Terrain (of another batch) ===
+Comfey
+Ability: Honey Gather
+Level: 100
+EVs: 252 HP
+- Grassy Terrain
+- Floral Healing
+- Grass Knot
+- Forest's Curse
+
+Rillaboom
+Ability: Run Away
+Level: 100
+EVs: 252 HP
+- Grassy Terrain
+- Floral Healing
+- First Impression
+- Flail

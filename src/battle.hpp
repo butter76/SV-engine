@@ -165,6 +165,8 @@ struct EffectState {
   bool from_booster = false, checked_anger_shell = false, checked_berserk = false, berry_weaken = false;
   bool inactive = false, lost_focus = false, libero = false, protean = false, started = false, resisted = false;
   Ref locked, counterpart;
+  double multiplier_real = 0; // `multiplier` when it is no whole number (Helping Hand's 1.5)
+  bool has_boosts = false; // `boosts` is there, even with nothing in it (Opportunist, Mirror Herb)
   // checkedAngerShell and checkedBerserk are undefined until a handler first
   // sets them, and onTryEatItem returns them as they are: undefined lets the
   // item be eaten, false does not.
@@ -281,6 +283,9 @@ struct Pokemon {
   uint8_t n_attacked_by = 0;
   uint16_t times_attacked = 0;
   uint16_t active_turns = 0, previously_switched_in = 0, active_move_actions = 0;
+  // Pokemon.lastMoveUsed.type: the type that move had as it was used, which
+  // its own data may not give (Conversion 2 reads it).
+  Type last_move_used_type = Type::None;
 };
 
 // What a side has chosen so far (Side.choice, side.ts). In singles a side

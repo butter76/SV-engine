@@ -21,6 +21,10 @@ struct MoveHitData {
 
 enum class MultihitType : uint8_t { None, ParentalBond };
 
+struct Ctx;
+struct Relay;
+struct Subject;
+
 struct ActiveMove {
   Move id = Move::None;
   Type type = Type::None;
@@ -83,6 +87,10 @@ struct ActiveMove {
   Ref ruined_atk, ruined_def, ruined_spa, ruined_spd; // the Ruin abilities
   std::array<uint8_t, TEAM_SIZE> allies{};        // Beat Up: the Pokémon that still have a hit to give
   uint8_t n_allies = 0;
+  // `move.onHit = ...`: an onHit a handler gave the move in place of its own
+  // (Fling), called as the move's own is; and the item Fling threw.
+  Relay (*on_hit)(Ctx&, Relay, Subject, Ref, Effect) = nullptr;
+  Item flung = Item::None;
 
   constexpr bool has_flag(MoveFlag f) const { return flags & flag(f); }
   constexpr bool ignores_immunity_to(Type t) const { return ignore_immunity || (ignore_immunity_types >> uint8_t(t) & 1); }

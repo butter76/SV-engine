@@ -64,8 +64,11 @@ inline void attr_last_move(Ctx& c, std::string_view attribute) {
       c.out.last_move_line = -1;
       return;
     }
-  } else if (still && line.n > 3) {
+  } else if (still) {
+    // parts[4] = '': a line that had no target gets an empty one.
+    while (line.n < 3) line.parts[line.n++] = part::text("");
     line.parts[3] = part::text("");
+    if (line.n < 4) line.n = 4;
   }
   if (line.n == LINE_PARTS) unported("a move line with more than twelve parts");
   line.parts[line.n++] = part::text(attribute);
@@ -210,6 +213,7 @@ inline bool resolve_faints(Ctx& c, bool last_faint_first, bool check_win_if_no_f
 inline bool check_win(Ctx& c);
 inline void win(Ctx& c, int side);
 inline bool check_move_makes_contact(Ctx& c, ActiveMove& move, Ref attacker, Ref defender, bool announce_pads = false);
+inline bool check_move_bypasses_protect(Ctx& c, ActiveMove& move, Ref attacker, Ref defender, bool block_status = true);
 inline double randomizer(Ctx& c, double base_damage);
 inline Ref get_random_target(Ctx& c, Ref pokemon, Move move, Target target);
 inline Ref get_random_switchable(Ctx& c, int side);

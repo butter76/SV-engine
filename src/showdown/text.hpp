@@ -43,6 +43,20 @@ template <size_t N> int find_id(const Name (&table)[N], std::string_view text) {
   return it == index.end() ? 0 : it->second;
 }
 
+// JavaScript's `text.substr(0, units)`: a prefix of that many UTF-16 units.
+inline std::string_view utf16_prefix(std::string_view text, int units) {
+  size_t at = 0;
+  while (at < text.size()) {
+    const unsigned char c = static_cast<unsigned char>(text[at]);
+    const size_t bytes = c < 0x80 ? 1 : c < 0xE0 ? 2 : c < 0xF0 ? 3 : 4;
+    const int cost = bytes == 4 ? 2 : 1;
+    if (cost > units) break; // half of a pair is not kept, where JavaScript keeps it
+    units -= cost;
+    at += bytes;
+  }
+  return text.substr(0, at);
+}
+
 // Teams.unpack of one packed team, as far as a battle reads a set. A team the
 // engine cannot hold gives nothing, and `error` says why.
 inline std::optional<Team> unpack(std::string_view packed, TeamNames& names, std::string& error) {
@@ -63,7 +77,7 @@ inline std::optional<Team> unpack(std::string_view packed, TeamNames& names, std
     if (set.species == Species::None) return error = "species " + std::string(species.empty() ? name : species), std::nullopt;
     // A set with no name of its own is named for its base species.
     const std::string_view base_name = SPECIES_NAMES[uint16_t(data(set.species).base_species)].name;
-    names.names[team.size] = std::string(species.empty() ? base_name : name).substr(0, 20);
+    names.names[team.size] = std::string(utf16_prefix(species.empty() ? base_name : name, 20));
     const std::string_view item = field('|');
     set.item = Item(find_id(ITEM_NAMES, item));
     if (!item.empty() && set.item == Item::None) return error = "item " + std::string(item), std::nullopt;
@@ -81,7 +95,7 @@ inline std::optional<Team> unpack(std::string_view packed, TeamNames& names, std
       if (to_id(move).empty()) continue;
       if (n_moves == MOVE_SLOTS) return error = "more than four moves", std::nullopt;
       const Move id = Move(find_id(MOVE_NAMES, move));
-      if (id == Move::None || id == Move::Recharge) return error = "move " + std::string(move), std::nullopt;
+      if (id == Move::None || id == Move::Recharge || id == Move::Confused) return error = "move " + std::string(move), std::nullopt;
       set.moves[size_t(n_moves++)] = id;
     }
     if (!n_moves) return error = "a set with no moves", std::nullopt;
@@ -257,6 +271,7 @@ inline void write_part(std::string& out, const Part& p, const Battle& b, const N
   case Part::Kind::Fullname: out += effect_fullname(p.effect_kind, p.id()); break;
   case Part::Kind::Name: out += effect_name(p.effect_kind, p.id()); break;
   case Part::Kind::Id: out += id_of(Effect{p.effect_kind, p.id()}); break;
+  case Part::Kind::Nickname: out += names.teams[p.pokemon().side].names[p.pokemon().index]; break;
   }
   out += p.suffix_text();
   (void)b;
@@ -372,7 +387,7 @@ inline std::string request_json(const Battle& b, int s, const Names& names) {
       const RequestMove& m = r.moves[size_t(i)];
       if (i) out += ',';
       out += "{\"move\":";
-      append_json_string(out, MOVE_NAMES[uint16_t(m.id)].name);
+      append_json_string(out, m.id == Move::Recharge ? std::string_view("Recharge") : MOVE_NAMES[uint16_t(m.id)].name);
       out += ",\"id\":\"" + std::string(id_of(m.id)) + "\"";
       if (!m.bare) {
         if (m.id != Move::Struggle || m.maxpp) out += ",\"pp\":" + std::to_string(m.pp) + ",\"maxpp\":" + std::to_string(m.maxpp);
