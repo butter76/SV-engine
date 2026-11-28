@@ -333,6 +333,15 @@ inline bool check_move_makes_contact(Ctx& c, ActiveMove& move, Ref attacker, Ref
   }
   return move.has_flag(MoveFlag::Contact);
 }
+// Battle.checkMoveBypassesProtect (battle.ts:1314). A move powered by a
+// Z-Move or Dynamax, which would get past, is not in Gen 9.
+inline bool check_move_bypasses_protect(Ctx& c, ActiveMove& move, Ref attacker, Ref defender, bool block_status) {
+  if ((move.category != Category::Status || block_status) && move.has_flag(MoveFlag::Protect) &&
+      SV_EVENT(c, "HitProtect", on(attacker), defender, move).truthy()) {
+    return false;
+  }
+  return true;
+}
 
 // Battle.skillSwap (battle.ts:1325): false or null when it cannot be done,
 // nothing when it was.

@@ -278,6 +278,9 @@ struct Pokemon {
   uint8_t n_attacked_by = 0;
   uint16_t times_attacked = 0;
   uint16_t active_turns = 0, previously_switched_in = 0, active_move_actions = 0;
+  // Pokemon.lastMoveUsed.type: the type that move had as it was used, which
+  // its own data may not give (Conversion 2 reads it).
+  Type last_move_used_type = Type::None;
 };
 
 // What a side has chosen so far (Side.choice, side.ts). In singles a side

@@ -1,0 +1,256 @@
+=== in the air and under the ground: Gust and Twister into Bounce, Earthquake into Dig ===
+Talonflame (M) @ Protective Pads
+Ability: Run Away
+- Gust
+- Twister
+- Bounce
+- Earthquake
+
+Dugtrio (F)
+Ability: Run Away
+- Dig
+- Earthquake
+- Bounce
+- Gust
+
+=== Aurora Veil: set in snow, swapped by Court Change, broken by Brick Break, left by Defog ===
+Cinderace (M)
+Ability: Run Away
+- Court Change
+- Snowscape
+- Aurora Veil
+- Brick Break
+
+Ninetales-Alola (F) @ Light Clay
+Ability: Run Away
+- Aurora Veil
+- Snowscape
+- Blizzard
+- Defog
+
+=== types: Aura Wheel is Dark from Morpeko-Hangry, which Conversion 2 reads; Conversion to Ghost and then Curse ===
+Morpeko-Hangry (M)
+Ability: Run Away
+- Aura Wheel
+- Conversion 2
+- Copycat
+- Curse
+
+Porygon2
+Ability: Run Away
+- Curse
+- Conversion
+- Conversion 2
+- Copycat
+
+Pikachu (F)
+Ability: Run Away
+- Aura Wheel
+- Dark Void
+- Copycat
+- Conversion 2
+
+=== contact: Baneful Bunker, Burning Bulwark and Beak Blast against Outrage, with and without Protective Pads ===
+Toxapex (F)
+Ability: Run Away
+- Baneful Bunker
+- Burning Bulwark
+- Beak Blast
+- Outrage
+
+Dragonite (M) @ Protective Pads
+Ability: Run Away
+- Outrage
+- Extreme Speed
+- Beak Blast
+- Burning Bulwark
+
+Garchomp (M)
+Ability: Run Away
+- Outrage
+- Dig
+- Baneful Bunker
+- Quick Attack
+
+=== getting even: Counter, Comeuppance, Avalanche, Assurance, Destiny Bond ===
+Annihilape (F)
+Ability: Run Away
+- Counter
+- Comeuppance
+- Destiny Bond
+- Avalanche
+
+Conkeldurr (M)
+Ability: Run Away
+- Assurance
+- Avalanche
+- Counter
+- Quick Attack
+
+Sableye (F)
+Ability: Run Away
+- Destiny Bond
+- Night Shade
+- Comeuppance
+- Flamethrower
+
+=== attraction and theft: Attract by gender, Covet, Bug Bite, Acrobatics, Belch ===
+Tsareena (F) @ Light Clay
+Ability: Run Away
+- Attract
+- Covet
+- Bug Bite
+- Acrobatics
+
+Gallade (M)
+Ability: Run Away
+- Attract
+- Covet
+- Acrobatics
+- Belch
+
+Magnezone @ Heavy-Duty Boots
+Ability: Run Away
+- Attract
+- Covet
+- Thunderbolt
+- Bug Bite
+
+=== one's own stats: Clangorous Soul, Belly Drum, Acupressure, Aqua Ring, Baton Pass, Clear Smog ===
+Kommo-o (M)
+Ability: Run Away
+- Clangorous Soul
+- Belly Drum
+- Acupressure
+- Baton Pass
+
+Azumarill (F)
+Ability: Run Away
+- Belly Drum
+- Aqua Ring
+- Baton Pass
+- Clear Smog
+
+Blissey (F)
+Ability: Run Away
+- Belly Drum
+- Clangorous Soul
+- Curse
+- Baton Pass
+
+=== Charge and what uses it, Beat Up with a team in poor health, Brine, Crush Grip, Barb Barrage ===
+Electivire (M)
+Ability: Run Away
+- Charge
+- Thunderbolt
+- Collision Course
+- Defense Curl
+
+Bisharp (F)
+Ability: Run Away
+- Beat Up
+- Brine
+- Crush Grip
+- Barb Barrage
+
+Toxicroak (M)
+Ability: Run Away
+- Toxic
+- Thunder Wave
+- Barb Barrage
+- Beat Up
+
+=== failing: Axe Kick into a Ghost, Dark Void from Darkrai and from another, stats raised this turn, Chilly Reception, Block ===
+Hitmonlee (M)
+Ability: Run Away
+- Axe Kick
+- Dark Void
+- Alluring Voice
+- Burning Jealousy
+
+Darkrai
+Ability: Run Away
+- Dark Void
+- Swords Dance
+- Burning Jealousy
+- Alluring Voice
+
+Gengar (F)
+Ability: Run Away
+- Curse
+- Destiny Bond
+- Chilly Reception
+- Swords Dance
+
+Pelipper (M)
+Ability: Run Away
+- Rain Dance
+- Bleakwind Storm
+- Celebrate
+- Block
+
+=== core: a Dancer that has to recharge dances first, and then has no recharge left to spend ===
+Oricorio (F)
+Ability: Dancer
+- Giga Impact
+- Teeter Dance
+- Quiver Dance
+- Hyper Beam
+
+Oricorio-Sensu (M)
+Ability: Dancer
+- Giga Impact
+- Swords Dance
+- Teeter Dance
+- Rock Wrecker
+
+=== berries: Bug Bite eats what it steals, Belch after a berry, Covet, a Grepa Berry that is no meal ===
+Kingambit (M) @ Figy Berry
+Ability: Run Away
+- Bug Bite
+- Belch
+- Covet
+- Acrobatics
+
+Tsareena (F) @ Cheri Berry
+Ability: Run Away
+- Bug Bite
+- Thunder Wave
+- Covet
+- Belch
+
+Samurott-Hisui (M) @ Grepa Berry
+Ability: Run Away
+- Bug Bite
+- Belch
+- Covet
+- Quick Attack
+
+=== berries and a Destiny Knot: attraction comes back ===
+Lokix (M)
+Ability: Run Away
+- Bug Bite
+- Belch
+- Covet
+- Attract
+
+Snorlax (F) @ Aguav Berry
+Ability: Run Away
+- Belch
+- Covet
+- Bug Bite
+- Attract
+
+Talonflame (F) @ Chople Berry
+Ability: Run Away
+- Acrobatics
+- Belch
+- Bug Bite
+- Attract
+
+Gengar (M) @ Destiny Knot
+Ability: Run Away
+- Bug Bite
+- Belch
+- Covet
+- Attract

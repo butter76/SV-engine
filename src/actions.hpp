@@ -995,6 +995,7 @@ inline Relay use_move_inner(Ctx& c, ActiveMove& move, Ref pokemon, UseMoveOption
   }
   if (source_effect && (source_effect.effect.is(Item::CustapBerry) || id_of(source_effect.effect) == "instruct")) source_effect = SourceEffect();
   user.last_move_used = move.id;
+  user.last_move_used_type = move.type;
   if (c.active_move) {
     move.priority = c.active_move->priority;
     if (!move.has_bounced) move.prankster_boosted = c.active_move->prankster_boosted;
@@ -1016,6 +1017,7 @@ inline Relay use_move_inner(Ctx& c, ActiveMove& move, Ref pokemon, UseMoveOption
   if (base_target != move.target) target = get_random_target(c, pokemon, move.id, move.target);
   SV_EVENT(c, "ModifyType", on(pokemon), target, move, relay::yes);
   const Relay still_a_move = SV_EVENT(c, "ModifyMove", on(pokemon), target, move, relay::yes);
+  user.last_move_used_type = move.type; // lastMoveUsed is this move, as the events have left it
   if (base_target != move.target) target = get_random_target(c, pokemon, move.id, move.target);
   if (!still_a_move.truthy() || user.fainted) return relay::no;
 
