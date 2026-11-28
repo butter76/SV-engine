@@ -343,7 +343,7 @@ inline Relay skill_swap(Ctx& c, Ref source, Ref target) {
   if (has_volatile(c.b, source, Condition::Dynamax) || has_volatile(c.b, target, Condition::Dynamax)) return relay::no;
   const Ability source_ability = s.ability, target_ability = t.ability;
   if (has_flag(source_ability, AbilityFlag::Failskillswap) || has_flag(target_ability, AbilityFlag::Failskillswap)) return relay::no;
-  const Effect source_effect = effect(Condition::Skillswap);
+  const Effect source_effect = effect(Condition::SkillSwap);
   const Relay target_can_be_set = SV_EVENT(c, "SetAbility", on(target), source, source_effect, relay::effect(effect(source_ability)));
   if (!target_can_be_set.truthy()) return target_can_be_set;
   const Relay source_can_be_set = SV_EVENT(c, "SetAbility", on(source), source, source_effect, relay::effect(effect(target_ability)));
