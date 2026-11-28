@@ -16,11 +16,7 @@ inline bool effect_names_status(Ctx& c, Effect source_effect) {
   e.made_up_status = c.event.made_up_status;
   return status_of(e) != Condition::None;
 }
-// `!!effect.secondaries` of a boost's effect: only a move has any.
-inline bool effect_has_secondaries(Ctx& c, Effect source_effect) {
-  if (c.event.move) return c.event.move->n_secondaries > 0;
-  return source_effect.is_move() && data(source_effect.move()).n_secondaries > 0;
-}
+// (`effect_has_secondaries`, `!!effect.secondaries`, is in abilities_3.hpp.)
 
 // --- steelyspirit ---
 SV_HANDLER(Ability, SteelySpirit, onAllyBasePower) {
