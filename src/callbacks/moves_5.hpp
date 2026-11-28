@@ -391,4 +391,511 @@ SV_HANDLER(Condition, SilkTrap, onHit) {
   return relay::undefined;
 }
 
+// --- simplebeam ---
+SV_HANDLER(Move, SimpleBeam, onTryHit) {
+  const Ability ability = mon(c, t.pokemon).ability;
+  if (has_flag(ability, AbilityFlag::Cantsuppress) || ability == Ability::Simple || ability == Ability::Truant) return relay::no;
+  return relay::undefined;
+}
+SV_HANDLER(Move, SimpleBeam, onHit) {
+  const Relay old_ability = set_ability(c, t.pokemon, Ability::Simple);
+  if (!old_ability.truthy()) return old_ability;
+  return relay::undefined;
+}
+
+// --- sketch ---
+SV_HANDLER(Move, Sketch, onHit) {
+  // onHit(target, source)
+  const Pokemon& target = mon(c, t.pokemon);
+  Pokemon& user = mon(c, source);
+  const Move move = target.last_move;
+  if (user.transformed || move == Move::None || has_move(c.b, source, move)) return relay::no;
+  if (has_flag(move, MoveFlag::Nosketch)) return relay::no;
+  int sketch_index = -1;
+  for (int i = 0; i < user.moves && sketch_index < 0; i++) {
+    if (user.move_slots[size_t(i)].id == Move::Sketch) sketch_index = i;
+  }
+  if (sketch_index < 0) return relay::no;
+  // The move object's own pp and target: the target as its last use left it.
+  const uint8_t pp = uint8_t(data(move).pp);
+  const MoveSlot sketched{.id = move, .pp = pp, .maxpp = pp, .target = target.last_move_target};
+  user.move_slots[size_t(sketch_index)] = sketched;
+  user.base_move_slots[size_t(sketch_index)] = sketched;
+  add(c, {part::text("-activate"), part::pokemon(c.b, source), part::text("move: Sketch"), part::move(move)});
+  return relay::undefined;
+}
+
+// --- skillswap ---
+SV_HANDLER(Move, SkillSwap, onHit) { return skill_swap(c, source, t.pokemon); }
+
+// --- skyattack ---
+SV_HANDLER(Move, SkyAttack, onTryMove) { return m5::charge(c, t.pokemon, source); }
+
+// --- skydrop: the condition of a move Gen 9 lacks ---
+SV_HANDLER(Condition, SkyDrop, onAnyDragOut) {
+  if (t.pokemon == holder(c) || t.pokemon == c.effect_state->source) return relay::no;
+  return relay::undefined;
+}
+SV_HANDLER(Condition, SkyDrop, onFoeTrapPokemon) {
+  if (t.pokemon != c.effect_state->source) return relay::undefined;
+  mon(c, t.pokemon).trapped = Trapped::Yes;
+  return relay::undefined;
+}
+SV_HANDLER(Condition, SkyDrop, onFoeBeforeMove) {
+  // onFoeBeforeMove(attacker, defender, move)
+  if (t.pokemon == c.effect_state->source) {
+    mon(c, t.pokemon).active_move_actions--;
+    return relay::null;
+  }
+  return relay::undefined;
+}
+SV_HANDLER(Condition, SkyDrop, onRedirectTarget) {
+  // onRedirectTarget(target, source, source2)
+  if (source != holder(c)) return relay::undefined;
+  if (mon(c, c.effect_state->source).fainted) return relay::undefined;
+  return relay::pokemon(c.effect_state->source);
+}
+SV_HANDLER(Condition, SkyDrop, onAnyInvulnerability) {
+  // onAnyInvulnerability(target, source, move)
+  const Ref target = t.pokemon;
+  if (target != holder(c) && target != c.effect_state->source) return relay::undefined;
+  if (source == holder(c) && target == c.effect_state->source) return relay::undefined;
+  const std::string_view id = id_of(c.event.move->id);
+  for (const std::string_view hits : {"gust", "twister", "skyuppercut", "thunder", "hurricane", "smackdown", "thousandarrows"}) {
+    if (id == hits) return relay::undefined;
+  }
+  return relay::no;
+}
+SV_HANDLER(Condition, SkyDrop, onAnyBasePower) {
+  // onAnyBasePower(basePower, target, source, move)
+  const Ref target = t.pokemon;
+  if (target != holder(c) && target != c.effect_state->source) return relay::undefined;
+  if (source == holder(c) && target == c.effect_state->source) return relay::undefined;
+  const std::string_view id = id_of(c.event.move->id);
+  if (id == "gust" || id == "twister") chain_modify(c, 2);
+  return relay::undefined;
+}
+SV_HANDLER(Condition, SkyDrop, onFaint) {
+  const Ref target = t.pokemon;
+  const EffectState* two_turn = volatile_state(c.b, target, Condition::Twoturnmove);
+  if (has_volatile(c.b, target, Condition::SkyDrop) && two_turn && two_turn->source) {
+    add(c, {part::text("-end"), part::pokemon(c.b, two_turn->source), part::text("Sky Drop"), part::text("[interrupt]")});
+  }
+  return relay::undefined;
+}
+
+// --- sleeptalk ---
+SV_HANDLER(Move, SleepTalk, onTry) {
+  // onTry(source)
+  return relay::boolean(mon(c, t.pokemon).status == Condition::Slp || has_ability(c, t.pokemon, Ability::Comatose));
+}
+SV_HANDLER(Move, SleepTalk, onHit) {
+  const Ref pokemon = t.pokemon;
+  const Pokemon& p = mon(c, pokemon);
+  std::array<Move, MOVE_SLOTS> moves{};
+  size_t n = 0;
+  for (int i = 0; i < p.moves; i++) {
+    const Move id = p.move_slots[size_t(i)].id;
+    if (id == Move::None) continue;
+    if (has_flag(id, MoveFlag::Nosleeptalk) || has_flag(id, MoveFlag::Charge)) continue;
+    moves[n++] = id;
+  }
+  if (!n) return relay::no;
+  const Move random_move = sample(c, std::span<const Move>(moves.data(), n));
+  use_move(c, random_move, pokemon);
+  return relay::undefined;
+}
+
+// --- smackdown ---
+SV_HANDLER(Condition, SmackDown, onStart) {
+  const Ref pokemon = t.pokemon;
+  bool applies = false;
+  // (Or the ability `eelevate`, which Gen 9 does not have.)
+  if (has_type(c, pokemon, Type::Flying) || has_ability(c, pokemon, Ability::Levitate)) applies = true;
+  if (has_item(c, pokemon, Item::IronBall) || has_volatile(c.b, pokemon, Condition::Ingrain) ||
+      pseudo_weather_state(c.b, effect(Condition::Gravity))) {
+    applies = false;
+  }
+  if (remove_volatile(c, pokemon, Condition::Fly) || remove_volatile(c, pokemon, Condition::Bounce)) {
+    applies = true;
+    cancel_move(c.b, pokemon);
+    remove_volatile(c, pokemon, Condition::Twoturnmove);
+  }
+  if (has_volatile(c.b, pokemon, Condition::MagnetRise)) {
+    applies = true;
+    delete_volatile(c, pokemon, Condition::MagnetRise);
+  }
+  if (has_volatile(c.b, pokemon, Condition::Telekinesis)) {
+    applies = true;
+    delete_volatile(c, pokemon, Condition::Telekinesis);
+  }
+  if (!applies) return relay::no;
+  add(c, {part::text("-start"), part::pokemon(c.b, pokemon), part::text("Smack Down")});
+  return relay::undefined;
+}
+SV_HANDLER(Condition, SmackDown, onRestart) {
+  const Ref pokemon = t.pokemon;
+  if (remove_volatile(c, pokemon, Condition::Fly) || remove_volatile(c, pokemon, Condition::Bounce)) {
+    cancel_move(c.b, pokemon);
+    remove_volatile(c, pokemon, Condition::Twoturnmove);
+    add(c, {part::text("-start"), part::pokemon(c.b, pokemon), part::text("Smack Down")});
+  }
+  return relay::undefined;
+}
+
+// --- snore ---
+SV_HANDLER(Move, Snore, onTry) {
+  return relay::boolean(mon(c, t.pokemon).status == Condition::Slp || has_ability(c, t.pokemon, Ability::Comatose));
+}
+
+// --- soak ---
+SV_HANDLER(Move, Soak, onHit) {
+  const Ref target = t.pokemon;
+  const TypeList types = get_types(c, target);
+  if ((types.n == 1 && types.list[0] == Type::Water) || !set_type(c, target, types_of({Type::Water}))) {
+    add(c, {part::text("-fail"), part::pokemon(c.b, target)});
+    return relay::null;
+  }
+  add(c, {part::text("-start"), part::pokemon(c.b, target), part::text("typechange"), part::text("Water")});
+  return relay::undefined;
+}
+
+// --- solarbeam, solarblade ---
+SV_HANDLER(Move, SolarBeam, onTryMove) { return m5::solar_charge(c, t.pokemon, source); }
+SV_HANDLER(Move, SolarBeam, onBasePower) { return m5::solar_power(c, t.pokemon); }
+SV_HANDLER(Move, SolarBlade, onTryMove) { return m5::solar_charge(c, t.pokemon, source); }
+SV_HANDLER(Move, SolarBlade, onBasePower) { return m5::solar_power(c, t.pokemon); }
+
+// --- sparklingaria ---
+SV_HANDLER(Move, SparklingAria, onAfterMove) {
+  // onAfterMove(source, target, move): the event's target is the user.
+  const Ref user = t.pokemon;
+  const ActiveMove& move = *c.event.move;
+  if (mon(c, user).fainted || !move.has_hit_targets || move.has_sheer_force) {
+    std::array<Ref, 2> active;
+    const int n = all_active(c.b, active);
+    for (int i = 0; i < n; i++) delete_volatile(c, active[size_t(i)], Condition::SparklingAria);
+    return relay::undefined;
+  }
+  // move.hitTargets, of which singles has one at most: never "more than one".
+  if (const Ref pokemon = move.hit_target) {
+    if (pokemon != user && mon(c, pokemon).is_active && remove_volatile(c, pokemon, Condition::SparklingAria) &&
+        mon(c, pokemon).status == Condition::Brn) {
+      cure_status(c, pokemon);
+    }
+  }
+  return relay::undefined;
+}
+
+// --- speedswap ---
+SV_HANDLER(Move, SpeedSwap, onHit) {
+  // onHit(target, source)
+  std::swap(mon(c, t.pokemon).stored_stats.spe, mon(c, source).stored_stats.spe);
+  add(c, {part::text("-activate"), part::pokemon(c.b, source), part::text("move: Speed Swap"), part::of(c.b, t.pokemon)});
+  return relay::undefined;
+}
+
+// --- spikes ---
+SV_HANDLER(Condition, Spikes, onSideStart) {
+  add(c, {part::text("-sidestart"), part::side_name(t.side), part::text("Spikes")});
+  c.effect_state->layers = 1;
+  return relay::undefined;
+}
+SV_HANDLER(Condition, Spikes, onSideRestart) {
+  if (c.effect_state->layers >= 3) return relay::no;
+  add(c, {part::text("-sidestart"), part::side_name(t.side), part::text("Spikes")});
+  c.effect_state->layers++;
+  return relay::undefined;
+}
+SV_HANDLER(Condition, Spikes, onSwitchIn) {
+  const Ref pokemon = t.pokemon;
+  if (is_grounded(c, pokemon) != 1 || has_item(c, pokemon, Item::HeavyDutyBoots)) return relay::undefined;
+  static constexpr double DAMAGE_AMOUNTS[] = {0, 3, 4, 6}; // 1/8, 1/6, 1/4
+  damage(c, DAMAGE_AMOUNTS[c.effect_state->layers] * mon(c, pokemon).maxhp / 24);
+  return relay::undefined;
+}
+
+// --- spikyshield ---
+SV_HANDLER(Move, SpikyShield, onPrepareHit) { return m5::stall_prepare(c, t.pokemon); }
+SV_HANDLER(Move, SpikyShield, onHit) {
+  add_volatile(c, t.pokemon, Condition::Stall);
+  return relay::undefined;
+}
+SV_HANDLER(Condition, SpikyShield, onStart) {
+  add(c, {part::text("-singleturn"), part::pokemon(c.b, t.pokemon), part::text("move: Protect")});
+  return relay::undefined;
+}
+SV_HANDLER(Condition, SpikyShield, onTryHit) {
+  // onTryHit(target, source, move)
+  const Ref target = t.pokemon;
+  ActiveMove& move = *c.event.move;
+  if (!m5::protect_blocks(c, target, source, move, true)) return relay::undefined;
+  if (check_move_makes_contact(c, move, source, target)) damage(c, double(mon(c, source).base_maxhp) / 8, source, target);
+  return relay::not_fail;
+}
+SV_HANDLER(Condition, SpikyShield, onHit) {
+  // Only for a Z-Move or a Max Move that made contact, and Gen 9 has neither.
+  return relay::undefined;
+}
+
+// --- spiritshackle ---
+SV_HANDLER(Move, SpiritShackle, secondaryOnHit) {
+  // onHit(target, source, move)
+  if (mon(c, source).is_active) add_volatile(c, t.pokemon, Condition::Trapped, source, *c.event.move, Condition::Trapper);
+  return relay::undefined;
+}
+
+// --- spite ---
+SV_HANDLER(Move, Spite, onHit) {
+  const Ref target = t.pokemon;
+  const Move move = mon(c, target).last_move;
+  if (move == Move::None) return relay::no;
+  const int pp_deducted = deduct_pp(c, target, move, 4);
+  if (!pp_deducted) return relay::no;
+  add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Spite"), part::move(move), part::number(pp_deducted)});
+  return relay::undefined;
+}
+
+// --- spitup ---
+SV_HANDLER(Move, SpitUp, basePowerCallback) {
+  const EffectState* stockpile = volatile_state(c.b, t.pokemon, Condition::Stockpile);
+  if (!stockpile || !stockpile->layers) return relay::no;
+  return relay::number(stockpile->layers * 100);
+}
+SV_HANDLER(Move, SpitUp, onTry) { return relay::boolean(has_volatile(c.b, t.pokemon, Condition::Stockpile)); }
+SV_HANDLER(Move, SpitUp, onAfterMove) {
+  remove_volatile(c, t.pokemon, Condition::Stockpile);
+  return relay::undefined;
+}
+
+// --- splash ---
+SV_HANDLER(Move, Splash, onTry) {
+  // onTry(source, target, move)
+  if (pseudo_weather_state(c.b, effect(Condition::Gravity))) {
+    add(c, {part::text("cant"), part::pokemon(c.b, t.pokemon), part::text("move: Gravity"), part::move(c.event.move->id)});
+    return relay::null;
+  }
+  return relay::undefined;
+}
+SV_HANDLER(Move, Splash, onTryHit) {
+  add(c, {part::text("-nothing")});
+  return relay::undefined;
+}
+
+// --- stealthrock ---
+SV_HANDLER(Condition, StealthRock, onSideStart) {
+  add(c, {part::text("-sidestart"), part::side_name(t.side), part::text("move: Stealth Rock")});
+  return relay::undefined;
+}
+SV_HANDLER(Condition, StealthRock, onSwitchIn) {
+  const Ref pokemon = t.pokemon;
+  if (has_item(c, pokemon, Item::HeavyDutyBoots)) return relay::undefined;
+  ActiveMove stealth_rock = get_active_move(Move::StealthRock);
+  const int type_mod = std::clamp(run_effectiveness(c, pokemon, stealth_rock), -6, 6);
+  damage(c, double(mon(c, pokemon).maxhp) * std::pow(2.0, type_mod) / 8);
+  return relay::undefined;
+}
+
+// --- steelbeam ---
+SV_HANDLER(Move, SteelBeam, onMoveFail) {
+  // onMoveFail(target, source, move). The damage is by the condition named
+  // for the move, `dex.conditions.get('Steel Beam')`.
+  if (c.event.move->multihit[0]) return relay::undefined;
+  damage(c, std::round(double(mon(c, source).maxhp) / 2), source, source, effect(Condition::SteelBeam));
+  return relay::undefined;
+}
+
+// --- steelroller ---
+SV_HANDLER(Move, SteelRoller, onTry) { return relay::boolean(!is_terrain(c, Condition::None)); }
+SV_HANDLER(Move, SteelRoller, onHit) {
+  clear_terrain(c);
+  return relay::undefined;
+}
+SV_HANDLER(Move, SteelRoller, onAfterSubDamage) {
+  clear_terrain(c);
+  return relay::undefined;
+}
+
+// --- stickyweb ---
+SV_HANDLER(Condition, StickyWeb, onSideStart) {
+  add(c, {part::text("-sidestart"), part::side_name(t.side), part::text("move: Sticky Web")});
+  return relay::undefined;
+}
+SV_HANDLER(Condition, StickyWeb, onSwitchIn) {
+  const Ref pokemon = t.pokemon;
+  if (is_grounded(c, pokemon) != 1 || has_item(c, pokemon, Item::HeavyDutyBoots)) return relay::undefined;
+  add(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("move: Sticky Web")});
+  ActiveMove sticky_web = get_active_move(Move::StickyWeb);
+  boost(c, sparse({{SPE, -1}}), pokemon, foe_active(c.b, pokemon), sticky_web);
+  return relay::undefined;
+}
+
+// --- stockpile ---
+SV_HANDLER(Move, Stockpile, onTry) {
+  const EffectState* stockpile = volatile_state(c.b, t.pokemon, Condition::Stockpile);
+  if (stockpile && stockpile->layers >= 3) return relay::no;
+  return relay::undefined;
+}
+namespace m5 {
+inline void stockpile_layer(Ctx& c, Ref target) {
+  static constexpr std::string_view NAMES[] = {"stockpile0", "stockpile1", "stockpile2", "stockpile3"};
+  add(c, {part::text("-start"), part::pokemon(c.b, target), part::text(NAMES[c.effect_state->layers])});
+  const int cur_def = mon(c, target).boosts.def;
+  const int cur_spd = mon(c, target).boosts.spd;
+  boost(c, sparse({{DEF, 1}, {SPD, 1}}), target, target);
+  if (cur_def != mon(c, target).boosts.def) c.effect_state->def--;
+  if (cur_spd != mon(c, target).boosts.spd) c.effect_state->spd--;
+}
+} // namespace m5
+SV_HANDLER(Condition, Stockpile, onStart) {
+  c.effect_state->layers = 1;
+  c.effect_state->def = 0;
+  c.effect_state->spd = 0;
+  m5::stockpile_layer(c, t.pokemon);
+  return relay::undefined;
+}
+SV_HANDLER(Condition, Stockpile, onRestart) {
+  if (c.effect_state->layers >= 3) return relay::no;
+  c.effect_state->layers++;
+  m5::stockpile_layer(c, t.pokemon);
+  return relay::undefined;
+}
+SV_HANDLER(Condition, Stockpile, onEnd) {
+  const Ref target = t.pokemon;
+  if (c.effect_state->def || c.effect_state->spd) {
+    SparseBoosts boosts;
+    if (c.effect_state->def) boosts.set(DEF, c.effect_state->def);
+    if (c.effect_state->spd) boosts.set(SPD, c.effect_state->spd);
+    boost(c, boosts, target, target);
+  }
+  add(c, {part::text("-end"), part::pokemon(c.b, target), part::text("Stockpile")});
+  if (c.effect_state->def != c.effect_state->layers * -1 || c.effect_state->spd != c.effect_state->layers * -1) {
+    hint(c, "In Gen 7, Stockpile keeps track of how many times it successfully altered each stat individually.");
+  }
+  return relay::undefined;
+}
+
+// --- stompingtantrum ---
+SV_HANDLER(Move, StompingTantrum, basePowerCallback) {
+  const ActiveMove& move = *c.event.move;
+  if (mon(c, t.pokemon).move_last_turn_result == MoveResult::False) return relay::number(move.base_power * 2);
+  return relay::number(move.base_power);
+}
+
+// --- stoneaxe ---
+SV_HANDLER(Move, StoneAxe, onAfterHit) {
+  // onAfterHit(target, source, move). foeSidesWithConditions: the one foe side.
+  if (!c.event.move->has_sheer_force) add_side_condition(c, source.side ^ 1, Condition::StealthRock);
+  return relay::undefined;
+}
+SV_HANDLER(Move, StoneAxe, onAfterSubDamage) {
+  // onAfterSubDamage(damage, target, source, move)
+  if (!c.event.move->has_sheer_force && mon(c, source).hp) add_side_condition(c, source.side ^ 1, Condition::StealthRock);
+  return relay::undefined;
+}
+
+// --- storedpower ---
+SV_HANDLER(Move, StoredPower, basePowerCallback) {
+  return relay::number(c.event.move->base_power + 20 * positive_boosts(c.b, t.pokemon));
+}
+
+// --- strengthsap ---
+SV_HANDLER(Move, StrengthSap, onHit) {
+  // onHit(target, source)
+  const Ref target = t.pokemon;
+  if (mon(c, target).boosts.atk == -6) return relay::no;
+  const double atk = get_stat(c, target, Stat::Atk, false, true);
+  const Relay success = boost(c, sparse({{ATK, -1}}), target, source, {}, false, true);
+  return relay::boolean(heal(c, atk, source, target).truthy() || success.truthy());
+}
+
+// --- struggle ---
+SV_HANDLER(Move, Struggle, onModifyMove) {
+  // onModifyMove(move, pokemon, target)
+  c.event.move->type = Type::Unknown;
+  add(c, {part::text("-activate"), part::pokemon(c.b, t.pokemon), part::text("move: Struggle")});
+  return relay::undefined;
+}
+
+// --- stuffcheeks ---
+SV_HANDLER(Move, StuffCheeks, onDisableMove) {
+  if (!data(mon(c, t.pokemon).item).is_berry) disable_move(c, t.pokemon, Move::StuffCheeks);
+  return relay::undefined;
+}
+SV_HANDLER(Move, StuffCheeks, onTry) { return relay::boolean(data(mon(c, t.pokemon).item).is_berry); }
+SV_HANDLER(Move, StuffCheeks, onHit) {
+  if (!boost(c, sparse({{DEF, 2}})).truthy()) return relay::null;
+  eat_item(c, t.pokemon, true);
+  return relay::undefined;
+}
+
+// --- substitute ---
+SV_HANDLER(Move, Substitute, onTryHit) {
+  // onTryHit(source): the move targets its user.
+  const Ref user = t.pokemon;
+  const Pokemon& p = mon(c, user);
+  if (has_volatile(c.b, user, Condition::Substitute)) {
+    add(c, {part::text("-fail"), part::pokemon(c.b, user), part::text("move: Substitute")});
+    return relay::not_fail;
+  }
+  if (p.hp <= double(p.maxhp) / 4 || p.maxhp == 1) { // Shedinja clause
+    add(c, {part::text("-fail"), part::pokemon(c.b, user), part::text("move: Substitute"), part::text("[weak]")});
+    return relay::not_fail;
+  }
+  return relay::undefined;
+}
+SV_HANDLER(Move, Substitute, onHit) {
+  direct_damage(c, double(mon(c, t.pokemon).maxhp) / 4);
+  return relay::undefined;
+}
+SV_HANDLER(Condition, Substitute, onStart) {
+  // onStart(target, source, effect)
+  const Ref target = t.pokemon;
+  if (source_effect && id_of(source_effect) == "shedtail") {
+    add(c, {part::text("-start"), part::pokemon(c.b, target), part::text("Substitute"), part::text("[from] move: Shed Tail")});
+  } else {
+    add(c, {part::text("-start"), part::pokemon(c.b, target), part::text("Substitute")});
+  }
+  c.effect_state->hp = int32_t(std::floor(double(mon(c, target).maxhp) / 4));
+  if (const EffectState* trapped = volatile_state(c.b, target, Condition::Partiallytrapped)) {
+    add(c, {part::text("-end"), part::pokemon(c.b, target), part::name(trapped->source_effect), part::text("[partiallytrapped]"),
+            part::text("[silent]")});
+    delete_volatile(c, target, Condition::Partiallytrapped);
+  }
+  return relay::undefined;
+}
+SV_HANDLER(Condition, Substitute, onTryPrimaryHit) {
+  // onTryPrimaryHit(target, source, move)
+  const Ref target = t.pokemon;
+  ActiveMove& move = *c.event.move;
+  if (target == source || move.has_flag(MoveFlag::Bypasssub) || move.infiltrates) return relay::undefined;
+  const Relay dealt = get_damage(c, source, target, move);
+  if (!dealt.truthy_or_zero()) {
+    add(c, {part::text("-fail"), part::pokemon(c.b, source)});
+    attr_last_move(c, "[still]");
+    return relay::null;
+  }
+  // A number, or `true`, which no getDamage answers.
+  double damage_ = dealt.is_number() ? dealt.number : 1;
+  EffectState* substitute = volatile_state(c.b, target, Condition::Substitute);
+  if (damage_ > substitute->hp) damage_ = substitute->hp;
+  substitute->hp -= int32_t(damage_);
+  mon(c, source).last_damage = uint16_t(damage_);
+  if (substitute->hp <= 0) {
+    if (move.ohko != Ohko::None) add(c, {part::text("-ohko")});
+    remove_volatile(c, target, Condition::Substitute);
+  } else {
+    add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Substitute"), part::text("[damage]")});
+  }
+  if (damage_) apply_recoil_damage(c, damage_, move, source);
+  if (move.drain) heal(c, std::ceil(damage_ * move.drain.num / move.drain.den), source, target, effect(Condition::Drain));
+  SV_SINGLE(c, "AfterSubDamage", move.own(), nullptr, on(target), source, move, relay::number(damage_));
+  SV_EVENT(c, "AfterSubDamage", on(target), source, move, relay::number(damage_));
+  return relay::number(0); // HIT_SUBSTITUTE
+}
+SV_HANDLER(Condition, Substitute, onEnd) {
+  add(c, {part::text("-end"), part::pokemon(c.b, t.pokemon), part::text("Substitute")});
+  return relay::undefined;
+}
+
 } // namespace sv
