@@ -257,6 +257,7 @@ inline void write_part(std::string& out, const Part& p, const Battle& b, const N
   case Part::Kind::Fullname: out += effect_fullname(p.effect_kind, p.id()); break;
   case Part::Kind::Name: out += effect_name(p.effect_kind, p.id()); break;
   case Part::Kind::Id: out += id_of(Effect{p.effect_kind, p.id()}); break;
+  case Part::Kind::Nickname: out += names.teams[p.pokemon().side].names[p.pokemon().index]; break;
   }
   out += p.suffix_text();
   (void)b;
