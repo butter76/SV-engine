@@ -1,0 +1,743 @@
+=== sub A ===
+
+Smeargle
+Ability: Ball Fetch
+- Substitute
+- Shed Tail
+- Spore
+- Sketch
+
+
+Blissey
+Ability: Natural Cure
+- Substitute
+- Soft-Boiled
+- Seismic Toss
+- Thunder Wave
+
+
+Breloom
+Ability: Ball Fetch
+- Substitute
+- Drain Punch
+- Giga Drain
+- Bullet Seed
+
+
+Garchomp
+Ability: Ball Fetch
+- Substitute
+- Earthquake
+- Outrage
+- Stone Axe
+
+
+Gengar
+Ability: Levitate
+- Substitute
+- Shadow Ball
+- Sludge Bomb
+- Toxic
+
+
+Snorlax
+Ability: Ball Fetch
+- Stuff Cheeks
+
+
+=== sub B ===
+
+Arcanine
+Ability: Ball Fetch
+- Flare Blitz
+- Wild Charge
+- Extreme Speed
+- Double-Edge
+
+
+Lapras
+Ability: Ball Fetch
+- Sheer Cold
+- Hyper Voice
+- Sparkling Aria
+- Surf
+
+
+Crawdaunt
+Ability: Ball Fetch
+- Guillotine
+- Crabhammer
+- Rock Blast
+- X-Scissor
+
+
+Urshifu-Rapid-Strike
+Ability: Ball Fetch
+- Surging Strikes
+- Close Combat
+- U-turn
+- Aqua Jet
+
+
+Toxtricity
+Ability: Ball Fetch
+- Boomburst
+- Hyper Voice
+- Fire Blast
+- Snore
+
+
+Golem
+Ability: Ball Fetch
+- Explosion
+- Self-Destruct
+- Head Smash
+- Fissure
+
+
+=== bind ===
+
+Tentacruel @ Binding Band
+Ability: Ball Fetch
+- Whirlpool
+- Wrap
+- Toxic
+- Substitute
+
+
+Heatran @ Grip Claw
+Ability: Ball Fetch
+- Magma Storm
+- Fire Spin
+- Earth Power
+- Substitute
+
+
+Slowbro-Galar
+Ability: Ball Fetch
+- Shell Side Arm
+- Slack Off
+- Psychic
+- Substitute
+
+
+Tinkaton
+Ability: Ball Fetch
+- Gigaton Hammer
+- Play Rough
+- Steel Beam
+- Substitute
+
+
+Kleavor
+Ability: Ball Fetch
+- Stone Axe
+- X-Scissor
+- U-turn
+- Close Combat
+
+
+Copperajah
+Ability: Ball Fetch
+- Steel Roller
+- Iron Head
+- Play Rough
+- Swords Dance
+
+
+=== hazards A ===
+
+Skarmory
+Ability: Ball Fetch
+- Spikes
+- Stealth Rock
+- Whirlwind
+- Roost
+
+
+Galvantula
+Ability: Ball Fetch
+- Sticky Web
+- Thunderbolt
+- Bug Buzz
+- Volt Switch
+
+
+Charizard @ Heavy-Duty Boots
+Ability: Ball Fetch
+- Flamethrower
+- Air Slash
+- Roost
+- Dragon Tail
+
+
+Volcarona
+Ability: Ball Fetch
+- Quiver Dance
+- Fiery Dance
+- Bug Buzz
+- Roost
+
+
+Hippowdon
+Ability: Ball Fetch
+- Stealth Rock
+- Roar
+- Earthquake
+- Slack Off
+
+
+Bronzong
+Ability: Levitate
+- Stealth Rock
+- Flash Cannon
+- Psychic
+- Explosion
+
+
+=== hazards B ===
+
+Glimmora
+Ability: Ball Fetch
+- Spikes
+- Stealth Rock
+- Power Gem
+- Sludge Wave
+
+
+Dragonite
+Ability: Ball Fetch
+- Dragon Tail
+- Roost
+- Dragon Dance
+- Extreme Speed
+
+
+Rotom-Wash
+Ability: Levitate
+- Volt Switch
+- Hydro Pump
+- Will-O-Wisp
+- Thunder Wave
+
+
+Scizor @ Heavy-Duty Boots
+Ability: Ball Fetch
+- U-turn
+- Bullet Punch
+- Swords Dance
+- Roost
+
+
+Ribombee
+Ability: Ball Fetch
+- Sticky Web
+- Moonblast
+- Stun Spore
+- U-turn
+
+
+Lycanroc
+Ability: Ball Fetch
+- Stealth Rock
+- Accelerock
+- Stone Edge
+- Roar
+
+
+=== sleep A ===
+
+Breloom
+Ability: Ball Fetch
+- Spore
+- Sleep Talk
+- Mach Punch
+- Seed Bomb
+
+
+Snorlax
+Ability: Ball Fetch
+- Sleep Talk
+- Snore
+- Rollout
+- Stomping Tantrum
+
+
+Venusaur
+Ability: Ball Fetch
+- Sleep Powder
+- Sleep Talk
+- Solar Beam
+- Petal Dance
+
+
+Dodrio
+Ability: Early Bird
+- Sleep Talk
+- Thrash
+- Sky Attack
+- Brave Bird
+
+
+Gengar
+Ability: Levitate
+- Hypnosis
+- Sleep Talk
+- Shadow Ball
+- Substitute
+
+
+Altaria
+Ability: Natural Cure
+- Sing
+- Sleep Talk
+- Outrage
+- Roost
+
+
+=== sleep B ===
+
+Amoonguss
+Ability: Ball Fetch
+- Spore
+- Sleep Talk
+- Giga Drain
+- Sludge Bomb
+
+
+Dragonite
+Ability: Ball Fetch
+- Sleep Talk
+- Outrage
+- Roar
+- Dragon Tail
+
+
+Primarina
+Ability: Ball Fetch
+- Sing
+- Sleep Talk
+- Sparkling Aria
+- Round
+
+
+Scizor
+Ability: Ball Fetch
+- Sleep Talk
+- U-turn
+- Bullet Punch
+- Swords Dance
+
+
+Blissey
+Ability: Natural Cure
+- Safeguard
+- Sleep Talk
+- Seismic Toss
+- Soft-Boiled
+
+
+Toxtricity
+Ability: Ball Fetch
+- Sleep Talk
+- Snore
+- Round
+- Boomburst
+
+
+=== weather A ===
+
+Torkoal @ Heat Rock
+Ability: Ball Fetch
+- Sunny Day
+- Solar Beam
+- Lava Plume
+- Shell Smash
+
+
+Venusaur
+Ability: Ball Fetch
+- Sunny Day
+- Solar Beam
+- Sludge Bomb
+- Solar Blade
+
+
+Lurantis
+Ability: Ball Fetch
+- Solar Blade
+- Leaf Blade
+- Sunny Day
+- Leech Life
+
+
+Landorus @ Smooth Rock
+Ability: Ball Fetch
+- Sandsear Storm
+- Sandstorm
+- Earth Power
+- Smack Down
+
+
+Palossand
+Ability: Ball Fetch
+- Shore Up
+- Sandstorm
+- Shadow Ball
+- Earth Power
+
+
+Pelipper @ Damp Rock
+Ability: Ball Fetch
+- Rain Dance
+- Surf
+- Sandsear Storm
+- Roost
+
+
+=== weather B ===
+
+Abomasnow @ Icy Rock
+Ability: Ball Fetch
+- Snowscape
+- Solar Beam
+- Ice Shard
+- Wood Hammer
+
+
+Moltres
+Ability: Ball Fetch
+- Sky Attack
+- Roost
+- Flamethrower
+- Sunny Day
+
+
+Giratina
+Ability: Levitate
+- Shadow Force
+- Dragon Tail
+- Will-O-Wisp
+- Shadow Sneak
+
+
+Tyranitar
+Ability: Ball Fetch
+- Sandstorm
+- Smack Down
+- Stone Edge
+- Crunch
+
+
+Politoed
+Ability: Ball Fetch
+- Rain Dance
+- Hydro Pump
+- Solar Beam
+- Hypnosis
+
+
+Corviknight
+Ability: Ball Fetch
+- Roost
+- Brave Bird
+- U-turn
+- Bulk Up
+
+
+=== protect A ===
+
+Chesnaught
+Ability: Ball Fetch
+- Spiky Shield
+- Drain Punch
+- Wood Hammer
+- Bulk Up
+
+
+Spidops
+Ability: Ball Fetch
+- Silk Trap
+- Sticky Web
+- Lunge
+- U-turn
+
+
+Dragapult
+Ability: Ball Fetch
+- Dragon Darts
+- Shadow Force
+- U-turn
+- Will-O-Wisp
+
+
+Haxorus @ Protective Pads
+Ability: Ball Fetch
+- Outrage
+- Close Combat
+- Earthquake
+- Dragon Dance
+
+
+Hawlucha
+Ability: Ball Fetch
+- Feint
+- Close Combat
+- Brave Bird
+- Roost
+
+
+Florges
+Ability: Ball Fetch
+- Spiky Shield
+- Air Slash
+- Roost
+- Thunder Wave
+
+
+=== protect B ===
+
+Forretress
+Ability: Ball Fetch
+- Spiky Shield
+- Spikes
+- Power Whip
+- Thunder Wave
+
+
+Lokix
+Ability: Ball Fetch
+- Silk Trap
+- U-turn
+- Leech Life
+- Feint
+
+
+Hoopa
+Ability: Ball Fetch
+- Hyperspace Hole
+- Psychic
+- Shadow Ball
+- Skill Swap
+
+
+Dragonite
+Ability: Ball Fetch
+- Outrage
+- Extreme Speed
+- Dragon Dance
+- Roost
+
+
+Mienshao @ Blunder Policy
+Ability: Ball Fetch
+- Feint
+- U-turn
+- Close Combat
+- Stone Edge
+
+
+Tauros
+Ability: Ball Fetch
+- Thrash
+- Earthquake
+- Rock Slide
+- Silk Trap
+
+
+=== misc A ===
+
+Smeargle
+Ability: Run Away
+- Sketch
+- Spore
+- Skill Swap
+- Role Play
+
+
+Espeon
+Ability: Honey Gather
+- Stored Power
+- Calm Mind
+- Skill Swap
+- Speed Swap
+
+
+Garganacl
+Ability: Ball Fetch
+- Salt Cure
+- Recover
+- Body Press
+- Iron Defense
+
+
+Swalot
+Ability: Ball Fetch
+- Stockpile
+- Spit Up
+- Sludge Bomb
+- Toxic
+
+
+Decidueye
+Ability: Ball Fetch
+- Spirit Shackle
+- U-turn
+- Leaf Storm
+- Roost
+
+
+Pawmot
+Ability: Ball Fetch
+- Revival Blessing
+- Close Combat
+- Thunder Punch
+- Mach Punch
+
+
+=== misc B ===
+
+Primarina
+Ability: Ball Fetch
+- Sparkling Aria
+- Moonblast
+- Round
+- Calm Mind
+
+
+Ninetales
+Ability: Ball Fetch
+- Will-O-Wisp
+- Safeguard
+- Confuse Ray
+- Flamethrower
+
+
+Gyarados
+Ability: Ball Fetch
+- Splash
+- Waterfall
+- Dragon Dance
+- Stomping Tantrum
+
+
+Raikou
+Ability: Ball Fetch
+- Rising Voltage
+- Round
+- Thunder Wave
+- U-turn
+
+
+Chi-Yu
+Ability: Ball Fetch
+- Ruination
+- Dark Pulse
+- Flamethrower
+- Nasty Plot
+
+
+Cresselia
+Ability: Levitate
+- Spite
+- Strength Sap
+- Soak
+- Speed Swap
+
+
+=== misc C ===
+
+Rabsca
+Ability: Ball Fetch
+- Revival Blessing
+- Bug Buzz
+- Psychic
+- Speed Swap
+
+
+Pelipper
+Ability: Ball Fetch
+- Soak
+- Roost
+- Surf
+- U-turn
+
+
+Toedscruel
+Ability: Ball Fetch
+- Strength Sap
+- Spore
+- Moonblast
+- Giga Drain
+
+
+Grimmsnarl
+Ability: Ball Fetch
+- Swagger
+- Confuse Ray
+- Spirit Break
+- Bulk Up
+
+
+Wo-Chien
+Ability: Ball Fetch
+- Ruination
+- Giga Drain
+- Stun Spore
+- Poison Powder
+
+
+Spiritomb
+Ability: Ball Fetch
+- Spite
+- Shadow Sneak
+- Will-O-Wisp
+- Toxic
+
+
+=== odd ===
+
+Tornadus
+Ability: Ball Fetch
+- Roost
+- Air Slash
+- U-turn
+- Sandsear Storm
+
+
+Snorlax
+Ability: Ball Fetch
+- Stuff Cheeks
+
+
+Donphan
+Ability: Ball Fetch
+- Rollout
+- Milk Drink
+- Body Slam
+- Charm
+
+
+Wigglytuff
+Ability: Ball Fetch
+- Round
+- Sing
+- Hyper Voice
+- Stockpile
+
+
+Rotom
+Ability: Ball Fetch
+- Substitute
+- Shadow Sneak
+- X-Scissor
+- Will-O-Wisp
+
+
+Regieleki
+Ability: Ball Fetch
+- Rising Voltage
+- Volt Switch
+- Explosion
+- Stomping Tantrum
+
