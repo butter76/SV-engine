@@ -165,6 +165,7 @@ struct EffectState {
   bool from_booster = false, checked_anger_shell = false, checked_berserk = false, berry_weaken = false;
   bool inactive = false, lost_focus = false, libero = false, protean = false, started = false, resisted = false;
   Ref locked, counterpart;
+  double multiplier_real = 0; // `multiplier` when it is no whole number (Helping Hand's 1.5)
 };
 
 // A volatile of a Pokémon (Pokemon.volatiles), kept in the order they were
