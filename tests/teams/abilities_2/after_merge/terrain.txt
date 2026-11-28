@@ -1,0 +1,42 @@
+=== terrain: Grassy Surge, Hadron Engine and Grass Pelt ===
+Rillaboom @ Terrain Extender
+Ability: Grassy Surge
+- Wood Hammer
+- Drum Beating
+- U-turn
+- Earthquake
+
+Miraidon
+Ability: Hadron Engine
+- Thunderbolt
+- Dragon Pulse
+- Volt Switch
+- Parabolic Charge
+
+Gogoat
+Ability: Grass Pelt
+- Horn Leech
+- Bulldoze
+- Bulk Up
+- Leaf Blade
+
+Arboliva
+Ability: Grassy Surge
+- Wood Hammer
+- Megahorn
+- Superpower
+- Bulldoze
+
+Raikou
+Ability: Hadron Engine
+- Thunderbolt
+- Shadow Ball
+- Volt Switch
+- Hypnosis
+
+Corviknight
+Ability: Grass Pelt
+- Brave Bird
+- Iron Head
+- U-turn
+- Spore

@@ -1,0 +1,85 @@
+=== later: Harvest and a berry to eat ===
+Exeggutor @ Sitrus Berry
+Ability: Harvest
+- Sunny Day
+- Giga Drain
+- Psychic
+- Yawn
+
+Tropius @ Sitrus Berry
+Ability: Harvest
+- Air Slash
+- Leaf Storm
+- Yawn
+- Low Kick
+
+Snorlax @ Sitrus Berry
+Ability: Gluttony
+- Body Slam
+- Heavy Slam
+- Yawn
+- Earthquake
+
+Leafeon @ Heat Rock
+Ability: Leaf Guard
+- Sunny Day
+- Leaf Blade
+- Yawn
+- Low Kick
+
+Venusaur
+Ability: Flower Veil
+- Giga Drain
+- Sludge Bomb
+- Yawn
+- Heavy Slam
+
+Hypno
+Ability: Insomnia
+- Yawn
+- Psychic
+- Low Kick
+- Thunder Wave
+
+=== later: weights ===
+Copperajah
+Ability: Heavy Metal
+- Heavy Slam
+- Low Kick
+- Iron Head
+- Yawn
+
+Scizor
+Ability: Light Metal
+- Bullet Punch
+- Low Kick
+- Heavy Slam
+- U-turn
+
+Bronzong
+Ability: Heavy Metal
+- Heavy Slam
+- Psychic
+- Yawn
+- Earthquake
+
+Metagross
+Ability: Light Metal
+- Meteor Mash
+- Low Kick
+- Heavy Slam
+- Zen Headbutt
+
+Miraidon
+Ability: Hadron Engine
+- Thunderbolt
+- Yawn
+- Volt Switch
+- Low Kick
+
+Rillaboom
+Ability: Grassy Surge
+- Wood Hammer
+- Low Kick
+- Yawn
+- U-turn
