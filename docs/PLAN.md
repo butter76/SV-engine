@@ -16,7 +16,7 @@ Status (2026-11-28): every callback a Gen 9 singles battle can run is ported
 effect and Silvally). Of 1,266,000 fresh games recorded from Showdown and
 checked against the last commit of the engine, every one matched to the end:
 each draw, each log line, each request, each refused choice. The runs before
-them found one game in about 350,000 that differed, each of which is fixed
+them found one game in about 300,000 that differed, each of which is fixed
 and kept as a test.
 
 ## What has to be ported
@@ -214,9 +214,9 @@ through a pipe. The last runs, every game whole and with any choice:
 | The sample OU teams (`tests/teams/ou`) | 40,000 | 59,047,000 | 0 |
 | The sixteen directories of `tests/teams/blocks`, a quarter of the games with `--wild 6` | 126,000 | 154,767,648 | 0 |
 
-Before them, on the engine as it then was: 2,500,000 games of random teams
-in four runs, of which six differed (see below); 370,000 of random-battle
-sets and 160,000 of OU teams with none; 110,000 with wild choices and 3,000
+Before them, on the engine as it then was: 2,200,000 games of random teams,
+of which seven differed (see below); 275,000 of random-battle sets and
+120,000 of OU teams with none; 110,000 with wild choices and 3,000
 of the berry-cycling teams with none once the reading of choices was
 Showdown's.
 
