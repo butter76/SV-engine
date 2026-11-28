@@ -1,0 +1,367 @@
+=== plates and kept items 1 ===
+
+Arceus @ Sky Plate
+Ability: Multitype
+- Knock Off
+- Trick
+- Bug Bite
+- Recover
+
+Zacian @ Zap Plate
+Ability: Run Away
+- Knock Off
+- Trick
+- Play Rough
+- Swords Dance
+
+Zamazenta @ Toxic Plate
+Ability: Run Away
+- Knock Off
+- Trick
+- Body Press
+- Iron Defense
+
+Ogerpon-Wellspring @ Wellspring Mask
+Ability: Run Away
+- Knock Off
+- Trick
+- Power Whip
+- Bug Bite
+
+Snorlax @ Rusted Sword
+Ability: Run Away
+- Knock Off
+- Trick
+- Body Slam
+- Bug Bite
+
+Blissey @ Rusted Shield
+Ability: Natural Cure
+- Trick
+- Knock Off
+- Soft-Boiled
+- Seismic Toss
+
+=== plates and kept items 2 ===
+
+Arceus @ Spooky Plate
+Ability: Multitype
+- Trick
+- Knock Off
+- Shadow Ball
+- Calm Mind
+
+Garchomp @ Stone Plate
+Ability: Run Away
+- Knock Off
+- Trick
+- Earthquake
+- Rock Slide
+
+Gyarados @ Splash Plate
+Ability: Run Away
+- Knock Off
+- Trick
+- Waterfall
+- Dragon Dance
+
+Ogerpon @ Wellspring Mask
+Ability: Run Away
+- Knock Off
+- Trick
+- Horn Leech
+- U-turn
+
+Pikachu @ Wellspring Mask
+Ability: Run Away
+- Knock Off
+- Trick
+- Thunderbolt
+- Nuzzle
+
+Zacian @ Rusted Shield
+Ability: Run Away
+- Knock Off
+- Trick
+- Sacred Sword
+- Bug Bite
+
+=== herbs ===
+
+Braviary @ Power Herb
+Ability: Run Away
+- Sky Attack
+- Knock Off
+- Trick
+- Close Combat
+
+Serperior @ White Herb
+Ability: Run Away
+- Leaf Storm
+- Trick
+- Glare
+- Dragon Pulse
+
+Lucario @ White Herb
+Ability: Run Away
+- Close Combat
+- Trick
+- Superpower
+- Bullet Punch
+
+Moltres @ Power Herb
+Ability: Run Away
+- Sky Attack
+- Overheat
+- Trick
+- Roar
+
+Mew @ White Herb
+Ability: Run Away
+- Charm
+- Scary Face
+- Trick
+- Psychic
+
+Staraptor @ Power Herb
+Ability: Run Away
+- Sky Attack
+- Close Combat
+- U-turn
+- Knock Off
+
+=== seeds and rooms ===
+
+Indeedee @ Psychic Seed
+Ability: Run Away
+- Psychic Terrain
+- Trick Room
+- Trick
+- Psychic
+
+Hatterene @ Room Service
+Ability: Run Away
+- Trick Room
+- Psychic Terrain
+- Trick
+- Dazzling Gleam
+
+Slowbro @ Psychic Seed
+Ability: Run Away
+- Psychic Terrain
+- Trick Room
+- Surf
+- Knock Off
+
+Bronzong @ Room Service
+Ability: Levitate
+- Trick Room
+- Psychic Terrain
+- Trick
+- Flash Cannon
+
+Cresselia @ Terrain Extender
+Ability: Levitate
+- Psychic Terrain
+- Trick Room
+- Trick
+- Psychic
+
+Espathra @ Psychic Seed
+Ability: Run Away
+- Psychic Terrain
+- Trick
+- Quick Attack
+- Lumina Crash
+
+=== berries and bites ===
+
+Heracross @ Pomeg Berry
+Ability: Run Away
+- Bug Bite
+- Trick
+- Close Combat
+- Knock Off
+
+Scizor @ Qualot Berry
+Ability: Run Away
+- Bug Bite
+- Bullet Punch
+- Trick
+- Knock Off
+
+Volcarona @ Tamato Berry
+Ability: Run Away
+- Bug Bite
+- Trick
+- Fiery Dance
+- Quiver Dance
+
+Kleavor @ Sitrus Berry
+Ability: Run Away
+- Bug Bite
+- Knock Off
+- Trick
+- Stone Edge
+
+Lokix @ Starf Berry
+Ability: Run Away
+- Bug Bite
+- Knock Off
+- Trick
+- Leech Life
+
+Forretress @ Rowap Berry
+Ability: Run Away
+- Bug Bite
+- Trick
+- Knock Off
+- Explosion
+
+=== umbrella and the rest ===
+
+Pelipper @ Utility Umbrella
+Ability: Run Away
+- Rain Dance
+- Sunny Day
+- Trick
+- Surf
+
+Torkoal @ Red Card
+Ability: Run Away
+- Sunny Day
+- Trick
+- Flamethrower
+- Knock Off
+
+Brambleghast @ Sticky Barb
+Ability: Run Away
+- Trick
+- Knock Off
+- Power Whip
+- Bug Bite
+
+Gliscor @ Toxic Orb
+Ability: Run Away
+- Trick
+- Knock Off
+- Earthquake
+- Sky Attack
+
+Vileplume @ Safety Goggles
+Ability: Run Away
+- Sleep Powder
+- Stun Spore
+- Spore
+- Trick
+
+Primarina @ Throat Spray
+Ability: Run Away
+- Hyper Voice
+- Trick
+- Moonblast
+- Sing
+
+=== more of the batch ===
+
+Abomasnow @ Snowball
+Ability: Run Away
+- Ice Beam
+- Icy Wind
+- Trick
+- Wood Hammer
+
+Tyranitar @ Weakness Policy
+Ability: Run Away
+- Crunch
+- Trick
+- Stone Edge
+- Fire Punch
+
+Dragonite @ Yache Berry
+Ability: Run Away
+- Ice Punch
+- Trick
+- Outrage
+- Thunder Punch
+
+Jolteon @ Quick Claw
+Ability: Run Away
+- Thunderbolt
+- Trick
+- Shadow Ball
+- Thunder Wave
+
+Iron Hands @ Punching Glove
+Ability: Run Away
+- Drain Punch
+- Thunder Punch
+- Ice Punch
+- Trick
+
+Garganacl @ Rocky Helmet
+Ability: Run Away
+- Body Press
+- Trick
+- Recover
+- Knock Off
+
+=== fling 1 ===
+
+Mew @ White Herb
+Ability: Run Away
+- Charm
+- Scary Face
+- Fling
+- Screech
+
+Lucario @ White Herb
+Ability: Run Away
+- Fling
+- Growl
+- Tail Whip
+- Metal Sound
+
+Gliscor @ Toxic Orb
+Ability: Run Away
+- Fling
+- Earthquake
+- Charm
+- Screech
+
+Weavile @ Razor Fang
+Ability: Run Away
+- Fling
+- Ice Punch
+- Fake Tears
+- Growl
+
+=== fling 2 ===
+
+Snorlax @ White Herb
+Ability: Run Away
+- Fling
+- Close Combat
+- Charm
+- Growl
+
+Garchomp @ Rocky Helmet
+Ability: Run Away
+- Fling
+- Close Combat
+- Scary Face
+- Draco Meteor
+
+Arceus @ Sky Plate
+Ability: Multitype
+- Fling
+- Close Combat
+- Leer
+- Recover
+
+Tyranitar @ White Herb
+Ability: Run Away
+- Fling
+- Superpower
+- Screech
+- Charm
