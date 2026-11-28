@@ -13,11 +13,11 @@ line by line as the test.
 
 Status (2026-11-28): every callback a Gen 9 singles battle can run is ported
 (1,569 of the checklist's 1,579; the ten left belong to Dynamax, a Z-Move's
-effect and Silvally). Of 892,000 fresh games recorded from Showdown and
+effect and Silvally). Of 1,266,000 fresh games recorded from Showdown and
 checked against the last commit of the engine, every one matched to the end:
 each draw, each log line, each request, each refused choice. The runs before
-it found one game in about 300,000 that differed, each of which is fixed and
-kept as a test.
+them found one game in about 350,000 that differed, each of which is fixed
+and kept as a test.
 
 ## What has to be ported
 
@@ -206,17 +206,19 @@ through a pipe. The last runs, every game whole and with any choice:
 
 | Teams | Games | Lines compared | Differing |
 |---|---|---|---|
-| Anything Gen 9 has, legal or not (`--teams random`) | 600,000 | 749,561,183 | 0 |
-| The same, with `SV_CHECK_MASKS` | 60,000 | 74,949,423 | 0 |
-| The same, three in four sets from a list of status-stopping abilities, moves that give a status and moves that lock (`--focus`) | 60,000 | 82,480,280 | 0 |
-| The same, from a longer list of effects that seldom meet | 40,000 | 56,567,787 | 0 |
-| Showdown's random-battle sets (`--teams randbats`) | 60,000 | 80,719,746 | 0 |
-| The sample OU teams (`tests/teams/ou`) | 30,000 | 44,573,949 | 0 |
-| The fourteen directories of teams written for the handlers | 42,000 | 49,500,380 | 0 |
+| Anything Gen 9 has, legal or not (`--teams random`) | 800,000 | 1,000,004,354 | 0 |
+| The same with `--wild 5 --shape 1` | 100,000 | 66,458,986 | 0 |
+| The same with `--wild 6 --shape 1` and `SV_CHECK_MASKS` | 40,000 | 26,308,092 | 0 |
+| Random teams, most sets from the entries with blocks that had never run (`--focus`) | 60,000 | 95,177,340 | 0 |
+| Showdown's random-battle sets (`--teams randbats`) | 100,000 | 134,802,560 | 0 |
+| The sample OU teams (`tests/teams/ou`) | 40,000 | 59,047,000 | 0 |
+| The sixteen directories of `tests/teams/blocks`, a quarter of the games with `--wild 6` | 126,000 | 154,767,648 | 0 |
 
-Before them, on the engine as it then was: 500,000 games of random teams of
-which three differed, and 600,000 of which one did (see below); 210,000 of
-random-battle sets and 90,000 of OU teams with none.
+Before them, on the engine as it then was: 2,500,000 games of random teams
+in four runs, of which six differed (see below); 370,000 of random-battle
+sets and 160,000 of OU teams with none; 110,000 with wild choices and 3,000
+of the berry-cycling teams with none once the reading of choices was
+Showdown's.
 
 ## What the games found
 
