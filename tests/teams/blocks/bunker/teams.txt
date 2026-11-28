@@ -1,0 +1,49 @@
+=== lock a ===
+
+Dragonite @ Leftovers
+Ability: Multiscale
+- Outrage
+- Baneful Bunker
+- Burning Bulwark
+- Thrash
+
+Lilligant @ Leftovers
+Ability: Own Tempo
+- Petal Dance
+- Spiky Shield
+- Silk Trap
+- Raging Fury
+
+
+=== lock b ===
+
+Toxapex @ Rocky Helmet
+Ability: Regenerator
+- Baneful Bunker
+- Outrage
+- Thrash
+- Recover
+
+Arcanine-Hisui @ Leftovers
+Ability: Rock Head
+- Raging Fury
+- Burning Bulwark
+- Detect
+- Protect
+
+
+=== lock c ===
+
+Chesnaught @ Leftovers
+Ability: Bulletproof
+- Spiky Shield
+- Petal Dance
+- Outrage
+- Uproar
+
+Spidops @ Leftovers
+Ability: Stakeout
+- Silk Trap
+- Thrash
+- Rollout
+- Rock Blast

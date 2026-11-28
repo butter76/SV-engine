@@ -156,6 +156,7 @@ What `ctest` runs, from fixtures kept in the repository:
 | `replay_switches` | 6 games in which both players switch whenever they can |
 | `replay_random`, `replay_randbats`, `replay_ou` | 8, 6 and 4 whole games of each source of teams |
 | `replay_targeted` | 40 games between the teams of `tests/teams/`, two of each directory |
+| `replay_scenarios` | 20 games between the teams of `tests/teams/blocks`, two of each directory |
 | `replay_wild` | 16 games of 25 turns with choices a client would not send, or sends another way, between teams of odd shapes (see below) |
 | `replay_forced` | 3 of those games that are ended from outside: a forced win, a tie, a loss |
 | `replay_endless` | 4 games of berry-cycling teams that the Endless Battle Clause ends: for one side, for the other, as a tie |
@@ -183,6 +184,19 @@ untried. Two switches widen it:
 - `--shape 1`: teams of one to six Pokémon, sets of one to four moves, a
   species twice, nicknames (another species' name, one too long, one with
   punctuation or outside ASCII) and Poké Balls.
+
+**What Showdown's own code never ran.** `tools/blocks.cjs` merges V8's
+block counts of recorder runs and prints the blocks of Showdown's handlers
+and core that no recorded game executed: the branches the traces have not
+put the engine to. After 90,000 games of every kind, 430 blocks in 200 of
+the moves, abilities, items and conditions in scope had not run, nearly all
+of them for doubles, for species and moves Gen 9 lacks, or guards that
+cannot fail. `tests/teams/blocks` has teams for the ones a singles battle
+can reach (a resist berry behind a Substitute, Metronome calling a two-turn
+move at a fainted target, Normalize with a future move, Fusion Bolt after
+Fusion Flare, an ability-changing move against Ability Shield, a locked move
+into Baneful Bunker, a theft that fails) and for forme-changing species met
+by Transform, Illusion, Skill Swap and Terastallization.
 
 `tests/teams/endless` are teams that cycle berries and heal each other, for
 the Endless Battle Clause; `--choices switch` plays to the turn limit.
@@ -346,6 +360,7 @@ The Node tools need `SHOWDOWN`, a built checkout of the pinned commit:
 | `tools/dump_dex.cjs` | the data as JSON and the checklist, to `build/dex/` |
 | `tools/gen_tables.cjs` | writes `src/data/`; stops on a field it has no place for |
 | `tools/unported.cjs` | what of the checklist is not ported; `--show ID` prints Showdown's source |
+| `tools/blocks.cjs` | merges V8's block coverage of recorder runs (`NODE_V8_COVERAGE=DIR`) and prints the blocks of Showdown's code that never ran |
 | `tools/coverage.cjs` | counts runs of each checklist function on Showdown's side over the same games |
 | `tools/tables_ref.cjs` | writes `tests/fixtures/tables.txt`, the facts `tests/data_test.cpp` holds the tables to |
 | `tools/teams_ref.cjs` | packs a file of exported teams as Showdown does: what `tests/export_test.cpp` compares with |

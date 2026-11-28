@@ -76,6 +76,11 @@ add_test(NAME replay_ou COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/ou-4.t
 # Two games of 25 turns from each directory of teams written to reach what
 # random games seldom do (tests/teams/*).
 add_test(NAME replay_targeted COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace --complete)
+# Two games of 25 turns from each directory of tests/teams/blocks: teams
+# written for branches of Showdown's handlers that no other recorded game
+# had run (tools/blocks.cjs), and for forme-changing species met by
+# Transform, Illusion, Skill Swap and Terastallization.
+add_test(NAME replay_scenarios COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/scenarios-20.trace --complete)
 # Games in which one choice in four is one a client would not send for its
 # request, or sends another way (a move by its id or aimed at a slot, a
 # Pokémon by its name, `pass`, `undo`, an order of the team of any length,

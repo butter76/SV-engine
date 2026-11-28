@@ -1,0 +1,70 @@
+=== shield a ===
+
+Regigigas @ Ability Shield
+Ability: Slow Start
+- Gastro Acid
+- Skill Swap
+- Body Slam
+- Protect
+
+Weezing @ Ability Shield
+Ability: Neutralizing Gas
+- Worry Seed
+- Simple Beam
+- Entrainment
+- Sludge Bomb
+
+Camerupt @ Leftovers
+Ability: Magma Armor
+- Skill Swap
+- Role Play
+- Doodle
+- Ice Beam
+
+
+=== shield b ===
+
+Regigigas @ Leftovers
+Ability: Slow Start
+- Skill Swap
+- Role Play
+- Knock Off
+- Protect
+
+Weezing-Galar @ Leftovers
+Ability: Neutralizing Gas
+- Gastro Acid
+- Entrainment
+- Freeze-Dry
+- Protect
+
+Glaceon @ Ability Shield
+Ability: Ice Body
+- Freeze-Dry
+- Ice Beam
+- Blizzard
+- Skill Swap
+
+
+=== shield c ===
+
+Slaking @ Ability Shield
+Ability: Truant
+- Skill Swap
+- Entrainment
+- Gastro Acid
+- Slack Off
+
+Mimikyu @ Leftovers
+Ability: Disguise
+- Skill Swap
+- Role Play
+- Worry Seed
+- Simple Beam
+
+Articuno @ Leftovers
+Ability: Snow Cloak
+- Freeze-Dry
+- Ice Beam
+- Lock-On
+- Sheer Cold

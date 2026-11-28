@@ -1,0 +1,56 @@
+=== fast ===
+
+Electrode @ Choice Scarf
+Ability: Speed Boost
+- Disable
+- Encore
+- Torment
+- Spite
+
+Jolteon
+Ability: Volt Absorb
+- Mimic
+- Copycat
+- Instruct
+- After You
+
+
+=== slow ===
+
+Blissey
+Ability: Sturdy
+- Disable
+- Encore
+- Sketch
+- Sleep Talk
+
+Slowbro
+Ability: Oblivious
+- Instruct
+- Copycat
+- Disable
+- Teleport
+
+
+=== gorilla ===
+
+Annihilape @ Leftovers
+Ability: Gorilla Tactics
+- Sleep Talk
+- Rest
+- Copycat
+- Icicle Crash
+
+Oricorio @ Leftovers
+Ability: Dancer
+- Quiver Dance
+- Encore
+- Instruct
+- Revelation Dance
+
+Rillaboom @ Choice Band
+Ability: Gorilla Tactics
+- Metronome
+- Fake Out
+- Trick
+- Wood Hammer

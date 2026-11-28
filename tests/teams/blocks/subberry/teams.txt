@@ -1,0 +1,70 @@
+=== sub a ===
+
+Venusaur @ Occa Berry
+Ability: Overgrow
+- Substitute
+- Giga Drain
+- Hyper Voice
+- Flamethrower
+
+Mimikyu @ Kasib Berry
+Ability: Disguise
+- Substitute
+- Shadow Ball
+- Boomburst
+- Close Combat
+
+Chandelure @ Passho Berry
+Ability: Infiltrator
+- Shadow Ball
+- Flamethrower
+- Substitute
+- Surf
+
+
+=== sub b ===
+
+Blissey @ Chople Berry
+Ability: Natural Cure
+- Substitute
+- Aura Sphere
+- Hyper Voice
+- Flamethrower
+
+Eiscue @ Chople Berry
+Ability: Ice Face
+- Substitute
+- Close Combat
+- Liquidation
+- Ice Punch
+
+Noivern @ Yache Berry
+Ability: Infiltrator
+- Boomburst
+- Ice Beam
+- Substitute
+- Dragon Pulse
+
+
+=== sub c ===
+
+Tyranitar @ Chilan Berry
+Ability: Sand Stream
+- Substitute
+- Hyper Voice
+- Body Slam
+- Close Combat
+
+Garchomp @ Yache Berry
+Ability: Rough Skin
+- Substitute
+- Ice Beam
+- Earthquake
+- Sparkling Aria
+
+Dragapult @ Roseli Berry
+Ability: Infiltrator
+- Substitute
+- Dazzling Gleam
+- Shadow Ball
+- Disarming Voice

@@ -1,0 +1,56 @@
+=== arceus ===
+
+Arceus @ Leftovers
+Ability: Multitype
+- Covet
+- Thief
+- Trick
+- Knock Off
+
+Arceus-Fire @ Flame Plate
+Ability: Multitype
+- Switcheroo
+- Covet
+- Judgment
+- Recover
+
+
+=== plates ===
+
+Blissey @ Meadow Plate
+Ability: Pickpocket
+- Covet
+- Thief
+- Knock Off
+- Soft-Boiled
+
+Delphox @ Splash Plate
+Ability: Magician
+- Fling
+- Trick
+- Thief
+- Flamethrower
+
+
+=== thieves ===
+
+Weavile
+Ability: Pickpocket
+- Knock Off
+- Thief
+- Covet
+- Fake Out
+
+Klefki @ Sticky Barb
+Ability: Magician
+- Thief
+- Covet
+- Switcheroo
+- Fling
+
+Muk @ Black Sludge
+Ability: Sticky Hold
+- Knock Off
+- Thief
+- Covet
+- Poison Jab

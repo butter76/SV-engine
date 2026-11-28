@@ -1,0 +1,56 @@
+=== metro ===
+
+Clefable @ Leftovers
+Ability: Magic Guard
+- Metronome
+
+Clefairy @ Leftovers
+Ability: Serene Grace
+- Metronome
+
+Snorlax @ Leftovers
+Ability: Thick Fat
+- Metronome
+- Sleep Talk
+- Rest
+
+
+=== boom ===
+
+Electrode @ Choice Scarf
+Ability: Aftermath
+- Explosion
+- Self-Destruct
+- Misty Explosion
+- Memento
+
+Jolteon @ Focus Sash
+Ability: Hydration
+- Final Gambit
+- Memento
+- Healing Wish
+- Lunar Dance
+
+Forretress @ Custap Berry
+Ability: Sturdy
+- Explosion
+- Self-Destruct
+- Metronome
+- Rapid Spin
+
+
+=== both ===
+
+Mew @ Leftovers
+Ability: Synchronize
+- Metronome
+- Explosion
+- Memento
+- Final Gambit
+
+Weezing @ Rocky Helmet
+Ability: Neutralizing Gas
+- Explosion
+- Metronome
+- Memento
+- Self-Destruct

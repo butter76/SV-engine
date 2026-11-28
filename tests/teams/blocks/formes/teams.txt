@@ -1,0 +1,169 @@
+=== copycats ===
+
+Ditto @ Choice Scarf
+Ability: Imposter
+- Transform
+
+Mew @ Leftovers
+Ability: Synchronize
+- Transform
+- Skill Swap
+- Role Play
+- Baton Pass
+
+Zoroark @ Leftovers
+Ability: Illusion
+- Transform
+- U-turn
+- Skill Swap
+- Night Daze
+
+
+=== faces ===
+
+Mimikyu @ Leftovers
+Ability: Disguise
+Tera Type: Ghost
+- Shadow Sneak
+- Play Rough
+- Skill Swap
+- Substitute
+
+Eiscue @ Leftovers
+Ability: Ice Face
+Tera Type: Water
+- Liquidation
+- Snowscape
+- Skill Swap
+- Belly Drum
+
+Palafin @ Leftovers
+Ability: Zero to Hero
+- Flip Turn
+- Jet Punch
+- Baton Pass
+- Skill Swap
+
+
+=== masks ===
+
+Ogerpon-Wellspring @ Wellspring Mask
+Ability: Water Absorb
+Tera Type: Water
+- Ivy Cudgel
+- U-turn
+- Swords Dance
+- Play Rough
+
+Ogerpon @ Leftovers
+Ability: Defiant
+Tera Type: Grass
+- Ivy Cudgel
+- U-turn
+- Knock Off
+- Encore
+
+Terapagos @ Leftovers
+Ability: Tera Shift
+Tera Type: Stellar
+- Tera Starstorm
+- Rapid Spin
+- Roar
+- Skill Swap
+
+
+=== birds ===
+
+Cramorant @ Leftovers
+Ability: Gulp Missile
+- Surf
+- Dive
+- Roost
+- Skill Swap
+
+Morpeko @ Leftovers
+Ability: Hunger Switch
+Tera Type: Electric
+- Aura Wheel
+- Protect
+- Baton Pass
+- Parting Shot
+
+Minior @ White Herb
+Ability: Shields Down
+- Shell Smash
+- Power Gem
+- Acrobatics
+- Skill Swap
+
+
+=== swords ===
+
+Zacian @ Rusted Sword
+Ability: Intrepid Sword
+- Iron Head
+- Play Rough
+- Trick
+- Roar
+
+Zamazenta @ Rusted Shield
+Ability: Dauntless Shield
+- Iron Head
+- Body Press
+- Fling
+- Roar
+
+Meloetta @ Leftovers
+Ability: Serene Grace
+- Relic Song
+- Close Combat
+- U-turn
+- Transform
+
+
+=== origins ===
+
+Giratina @ Griseous Core
+Ability: Pressure
+- Shadow Force
+- Trick
+- Dragon Tail
+- Will-O-Wisp
+
+Arceus @ Flame Plate
+Ability: Multitype
+- Judgment
+- Trick
+- Fling
+- Recover
+
+Shaymin-Sky @ Leftovers
+Ability: Serene Grace
+- Seed Flare
+- Air Slash
+- Freeze-Dry
+- Skill Swap
+
+
+=== revive ===
+
+Pawmot @ Leftovers
+Ability: Volt Absorb
+- Revival Blessing
+- Double Shock
+- Nuzzle
+- Freeze-Dry
+
+Greninja-Bond @ Leftovers
+Ability: Battle Bond
+- Water Shuriken
+- U-turn
+- Ice Beam
+- Dark Pulse
+
+Rabsca @ Leftovers
+Ability: Synchronize
+- Revival Blessing
+- Skill Swap
+- Trick Room
+- Bug Buzz

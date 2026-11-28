@@ -1,0 +1,56 @@
+=== block ===
+
+Farigiraf @ Leftovers
+Ability: Armor Tail
+- Psychic Noise
+- Protect
+- Pollen Puff
+- Leech Seed
+
+Latias @ Shell Bell
+Ability: Levitate
+- Psychic Noise
+- Heal Pulse
+- Draining Kiss
+- Pain Split
+
+
+=== healers ===
+
+Clefable @ Leftovers
+Ability: Magic Guard
+- Metronome
+- Wish
+- Moonlight
+- Pollen Puff
+
+Snorlax @ Sitrus Berry
+Ability: Gluttony
+- Sleep Talk
+- Rest
+- Recycle
+- Giga Drain
+
+Alomomola @ Big Root
+Ability: Regenerator
+- Wish
+- Heal Pulse
+- Life Dew
+- Aqua Ring
+
+
+=== mixed ===
+
+Florges @ Leftovers
+Ability: Flower Veil
+- Psychic Noise
+- Floral Healing
+- Synthesis
+- Strength Sap
+
+Venusaur @ Black Sludge
+Ability: Chlorophyll
+- Leech Seed
+- Ingrain
+- Giga Drain
+- Protect

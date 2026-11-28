@@ -1,0 +1,41 @@
+=== flare fast ===
+
+Reshiram @ Choice Scarf
+Ability: Turboblaze
+- Fusion Flare
+- Fusion Bolt
+
+Zekrom @ Iron Ball
+Ability: Teravolt
+- Fusion Bolt
+- Fusion Flare
+
+
+=== bolt fast ===
+
+Zekrom @ Choice Scarf
+Ability: Teravolt
+- Fusion Bolt
+- Fusion Flare
+
+Reshiram @ Iron Ball
+Ability: Turboblaze
+- Fusion Flare
+- Fusion Bolt
+
+
+=== mid ===
+
+Kyurem-White @ Leftovers
+Ability: Turboblaze
+- Fusion Flare
+- Fusion Bolt
+- Protect
+- Quick Attack
+
+Kyurem @ Leftovers
+Ability: Pressure
+- Fusion Flare
+- Fusion Bolt
+- Substitute
+- Ice Shard

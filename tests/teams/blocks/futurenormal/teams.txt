@@ -1,0 +1,49 @@
+=== normalize ===
+
+Persian @ Leftovers
+Ability: Normalize
+- Future Sight
+- Doom Desire
+- Tera Blast
+- Thunder Wave
+
+Meowth @ Eviolite
+Ability: Normalize
+- Future Sight
+- Weather Ball
+- Judgment
+- Protect
+
+
+=== ghosts ===
+
+Gengar @ Leftovers
+Ability: Cursed Body
+- Future Sight
+- Protect
+- Shadow Ball
+- Substitute
+
+Skeledirge @ Leftovers
+Ability: Unaware
+- Doom Desire
+- Protect
+- Slack Off
+- Torch Song
+
+
+=== mixed ===
+
+Slowking @ Leftovers
+Ability: Normalize
+- Future Sight
+- Doom Desire
+- Teleport
+- Slack Off
+
+Dusknoir @ Leftovers
+Ability: Pressure
+- Future Sight
+- Protect
+- Pain Split
+- Shadow Sneak
