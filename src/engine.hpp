@@ -829,6 +829,14 @@ inline void clear_choice(Ctx& c, int s) {
     side.choice.forced_switches_left = uint8_t(forced);
     side.choice.forced_passes_left = uint8_t(out - forced);
   }
+  // `this.battle.queue.getSwitches(this)`: the switches of the side still
+  // queued, whose Pokémon cannot be chosen to switch in again.
+  for (int i = 0; i < c.b.queue.size; i++) {
+    const Action& a = c.b.queue.list[size_t(i)];
+    if ((a.choice == Choice::Switch || a.choice == Choice::InstaSwitch) && a.pokemon.side == s) {
+      side.choice.switch_ins |= uint8_t(1u << c.b.at(a.target).position);
+    }
+  }
 }
 
 // Battle.makeRequest (battle.ts:1391) with getRequests (battle.ts:1432).

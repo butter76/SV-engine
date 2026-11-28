@@ -300,6 +300,9 @@ struct ChoiceState {
   // A team choice: the team indexes in the order chosen.
   std::array<uint8_t, TEAM_SIZE> team{};
   uint8_t n_team = 0;
+  // Choice.switchIns: the places in `side.pokemon` of the Pokémon chosen or
+  // already queued to switch in, a bit each. None of them can be chosen again.
+  uint8_t switch_ins = 0;
 };
 
 // A condition of a side (Side.sideConditions), in the order they were added.

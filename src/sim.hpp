@@ -549,6 +549,7 @@ struct ChoiceResult {
     MustSwitch,        // Can't pass: You need to switch in a Pokémon to replace <name>
     NotFainted,        // Can't switch: You have to pass to a fainted Pokémon
     NotTeamPreview,    // Can't choose for Team Preview: You're not in a Team Preview phase
+    SwitchInOnce,      // Can't switch: The Pokémon in slot <n> can only switch in once
   } error = Error::None;
   bool updated = false; // the request changed, and is sent again
   Ref pokemon;
@@ -670,13 +671,14 @@ inline ChoiceResult choose_switch(Ctx& c, int s, int number) {
         return {};
       }
       position = 1;
-      while (side.pokemon[index_at(side, position)].fainted) position++;
+      while ((side.choice.switch_ins >> position & 1) || side.pokemon[index_at(side, position)].fainted) position++;
     }
   } else {
     position = number - 1;
   }
   if (position >= side.size) return refuse(c, s, {.error = Error::NoSuchSlot, .number = position + 1});
   if (position < 1 && !reviving) return refuse(c, s, {.error = Error::SwitchToActive});
+  if (side.choice.switch_ins >> position & 1) return refuse(c, s, {.error = Error::SwitchInOnce, .number = position + 1});
   const uint8_t target = index_at(side, position);
   if (reviving) {
     if (!side.pokemon[target].fainted) return refuse(c, s, {.error = Error::NotFainted});
@@ -703,6 +705,7 @@ inline ChoiceResult choose_switch(Ctx& c, int s, int number) {
     side.choice.forced_switches_left--;
     side.choice.action = ChoiceState::Kind::InstaSwitch;
   }
+  side.choice.switch_ins |= uint8_t(1u << position);
   side.choice.target = target;
   return {};
 }
