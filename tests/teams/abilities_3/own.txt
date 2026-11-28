@@ -353,3 +353,46 @@ Ability: Opportunist
 - Shell Smash
 - Volt Switch
 - Mud-Slap
+
+=== speed ties ===
+Gas (Weezing)
+Ability: Neutralizing Gas
+- Sludge Bomb
+- Toxic
+- U-turn
+- Calm Mind
+
+Press (Weezing)
+Ability: Pressure
+- Poison Gas
+- Thunderbolt
+- Volt Switch
+- Sunny Day
+
+Mold (Weezing)
+Ability: Mold Breaker
+- Toxic
+- Will-O-Wisp
+- Flip Turn
+- Shadow Ball
+
+Opp (Weezing)
+Ability: Opportunist
+- Nasty Plot
+- Cosmic Power
+- U-turn
+- Sludge Wave
+
+Veil (Weezing)
+Ability: Pastel Veil
+- Toxic
+- Poison Gas
+- Rain Dance
+- Volt Switch
+
+Proto (Weezing)
+Ability: Protosynthesis
+- Sunny Day
+- Sludge Bomb
+- Flip Turn
+- Snowscape
