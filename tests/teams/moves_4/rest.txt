@@ -1,0 +1,74 @@
+=== resters ===
+Snorlax @ Chesto Berry
+Ability: Immunity
+Level: 80
+- Rest
+- Sleep Talk
+- Body Slam
+- Snore
+
+Hypno
+Ability: Insomnia
+Level: 80
+- Rest
+- Seismic Toss
+- Hypnosis
+- Dream Eater
+
+Primeape
+Ability: Vital Spirit
+Level: 80
+- Rest
+- Rage Fist
+- Reversal
+- Retaliate
+
+=== more resters ===
+Komala
+Ability: Comatose
+Level: 80
+- Rest
+- Sleep Talk
+- Rapid Spin
+- Wood Hammer
+
+Annihilape @ Leftovers
+Ability: Defiant
+Level: 80
+- Rest
+- Rage Fist
+- Reversal
+- Retaliate
+
+Milotic @ Flame Orb
+Ability: Marvel Scale
+Level: 80
+- Rest
+- Mirror Coat
+- Electric Terrain
+- Misty Terrain
+
+=== attackers ===
+Kingambit
+Ability: Supreme Overlord
+Level: 80
+- Retaliate
+- Payback
+- Metal Burst
+- Sucker Punch
+
+Lucario @ Focus Sash
+Ability: Inner Focus
+Level: 80
+- Reversal
+- Metal Burst
+- Power Trip
+- Swords Dance
+
+Flareon @ Toxic Orb
+Ability: Guts
+Level: 80
+- Rest
+- Uproar
+- Flail
+- Retaliate

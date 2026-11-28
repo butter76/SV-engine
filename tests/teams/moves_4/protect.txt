@@ -1,0 +1,74 @@
+=== protectors ===
+Dragonite @ Lum Berry
+Ability: Multiscale
+Level: 80
+- Protect
+- Outrage
+- Extreme Speed
+- Quick Guard
+
+Urshifu @ Protective Pads
+Ability: Unseen Fist
+Level: 80
+- Protect
+- Wicked Blow
+- Sucker Punch
+- Feint
+
+Blissey @ Leftovers
+Ability: Natural Cure
+Level: 80
+- Protect
+- Quick Guard
+- Seismic Toss
+- Thunder Wave
+
+=== priority ===
+Talonflame @ Sharp Beak
+Ability: Gale Wings
+Level: 80
+- Brave Bird
+- Quick Attack
+- Protect
+- Thrash
+
+Dragapult @ Choice Band
+Ability: Infiltrator
+Level: 80
+- Dragon Darts
+- Phantom Force
+- Shadow Sneak
+- Quick Guard
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 80
+- Leech Seed
+- Taunt
+- Protect
+- Quick Guard
+
+=== lockers ===
+Haxorus @ Choice Scarf
+Ability: Mold Breaker
+Level: 80
+- Outrage
+- Protect
+- First Impression
+- Quick Guard
+
+Lilligant @ Power Herb
+Ability: Own Tempo
+Level: 80
+- Petal Dance
+- Protect
+- Meteor Beam
+- Phantom Force
+
+Mienshao
+Ability: Regenerator
+Level: 80
+- Fake Out
+- Feint
+- Triple Axel
+- Protect

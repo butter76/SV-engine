@@ -1,0 +1,74 @@
+=== pluckers ===
+Corviknight @ Sitrus Berry
+Ability: Mirror Armor
+Level: 80
+- Pluck
+- Recycle
+- Poltergeist
+- Parting Shot
+
+Golurk @ Leppa Berry
+Ability: Klutz
+Level: 80
+- Pluck
+- Recycle
+- Poltergeist
+- Quick Attack
+
+Dedenne @ Pomeg Berry
+Ability: Cheek Pouch
+Level: 80
+- Pluck
+- Recycle
+- Nuzzle
+- Parting Shot
+
+=== berries ===
+Gastrodon @ Lum Berry
+Ability: Sticky Hold
+Level: 80
+- Recycle
+- Pluck
+- Toxic
+- Poltergeist
+
+Greedent @ Jaboca Berry
+Ability: Cheek Pouch
+Level: 80
+- Recycle
+- Pluck
+- Belly Drum
+- Poltergeist
+
+Tyranitar @ Chople Berry
+Ability: Unnerve
+Level: 80
+- Pluck
+- Poltergeist
+- Recycle
+- Thunder Wave
+
+=== more berries ===
+Snorlax @ Figy Berry
+Ability: Gluttony
+Level: 80
+- Recycle
+- Belly Drum
+- Pluck
+- Rest
+
+Skeledirge @ Custap Berry
+Ability: Unaware
+Level: 80
+- Poltergeist
+- Will-O-Wisp
+- Pluck
+- Recycle
+
+Bellibolt
+Ability: Electromorphosis
+Level: 80
+- Pluck
+- Recycle
+- Poltergeist
+- Parting Shot

@@ -1,0 +1,74 @@
+=== singers ===
+Primarina
+Ability: Liquid Voice
+Level: 80
+- Perish Song
+- Protect
+- Baton Pass
+- Mean Look
+
+Gengar
+Ability: Cursed Body
+Level: 80
+- Perish Song
+- Mean Look
+- Protect
+- Phantom Force
+
+Kommo-o
+Ability: Soundproof
+Level: 80
+- Perish Song
+- No Retreat
+- Baton Pass
+- Protect
+
+=== listeners ===
+Altaria
+Ability: Cloud Nine
+Level: 80
+- Perish Song
+- Fly
+- Dig
+- Whirlwind
+
+Falinks
+Ability: Battle Armor
+Level: 80
+- No Retreat
+- Baton Pass
+- U-turn
+- Reversal
+
+Noivern
+Ability: Soundproof
+Level: 80
+- Perish Song
+- Roar
+- Mean Look
+- Dive
+
+=== runners ===
+Dragapult
+Ability: Infiltrator
+Level: 80
+- Phantom Force
+- U-turn
+- Perish Song
+- Substitute
+
+Meloetta
+Ability: Serene Grace
+Level: 80
+- Relic Song
+- Perish Song
+- Teleport
+- Transform
+
+Mew @ Shed Shell
+Ability: Run Away
+Level: 80
+- Mean Look
+- Baton Pass
+- No Retreat
+- Volt Switch

@@ -1,0 +1,74 @@
+=== mirrors ===
+Milotic
+Ability: Competitive
+Level: 80
+- Mirror Coat
+- Surf
+- Icy Wind
+- Metal Burst
+
+Bronzong
+Ability: Levitate
+Level: 80
+- Metal Burst
+- Payback
+- Gyro Ball
+- Mirror Coat
+
+Gardevoir
+Ability: Trace
+Level: 80
+- Mirror Coat
+- Counter
+- Safeguard
+- Encore
+
+=== hitters ===
+Cinccino @ Loaded Dice
+Ability: Skill Link
+Level: 80
+- Tail Slap
+- Bullet Seed
+- U-turn
+- Water Shuriken
+
+Dragapult
+Ability: Clear Body
+Level: 80
+- Dragon Darts
+- Shadow Ball
+- U-turn
+- Flamethrower
+
+Annihilape
+Ability: Vital Spirit
+Level: 80
+- Rage Fist
+- Payback
+- Metal Burst
+- Power Trip
+
+=== mixed counters ===
+Sableye
+Ability: Stall
+Level: 80
+- Payback
+- Metal Burst
+- Mirror Coat
+- Night Shade
+
+Greninja
+Ability: Protean
+Level: 80
+- Water Shuriken
+- Dark Pulse
+- Mirror Coat
+- Substitute
+
+Tinkaton
+Ability: Mold Breaker
+Level: 80
+- Metal Burst
+- Fake Out
+- Play Rough
+- Payback

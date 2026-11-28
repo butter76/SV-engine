@@ -1,0 +1,224 @@
+=== copycats ===
+Mew
+Ability: Run Away
+Level: 80
+- Mimic
+- Metronome
+- Reflect Type
+- Psych Up
+
+Gengar
+Ability: Cursed Body
+Level: 80
+- Mimic
+- Curse
+- Reflect Type
+- Pain Split
+
+Snorlax
+Ability: Thick Fat
+Level: 80
+- Curse
+- Mimic
+- Body Slam
+- Present
+
+=== typeshifters ===
+Arcanine
+Ability: Intimidate
+Level: 80
+- Flamethrower
+- Reflect Type
+- Roost
+- Double Shock
+
+Oricorio-Sensu
+Ability: Dancer
+Level: 80
+- Revelation Dance
+- Roost
+- Reflect Type
+- Soak
+
+Arceus
+Ability: Multitype
+Level: 70
+- Reflect Type
+- Judgment
+- Forest's Curse
+- Soak
+
+=== shots ===
+Grimmsnarl
+Ability: Prankster
+Level: 80
+- Parting Shot
+- Reflect
+- Light Screen
+- Mist
+
+Corviknight
+Ability: Mirror Armor
+Level: 80
+- Parting Shot
+- Mist
+- Screech
+- Growl
+
+Lurantis
+Ability: Contrary
+Level: 80
+- Parting Shot
+- Psych Up
+- Focus Energy
+- Dragon Cheer
+
+=== breakers ===
+Tauros-Paldea-Blaze
+Ability: Intimidate
+Level: 80
+- Raging Bull
+- Psychic Fangs
+- Reflect
+- Aurora Veil
+
+Tauros-Paldea-Aqua
+Ability: Anger Point
+Level: 80
+- Raging Bull
+- Light Screen
+- Snowscape
+- Aurora Veil
+
+Tauros-Paldea-Combat
+Ability: Cud Chew
+Level: 80
+- Raging Bull
+- Psychic Fangs
+- Reflect
+- Brick Break
+
+=== screens ===
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
+Level: 80
+- Aurora Veil
+- Reflect
+- Moonlight
+- Blizzard
+
+Tauros
+Ability: Intimidate
+Level: 80
+- Raging Bull
+- Body Slam
+- Reflect
+- Psychic Fangs
+
+Metagross
+Ability: Clear Body
+Level: 80
+- Meteor Mash
+- Bullet Punch
+- Reflect
+- Power Split
+
+=== floaters ===
+Magnezone
+Ability: Magnet Pull
+Level: 80
+- Magnet Rise
+- Gravity
+- Magnetic Flux
+- Earthquake
+
+Minun
+Ability: Minus
+Level: 80
+- Magnetic Flux
+- Magnet Rise
+- Smack Down
+- Ingrain
+
+Plusle
+Ability: Plus
+Level: 80
+- Magnetic Flux
+- Magnet Rise
+- Earth Power
+- Bulldoze
+
+=== healers ===
+Umbreon
+Ability: Run Away
+Level: 80
+- Moonlight
+- Sunny Day
+- Rain Dance
+- Snowscape
+
+Espeon @ Utility Umbrella
+Ability: Magic Bounce
+Level: 80
+- Morning Sun
+- Sandstorm
+- Sunny Day
+- Pain Split
+
+Ribombee
+Ability: Shield Dust
+Level: 80
+- Pollen Puff
+- Psychic Noise
+- Quash
+- Rage Powder
+
+=== minimizers ===
+Chansey
+Ability: Serene Grace
+Level: 80
+- Minimize
+- Body Slam
+- Stomp
+- Seismic Toss
+
+Muk
+Ability: Stench
+Level: 80
+- Minimize
+- Heavy Slam
+- Dragon Rush
+- Flying Press
+
+Necrozma
+Ability: Prism Armor
+Level: 80
+- Photon Geyser
+- Swords Dance
+- Calm Mind
+- Power Swap
+
+=== orders ===
+Dondozo
+Ability: Unaware
+Level: 80
+- Order Up
+- Present
+- Power Trip
+- Curse
+
+Tatsugiri
+Ability: Commander
+Level: 80
+- Present
+- Metronome
+- Mean Look
+- Order Up
+
+Delibird
+Ability: Insomnia
+Level: 80
+- Present
+- Rest
+- Metronome
+- Recycle

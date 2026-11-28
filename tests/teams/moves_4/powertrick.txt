@@ -1,0 +1,46 @@
+=== trick passers ===
+Forretress @ Mental Herb
+Ability: Sturdy
+Level: 80
+- Power Trick
+- Baton Pass
+- Rock Slide
+- Gyro Ball
+
+Mew @ Leftovers
+Ability: Run Away
+Level: 80
+- Power Trick
+- Baton Pass
+- Body Press
+- Psych Up
+
+Medicham
+Ability: Pure Power
+Level: 80
+- Power Trick
+- Baton Pass
+- Power Split
+- Power Swap
+
+=== trick passers 2 ===
+Gallade
+Ability: Magic Guard
+Level: 70
+- Power Trick
+- Baton Pass
+- Swords Dance
+- Power Trip
+
+Smeargle @ Focus Sash
+Ability: Own Tempo
+Level: 90
+- Power Trick
+- Shed Tail
+- Transform
+- Mimic
+
+Ditto @ Choice Scarf
+Ability: Imposter
+Level: 90
+- Transform

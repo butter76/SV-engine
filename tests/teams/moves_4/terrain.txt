@@ -1,0 +1,82 @@
+=== misty ===
+Florges @ Terrain Extender
+Ability: Misty Surge
+Level: 80
+- Misty Terrain
+- Misty Explosion
+- Thunder Wave
+- Dragon Pulse
+
+Weezing-Galar
+Ability: Levitate
+Level: 80
+- Misty Terrain
+- Misty Explosion
+- Will-O-Wisp
+- Confuse Ray
+
+Garchomp @ Yache Berry
+Ability: Rough Skin
+Level: 80
+- Outrage
+- Dragon Claw
+- Yawn
+- Swagger
+
+=== psychic ===
+Indeedee @ Terrain Extender
+Ability: Psychic Surge
+Level: 80
+- Psychic Terrain
+- Expanding Force
+- Mimic
+- Quick Attack
+
+Iron Leaves
+Ability: Quark Drive
+Level: 80
+- Psyblade
+- Electric Terrain
+- Psychic Terrain
+- Quick Attack
+
+Corviknight
+Ability: Pressure
+Level: 80
+- Psychic Terrain
+- Fly
+- Extreme Speed
+- Fake Out
+
+=== mixed ===
+Rillaboom
+Ability: Grassy Surge
+Level: 80
+- Grassy Glide
+- Fake Out
+- Psychic Terrain
+- Misty Terrain
+
+Dragapult
+Ability: Clear Body
+Level: 80
+- Sucker Punch
+- Phantom Force
+- Dragon Dance
+- Toxic
+
+Gengar @ Air Balloon
+Ability: Cursed Body
+Level: 80
+- Hypnosis
+- Shadow Sneak
+- Misty Terrain
+- Psychic
+
+Pikachu @ Light Ball
+Ability: Static
+Level: 80
+- Electric Terrain
+- Psyblade
+- Rising Voltage
+- Nuzzle

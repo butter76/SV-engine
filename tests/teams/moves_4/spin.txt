@@ -1,0 +1,66 @@
+=== spinners ===
+Cloyster @ Leftovers
+Ability: Natural Cure
+Level: 80
+- Rapid Spin
+- Substitute
+- Leech Seed
+- Spikes
+
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 80
+- Mortal Spin
+- Toxic Spikes
+- Stealth Rock
+- Substitute
+
+Conkeldurr @ Life Orb
+Ability: Sheer Force
+Level: 80
+- Mortal Spin
+- Rapid Spin
+- Wrap
+- Sticky Web
+
+=== trappers ===
+Forretress @ Rocky Helmet
+Ability: Iron Barbs
+Level: 80
+- Leech Seed
+- Spikes
+- Substitute
+- Infestation
+
+Toxapex @ Black Sludge
+Ability: Regenerator
+Level: 80
+- Toxic Spikes
+- Stealth Rock
+- Wrap
+- Rapid Spin
+
+Torkoal @ Heavy-Duty Boots
+Ability: White Smoke
+Level: 80
+- Rapid Spin
+- Fire Spin
+- Sticky Web
+- Substitute
+
+=== spin and sub ===
+Donphan
+Ability: Sturdy
+Level: 50
+- Rapid Spin
+- Substitute
+- Leech Seed
+- Whirlpool
+
+Brambleghast
+Ability: Wind Rider
+Level: 50
+- Rapid Spin
+- Mortal Spin
+- Substitute
+- Leech Seed
