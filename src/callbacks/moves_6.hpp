@@ -28,22 +28,9 @@ SV_HANDLER(Move, SuckerPunch, onTry) {
 // --- supercellslam ---
 SV_HANDLER(Move, SupercellSlam, onMoveFail) {
   // onMoveFail(target, source, move): the event's source is the user.
-  // `this.dex.conditions.get('Supercell Slam')` is no condition of the data:
-  // Showdown makes one up with the id and the name `supercellslam`, as it
-  // does `mindblown` for Mind Blown's recoil. The tables have no condition of
-  // that id (tools/gen_tables.cjs lists the made-up ones by hand), so the
-  // damage is dealt as `mindblown`, which no handler tells from it, and the
-  // line it wrote is then named as Showdown names it.
-  const size_t before = c.out.log.size();
-  damage(c, double(mon(c, source).base_maxhp) / 2, source, source, effect(Condition::Mindblown));
-  for (size_t i = before; i < c.out.log.size(); i++) {
-    Line& line = c.out.log[i];
-    if (line.n != 4 || line.parts[0].kind != Part::Kind::Text || line.parts[0].text() != "-damage") continue;
-    const Part& from = line.parts[3];
-    if (from.kind == Part::Kind::Fullname && Effect{from.effect_kind, from.id()}.is(Condition::Mindblown)) {
-      line.parts[3] = part::text("[from] supercellslam");
-    }
-  }
+  // `this.dex.conditions.get('Supercell Slam')`: the move carries no
+  // condition, so Showdown makes an empty one named for its id.
+  damage(c, double(mon(c, source).base_maxhp) / 2, source, source, effect(Condition::SupercellSlam));
   return relay::undefined;
 }
 
