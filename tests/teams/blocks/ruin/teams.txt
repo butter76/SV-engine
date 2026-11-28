@@ -1,0 +1,70 @@
+=== ruin a ===
+
+Chi-Yu @ Leftovers
+Ability: Beads of Ruin
+- Overheat
+- Dark Pulse
+- Roar
+- Protect
+
+Chien-Pao @ Leftovers
+Ability: Sword of Ruin
+- Icicle Crash
+- Sucker Punch
+- Dragon Tail
+- Protect
+
+Haxorus @ Leftovers
+Ability: Mold Breaker
+- Dragon Tail
+- Roar
+- Circle Throw
+- Whirlwind
+
+
+=== ruin b ===
+
+Wo-Chien @ Leftovers
+Ability: Tablets of Ruin
+- Giga Drain
+- Knock Off
+- Roar
+- Leech Seed
+
+Ting-Lu @ Leftovers
+Ability: Vessel of Ruin
+- Earthquake
+- Whirlwind
+- Stealth Rock
+- Ruination
+
+Tinkaton @ Leftovers
+Ability: Mold Breaker
+- Gigaton Hammer
+- Dragon Tail
+- Whirlwind
+- Roar
+
+
+=== ruin c ===
+
+Chi-Yu @ Leftovers
+Ability: Sword of Ruin
+- Flamethrower
+- Roar
+- Dragon Tail
+- Skill Swap
+
+Ting-Lu @ Leftovers
+Ability: Beads of Ruin
+- Heavy Slam
+- Whirlwind
+- Roar
+- Skill Swap
+
+Gyarados @ Red Card
+Ability: Mold Breaker
+- Dragon Tail
+- Waterfall
+- Roar
+- Whirlwind

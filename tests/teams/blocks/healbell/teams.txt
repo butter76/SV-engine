@@ -1,0 +1,70 @@
+=== bell a ===
+
+Blissey @ Leftovers
+Ability: Natural Cure
+- Heal Bell
+- Protect
+- Toxic
+- Will-O-Wisp
+
+Kommo-o @ Leftovers
+Ability: Soundproof
+- Boomburst
+- Toxic
+- Thunder Wave
+- Heal Bell
+
+Gholdengo @ Leftovers
+Ability: Good as Gold
+- Thunder Wave
+- Shadow Ball
+- Will-O-Wisp
+- Protect
+
+
+=== bell b ===
+
+Chimecho @ Leftovers
+Ability: Levitate
+- Heal Bell
+- Yawn
+- Toxic
+- Glare
+
+Kommo-o @ Leftovers
+Ability: Soundproof
+- Toxic
+- Will-O-Wisp
+- Protect
+- Clanging Scales
+
+Toxapex @ Black Sludge
+Ability: Merciless
+- Toxic Spikes
+- Toxic
+- Scald
+- Baneful Bunker
+
+
+=== bell c ===
+
+Wigglytuff @ Leftovers
+Ability: Cute Charm
+- Heal Bell
+- Thunder Wave
+- Body Slam
+- Milk Drink
+
+Weezing @ Leftovers
+Ability: Neutralizing Gas
+- Protect
+- Toxic
+- Will-O-Wisp
+- Toxic Spikes
+
+Bastiodon @ Leftovers
+Ability: Soundproof
+- Toxic
+- Roar
+- Heal Bell
+- Thunder Wave

@@ -1,0 +1,63 @@
+=== binders ===
+
+Arbok @ Grip Claw
+Ability: Intimidate
+- Wrap
+- Bind
+- Glare
+- Mortal Spin
+
+Heatran @ Binding Band
+Ability: Flash Fire
+- Magma Storm
+- Fire Spin
+- Protect
+- Rapid Spin
+
+Toxapex @ Black Sludge
+Ability: Regenerator
+- Infestation
+- Whirlpool
+- Mortal Spin
+- Baneful Bunker
+
+
+=== spinners ===
+
+Glimmora @ Shed Shell
+Ability: Toxic Debris
+- Mortal Spin
+- Sand Tomb
+- Substitute
+- U-turn
+
+Donphan @ Leftovers
+Ability: Sturdy
+- Rapid Spin
+- Sand Tomb
+- Thunder Cage
+- Baton Pass
+
+Gengar @ Leftovers
+Ability: Cursed Body
+- Bind
+- Infestation
+- Substitute
+- Mortal Spin
+
+
+=== mixed ===
+
+Tentacruel @ Leftovers
+Ability: Liquid Ooze
+- Whirlpool
+- Wrap
+- Rapid Spin
+- Flip Turn
+
+Regieleki @ Leftovers
+Ability: Transistor
+- Thunder Cage
+- Rapid Spin
+- Volt Switch
+- Protect

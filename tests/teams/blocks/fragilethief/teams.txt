@@ -1,0 +1,74 @@
+=== thieves ===
+
+Geodude
+Ability: Sturdy
+Level: 1
+- Thief
+- Covet
+- Knock Off
+- Shadow Sneak
+
+Sneasel @ Focus Sash
+Ability: Pickpocket
+Level: 1
+- Thief
+- Covet
+- Trick
+- X-Scissor
+
+Fennekin @ Focus Sash
+Ability: Magician
+Level: 1
+- Thief
+- Covet
+- Bug Bite
+- Pluck
+
+
+=== helmets ===
+
+Garchomp @ Rocky Helmet
+Ability: Rough Skin
+- False Swipe
+- Protect
+- Stealth Rock
+- Scratch
+
+Forretress @ Rocky Helmet
+Ability: Iron Barbs
+- Protect
+- False Swipe
+- Tackle
+- Knock Off
+
+Electrode @ Sitrus Berry
+Ability: Aftermath
+- Tackle
+- Thief
+- Protect
+- Covet
+
+
+=== frail ===
+
+Pawniard
+Ability: Sturdy
+Level: 1
+- Thief
+- Covet
+- Knock Off
+- Fling
+
+Garchomp @ Rocky Helmet
+Ability: Rough Skin
+- Thief
+- Covet
+- Aqua Jet
+- Protect
+
+Forretress @ Jaboca Berry
+Ability: Iron Barbs
+- Thief
+- Nuzzle
+- Spiky Shield
+- Covet

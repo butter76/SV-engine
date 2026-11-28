@@ -1,0 +1,63 @@
+=== sleepers ===
+
+Snorlax @ Chesto Berry
+Ability: Thick Fat
+- Sleep Talk
+- Rest
+- Mirror Coat
+- Counter
+
+Blissey @ Leftovers
+Ability: Natural Cure
+- Sleep Talk
+- Rest
+- Metal Burst
+- Comeuppance
+
+Magnezone @ Leftovers
+Ability: Sturdy
+- Sleep Talk
+- Rest
+- Magnet Rise
+- Gravity
+
+
+=== copiers ===
+
+Slowbro @ Leftovers
+Ability: Oblivious
+- Copycat
+- Instruct
+- Mirror Coat
+- Spore
+
+Clefable @ Leftovers
+Ability: Magic Guard
+- Copycat
+- Gravity
+- Counter
+- Spore
+
+Bronzong @ Leftovers
+Ability: Levitate
+- Gravity
+- Magnet Rise
+- Metal Burst
+- Instruct
+
+
+=== hitters ===
+
+Breloom @ Leftovers
+Ability: Technician
+- Spore
+- Mach Punch
+- Bullet Seed
+- Magnet Rise
+
+Jolteon @ Leftovers
+Ability: Volt Absorb
+- Thunderbolt
+- Magnet Rise
+- Yawn
+- Copycat

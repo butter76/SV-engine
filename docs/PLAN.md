@@ -156,7 +156,7 @@ What `ctest` runs, from fixtures kept in the repository:
 | `replay_switches` | 6 games in which both players switch whenever they can |
 | `replay_random`, `replay_randbats`, `replay_ou` | 8, 6 and 4 whole games of each source of teams |
 | `replay_targeted` | 40 games between the teams of `tests/teams/`, two of each directory |
-| `replay_scenarios` | 20 games between the teams of `tests/teams/blocks`, two of each directory |
+| `replay_scenarios` | 32 games between the teams of `tests/teams/blocks`, two of each directory |
 | `replay_wild` | 16 games of 25 turns with choices a client would not send, or sends another way, between teams of odd shapes (see below) |
 | `replay_forced` | 3 of those games that are ended from outside: a forced win, a tie, a loss |
 | `replay_endless` | 4 games of berry-cycling teams that the Endless Battle Clause ends: for one side, for the other, as a tie |

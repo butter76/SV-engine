@@ -1,0 +1,78 @@
+=== crawlers ===
+
+Pineco @ Iron Ball
+Ability: Sturdy
+Level: 1
+Brave Nature
+IVs: 0 Spe
+- Gyro Ball
+- Electro Ball
+- Sticky Web
+- Trick Room
+
+Munchlax @ Iron Ball
+Ability: Thick Fat
+Level: 1
+Brave Nature
+IVs: 0 Spe
+- Gyro Ball
+- Electro Ball
+- Curse
+- Scary Face
+
+Forretress @ Iron Ball
+Ability: Iron Barbs
+Level: 2
+Sassy Nature
+IVs: 0 Spe
+- Gyro Ball
+- Thunder Wave
+- Curse
+- Electro Ball
+
+
+=== slowers ===
+
+Galvantula @ Leftovers
+Ability: Compound Eyes
+- Sticky Web
+- Electro Ball
+- String Shot
+- Scary Face
+
+Whimsicott @ Leftovers
+Ability: Prankster
+- Cotton Spore
+- Scary Face
+- Gyro Ball
+- Electro Ball
+
+Electrode @ Leftovers
+Ability: Static
+- Electro Ball
+- Thunder Wave
+- Gyro Ball
+- Icy Wind
+
+
+=== tiny ===
+
+Pichu @ Lagging Tail
+Ability: Static
+Level: 1
+Quiet Nature
+IVs: 0 Spe
+- Electro Ball
+- Nuzzle
+- Gyro Ball
+- Bulldoze
+
+Bronzor @ Iron Ball
+Ability: Levitate
+Level: 1
+Relaxed Nature
+IVs: 0 Spe
+- Gyro Ball
+- Trick Room
+- Trick
+- Electro Ball
