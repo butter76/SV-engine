@@ -188,3 +188,18 @@ Ability: Run Away
 - Bleakwind Storm
 - Celebrate
 - Block
+
+=== core: a Dancer that has to recharge dances first, and then has no recharge left to spend ===
+Oricorio (F)
+Ability: Dancer
+- Giga Impact
+- Teeter Dance
+- Quiver Dance
+- Hyper Beam
+
+Oricorio-Sensu (M)
+Ability: Dancer
+- Giga Impact
+- Swords Dance
+- Teeter Dance
+- Rock Wrecker
