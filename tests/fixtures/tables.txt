@@ -2034,6 +2034,8 @@ handler move bugbite onHit 0 0 0
 handler move burningbulwark onHit 0 0 0
 handler move burningbulwark onPrepareHit 0 0 0
 handler move burningjealousy secondaryOnHit 0 0 0
+handler move burnup onTryMove 0 0 0
+handler move burnup selfOnHit 0 0 0
 handler move ceaselessedge onAfterHit 0 0 0
 handler move ceaselessedge onAfterSubDamage 0 0 0
 handler move celebrate onTryHit 0 0 0
@@ -2049,6 +2051,7 @@ handler move comeuppance onTry 0 0 0
 handler move conversion onHit 0 0 0
 handler move conversion2 onHit 0 0 0
 handler move copycat onHit 0 0 0
+handler move corrosivegas onHit 0 0 0
 handler move counter beforeTurnCallback 0 0 0
 handler move counter damageCallback 0 0 0
 handler move counter onTry 0 0 0
@@ -2142,6 +2145,7 @@ handler move heavyslam onTryHit 0 0 0
 handler move helpinghand onTryHit 0 0 0
 handler move hex basePowerCallback 0 0 0
 handler move highjumpkick onMoveFail 0 0 0
+handler move holdback onDamage 0 -20 0
 handler move hurricane onModifyMove 0 0 0
 handler move hyperspacefury onTry 0 0 0
 handler move iceburn onTryMove 0 0 0
@@ -2459,6 +2463,8 @@ hit bulletseed move 0 - - - - - - - - - - 0 -
 hit burningbulwark move 0 - - burningbulwark - - - - - - - 0 -
 hit burningjealousy move 0 - - - - - - - - - - 0 -
 hit burningjealousy secondary0 100 - - - - - - - - - - 1 -
+hit burnup move 0 - - - - - - - - - - 0 -
+hit burnup self 0 - - - - - - - - - - 1 -
 hit calmmind move 0 spa:1,spd:1 - - - - - - - - - 0 -
 hit ceaselessedge move 0 - - - - - - - - - - 0 -
 hit ceaselessedge secondary0 0 - - - - - - - - - - 0 -
@@ -2488,6 +2494,7 @@ hit confusion secondary0 10 - - confusion - - - - - - - 0 -
 hit conversion move 0 - - - - - - - - - - 0 -
 hit conversion2 move 0 - - - - - - - - - - 0 -
 hit copycat move 0 - - - - - - - - - - 0 -
+hit corrosivegas move 0 - - - - - - - - - - 0 -
 hit cosmicpower move 0 def:1,spd:1 - - - - - - - - - 0 -
 hit cottonguard move 0 def:3 - - - - - - - - - 0 -
 hit cottonspore move 0 spe:-2 - - - - - - - - - 0 -
@@ -2504,6 +2511,7 @@ hit crushclaw move 0 - - - - - - - - - - 0 -
 hit crushclaw secondary0 50 def:-1 - - - - - - - - - 0 -
 hit crushgrip move 0 - - - - - - - - - - 0 -
 hit curse move 0 - - curse - - - - - - - 0 -
+hit cut move 0 - - - - - - - - - - 0 -
 hit darkestlariat move 0 - - - - - - - - - - 0 -
 hit darkpulse move 0 - - - - - - - - - - 0 -
 hit darkpulse secondary0 20 - - flinch - - - - - - - 0 -
@@ -2715,6 +2723,7 @@ hit helpinghand move 0 - - helpinghand - - - - - - - 0 -
 hit hex move 0 - - - - - - - - - - 0 -
 hit highhorsepower move 0 - - - - - - - - - - 0 -
 hit highjumpkick move 0 - - - - - - - - - - 0 -
+hit holdback move 0 - - - - - - - - - - 0 -
 hit honeclaws move 0 atk:1,accuracy:1 - - - - - - - - - 0 -
 hit hornattack move 0 - - - - - - - - - - 0 -
 hit horndrill move 0 - - - - - - - - - - 0 -
@@ -3586,6 +3595,7 @@ move bulletpunch 418 steel Physical 40 100 30 1 normal 1 contact,metronome,mirro
 move bulletseed 331 grass Physical 25 100 30 0 normal 1 bullet,metronome,mirror,protect - - - 2-5 - - - 00000000000000000000 - - - -
 move burningbulwark 908 fire Status 0 true 10 4 self 1 failcopycat,metronome,noassist - - - - - - - 00100100000000000000 - - - -
 move burningjealousy 807 fire Special 70 100 5 0 allAdjacentFoes 1 metronome,mirror,protect - - - - - - - 00000000000000000000 - - - -
+move burnup 682 fire Special 130 100 5 0 normal 1 defrost,metronome,mirror,protect - - - - - - - 00000000000000000000 - - - -
 move calmmind 347 psychic Status 0 true 20 0 self 1 metronome,snatch - - - - - - - 00100000000000000000 - - - -
 move ceaselessedge 845 dark Physical 65 90 15 0 normal 1 contact,metronome,mirror,protect,slicing - - - - - - - 00000000000000000000 - - - -
 move celebrate 606 normal Status 0 true 40 0 self 1 failcopycat,failinstruct,failmimic,noassist,nosleeptalk - - - - - - - 00100000000000000000 - - - -
@@ -3610,6 +3620,7 @@ move confusion 93 psychic Special 50 100 25 0 normal 1 metronome,mirror,protect 
 move conversion 160 normal Status 0 true 30 0 self 1 metronome,snatch - - - - - - - 00100000000000000000 - - - -
 move conversion2 176 normal Status 0 true 30 0 normal 1 bypasssub,metronome - - - - - - - 00100000000000000000 - - - -
 move copycat 383 normal Status 0 true 20 0 self 1 failcopycat,failencore,failinstruct,failmimic,noassist,nosleeptalk - - - - - - - 00100010000000000000 - - - -
+move corrosivegas 810 poison Status 0 100 40 0 allAdjacent 1 allyanim,metronome,mirror,protect,reflectable - - - - - - - 00100000000000000000 - - - -
 move cosmicpower 322 psychic Status 0 true 20 0 self 1 metronome,snatch - - - - - - - 00100000000000000000 - - - -
 move cottonguard 538 grass Status 0 true 10 0 self 1 metronome,snatch - - - - - - - 00100000000000000000 - - - -
 move cottonspore 178 grass Status 0 100 40 0 allAdjacentFoes 1 metronome,mirror,powder,protect,reflectable - - - - - - - 00100000000000000000 - - - -
@@ -3623,6 +3634,7 @@ move crunch 242 dark Physical 80 100 15 0 normal 1 bite,contact,metronome,mirror
 move crushclaw 306 normal Physical 75 95 10 0 normal 1 contact,metronome,mirror,protect - - - - - - - 00000000000000000000 - - - -
 move crushgrip 462 normal Physical 0 100 5 0 normal 1 contact,metronome,mirror,protect - - - - - - - 00000000000000000000 - - - -
 move curse 174 ghost Status 0 true 10 0 normal 1 bypasssub,metronome - - - - - - - 00100000000000000000 - - - -
+move cut 15 normal Physical 50 95 30 0 normal 1 contact,metronome,mirror,protect,slicing - - - - - - - 00000000000000000000 - - - -
 move darkestlariat 663 dark Physical 85 100 10 0 normal 1 contact,metronome,mirror,protect - - - - - - - 00000000110000000000 - - - -
 move darkpulse 399 dark Special 80 100 15 0 any 1 distance,metronome,mirror,protect,pulse - - - - - - - 00000000000000000000 - - - -
 move darkvoid 464 dark Status 0 50 10 0 allAdjacentFoes 1 metronome,mirror,nosketch,protect,reflectable - - - - - - - 00100000000000000000 - - - -
@@ -3786,6 +3798,7 @@ move helpinghand 270 normal Status 0 true 20 5 adjacentAlly 1 bypasssub,failcopy
 move hex 506 ghost Special 65 100 10 0 normal 1 metronome,mirror,protect - - - - - - - 00000000000000000000 - - - -
 move highhorsepower 667 ground Physical 95 95 10 0 normal 1 contact,metronome,mirror,protect - - - - - - - 00000000000000000000 - - - -
 move highjumpkick 136 fighting Physical 130 90 10 0 normal 1 contact,gravity,metronome,mirror,protect - - - - - - - 00000001000000000000 - - - -
+move holdback 610 normal Physical 40 100 40 0 normal 1 contact,metronome,mirror,protect - - - - - - - 00000000000000000000 - - - -
 move honeclaws 468 dark Status 0 true 15 0 self 1 metronome,snatch - - - - - - - 00100000000000000000 - - - -
 move hornattack 30 normal Physical 65 100 25 0 normal 1 contact,metronome,mirror,protect - - - - - - - 00000000000000000000 - - - -
 move horndrill 32 normal Physical 0 30 5 0 normal 1 contact,metronome,mirror,protect - - - - - - true 00000000000000000000 - - - -
@@ -4970,6 +4983,7 @@ name move bulletpunch Bullet Punch
 name move bulletseed Bullet Seed
 name move burningbulwark Burning Bulwark
 name move burningjealousy Burning Jealousy
+name move burnup Burn Up
 name move calmmind Calm Mind
 name move ceaselessedge Ceaseless Edge
 name move celebrate Celebrate
@@ -4994,6 +5008,7 @@ name move confusion Confusion
 name move conversion Conversion
 name move conversion2 Conversion 2
 name move copycat Copycat
+name move corrosivegas Corrosive Gas
 name move cosmicpower Cosmic Power
 name move cottonguard Cotton Guard
 name move cottonspore Cotton Spore
@@ -5007,6 +5022,7 @@ name move crunch Crunch
 name move crushclaw Crush Claw
 name move crushgrip Crush Grip
 name move curse Curse
+name move cut Cut
 name move darkestlariat Darkest Lariat
 name move darkpulse Dark Pulse
 name move darkvoid Dark Void
@@ -5170,6 +5186,7 @@ name move helpinghand Helping Hand
 name move hex Hex
 name move highhorsepower High Horsepower
 name move highjumpkick High Jump Kick
+name move holdback Hold Back
 name move honeclaws Hone Claws
 name move hornattack Horn Attack
 name move horndrill Horn Drill

@@ -918,4 +918,12 @@ SV_HANDLER(Condition, IceBall, onResidual) {
   return relay::undefined;
 }
 
+// --- holdback: a move no set can have, which Metronome still calls ---
+SV_HANDLER(Move, HoldBack, onDamage) {
+  // onDamage(damage, target, source, effect)
+  const Pokemon& p = mon(c, t.pokemon);
+  if (value.number >= p.hp) return relay::number(p.hp - 1);
+  return relay::undefined;
+}
+
 } // namespace sv

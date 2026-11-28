@@ -142,37 +142,28 @@ SV_HANDLER(Move, MeteorBeam, onTryMove) {
 // --- metronome ---
 namespace m4 {
 // The moves Metronome can call: every move that is standard in Gen 9 or
-// marked Unobtainable and has the `metronome` flag, by number. The tables
-// leave out what Showdown marks nonstandard, the four Unobtainable moves
-// among them; each still has its place in the list, so that the draw and
-// every other move's place are Showdown's, and is Move::None here.
+// marked Unobtainable and has the `metronome` flag, by number. (The tables
+// have the four Unobtainable ones for this alone: Cut, Hold Back, Burn Up
+// and Corrosive Gas.)
 struct MetronomeMoves {
-  std::array<Move, MOVES + 4> list{};
+  std::array<Move, MOVES> list{};
   int n = 0;
 };
 inline constexpr MetronomeMoves METRONOME_MOVES = [] {
-  struct Entry {
-    uint16_t num;
-    Move move;
-  };
-  std::array<Entry, MOVES + 4> all{};
-  int n = 0;
-  for (int i = 1; i < MOVES; i++) {
-    if (has_flag(Move(i), MoveFlag::Metronome)) all[size_t(n++)] = {MOVE_DATA[i].num, Move(i)};
-  }
-  // Cut, Hold Back, Burn Up and Corrosive Gas.
-  for (const uint16_t num : {15, 610, 682, 810}) all[size_t(n++)] = {num, Move::None};
-  std::sort(all.begin(), all.begin() + n, [](const Entry& a, const Entry& b) { return a.num < b.num; });
   MetronomeMoves out;
-  for (int i = 0; i < n; i++) out.list[size_t(i)] = all[size_t(i)].move;
-  out.n = n;
+  for (int i = 1; i < MOVES; i++) {
+    if (has_flag(Move(i), MoveFlag::Metronome)) out.list[size_t(out.n++)] = Move(i);
+  }
+  // By number, which is the tables' own order.
+  for (int i = 1; i < out.n; i++) {
+    if (MOVE_DATA[uint16_t(out.list[size_t(i - 1)])].num > MOVE_DATA[uint16_t(out.list[size_t(i)])].num) throw "the moves are not in order of number";
+  }
   return out;
 }();
 static_assert(METRONOME_MOVES.n == 581);
 } // namespace m4
 SV_HANDLER(Move, Metronome, onHit) {
   const Move random_move = m4::METRONOME_MOVES.list[random(c, uint32_t(m4::METRONOME_MOVES.n))];
-  if (random_move == Move::None) unported("Metronome calling a move Gen 9 marks Unobtainable (Cut, Hold Back, Burn Up, Corrosive Gas)");
   use_move(c, random_move, t.pokemon);
   return relay::undefined;
 }

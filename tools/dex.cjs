@@ -73,7 +73,9 @@ function build(S, formatIds) {
     species: dex.species.all().filter(legal).flatMap(e => [e, ...(e.cosmeticFormes || []).map(f => dex.species.get(f))])
       .filter((e, i, all) => all.findIndex(o => o.id === e.id) === i)
       .map(e => strip('species', e.id, e)),
-    move: dex.moves.all().filter(legal).map(e => strip('move', e.id, e)),
+    // Metronome also calls the moves Showdown marks Unobtainable, which no set can have.
+    move: dex.moves.all().filter(e => legal(e) || (e.exists && e.isNonstandard === 'Unobtainable' && e.flags.metronome))
+      .map(e => strip('move', e.id, e)),
     // `No Ability` is an ability too: what a set with none of its own is given.
     ability: dex.abilities.all().filter(e => legal(e) || e.id === 'noability').map(e => strip('ability', e.id, e)),
     item: dex.items.all().filter(legal).map(e => strip('item', e.id, e)),

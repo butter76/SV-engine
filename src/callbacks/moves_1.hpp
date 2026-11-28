@@ -829,4 +829,32 @@ SV_HANDLER(Condition, Dig, onSourceModifyDamage) {
   return relay::undefined;
 }
 
+// --- burnup, corrosivegas: moves no set can have, which Metronome still calls ---
+SV_HANDLER(Move, BurnUp, onTryMove) {
+  if (has_type(c, t.pokemon, Type::Fire)) return relay::undefined;
+  add(c, {part::text("-fail"), part::pokemon(c.b, t.pokemon), part::text("move: Burn Up")});
+  attr_last_move(c, "[still]");
+  return relay::null;
+}
+SV_HANDLER(Move, BurnUp, selfOnHit) {
+  const Ref pokemon = t.pokemon;
+  const TypeList types = get_types(c, pokemon, true);
+  TypeList changed;
+  for (int k = 0; k < types.n; k++) changed.push(types.list[size_t(k)] == Type::Fire ? Type::Unknown : types.list[size_t(k)]);
+  set_type(c, pokemon, changed);
+  add(c, {part::text("-start"), part::pokemon(c.b, pokemon), part::text("typechange"), part::types(get_types(c, pokemon)),
+          part::text("[from] move: Burn Up")});
+  return relay::undefined;
+}
+SV_HANDLER(Move, CorrosiveGas, onHit) {
+  const Ref target = t.pokemon;
+  const Item item = take_item(c, target, source);
+  if (item != Item::None) {
+    add(c, {part::text("-enditem"), part::pokemon(c.b, target), part::item(item), part::text("[from] move: Corrosive Gas"), part::of(c.b, source)});
+  } else {
+    add(c, {part::text("-fail"), part::pokemon(c.b, target), part::text("move: Corrosive Gas")});
+  }
+  return relay::undefined;
+}
+
 } // namespace sv

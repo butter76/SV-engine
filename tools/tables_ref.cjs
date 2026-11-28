@@ -52,7 +52,8 @@ for (const s of dex.species.all().filter(legal)) {
     if (!species.some(o => o.id === one.id)) species.push(one);
   }
 }
-const moves = dex.moves.all().filter(legal);
+// With the moves Showdown marks Unobtainable that Metronome can still call.
+const moves = dex.moves.all().filter(m => legal(m) || (m.exists && m.isNonstandard === 'Unobtainable' && m.flags.metronome));
 const abilities = dex.abilities.all().filter(a => legal(a) || a.id === 'noability');
 const items = dex.items.all().filter(legal);
 const has = {

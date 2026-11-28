@@ -976,6 +976,7 @@ enum class Move : uint16_t {
   ViseGrip,
   Guillotine,
   SwordsDance,
+  Cut,
   Gust,
   WingAttack,
   Whirlwind,
@@ -1462,6 +1463,7 @@ enum class Move : uint16_t {
   Celebrate,
   BabyDollEyes,
   Nuzzle,
+  HoldBack,
   Infestation,
   OriginPulse,
   PrecipiceBlades,
@@ -1486,6 +1488,7 @@ enum class Move : uint16_t {
   Lunge,
   FireLash,
   PowerTrip,
+  BurnUp,
   SpeedSwap,
   SmartStrike,
   RevelationDance,
@@ -1548,6 +1551,7 @@ enum class Move : uint16_t {
   BurningJealousy,
   LashOut,
   Poltergeist,
+  CorrosiveGas,
   Coaching,
   FlipTurn,
   TripleAxel,
@@ -1654,7 +1658,7 @@ enum class Move : uint16_t {
   Recharge,
   Confused,
 };
-inline constexpr int MOVES = 688;
+inline constexpr int MOVES = 692;
 
 enum class Ability : uint16_t {
   None,

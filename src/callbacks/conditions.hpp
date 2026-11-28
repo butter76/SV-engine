@@ -91,7 +91,7 @@ SV_HANDLER(Condition, Frz, onStart) {
 }
 SV_HANDLER(Condition, Frz, onBeforeMove) {
   const ActiveMove& move = *c.event.move;
-  if (move.has_flag(MoveFlag::Defrost) && !(id_of(move.id) == "burnup" && !has_type(c, t.pokemon, Type::Fire))) return relay::undefined;
+  if (move.has_flag(MoveFlag::Defrost) && !(move.id == Move::BurnUp && !has_type(c, t.pokemon, Type::Fire))) return relay::undefined;
   if (random_chance(c, 1, 5)) {
     cure_status(c, t.pokemon);
     return relay::undefined;
