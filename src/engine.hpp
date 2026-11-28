@@ -494,7 +494,7 @@ inline Ref get_target(Ctx& c, Ref pokemon, Move move, Target target_type, int ta
     return current && !c.b.at(current).fainted ? current : get_random_target(c, pokemon, move, target_type);
   }
   if ((target_type == Target::AdjacentAlly || target_type == Target::Any || target_type == Target::Normal) && target_loc == -1 &&
-      !has_volatile(c.b, pokemon, Condition::Twoturnmove) && !has_volatile(c.b, pokemon, Condition::Iceball) &&
+      !has_volatile(c.b, pokemon, Condition::Twoturnmove) && !has_volatile(c.b, pokemon, Condition::IceBall) &&
       !has_volatile(c.b, pokemon, Condition::Rollout)) {
     return has_flag(move, MoveFlag::Futuremove) ? pokemon : Ref{};
   }
@@ -705,7 +705,7 @@ inline void sort_queue(Ctx& c) {
 inline Target listed_target(Ctx& c, Ref r, const MoveSlot& slot) {
   switch (slot.id) {
   case Move::Curse: return has_type(c, r, Type::Ghost) ? slot.target : Target::Self;
-  case Move::PollenPuff: return has_volatile(c.b, r, Condition::Healblock) ? Target::AdjacentFoe : slot.target;
+  case Move::PollenPuff: return has_volatile(c.b, r, Condition::HealBlock) ? Target::AdjacentFoe : slot.target;
   case Move::TeraStarstorm: return c.b.at(r).species == Species::TerapagosStellar ? Target::AllAdjacentFoes : slot.target;
   default: return slot.target;
   }

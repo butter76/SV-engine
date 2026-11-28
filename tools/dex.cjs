@@ -7,11 +7,14 @@
 // cosmetic forms, and every condition.
 'use strict';
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 
 // A handler is any function, or a constant under an event name: Showdown
 // accepts `onLockMove: 'bide'` or `onTry: false` where it accepts a function.
 // `onXPriority`, `onXOrder` and `onXSubOrder` are data about a handler.
-const isRank = key => /^on[A-Z].*(Priority|Order|SubOrder)$/.test(key);
+// (`onFractionalPriority` and `onModifyPriority` are handlers of events whose names end in Priority.)
+const isRank = key => /^on[A-Z].*(Priority|Order|SubOrder)$/.test(key) && !/^on(Fractional|Modify)Priority$/.test(key);
 const isHandler = (key, v) =>
   typeof v === 'function' || (/^on[A-Z]/.test(key) && !isRank(key) && v !== undefined);
 
@@ -79,7 +82,49 @@ function build(S, formatIds) {
     type: dex.types.all().filter(t => t.exists && !t.isNonstandard).map(t => strip('type', t.id, t)),
     nature: dex.natures.all().map(n => strip('nature', n.id, n)),
   };
-  return {dex, plain, callbacks, format, rules, formats};
+  // Conditions that things in scope bring about though what carries them is
+  // not in scope: Psychic Noise gives the volatile of Heal Block, a move Gen 9
+  // does not have. Every id the sources or the data use as a volatile, a side
+  // condition or the like is looked up; one that a move, ability or item
+  // outside the tables carries is a condition of its own here.
+  const toID = text => String(text).toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const core = ['battle', 'battle-actions', 'pokemon', 'side', 'field', 'battle-queue']
+    .map(f => fs.readFileSync(path.join(S.root, 'dist', 'sim', f + '.js'), 'utf8')).join('\n');
+  const named = new Set();
+  const scan = text => {
+    for (const m of text.matchAll(/(?:addVolatile|removeVolatile|getVolatile|addSideCondition|removeSideCondition|getSideCondition|addSlotCondition|removeSlotCondition|addPseudoWeather|removePseudoWeather|getPseudoWeather|isTerrain|setTerrain|isWeather|setWeather|setStatus|trySetStatus|hasVolatile)\(\s*(?:\w+,\s*)?["']([A-Za-z0-9 :-]+)["']/g)) named.add(toID(m[1]));
+    for (const m of text.matchAll(/(?:volatiles|sideConditions|pseudoWeather|slotConditions\[[^\]]+\])\[["']([a-z0-9]+)["']\]/g)) named.add(m[1]);
+    for (const m of text.matchAll(/(?:volatiles|sideConditions|pseudoWeather)\.([a-z0-9]+)\b/g)) named.add(m[1]);
+  };
+  scan(core);
+  for (const c of callbacks) scan(c.source);
+  for (const m of plain.move) {
+    for (const k of ['volatileStatus', 'sideCondition', 'slotCondition', 'pseudoWeather', 'terrain', 'weather', 'status']) {
+      for (const o of [m, m.self, m.secondary, ...(m.secondaries || [])]) if (o && o[k]) named.add(toID(o[k]));
+    }
+  }
+  const have = new Set([...plain.condition, ...plain.move, ...plain.ability, ...plain.item].map(e => e.id));
+  const pending = [...named];
+  while (pending.length) {
+    const id = pending.pop();
+    if (!id || have.has(id) || id === 'includes' || id === 'constructor') continue;
+    have.add(id);
+    let holder = null, found = null;
+    for (const [kind, table] of [['Move', dex.data.Moves], ['Ability', dex.data.Abilities], ['Item', dex.data.Items]]) {
+      if (Object.prototype.hasOwnProperty.call(table, id) && table[id].condition) holder = kind, found = table[id];
+      if (holder) break;
+    }
+    if (!holder) continue;
+    const before = callbacks.length;
+    const stripped = strip('condition', id, found.condition);
+    plain.condition.push({...stripped, id, name: found.name || id, outsideHolder: holder});
+    for (const c of callbacks.slice(before)) {
+      const seen = named.size;
+      scan(c.source);
+      if (named.size !== seen) for (const n of named) if (!have.has(n)) pending.push(n);
+    }
+  }
+  return {dex, plain, callbacks, format, rules, formats, named};
 }
 
 module.exports = {build, isHandler, isRank, TABLES};

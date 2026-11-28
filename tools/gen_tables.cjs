@@ -15,7 +15,7 @@ const opts = {out: 'src/data'};
 for (let i = 2; i < process.argv.length; i += 2) opts[process.argv[i].slice(2)] = process.argv[i + 1];
 
 const S = showdown();
-const {dex, plain, callbacks, formats} = build(S, FORMATS);
+const {dex, plain, callbacks, formats, named} = build(S, FORMATS);
 const toID = text => String(text).toLowerCase().replace(/[^a-z0-9]+/g, '');
 
 // ---------------------------------------------------------------------------
@@ -42,7 +42,10 @@ const species = unique('species', byNum(plain.species).map(e => ({...e, ident: i
 // Pokémon is locked into the move of that id: an empty move, last in the list.
 const RECHARGE = {id: 'recharge', name: 'Recharge', num: 100000, type: '???', category: 'Status', basePower: 0, accuracy: true,
   pp: 0, priority: 0, target: 'normal', critRatio: 1, flags: {}, ignoreImmunity: true, secondaries: null, secondary: null};
-const moves = unique('move', byNum(plain.move.concat([RECHARGE])).map(e => ({...e, ident: ident(e.name)})));
+// `confused` is the move Showdown makes up for the damage a confused Pokémon
+// does itself: a move to whatever asks, with nothing in it.
+const CONFUSED = {...RECHARGE, id: 'confused', name: 'confused', num: 100001};
+const moves = unique('move', byNum(plain.move.concat([RECHARGE, CONFUSED])).map(e => ({...e, ident: ident(e.name)})));
 const abilities = unique('ability', byNum(plain.ability).map(e => ({...e, ident: ident(e.name)})));
 const items = unique('item', byNum(plain.item).map(e => ({...e, ident: ident(e.name)})));
 const natures = unique('nature', plain.nature.map(e => ({...e, ident: ident(e.name)})));
@@ -54,18 +57,9 @@ const types = typeNames.map(name => ({id: toID(name) || 'unknown', name, ident: 
 // carries under its own id, and then every id the sources use as a volatile,
 // a side condition or the like that has no data at all (a move that charges
 // is a volatile of its own id with nothing in it).
-const conditions = plain.condition.map(c => ({...c, ident: ident(c.id), holder: 'Standalone'}));
+const conditions = plain.condition.map(c => (c.outsideHolder ?
+  {...c, ident: ident(c.name), holder: c.outsideHolder} : {...c, ident: ident(c.id), holder: 'Standalone'}));
 const conditionIds = new Set(conditions.map(c => c.id));
-const core = ['battle', 'battle-actions', 'pokemon', 'side', 'field', 'battle-queue']
-  .map(f => fs.readFileSync(path.join(S.root, 'dist', 'sim', f + '.js'), 'utf8')).join('\n');
-const allSource = core + '\n' + callbacks.map(c => c.source).join('\n');
-const named = new Set();
-for (const m of allSource.matchAll(/(?:addVolatile|removeVolatile|getVolatile|addSideCondition|removeSideCondition|getSideCondition|addSlotCondition|removeSlotCondition|addPseudoWeather|removePseudoWeather|getPseudoWeather|isTerrain|setTerrain|isWeather|setWeather|setStatus|trySetStatus|hasVolatile)\(\s*(?:\w+,\s*)?["']([A-Za-z0-9 :-]+)["']/g)) named.add(toID(m[1]));
-for (const m of allSource.matchAll(/(?:volatiles|sideConditions|pseudoWeather|slotConditions\[[^\]]+\])\[["']([a-z0-9]+)["']\]/g)) named.add(m[1]);
-for (const m of allSource.matchAll(/(?:volatiles|sideConditions|pseudoWeather)\.([a-z0-9]+)\b/g)) named.add(m[1]);
-for (const m of plain.move) for (const k of ['volatileStatus', 'sideCondition', 'slotCondition', 'pseudoWeather', 'terrain', 'weather', 'status']) {
-  for (const o of [m, m.self, m.secondary, ...(m.secondaries || [])]) if (o && o[k]) named.add(toID(o[k]));
-}
 for (const [kind, list] of [['Move', moves], ['Ability', abilities], ['Item', items]]) {
   for (const e of list) {
     if (conditionIds.has(e.id)) continue;
@@ -77,7 +71,7 @@ for (const [kind, list] of [['Move', moves], ['Ability', abilities], ['Item', it
   }
 }
 // Ids with no data anywhere: Showdown makes an empty condition named for the id.
-const MADE_UP = ['recoil', 'drain', 'strugglerecoil', 'confused', 'zpower', 'typechange', 'typeadd', 'skillswap', 'fnt',
+const MADE_UP = ['recoil', 'drain', 'strugglerecoil', 'zpower', 'typechange', 'typeadd', 'skillswap', 'fnt',
   // What a type can be immune to that is no condition (runStatusImmunity's argument).
   'powder', 'prankster', 'trapped',
   // Ids the log names that have no data.
@@ -138,7 +132,7 @@ const FIELDS = {
   },
   condition: {
     used: ['duration', 'noCopy', 'counterMax', 'affectsFainted'],
-    unused: ['ident', 'holder', 'bare', 'madeUp'],
+    unused: ['ident', 'holder', 'bare', 'madeUp', 'outsideHolder'],
     constant: {sourceEffect: ''},
   },
 };
@@ -326,7 +320,7 @@ files['species.inc'] = header('species') + species.map(s => {
     };
     if (m.damage !== undefined && m.damage !== 'level' && typeof m.damage !== 'number') unknown.push(`move ${m.id}: damage ${m.damage}`);
     return '  ' + fields([
-      `.num = ${m.num === 100000 ? 0 : m.num}`,
+      `.num = ${m.num >= 100000 ? 0 : m.num}`,
       `.type = Type::${ref('type', types, m.type)}`, `.category = Category::${m.category}`,
       `.base_power = ${m.basePower}`, `.accuracy = ${m.accuracy === true ? 0 : m.accuracy}`, `.pp = ${m.pp}`,
       `.priority = ${m.priority}`, `.target = Target::${ident(m.target)}`, `.crit_ratio = ${m.critRatio}`,

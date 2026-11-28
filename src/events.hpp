@@ -810,7 +810,9 @@ inline Relay run_event(Ctx& c, const EventNames& e, Subject t, Ref source = {}, 
   if (c.event_depth >= 8) unported("an event stack eight deep");
   if (t.kind == HolderKind::None) t = BATTLE;
   Listeners handlers;
-  if (on_effect && has(source_effect.effect, e.on)) gather(c, handlers, {source_effect.effect, e.on}, nullptr, t, e.on);
+  if (on_effect && !(source_effect.move && source_effect.move->detached) && has(source_effect.effect, e.on)) {
+    gather(c, handlers, {source_effect.effect, e.on}, nullptr, t, e.on);
+  }
   find_event_handlers(c, t, e, source, handlers);
 
   // Four events are sorted left to right, and a priority event by its own

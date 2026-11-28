@@ -217,7 +217,7 @@ inline Relay get_damage(Ctx& c, Ref source, Ref target, ActiveMove& move, bool s
   Pokemon& foe = c.b.at(target);
   if (!run_immunity(c, target, move, !suppress_messages)) return relay::no;
   if (move.ohko != Ohko::None) return relay::number(foe.maxhp);
-  const Effect own = effect(move.id);
+  const Effect own = move.own();
   if (has(own, Callback::damageCallback)) return direct_call(c, own, Callback::damageCallback, on(source), target, &move);
   if (move.damage_level) return relay::number(user.level);
   if (move.damage) return relay::number(move.damage);
@@ -396,7 +396,7 @@ inline Relay run_move_effects(Ctx& c, Relay damage, HitTarget& t, Ref source, Ac
         did_something = combine_results(did_something, hit_result);
       }
       // Hit events.
-      const Effect own = effect(move.id);
+      const Effect own = move.own();
       if (move.target == Target::All && !is_self) {
         if (is_move && has(own, Callback::onHitField)) {
           hit_result = SV_SINGLE(c, "HitField", own, nullptr, on(target), source, move);
@@ -466,7 +466,7 @@ inline Relay spread_move_hit(Ctx& c, HitTarget& t, Ref pokemon, ActiveMove& move
                              bool is_self, int) {
   const bool is_move = hit_effect == nullptr;
   const HitEffect& data_ = is_move ? move.hit : *hit_effect;
-  const Effect own = effect(move.id);
+  const Effect own = move.own();
   const Subject subject = t ? on(t.pokemon) : Subject{};
   Relay dmg = relay::yes;
   Relay hit_result = relay::yes;
@@ -584,7 +584,7 @@ inline Relay spread_move_hit(Ctx& c, HitTarget& t, Ref pokemon, ActiveMove& move
 // side or the field.
 inline Relay try_move_hit(Ctx& c, Ref target, bool has_target, Ref pokemon, ActiveMove& move) {
   set_active_move(c, &move, pokemon, target);
-  const Effect own = effect(move.id);
+  const Effect own = move.own();
   const Subject subject = has_target ? on(target) : Subject{};
   Relay hit_result = SV_SINGLE(c, "Try", own, nullptr, on(pokemon), target, move);
   if (hit_result.truthy()) hit_result = SV_SINGLE(c, "PrepareHit", own, nullptr, subject, pokemon, move);
@@ -716,7 +716,7 @@ inline Relay hit_step_move_hit_loop(Ctx& c, Ref target, Ref pokemon, ActiveMove&
   each_event(c, event_of<"Update">());
   if (!suppressing_secondaries(c)) {
     // afterMoveSecondaryEvent
-    const Effect own = effect(move.id);
+    const Effect own = move.own();
     SV_SINGLE(c, "AfterMoveSecondary", own, nullptr, copy ? on(copy.pokemon) : Subject{}, pokemon, move);
     if (copy) SV_EVENT(c, "AfterMoveSecondary", on(copy.pokemon), pokemon, move, relay::undefined, false, false, true);
     // One target, so the damage is the move's total.
@@ -733,7 +733,7 @@ inline Relay hit_step_move_hit_loop(Ctx& c, Ref target, Ref pokemon, ActiveMove&
 // `target` is the move's one target.
 inline bool try_spread_move_hit(Ctx& c, Ref target, Ref pokemon, ActiveMove& move, bool not_active = false) {
   if (not_active) set_active_move(c, &move, pokemon, target);
-  const Effect own = effect(move.id);
+  const Effect own = move.own();
   Relay hit_result = SV_SINGLE(c, "Try", own, nullptr, on(pokemon), target, move);
   if (hit_result.truthy()) hit_result = SV_SINGLE(c, "PrepareHit", own, nullptr, on(target), pokemon, move);
   if (hit_result.truthy()) hit_result = SV_EVENT(c, "PrepareHit", on(pokemon), target, move);
@@ -864,7 +864,7 @@ inline bool try_spread_move_hit(Ctx& c, Ref target, Ref pokemon, ActiveMove& mov
     // 5. break protection effects
     if (move.breaks_protect) {
       bool broke = false;
-      for (const Condition v : {Condition::BanefulBunker, Condition::BurningBulwark, Condition::Kingsshield, Condition::Obstruct,
+      for (const Condition v : {Condition::BanefulBunker, Condition::BurningBulwark, Condition::KingsShield, Condition::Obstruct,
                                 Condition::Protect, Condition::SilkTrap, Condition::SpikyShield}) {
         if (remove_volatile(c, target, v)) broke = true;
       }
@@ -994,7 +994,7 @@ inline Relay use_move_inner(Ctx& c, ActiveMove& move, Ref pokemon, UseMoveOption
   }
   set_active_move(c, &move, pokemon, target);
 
-  const Effect own = effect(move.id);
+  const Effect own = move.own();
   SV_SINGLE(c, "ModifyType", own, nullptr, on(pokemon), target, move, relay::yes);
   SV_SINGLE(c, "ModifyMove", own, nullptr, on(pokemon), target, move, relay::yes);
   if (base_target != move.target) target = get_random_target(c, pokemon, move.id, move.target);
@@ -1125,7 +1125,7 @@ inline void run_move_object(Ctx& c, ActiveMove& base, Ref pokemon, int target_lo
   }
   // Used exclusively for a hint later.
   if (move->has_flag(MoveFlag::Cantusetwice) && user.last_move == move->id) add_volatile(c, pokemon, condition_of(move->id));
-  const Effect own = effect(move->id);
+  const Effect own = move->own();
   if (has(own, Callback::beforeMoveCallback)) {
     if (direct_call(c, own, Callback::beforeMoveCallback, on(pokemon), target, move).truthy()) {
       clear_active_move(c, true);
@@ -1159,7 +1159,7 @@ inline void run_move_object(Ctx& c, ActiveMove& base, Ref pokemon, int target_lo
   const bool did_something = use_move_object(c, *base_move, pokemon, use).truthy();
   c.b.last_successful_move_this_turn = did_something && c.active_move ? c.active_move->id : Move::None;
   if (c.active_move) move = c.active_move;
-  SV_SINGLE(c, "AfterMove", effect(move->id), nullptr, on(pokemon), target, *move);
+  SV_SINGLE(c, "AfterMove", move->own(), nullptr, on(pokemon), target, *move);
   SV_EVENT(c, "AfterMove", on(pokemon), target, *move);
   if (move->has_flag(MoveFlag::Cantusetwice) && remove_volatile(c, pokemon, condition_of(move->id))) {
     add(c, {part::text("-hint"), part::between("Some effects can force a Pokemon to use ", part::move(move->id), " again in a row.")});

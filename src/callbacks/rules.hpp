@@ -6,11 +6,6 @@
 
 namespace sv {
 
-#define SV_RULE_BEGIN(Ident, line)                 \
-  SV_HANDLER(Rule, Ident, onBegin) {               \
-    add(c, {part::text("rule"), part::text(line)}); \
-    return relay::undefined;                       \
-  }
 SV_HANDLER(Rule, HPPercentageMod, onBegin) {
   add(c, {part::text("rule"), part::text("HP Percentage Mod: HP is shown in percentages")});
   c.b.report_percentages = true;
@@ -20,14 +15,34 @@ SV_HANDLER(Rule, CancelMod, onBegin) {
   c.b.support_cancel = true;
   return relay::undefined;
 }
-SV_RULE_BEGIN(EndlessBattleClause, "Endless Battle Clause: Forcing endless battles is banned")
-SV_RULE_BEGIN(SpeciesClause, "Species Clause: Limit one of each Pokemon")
-SV_RULE_BEGIN(OHKOClause, "OHKO Clause: OHKO moves are banned")
-SV_RULE_BEGIN(EvasionItemsClause, "Evasion Items Clause: Evasion items are banned")
-SV_RULE_BEGIN(EvasionMovesClause, "Evasion Moves Clause: Evasion moves are banned")
-SV_RULE_BEGIN(EvasionAbilitiesClause, "Evasion Abilities Clause: Evasion abilities are banned")
-SV_RULE_BEGIN(SleepMovesClause, "Sleep Moves Clause: Sleep-inducing moves are banned")
-#undef SV_RULE_BEGIN
+SV_HANDLER(Rule, EndlessBattleClause, onBegin) {
+  add(c, {part::text("rule"), part::text("Endless Battle Clause: Forcing endless battles is banned")});
+  return relay::undefined;
+}
+SV_HANDLER(Rule, SpeciesClause, onBegin) {
+  add(c, {part::text("rule"), part::text("Species Clause: Limit one of each Pokemon")});
+  return relay::undefined;
+}
+SV_HANDLER(Rule, OHKOClause, onBegin) {
+  add(c, {part::text("rule"), part::text("OHKO Clause: OHKO moves are banned")});
+  return relay::undefined;
+}
+SV_HANDLER(Rule, EvasionItemsClause, onBegin) {
+  add(c, {part::text("rule"), part::text("Evasion Items Clause: Evasion items are banned")});
+  return relay::undefined;
+}
+SV_HANDLER(Rule, EvasionMovesClause, onBegin) {
+  add(c, {part::text("rule"), part::text("Evasion Moves Clause: Evasion moves are banned")});
+  return relay::undefined;
+}
+SV_HANDLER(Rule, EvasionAbilitiesClause, onBegin) {
+  add(c, {part::text("rule"), part::text("Evasion Abilities Clause: Evasion abilities are banned")});
+  return relay::undefined;
+}
+SV_HANDLER(Rule, SleepMovesClause, onBegin) {
+  add(c, {part::text("rule"), part::text("Sleep Moves Clause: Sleep-inducing moves are banned")});
+  return relay::undefined;
+}
 
 // Team Preview. Its onBegin writes a line only under Tera Type Preview,
 // which the format does not have.

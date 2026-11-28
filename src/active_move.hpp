@@ -63,6 +63,9 @@ struct ActiveMove {
   bool override_offensive_target = false;
   // The handlers of its own it has lost: `delete move.onHit`.
   bool no_on_hit = false;
+  // A move Showdown made up from a few fields (a Future Sight landing): it
+  // has the id of a real move and none of that move's handlers.
+  bool detached = false;
 
   // What its use sets.
   Effect source_effect; // what the move was used from: a move that called it, an ability, `lockedmove`
@@ -84,6 +87,8 @@ struct ActiveMove {
   constexpr bool has_flag(MoveFlag f) const { return flags & flag(f); }
   constexpr bool ignores_immunity_to(Type t) const { return ignore_immunity || (ignore_immunity_types >> uint8_t(t) & 1); }
   MoveHitData& hit_data_of(Ref target) { return hit_data[target.side]; }
+  // The effect whose handlers are the move's own.
+  constexpr Effect own() const { return detached ? Effect{} : effect(id); }
 };
 
 // Dex.getActiveMove: a fresh copy of a move's data.

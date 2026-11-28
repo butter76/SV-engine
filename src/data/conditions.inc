@@ -35,6 +35,16 @@
   {.holder = Holder::Standalone}, // zacian
   {.holder = Holder::Standalone}, // zamazenta
   {.holder = Holder::Standalone, .duration = 2}, // rolloutstorage
+  {.holder = Holder::Move, .duration = 1}, // shelltrap
+  {.holder = Holder::Move, .duration = 3}, // telekinesis
+  {.holder = Holder::Move, .duration = 1}, // obstruct
+  {.holder = Holder::Move, .duration = 1}, // kingsshield
+  {.holder = Holder::Move, .duration = 1}, // maxguard
+  {.holder = Holder::Move, .duration = 2}, // skydrop
+  {.holder = Holder::Move, .duration = 5}, // healblock
+  {.holder = Holder::Move, .duration = 5}, // embargo
+  {.holder = Holder::Move, .duration = 1}, // iceball
+  {.holder = Holder::Move, .no_copy = true}, // nightmare
   {.holder = Holder::Move, .duration = 2}, // fly
   {.holder = Holder::Move, .duration = 5, .no_copy = true}, // disable
   {.holder = Holder::Move, .duration = 5}, // mist
@@ -142,22 +152,11 @@
   {.holder = Holder::Ability, .no_copy = true}, // quarkdrive
   {.holder = Holder::Item, .duration = 2}, // micleberry
   {.holder = Holder::Standalone, .bare = true}, // substitutebroken
-  {.holder = Holder::Standalone, .bare = true}, // nightmare
-  {.holder = Holder::Standalone, .bare = true}, // skydrop
   {.holder = Holder::Standalone, .bare = true}, // partialtrappinglock
   {.holder = Holder::Standalone, .bare = true}, // fakepartiallytrapped
-  {.holder = Holder::Standalone, .bare = true}, // iceball
-  {.holder = Holder::Standalone, .bare = true}, // embargo
-  {.holder = Holder::Standalone, .bare = true}, // healblock
-  {.holder = Holder::Standalone, .bare = true}, // maxguard
-  {.holder = Holder::Standalone, .bare = true}, // kingsshield
-  {.holder = Holder::Standalone, .bare = true}, // obstruct
-  {.holder = Holder::Standalone, .bare = true}, // telekinesis
-  {.holder = Holder::Standalone, .bare = true}, // shelltrap
   {.holder = Holder::Standalone, .bare = true}, // recoil
   {.holder = Holder::Standalone, .bare = true}, // drain
   {.holder = Holder::Standalone, .bare = true}, // strugglerecoil
-  {.holder = Holder::Standalone, .bare = true}, // confused
   {.holder = Holder::Standalone, .bare = true}, // zpower
   {.holder = Holder::Standalone, .bare = true}, // typechange
   {.holder = Holder::Standalone, .bare = true}, // typeadd

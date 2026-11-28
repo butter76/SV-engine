@@ -1652,8 +1652,9 @@ enum class Move : uint16_t {
   UpperHand,
   MalignantChain,
   Recharge,
+  Confused,
 };
-inline constexpr int MOVES = 687;
+inline constexpr int MOVES = 688;
 
 enum class Ability : uint16_t {
   None,
@@ -2262,6 +2263,16 @@ enum class Condition : uint16_t {
   Zacian,
   Zamazenta,
   Rolloutstorage,
+  ShellTrap,
+  Telekinesis,
+  Obstruct,
+  KingsShield,
+  MaxGuard,
+  SkyDrop,
+  HealBlock,
+  Embargo,
+  IceBall,
+  Nightmare,
   Fly,
   Disable,
   Mist,
@@ -2369,22 +2380,11 @@ enum class Condition : uint16_t {
   QuarkDrive,
   MicleBerry,
   Substitutebroken,
-  Nightmare,
-  Skydrop,
   Partialtrappinglock,
   Fakepartiallytrapped,
-  Iceball,
-  Embargo,
-  Healblock,
-  Maxguard,
-  Kingsshield,
-  Obstruct,
-  Telekinesis,
-  Shelltrap,
   Recoil,
   Drain,
   Strugglerecoil,
-  Confused,
   Zpower,
   Typechange,
   Typeadd,
@@ -2396,7 +2396,7 @@ enum class Condition : uint16_t {
   Lingeringaroma,
   Mindblown,
 };
-inline constexpr int CONDITIONS = 169;
+inline constexpr int CONDITIONS = 168;
 
 enum class Rule : uint8_t {
   None,
@@ -2583,6 +2583,7 @@ enum class Callback : uint8_t {
   onAnyAfterTerastallization,
   onAnyBasePower,
   onAnyDamage,
+  onAnyDragOut,
   onAnyFaint,
   onAnyInvulnerability,
   onAnyModifyAccuracy,
@@ -2637,7 +2638,6 @@ enum class Callback : uint8_t {
   onFoeTrapPokemon,
   onFoeTryEatItem,
   onFoeTryMove,
-  onFractional,
   onFractionalPriority,
   onHit,
   onHitField,

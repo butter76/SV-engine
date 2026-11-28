@@ -223,7 +223,7 @@ inline bool is_semi_invulnerable(Ctx& c, Ref r) {
 }
 // Pokemon.isProtected.
 inline bool is_protected(Ctx& c, Ref r) {
-  for (const Condition v : {Condition::Protect, Condition::Detect, Condition::Maxguard, Condition::Kingsshield, Condition::SpikyShield,
+  for (const Condition v : {Condition::Protect, Condition::Detect, Condition::MaxGuard, Condition::KingsShield, Condition::SpikyShield,
                             Condition::BanefulBunker, Condition::Obstruct, Condition::SilkTrap, Condition::BurningBulwark}) {
     if (has_volatile(c.b, r, v)) return true;
   }
