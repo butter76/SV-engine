@@ -203,3 +203,54 @@ Ability: Dancer
 - Swords Dance
 - Teeter Dance
 - Rock Wrecker
+
+=== berries: Bug Bite eats what it steals, Belch after a berry, Covet, a Grepa Berry that is no meal ===
+Kingambit (M) @ Figy Berry
+Ability: Run Away
+- Bug Bite
+- Belch
+- Covet
+- Acrobatics
+
+Tsareena (F) @ Cheri Berry
+Ability: Run Away
+- Bug Bite
+- Thunder Wave
+- Covet
+- Belch
+
+Samurott-Hisui (M) @ Grepa Berry
+Ability: Run Away
+- Bug Bite
+- Belch
+- Covet
+- Quick Attack
+
+=== berries and a Destiny Knot: attraction comes back ===
+Lokix (M)
+Ability: Run Away
+- Bug Bite
+- Belch
+- Covet
+- Attract
+
+Snorlax (F) @ Aguav Berry
+Ability: Run Away
+- Belch
+- Covet
+- Bug Bite
+- Attract
+
+Talonflame (F) @ Chople Berry
+Ability: Run Away
+- Acrobatics
+- Belch
+- Bug Bite
+- Attract
+
+Gengar (M) @ Destiny Knot
+Ability: Run Away
+- Bug Bite
+- Belch
+- Covet
+- Attract

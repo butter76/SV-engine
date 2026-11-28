@@ -86,13 +86,13 @@ SV_HANDLER(Move, Assurance, basePowerCallback) {
 }
 
 // --- attract ---
-inline bool opposite_genders(Ctx& c, Ref a, Ref b) {
+inline bool moves_1_opposite_genders(Ctx& c, Ref a, Ref b) {
   const Gender ga = mon(c, a).gender, gb = mon(c, b).gender;
   return (ga == Gender::Male && gb == Gender::Female) || (ga == Gender::Female && gb == Gender::Male);
 }
 SV_HANDLER(Condition, Attract, onStart) {
   const Ref pokemon = t.pokemon;
-  if (!opposite_genders(c, pokemon, source)) return relay::no;
+  if (!moves_1_opposite_genders(c, pokemon, source)) return relay::no;
   if (!SV_EVENT(c, "Attract", on(pokemon), source).truthy()) return relay::no;
   if (source_effect.is(Ability::CuteCharm)) {
     add(c, {part::text("-start"), part::pokemon(c.b, pokemon), part::text("Attract"), part::text("[from] ability: Cute Charm"), part::of(c.b, source)});
@@ -120,7 +120,7 @@ SV_HANDLER(Condition, Attract, onEnd) {
   add(c, {part::text("-end"), part::pokemon(c.b, t.pokemon), part::text("Attract"), part::text("[silent]")});
   return relay::undefined;
 }
-SV_HANDLER(Move, Attract, onTryImmunity) { return relay::boolean(opposite_genders(c, t.pokemon, source)); }
+SV_HANDLER(Move, Attract, onTryImmunity) { return relay::boolean(moves_1_opposite_genders(c, t.pokemon, source)); }
 
 // --- aurawheel ---
 SV_HANDLER(Move, AuraWheel, onTry) {
@@ -186,29 +186,16 @@ SV_HANDLER(Move, Avalanche, basePowerCallback) {
 
 // --- axekick ---
 SV_HANDLER(Move, AxeKick, onMoveFail) {
-  // this.damage(source.baseMaxhp / 2, source, source, this.dex.conditions.get('Axe Kick')).
-  // Showdown has no condition of that name and makes an empty one, named for
-  // its id: `axekick`. The tables have no such condition (it is not in
-  // tools/gen_tables.cjs's MADE_UP), so the damage is dealt as by another of
-  // the made-up ones, which nothing tells apart from it, and the line that
-  // names it is then written as Showdown writes it.
-  const size_t lines = c.out.log.size();
-  damage(c, double(mon(c, source).base_maxhp) / 2, source, source, effect(Condition::Mindblown));
-  for (size_t i = lines; i < c.out.log.size(); i++) {
-    Line& line = c.out.log[i];
-    for (int k = 0; k < line.n; k++) {
-      Part& p = line.parts[size_t(k)];
-      if (p.kind == Part::Kind::Fullname && p.effect_kind == EffectKind::Condition && p.id() == uint16_t(Condition::Mindblown)) {
-        p = part::text("[from] axekick");
-      }
-    }
-  }
+  // onMoveFail(target, source, move). `this.dex.conditions.get('Axe Kick')`:
+  // the move carries no condition, so Showdown makes an empty one named for
+  // the id, which the log writes as `[from] axekick`.
+  damage(c, double(mon(c, source).base_maxhp) / 2, source, source, effect(Condition::AxeKick));
   return relay::undefined;
 }
 
 // --- banefulbunker, burningbulwark ---
 // The two conditions' onTryHit: Protect, and a status for whoever made contact.
-inline Relay protect_and_punish(Ctx& c, Ref target, Ref source, ActiveMove& move, bool block_status, Condition status, Move punisher) {
+inline Relay moves_1_protect_and_punish(Ctx& c, Ref target, Ref source, ActiveMove& move, bool block_status, Condition status, Move punisher) {
   if (check_move_bypasses_protect(c, move, source, target, block_status)) return relay::undefined;
   if (move.smart_target == Tri::True) {
     move.smart_target = Tri::False;
@@ -236,7 +223,7 @@ SV_HANDLER(Condition, BanefulBunker, onStart) {
   return relay::undefined;
 }
 SV_HANDLER(Condition, BanefulBunker, onTryHit) {
-  return protect_and_punish(c, t.pokemon, source, *c.event.move, true, Condition::Psn, Move::BanefulBunker);
+  return moves_1_protect_and_punish(c, t.pokemon, source, *c.event.move, true, Condition::Psn, Move::BanefulBunker);
 }
 SV_HANDLER(Condition, BanefulBunker, onHit) {
   // `if (move.isZOrMaxPowered && ...)`: no move of Gen 9 is.
@@ -347,14 +334,14 @@ SV_HANDLER(Move, Block, onHit) { return add_volatile(c, t.pokemon, Condition::Tr
 
 // --- bounce, dig ---
 // The onTryMove of a move that charges for a turn.
-inline Relay charge_turn(Ctx& c, Ref attacker, Ref defender, ActiveMove& move) {
+inline Relay moves_1_charge_turn(Ctx& c, Ref attacker, Ref defender, ActiveMove& move) {
   if (remove_volatile(c, attacker, condition_of(move.id))) return relay::undefined;
   add(c, {part::text("-prepare"), part::pokemon(c.b, attacker), part::move(move.id)});
   if (!SV_EVENT(c, "ChargeMove", on(attacker), defender, move).truthy()) return relay::undefined;
   add_volatile(c, attacker, Condition::Twoturnmove, defender);
   return relay::null;
 }
-SV_HANDLER(Move, Bounce, onTryMove) { return charge_turn(c, t.pokemon, source, *c.event.move); }
+SV_HANDLER(Move, Bounce, onTryMove) { return moves_1_charge_turn(c, t.pokemon, source, *c.event.move); }
 SV_HANDLER(Condition, Bounce, onInvulnerability) {
   // onInvulnerability(target, source, move). Some of these are not moves of Gen 9.
   const std::string_view id = id_of(c.event.move->id);
@@ -423,7 +410,7 @@ SV_HANDLER(Condition, BurningBulwark, onStart) {
   return relay::undefined;
 }
 SV_HANDLER(Condition, BurningBulwark, onTryHit) {
-  return protect_and_punish(c, t.pokemon, source, *c.event.move, false, Condition::Brn, Move::BurningBulwark);
+  return moves_1_protect_and_punish(c, t.pokemon, source, *c.event.move, false, Condition::Brn, Move::BurningBulwark);
 }
 SV_HANDLER(Condition, BurningBulwark, onHit) {
   // `if (move.isZOrMaxPowered && ...)`: no move of Gen 9 is.
@@ -455,7 +442,7 @@ SV_HANDLER(Move, Celebrate, onTryHit) {
 }
 
 // --- charge ---
-inline void charge_start(Ctx& c, Ref pokemon, Effect effect_) {
+inline void moves_1_charge_start(Ctx& c, Ref pokemon, Effect effect_) {
   if (effect_.is(Ability::Electromorphosis) || effect_.is(Ability::WindPower)) {
     if (!c.active_move) unported("Charge from an ability with no move in use");
     add(c, {part::text("-start"), part::pokemon(c.b, pokemon), part::text("Charge"), part::move(c.active_move->id), part::from(effect_)});
@@ -464,11 +451,11 @@ inline void charge_start(Ctx& c, Ref pokemon, Effect effect_) {
   }
 }
 SV_HANDLER(Condition, Charge, onStart) {
-  charge_start(c, t.pokemon, source_effect);
+  moves_1_charge_start(c, t.pokemon, source_effect);
   return relay::undefined;
 }
 SV_HANDLER(Condition, Charge, onRestart) {
-  charge_start(c, t.pokemon, source_effect);
+  moves_1_charge_start(c, t.pokemon, source_effect);
   return relay::undefined;
 }
 SV_HANDLER(Condition, Charge, onBasePower) {
@@ -824,7 +811,7 @@ SV_HANDLER(Move, Detect, onHit) {
 }
 
 // --- dig ---
-SV_HANDLER(Move, Dig, onTryMove) { return charge_turn(c, t.pokemon, source, *c.event.move); }
+SV_HANDLER(Move, Dig, onTryMove) { return moves_1_charge_turn(c, t.pokemon, source, *c.event.move); }
 SV_HANDLER(Condition, Dig, onImmunity) {
   const Condition type = value.effect().condition();
   if (type == Condition::Sandstorm || type == Condition::Hail) return relay::no;

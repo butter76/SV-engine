@@ -242,9 +242,7 @@ inline void write_part(std::string& out, const Part& p, const Battle& b, const N
   case Part::Kind::PokeDetails: out += preview_details(details_text(p.species(), p.level, p.gender, p.shiny)); break;
   case Part::Kind::Health: out += health_text(p.hp(), p.maxhp(), p.status, secret); break;
   case Part::Kind::Ability: out += ABILITY_NAMES[p.id()].name; break;
-  // Showdown has no move `recharge`: the one it makes up is named for its id.
-  // (`Recharge`, the table's name, is what a request calls it.)
-  case Part::Kind::Move: out += p.id() == uint16_t(Move::Recharge) ? std::string_view("recharge") : MOVE_NAMES[p.id()].name; break;
+  case Part::Kind::Move: out += MOVE_NAMES[p.id()].name; break;
   case Part::Kind::Item: out += ITEM_NAMES[p.id()].name; break;
   case Part::Kind::Species: out += SPECIES_NAMES[p.id()].name; break;
   case Part::Kind::Type: out += TYPE_NAMES[p.id()].name; break;
