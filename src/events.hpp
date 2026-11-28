@@ -480,12 +480,17 @@ struct Listener {
   double sub_order = 0;
   uint32_t effect_order = 0;
 };
+// The handlers gathered for one event. Most events gather none, so the 48
+// places are left as they are until one is written.
 struct Listeners {
-  std::array<Listener, 48> list;
+  union {
+    std::array<Listener, 48> list;
+  };
   int n = 0;
+  Listeners() {}
   Listener& push(const Listener& l) {
     if (n == int(list.size())) unported("more than 48 handlers of one event");
-    return list[size_t(n++)] = l;
+    return *std::construct_at(&list[size_t(n++)], l);
   }
 };
 

@@ -300,6 +300,9 @@ struct ChoiceState {
   enum class Kind : uint8_t { None, Pass, Switch, InstaSwitch, RevivalBlessing, Move, Team } action = Kind::None;
   uint8_t target = 0xFF; // the team index of the Pokémon to switch to
   Move move = Move::None;
+  // The slot a move is aimed at. Nothing chosen in singles names one; a move
+  // the Pokémon is locked into takes the slot its last move was aimed at.
+  int8_t target_loc = 0;
   bool terastallize = false;
   // A team choice: the team indexes in the order chosen.
   std::array<uint8_t, TEAM_SIZE> team{};

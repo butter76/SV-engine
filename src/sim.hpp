@@ -512,7 +512,8 @@ inline void commit_choices(Ctx& c) {
       add_choice(c, {.choice = Choice::RevivalBlessing, .pokemon = active, .target = {s, choice.target}});
       break;
     case ChoiceState::Kind::Move:
-      add_choice(c, {.choice = Choice::Move, .pokemon = active, .move = choice.move, .terastallize = choice.terastallize});
+      add_choice(c, {.choice = Choice::Move, .pokemon = active, .move = choice.move, .target_loc = choice.target_loc,
+                     .terastallize = choice.terastallize});
       break;
     case ChoiceState::Kind::Pass:
     case ChoiceState::Kind::None: break;
@@ -600,6 +601,15 @@ inline ChoiceResult choose_move(Ctx& c, int s, int number, bool terastallize_) {
     if (p.maybe_locked) side.choice.cant_undo = true;
     side.choice.action = ChoiceState::Kind::Move;
     side.choice.move = locked;
+    // `pokemon.lastMoveTargetLoc || 0`, or the slot the volatile named after
+    // the move remembers (a two-turn move's). In singles the slot only shows
+    // when it is the Pokémon's own, left by a move that aims at its user
+    // (Metronome calling Petal Dance): Stalwart and Propeller Tail then follow
+    // the "original target" there and the Pokémon hits itself.
+    side.choice.target_loc = p.last_move_target_loc;
+    if (const EffectState* state = volatile_state(c.b, r, condition_of(locked)); state && state->target_loc) {
+      side.choice.target_loc = state->target_loc;
+    }
     return {};
   }
   if (!n_moves) {

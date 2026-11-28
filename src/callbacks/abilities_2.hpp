@@ -145,7 +145,10 @@ SV_HANDLER(Ability, FlowerVeil, onAllyTryBoost) {
 SV_HANDLER(Ability, FlowerVeil, onAllySetStatus) {
   const Ref target = t.pokemon;
   if (has_type(c, target, Type::Grass) && source && target != source && source_effect && id_of(source_effect) != "yawn") {
-    if (source_effect.is(Ability::Synchronize) || (source_effect.is_move() && !a2_has_secondaries(c, source_effect))) {
+    // `effect.name === 'Synchronize'` is never so: Synchronize passes its
+    // status on from an object made up with an id and no name (Safeguard asks
+    // for the id, and does write its line).
+    if (source_effect.is_move() && !a2_has_secondaries(c, source_effect)) {
       add(c, {part::text("-block"), part::pokemon(c.b, target), part::text("ability: Flower Veil"), part::of(c.b, holder(c))});
     }
     return relay::null;

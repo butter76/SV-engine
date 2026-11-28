@@ -77,7 +77,9 @@ add_test(NAME replay_ou COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/ou-4.t
 # random games seldom do (tests/teams/*).
 add_test(NAME replay_targeted COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace --complete)
 # Whole games that once differed: Synchronize passing a status to Comatose,
-# and a terrain set while the turn's end was counting the last one down.
+# a terrain set while the turn's end was counting the last one down, Flower
+# Veil stopping what Synchronize passes on (twice), and Stalwart following a
+# locked Petal Dance back to its user.
 add_test(NAME replay_regressions COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/regressions.trace --complete)
 
 # Not a test: how fast the engine plays the choices of a recorded trace.
