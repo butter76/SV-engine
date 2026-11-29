@@ -707,8 +707,13 @@ inline int resolve_action(Ctx& c, Action a, std::array<Action, 4>& out, bool mid
       if (has(effect(a.move), Callback::priorityChargeCallback)) {
         prepend({.choice = Choice::PriorityChargeMove, .pokemon = a.pokemon, .move = a.move});
       }
-      ActiveMove move = action_move(a);
-      a.fractional_priority = SV_EVENT(c, "FractionalPriority", on(a.pokemon), {}, move, relay::number(0)).number;
+      // Unheard, the fractional priority stays the 0 the event is given.
+      if (event_unheard(c, event_of<"FractionalPriority">(), on(a.pokemon))) {
+        a.fractional_priority = unheard(relay::number(0), false).number;
+      } else {
+        ActiveMove move = action_move(a);
+        a.fractional_priority = SV_EVENT(c, "FractionalPriority", on(a.pokemon), {}, move, relay::number(0)).number;
+      }
     } else if (a.choice == Choice::Switch || a.choice == Choice::InstaSwitch) {
       Pokemon& p = c.b.at(a.pokemon);
       if (p.switch_flag_move != Move::None) a.source_effect = effect(p.switch_flag_move);

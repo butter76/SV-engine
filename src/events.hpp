@@ -782,6 +782,16 @@ inline const Ctx::Present& present(Ctx& c) {
   else if (CHECK_MASKS) check_present(c);
   return c.present;
 }
+// An effect has just come into play, and what was known was current until
+// it did (`was_current`, asked before it was added): the masks are brought
+// up to date where they are, in place of being made anew at the next event.
+// `mask` is the part it is heard on: a Pokémon's, a side's or the field's.
+inline void came_into_play(Ctx& c, bool was_current, Effect e, Ctx::Present::Mask& mask) {
+  if (!was_current) return;
+  const detail::Mask& handled = detail::TABLE.of[size_t(detail::Index::index(e))].handled;
+  for (size_t w = 0; w < mask.size(); w++) mask[w] |= handled[w], c.present.any[w] |= handled[w];
+  c.present.key.stamps = c.b.stamps;
+}
 // What is known is of the battle as the last event found it. Whoever holds
 // the battle may have put another in its place between two calls of the
 // engine (a search that copies battles and keeps one context), and two

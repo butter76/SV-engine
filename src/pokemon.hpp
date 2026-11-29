@@ -913,8 +913,10 @@ inline Relay add_volatile(Ctx& c, Ref r, Condition status, Ref source, SourceEff
   }
   Relay result = SV_EVENT(c, "TryAddVolatile", on(r), source, source_effect, relay::effect(effect(status)));
   if (!result.truthy()) return result;
+  const bool known = present_is_current(c);
   EffectState& state = push_volatile(c, r, status);
   state = init_effect_state(c.b, true, HolderKind::Pokemon, r);
+  came_into_play(c, known, effect(status), c.present.pokemon[r.side]);
   state.source = source;
   state.source_slot = int8_t(source.side);
   state.source_effect = source_effect.effect;
@@ -1204,8 +1206,10 @@ inline Relay add_side_condition(Ctx& c, int side, Condition status, Ref source, 
     if (!has(effect(status), Callback::onSideRestart)) return relay::no;
     return SV_SINGLE(c, "SideRestart", effect(status), state, on_side(side), source, source_effect);
   }
+  const bool known = present_is_current(c);
   EffectState& state = push_condition(c, s.side_conditions, s.n_side_conditions, status);
   state = init_effect_state(c.b, true, HolderKind::Side, {}, side);
+  came_into_play(c, known, effect(status), c.present.side[size_t(side)]);
   state.source = source;
   state.source_slot = int8_t(source.side);
   state.duration = data(status).duration;
@@ -1237,8 +1241,10 @@ inline Relay add_slot_condition(Ctx& c, int side, Condition status, Ref source, 
     if (!has(effect(status), Callback::onRestart)) return relay::no;
     return SV_SINGLE(c, "Restart", effect(status), state, on_side(side), source, source_effect);
   }
+  const bool known = present_is_current(c);
   EffectState& state = push_condition(c, s.slot_conditions, s.n_slot_conditions, status);
   state = init_effect_state(c.b, true, HolderKind::Side, {}, side);
+  came_into_play(c, known, effect(status), c.present.pokemon[size_t(side)]);
   state.source = source;
   state.source_slot = int8_t(source.side);
   state.is_slot_condition = true;
