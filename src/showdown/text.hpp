@@ -192,6 +192,15 @@ struct Cursor {
     // Room for the quotes and for every character as the longest escape.
     need(text.size() * 6 + 2);
     *at++ = '"';
+    // Most have nothing to escape, and are copied as they are.
+    bool plain = true;
+    for (const char ch : text) plain &= static_cast<unsigned char>(ch) >= 0x20 && ch != '"' && ch != '\\';
+    if (plain) {
+      std::memcpy(at, text.data(), text.size());
+      at += text.size();
+      *at++ = '"';
+      return;
+    }
     for (const char ch : text) {
       const auto escape = [&](char with) { *at++ = '\\', *at++ = with; };
       switch (ch) {
