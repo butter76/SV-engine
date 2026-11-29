@@ -642,16 +642,29 @@ inline ActiveMove action_move(const Action& a) {
 }
 
 // Battle.getActionSpeed (battle.ts:2673).
+// (A Pokémon's speed is worked out again here though updateSpeed has just
+// worked it out, and that cannot be spared: the handlers of ModifySpe and
+// ModifyBoost are put in order by their holders' speeds, the other Pokémon's
+// has been written since, and a tie that was not one before is shuffled.)
 inline void get_action_speed(Ctx& c, Action& a) {
   if (a.choice == Choice::Move) {
-    ActiveMove move = action_move(a);
-    Relay priority = relay::number(data(a.move).priority);
-    const Ref target = get_target(c, a.pokemon, a.move, move.target, a.target_loc);
-    priority = SV_SINGLE(c, "ModifyPriority", effect(a.move), nullptr, on(a.pokemon), target, {}, priority);
-    priority = SV_EVENT(c, "ModifyPriority", on(a.pokemon), target, move, priority);
-    a.priority = priority.number + a.fractional_priority;
-    a.move_priority = int8_t(priority.number);
-    a.prankster_boosted = move.prankster_boosted;
+    const MoveData& d = data(a.move);
+    const Ref target = get_target(c, a.pokemon, a.move, d.target, a.target_loc);
+    if (!has(effect(a.move), event_of<"ModifyPriority">().on) && event_unheard(c, event_of<"ModifyPriority">(), on(a.pokemon), target)) {
+      // Nothing changes the move's priority: the move as Showdown keeps it
+      // on the action (action_move) need not be made to ask.
+      const Relay priority = unheard(relay::number(d.priority), false);
+      a.priority = priority.number + a.fractional_priority;
+      a.move_priority = int8_t(priority.number);
+    } else {
+      ActiveMove move = action_move(a);
+      Relay priority = relay::number(d.priority);
+      priority = SV_SINGLE(c, "ModifyPriority", effect(a.move), nullptr, on(a.pokemon), target, {}, priority);
+      priority = SV_EVENT(c, "ModifyPriority", on(a.pokemon), target, move, priority);
+      a.priority = priority.number + a.fractional_priority;
+      a.move_priority = int8_t(priority.number);
+      a.prankster_boosted = move.prankster_boosted;
+    }
   }
   if (!a.pokemon) a.speed = 1;
   else a.speed = double(get_action_speed(c, a.pokemon));

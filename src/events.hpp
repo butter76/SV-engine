@@ -763,6 +763,12 @@ inline bool nobody_hears(const Ctx::Present& known, Subject t, const EventNames&
   for (size_t w = 0; w < known.any.size(); w++) heard |= known.any[w] & e.heard[w];
   return !heard;
 }
+// Whether run_event would end on its test of the masks, with nothing to call:
+// what it would then give back is what it was given (`unheard`), and a
+// caller that knows so can spare itself making what it would have passed.
+inline bool event_unheard(Ctx& c, const EventNames& e, Subject t, Ref source = {}) {
+  return !CHECK_MASKS && nobody_hears(present(c), t, e, source);
+}
 // Whether a gathering that `known` says finds nothing is to be left out. With
 // SV_CHECK_MASKS it is made all the same, and must find nothing.
 inline void check_nothing_gathered(bool expected_nothing, int before, const Listeners& out) {
@@ -884,8 +890,19 @@ inline void find_event_handlers(Ctx& c, Subject t, const EventNames& e, Ref sour
   const bool prefixed = e.prefixed;
   const bool bubble_down = t.kind == HolderKind::Side;
   int target_side = t.kind == HolderKind::Side ? t.side : -1;
-  const auto pokemon = [&](Ref r, Callback name) { find_pokemon_event_handlers(c, r, name, out, false, known); };
-  const auto side_handlers = [&](int side, Callback name) { find_side_event_handlers(c, side, name, out, false, {}, known); };
+  // The masks are asked here, before the call, which most of these end on.
+  const auto pokemon = [&](Ref r, Callback name) {
+    if (name == NO_CALLBACK) return;
+    if (!CHECK_MASKS && known->key.active[r.side] == r.index && !detail::test(known->pokemon[r.side], name) &&
+        !(name == ON_SWITCH_IN && detail::test(known->pokemon[r.side], ON_START))) {
+      return;
+    }
+    find_pokemon_event_handlers(c, r, name, out, false, known);
+  };
+  const auto side_handlers = [&](int side, Callback name) {
+    if (name == NO_CALLBACK || (!CHECK_MASKS && !detail::test(known->side[size_t(side)], name))) return;
+    find_side_event_handlers(c, side, name, out, false, {}, known);
+  };
   if (t.kind == HolderKind::Pokemon && (c.b.at(t.pokemon).is_active || (source && c.b.at(source).is_active))) {
     const Ref self = t.pokemon;
     pokemon(self, e.on);
@@ -914,7 +931,7 @@ inline void find_event_handlers(Ctx& c, Subject t, const EventNames& e, Ref sour
     else if (prefixed) side_handlers(side, e.foe);
     if (prefixed) side_handlers(side, e.any);
   }
-  find_field_event_handlers(c, e.on, out, false, {}, known);
+  if (e.on != NO_CALLBACK && (CHECK_MASKS || detail::test(known->field, e.on))) find_field_event_handlers(c, e.on, out, false, {}, known);
   find_battle_event_handlers(c, e.on, out);
 }
 

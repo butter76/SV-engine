@@ -330,10 +330,13 @@ inline double calculate_stat(Ctx& c, Ref r, Stat stat, int boost, double modifie
     if (stat == Stat::Def) value = p.stored_stats.spd;
     else if (stat == Stat::Spd) value = p.stored_stats.def;
   }
-  SparseBoosts boosts;
-  boosts.set(boost_id(stat), boost);
-  boosts = SV_EVENT(c, "ModifyBoost", on(stat_user ? stat_user : r), {}, {}, relay::boosts(boosts)).boosts();
-  boost = boosts.get(boost_id(stat));
+  // Unheard, ModifyBoost gives the boosts back as they were.
+  if (!event_unheard(c, event_of<"ModifyBoost">(), on(stat_user ? stat_user : r))) {
+    SparseBoosts boosts;
+    boosts.set(boost_id(stat), boost);
+    boosts = SV_EVENT(c, "ModifyBoost", on(stat_user ? stat_user : r), {}, {}, relay::boosts(boosts)).boosts();
+    boost = boosts.get(boost_id(stat));
+  }
   value = apply_boost(value, boost);
   return modify(value, modifier);
 }
@@ -346,9 +349,12 @@ inline double get_stat(Ctx& c, Ref r, Stat stat, bool unboosted, bool unmodified
     else if (stat == Stat::Spd) stat = Stat::Def;
   }
   if (!unboosted) {
-    SparseBoosts boosts = sparse(p.boosts);
-    if (!unmodified) boosts = SV_EVENT(c, "ModifyBoost", on(r), {}, {}, relay::boosts(boosts)).boosts();
-    value = apply_boost(value, boosts.get(boost_id(stat)));
+    int boost = p.boosts[boost_id(stat)];
+    // Unheard, ModifyBoost gives the boosts back as they were.
+    if (!unmodified && !event_unheard(c, event_of<"ModifyBoost">(), on(r))) {
+      boost = SV_EVENT(c, "ModifyBoost", on(r), {}, {}, relay::boosts(sparse(p.boosts))).boosts().get(boost_id(stat));
+    }
+    value = apply_boost(value, boost);
   }
   if (!unmodified) value = run_event(c, modify_stat_event(stat), on(r), {}, {}, relay::number(value)).number;
   if (stat == Stat::Spe && value > 10000) value = 10000;

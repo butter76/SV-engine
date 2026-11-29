@@ -44,7 +44,11 @@ inline Line& new_line(Ctx& c, std::initializer_list<Part> parts) {
   return line;
 }
 inline void add(Ctx& c, std::initializer_list<Part> parts) {
-  c.out.log_lines += is_split(new_line(c, parts)) ? 3 : 1;
+  // is_split, asked of the parts as they were given.
+  bool split = false;
+  for (const Part& p : parts) split |= p.kind == Part::Kind::Details || p.kind == Part::Kind::Health;
+  new_line(c, parts);
+  c.out.log_lines += split ? 3 : 1;
 }
 // addSplit(side, secret): the line for one side, and an empty one for the others.
 inline void add_split(Ctx& c, int side, std::initializer_list<Part> parts) {

@@ -20,6 +20,9 @@ struct PRNG {
   uint64_t seed = 0;              // Gen5RNG: the seed, high word first
   std::array<uint8_t, 32> key{};  // SodiumRNG: the seed
 
+  // Whether two are at the same place of the same stream.
+  constexpr bool operator==(const PRNG& o) const { return sodium == o.sodium && seed == o.seed && key == o.key; }
+
   static constexpr PRNG gen5(uint64_t seed) {
     PRNG p;
     p.seed = seed;
