@@ -9,6 +9,7 @@
 #include <array>
 #include <bit>
 #include <cmath>
+#include <cstddef>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -228,19 +229,16 @@ struct Ctx {
   // (`present`, `find_event_handlers`). It is made anew when what it was made
   // from has changed, which the key tells.
   struct Present {
-    // Laid out with no gaps, so that two are compared as bytes.
+    // What the masks were made from, as far as it can change without a new
+    // state being made (see `present`).
     struct Key {
       uint32_t stamps = 0;
       std::array<uint8_t, 2> active{0xFF, 0xFF};
-      uint8_t format = 0, valid = 0;
+      bool valid = false;
       Condition weather{}, terrain{};
-      uint8_t pseudo_weathers = 0;
-      std::array<uint8_t, 2> n_side_conditions{}, n_slot_conditions{}, n_volatiles{};
-      uint8_t unused = 0;
-      std::array<Condition, 2> status{};
-      std::array<Ability, 2> ability{};
-      std::array<Item, 2> item{};
-      std::array<Species, 2> base_species{};
+      // The ability, item, last item and status of each Pokémon out, as they
+      // lie in the Pokémon.
+      std::array<uint64_t, 2> held{};
     } key;
     using Mask = std::array<uint64_t, (CALLBACKS + 63) / 64>;
     std::array<Mask, 2> pokemon{}, side{};
@@ -248,7 +246,6 @@ struct Ctx {
     Mask any{}; // all of them, and the format
   } present;
 };
-static_assert(sizeof(Ctx::Present::Key) == 36 && std::has_unique_object_representations_v<Ctx::Present::Key>);
 
 // A handler: (relay, target, source, sourceEffect), with the handler's own
 // effect and state in c.effect and c.effect_state, and the move in use (when
@@ -655,38 +652,46 @@ constexpr Condition species_condition(Species base_species) {
 
 // What is in play that could answer an event (Ctx::Present), made anew if
 // anything it was made from has changed. Nothing comes into play without
-// changing the key: which Pokémon are out, their statuses, abilities, items
-// and species, the weather and the terrain are in it, wherever they are
-// written; a volatile, a side's or a slot's condition and a pseudo-weather
-// are counted, and adding one raises `stamps` as well (push_volatile,
-// push_condition, init_effect_state), so that a list put in order and then
-// added to is not taken for the list it was. What has gone out of play may
-// still be counted, which costs a look and nothing else.
-inline const Ctx::Present& present(Ctx& c) {
-  Ctx::Present& known = c.present;
-  Ctx::Present::Key key;
-  key.valid = 1;
-  key.stamps = c.b.stamps;
-  key.format = c.b.format;
-  for (size_t s = 0; s < 2; s++) {
-    const Side& side = c.b.sides[s];
-    key.active[s] = side.active;
-    key.n_side_conditions[s] = side.n_side_conditions, key.n_slot_conditions[s] = side.n_slot_conditions;
-    if (side.active == 0xFF) continue;
-    const Pokemon& p = side.pokemon[side.active];
-    key.n_volatiles[s] = p.n_volatiles, key.status[s] = p.status, key.ability[s] = p.ability, key.item[s] = p.item;
-    key.base_species[s] = p.base_species;
-  }
-  key.weather = c.b.field.weather, key.terrain = c.b.field.terrain, key.pseudo_weathers = uint8_t(c.b.field.pseudo_weathers);
-  if (!std::memcmp(&key, &known.key, sizeof key)) return known;
-  known.key = key;
+// changing the key: which Pokémon are out, their statuses, abilities and
+// items, the weather and the terrain are in it, wherever they are written;
+// and `stamps` is raised by every new state (init_effect_state), by every
+// volatile, side condition and slot condition added (push_volatile,
+// push_condition), and where a Pokémon's base species is changed. What has
+// gone out of play may still be counted, which costs a look and nothing else.
+//
+// The four fields of a Pokémon that the key holds lie together, and are
+// read as one word.
+static_assert(std::is_standard_layout_v<Pokemon> && sizeof(Ability) == 2 && sizeof(Item) == 2 && sizeof(Condition) == 2 &&
+              offsetof(Pokemon, item) == offsetof(Pokemon, ability) + 2 && offsetof(Pokemon, status) == offsetof(Pokemon, ability) + 6);
+inline uint64_t held_of(const Pokemon& p) {
+  uint64_t word;
+  std::memcpy(&word, &p.ability, sizeof word);
+  return word;
+}
+inline bool present_is_current(const Ctx& c) {
+  const Ctx::Present::Key& key = c.present.key;
+  const Battle& b = c.b;
+  const Side& s0 = b.sides[0];
+  const Side& s1 = b.sides[1];
+  if (!key.valid || key.stamps != b.stamps || key.active[0] != s0.active || key.active[1] != s1.active) return false;
+  if (key.weather != b.field.weather || key.terrain != b.field.terrain) return false;
+  if (s0.active != 0xFF && key.held[0] != held_of(s0.pokemon[s0.active])) return false;
+  return s1.active == 0xFF || key.held[1] == held_of(s1.pokemon[s1.active]);
+}
+// The masks of what is in play now.
+inline void make_present(const Battle& b, Ctx::Present& known) {
   const auto add = [](Ctx::Present::Mask& mask, Effect e) {
     if (!e) return;
     const detail::Mask& handled = detail::TABLE.of[size_t(detail::Index::index(e))].handled;
     for (size_t w = 0; w < mask.size(); w++) mask[w] |= handled[w];
   };
+  known.key.valid = true;
+  known.key.stamps = b.stamps;
+  known.key.weather = b.field.weather, known.key.terrain = b.field.terrain;
   for (int s = 0; s < 2; s++) {
-    const Side& side = c.b.sides[size_t(s)];
+    const Side& side = b.sides[size_t(s)];
+    known.key.active[size_t(s)] = side.active;
+    known.key.held[size_t(s)] = 0;
     Ctx::Present::Mask& own = known.side[size_t(s)];
     own = {};
     for (int i = 0; i < side.n_side_conditions; i++) add(own, effect(side.side_conditions[size_t(i)].id));
@@ -694,6 +699,7 @@ inline const Ctx::Present& present(Ctx& c) {
     mask = {};
     if (side.active == 0xFF) continue;
     const Pokemon& p = side.pokemon[side.active];
+    known.key.held[size_t(s)] = held_of(p);
     add(mask, effect(p.status));
     for (int i = 0; i < p.n_volatiles; i++) add(mask, effect(p.volatiles[size_t(i)].id));
     add(mask, effect(p.ability));
@@ -702,23 +708,51 @@ inline const Ctx::Present& present(Ctx& c) {
     for (int i = 0; i < side.n_slot_conditions; i++) add(mask, effect(side.slot_conditions[size_t(i)].id));
   }
   known.field = {};
-  const Field& field = c.b.field;
+  const Field& field = b.field;
   for (int i = 0; i < field.pseudo_weathers; i++) add(known.field, field.pseudo_weather[size_t(i)].effect);
   add(known.field, effect(field.weather));
   add(known.field, effect(field.terrain));
   known.any = {};
-  add(known.any, effect(c.b.format_data().format));
+  add(known.any, effect(b.format_data().format));
   for (size_t w = 0; w < known.any.size(); w++) {
     known.any[w] |= known.pokemon[0][w] | known.pokemon[1][w] | known.side[0][w] | known.side[1][w] | known.field[w];
   }
-  return known;
+}
+#ifdef SV_CHECK_MASKS
+inline constexpr bool CHECK_MASKS = true;
+#else
+inline constexpr bool CHECK_MASKS = false;
+#endif
+[[gnu::noinline]] inline void remake_present(Ctx& c) { make_present(c.b, c.present); }
+// With SV_CHECK_MASKS: what is kept must have every bit that masks made now
+// would have, or the key let something into play unseen.
+[[gnu::noinline]] inline void check_present(const Ctx& c) {
+  Ctx::Present now;
+  make_present(c.b, now);
+  const auto within = [](const Ctx::Present::Mask& a, const Ctx::Present::Mask& b) {
+    for (size_t w = 0; w < a.size(); w++) {
+      if (a[w] & ~b[w]) return false;
+    }
+    return true;
+  };
+  const Ctx::Present& kept = c.present;
+  if (!within(now.pokemon[0], kept.pokemon[0]) || !within(now.pokemon[1], kept.pokemon[1]) || !within(now.side[0], kept.side[0]) ||
+      !within(now.side[1], kept.side[1]) || !within(now.field, kept.field) || !within(now.any, kept.any)) {
+    std::fputs("something came into play that the masks' key did not see\n", stderr);
+    std::abort();
+  }
+}
+inline const Ctx::Present& present(Ctx& c) {
+  if (!present_is_current(c)) [[unlikely]] remake_present(c);
+  else if (CHECK_MASKS) check_present(c);
+  return c.present;
 }
 // What is known is of the battle as the last event found it. Whoever holds
 // the battle may have put another in its place between two calls of the
 // engine (a search that copies battles and keeps one context), and two
 // battles can have the same key and different volatiles; so each call into
 // the engine begins by forgetting.
-inline void forget_present(Ctx& c) { c.present.key.valid = 0; }
+inline void forget_present(Ctx& c) { c.present.key.valid = false; }
 // Whether nothing in play has a handler under any name runEvent would look
 // under for this event. It is only known when the Pokémon the event is of
 // and the one it is from are ones out, which `known` was made from.
@@ -731,11 +765,6 @@ inline bool nobody_hears(const Ctx::Present& known, Subject t, const EventNames&
 }
 // Whether a gathering that `known` says finds nothing is to be left out. With
 // SV_CHECK_MASKS it is made all the same, and must find nothing.
-#ifdef SV_CHECK_MASKS
-inline constexpr bool CHECK_MASKS = true;
-#else
-inline constexpr bool CHECK_MASKS = false;
-#endif
 inline void check_nothing_gathered(bool expected_nothing, int before, const Listeners& out) {
   if (CHECK_MASKS && expected_nothing && out.n != before) {
     std::fputs("a handler was gathered where the masks say there is none\n", stderr);
@@ -970,30 +999,37 @@ template <EventId Id> constexpr const EventNames& event_of() { return EVENT<Id>;
 // fast_exit (priorityEvent) any return does. With `as_array` the event is
 // run as Showdown runs one whose target is a list of one Pokémon: a handler's
 // answer is kept only if it is falsy, and the result is not modified.
+// What runEvent comes to with no handler to call.
+inline Relay unheard(Relay value, bool as_array) {
+  if (value.undefined() || value.is_null()) return relay::yes;
+  if (!as_array && value.is_number() && value.number >= 0 && value.number == std::floor(value.number)) {
+    value.number = modify(value.number, 1);
+  }
+  return value;
+}
+[[gnu::noinline]] inline Relay run_event_heard(Ctx& c, const EventNames& e, Subject t, Ref source, const SourceEffect& source_effect,
+                                               Relay value, bool on_effect, bool fast_exit, bool as_array, bool nobody);
+// Most events are heard by nobody, and end here on a test of the masks.
 inline Relay run_event(Ctx& c, const EventNames& e, Subject t, Ref source = {}, SourceEffect source_effect = {},
                        Relay value = relay::undefined, bool on_effect = false, bool fast_exit = false, bool as_array = false) {
-  if (c.event_depth >= 8) unported("an event stack eight deep");
   if (t.kind == HolderKind::None) t = BATTLE;
+  const bool nobody = nobody_hears(present(c), t, e, source);
+  if (nobody && !CHECK_MASKS && !(on_effect && has(source_effect.effect, e.on))) return unheard(value, as_array);
+  return run_event_heard(c, e, t, source, source_effect, value, on_effect, fast_exit, as_array, nobody);
+}
+inline Relay run_event_heard(Ctx& c, const EventNames& e, Subject t, Ref source, const SourceEffect& source_effect, Relay value,
+                             bool on_effect, bool fast_exit, bool as_array, bool nobody) {
+  if (c.event_depth >= 8) unported("an event stack eight deep");
   Listeners handlers;
   if (on_effect && !(source_effect.move && source_effect.move->detached) && has(source_effect.effect, e.on)) {
     gather(c, handlers, {source_effect.effect, e.on}, nullptr, t, e.on);
   }
-  // Most events are heard by nobody, and end here.
-  const Ctx::Present& known = present(c);
-  const bool nobody = nobody_hears(known, t, e, source);
   if (!nobody || CHECK_MASKS) {
     const int before = handlers.n;
-    find_event_handlers(c, t, e, source, handlers, &known);
+    find_event_handlers(c, t, e, source, handlers, &c.present);
     check_nothing_gathered(nobody, before, handlers);
   }
-  if (!handlers.n) {
-    // What the rest of this function comes to with no handler to call.
-    if (value.undefined() || value.is_null()) return relay::yes;
-    if (!as_array && value.is_number() && value.number >= 0 && value.number == std::floor(value.number)) {
-      value.number = modify(value.number, 1);
-    }
-    return value;
-  }
+  if (!handlers.n) return unheard(value, as_array);
 
   // Four events are sorted left to right, and a priority event by its own
   // order; neither shuffles ties, and JavaScript's sort keeps their order.

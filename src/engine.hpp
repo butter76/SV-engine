@@ -471,6 +471,7 @@ inline bool resolve_faints(Ctx& c, bool last_faint_first, bool check_win_if_no_f
       SV_SINGLE(c, "End", effect(p.item), &p.item_state, on(f.target));
       if (p.forme_regression && !p.transformed) {
         p.base_species = p.set.species;
+        b.stamps++; // a species can answer events (Ctx::Present)
         p.base_ability = p.set.ability;
       }
       clear_volatile(c, f.target, false);

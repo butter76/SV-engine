@@ -448,6 +448,7 @@ inline bool forme_change(Ctx& c, Ref r, Species species, Effect source, bool is_
   const Species shown = p.illusion ? c.b.at(p.illusion).species : species;
   if (is_permanent) {
     p.base_species = species;
+    c.b.stamps++; // a species can answer events (Ctx::Present)
     p.details_species = species;
     add(c, {part::text("detailschange"), part::pokemon(c.b, r), part::details_only(c.b, r)});
     update_max_hp(c, r);

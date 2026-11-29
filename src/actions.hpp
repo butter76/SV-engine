@@ -82,8 +82,10 @@ inline bool switch_in(Ctx& c, Ref r, Effect source_effect, bool is_drag) {
     old.pursuit_activated = false;
     old.skip_pursuit = false;
     old.position = p.position;
+    side.at_position[old.position] = old_ref.index;
     if (old.fainted) old.status = Condition::None;
     p.position = 0;
+    side.at_position[0] = r.index;
   }
   p.is_active = true;
   side.active = r.index;
@@ -1247,6 +1249,7 @@ inline void terastallize(Ctx& c, Ref pokemon) {
   if (data(p.species).base_species == Species::Morpeko && !p.transformed && p.base_species != p.species) {
     p.forme_regression = true;
     p.base_species = p.species;
+    c.b.stamps++; // a species can answer events (Ctx::Present)
     p.details_species = p.species;
   }
   SV_EVENT(c, "AfterTerastallization", on(pokemon));

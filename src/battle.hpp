@@ -320,6 +320,9 @@ struct SideCondition {
 
 struct Side {
   std::array<Pokemon, TEAM_SIZE> pokemon{};
+  // The team index of the Pokémon at each position (`Pokemon::position` the
+  // other way round), or 0xFF: kept wherever a position is written.
+  std::array<uint8_t, TEAM_SIZE> at_position{0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
   std::array<SideCondition, 16> side_conditions{};
   uint8_t n_side_conditions = 0;
   // Side.slotConditions[0]: conditions of the side's one slot (Wish, Healing
@@ -452,10 +455,15 @@ struct Battle {
 
 // The team index of the Pokémon at a position of `side.pokemon`.
 constexpr uint8_t index_at(const Side& s, int position) {
-  for (uint8_t i = 0; i < s.size; i++) {
-    if (s.pokemon[i].position == position) return i;
+#ifdef SV_CHECK_MASKS
+  // What is kept must be what a look through the team finds.
+  uint8_t found = 0xFF;
+  for (uint8_t i = 0; i < s.size && found == 0xFF; i++) {
+    if (s.pokemon[i].position == position) found = i;
   }
-  return 0xFF;
+  if (found != (position >= 0 && position < TEAM_SIZE ? s.at_position[size_t(position)] : uint8_t(0xFF))) std::abort();
+#endif
+  return position >= 0 && position < TEAM_SIZE ? s.at_position[size_t(position)] : uint8_t(0xFF);
 }
 // A side's active Pokémon, or none.
 constexpr Ref active_of(const Battle& b, int side) {

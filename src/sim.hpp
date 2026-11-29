@@ -35,6 +35,7 @@ inline void make_pokemon(Ctx& c, Ref r, const Set& set) {
   }
   p.base_moves = p.moves;
   p.position = r.index;
+  c.b.sides[r.side].at_position[r.index] = r.index;
   p.base_ability = p.ability = set.ability;
   p.ability_state = init_effect_state(c.b, set.ability != Ability::None, HolderKind::Pokemon, r);
   p.item = set.item;
@@ -349,8 +350,10 @@ inline bool run_action(Ctx& c, const Action& action) {
     Side& side = b.sides[action.pokemon.side];
     if (action.index == 0) {
       for (int i = 0; i < side.size; i++) side.pokemon[size_t(i)].position = 0xFF;
+      side.at_position.fill(0xFF);
     }
     b.at(action.pokemon).position = action.index;
+    side.at_position[action.index] = action.pokemon.index;
     return false;
   }
   case Choice::InstaSwitch:

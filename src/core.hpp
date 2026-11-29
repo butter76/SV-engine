@@ -36,14 +36,19 @@ inline bool is_split(const Line& line) {
   }
   return false;
 }
+// A new line of the log, written where it is kept.
+inline Line& new_line(Ctx& c, std::initializer_list<Part> parts) {
+  if (parts.size() > size_t(LINE_PARTS)) unported("a log line of more than twelve parts");
+  Line& line = c.out.log.emplace_back();
+  for (const Part& p : parts) line.parts[line.n++] = p;
+  return line;
+}
 inline void add(Ctx& c, std::initializer_list<Part> parts) {
-  c.out.log.push_back(make_line(parts));
-  c.out.log_lines += is_split(c.out.log.back()) ? 3 : 1;
+  c.out.log_lines += is_split(new_line(c, parts)) ? 3 : 1;
 }
 // addSplit(side, secret): the line for one side, and an empty one for the others.
 inline void add_split(Ctx& c, int side, std::initializer_list<Part> parts) {
-  c.out.log.push_back(make_line(parts));
-  c.out.log.back().secret_side = int8_t(side);
+  new_line(c, parts).secret_side = int8_t(side);
   c.out.log_lines += 3;
 }
 // addMove: a line that later attributes are added to.

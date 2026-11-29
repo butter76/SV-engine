@@ -12,6 +12,9 @@
 #include <string_view>
 #include <vector>
 
+#include <cstring>
+#include <type_traits>
+
 #include "battle.hpp"
 
 namespace sv {
@@ -86,13 +89,27 @@ struct Part {
 inline constexpr int LINE_PARTS = 12;
 
 struct Line {
-  std::array<Part, LINE_PARTS> parts{};
+  // Only the first `n` are written, and only they are copied: a line has
+  // room for twelve parts and most have three or four.
+  union {
+    std::array<Part, LINE_PARTS> parts;
+  };
   uint8_t n = 0;
   // addSplit(side, secret) with no shared line: this side is sent the line
   // and the others an empty one. -1: an ordinary line.
   int8_t secret_side = -1;
   bool removed = false; // attrLastMove('[still]') took an `-anim` line out
+  Line() {}
+  Line(const Line& o) : n(o.n), secret_side(o.secret_side), removed(o.removed) {
+    std::memcpy(static_cast<void*>(&parts), &o.parts, size_t(n) * sizeof(Part));
+  }
+  Line& operator=(const Line& o) {
+    n = o.n, secret_side = o.secret_side, removed = o.removed;
+    std::memcpy(static_cast<void*>(&parts), &o.parts, size_t(n) * sizeof(Part));
+    return *this;
+  }
 };
+static_assert(std::is_trivially_copyable_v<Part>);
 
 namespace part {
 constexpr Part text(std::string_view t) {

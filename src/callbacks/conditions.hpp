@@ -636,6 +636,7 @@ inline void crown(Ctx& c, Ref pokemon, Item item, Species crowned, Move signatur
   if (p.item != item) return;
   if (!set_species(c, pokemon, crowned, c.effect)) return;
   p.base_species = crowned;
+  c.b.stamps++; // a species can answer events (Ctx::Present)
   p.details_species = crowned;
   set_ability(c, pokemon, data(crowned).abilities[0], {}, {}, true);
   p.base_ability = p.ability;

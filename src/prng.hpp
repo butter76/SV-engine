@@ -45,30 +45,26 @@ struct PRNG {
     for (int i = 0; i < 8; i++) init[size_t(4 + i)] = word(key.data() + 4 * i);
     init[12] = 0;
     for (int i = 0; i < 3; i++) init[size_t(13 + i)] = word(NONCE + 4 * i);
-    std::array<uint8_t, 36> out{};
-    for (uint32_t block = 0; block < 2; block++) {
-      std::array<uint32_t, 16> x = init;
-      x[12] = block;
-      const auto quarter = [&](int a, int b, int c, int d) {
-        x[size_t(a)] += x[size_t(b)], x[size_t(d)] = std::rotl(x[size_t(d)] ^ x[size_t(a)], 16);
-        x[size_t(c)] += x[size_t(d)], x[size_t(b)] = std::rotl(x[size_t(b)] ^ x[size_t(c)], 12);
-        x[size_t(a)] += x[size_t(b)], x[size_t(d)] = std::rotl(x[size_t(d)] ^ x[size_t(a)], 8);
-        x[size_t(c)] += x[size_t(d)], x[size_t(b)] = std::rotl(x[size_t(b)] ^ x[size_t(c)], 7);
-      };
-      for (int round = 0; round < 10; round++) {
-        quarter(0, 4, 8, 12), quarter(1, 5, 9, 13), quarter(2, 6, 10, 14), quarter(3, 7, 11, 15);
-        quarter(0, 5, 10, 15), quarter(1, 6, 11, 12), quarter(2, 7, 8, 13), quarter(3, 4, 9, 14);
-      }
-      for (int i = 0; i < 16; i++) {
-        const uint32_t v = x[size_t(i)] + (i == 12 ? block : init[size_t(i)]);
-        for (int k = 0; k < 4; k++) {
-          const size_t at = size_t(block) * 64 + size_t(i) * 4 + size_t(k);
-          if (at < out.size()) out[at] = uint8_t(v >> (8 * k));
-        }
-      }
+    // The 36 bytes asked for are the first of the stream's first block: its
+    // first eight words are the next key, and its ninth, high byte first as
+    // Showdown reads it, the number.
+    std::array<uint32_t, 16> x = init;
+    const auto quarter = [&](int a, int b, int c, int d) {
+      x[size_t(a)] += x[size_t(b)], x[size_t(d)] = std::rotl(x[size_t(d)] ^ x[size_t(a)], 16);
+      x[size_t(c)] += x[size_t(d)], x[size_t(b)] = std::rotl(x[size_t(b)] ^ x[size_t(c)], 12);
+      x[size_t(a)] += x[size_t(b)], x[size_t(d)] = std::rotl(x[size_t(d)] ^ x[size_t(a)], 8);
+      x[size_t(c)] += x[size_t(d)], x[size_t(b)] = std::rotl(x[size_t(b)] ^ x[size_t(c)], 7);
+    };
+    for (int round = 0; round < 10; round++) {
+      quarter(0, 4, 8, 12), quarter(1, 5, 9, 13), quarter(2, 6, 10, 14), quarter(3, 7, 11, 15);
+      quarter(0, 5, 10, 15), quarter(1, 6, 11, 12), quarter(2, 7, 8, 13), quarter(3, 4, 9, 14);
     }
-    for (int i = 0; i < 32; i++) key[size_t(i)] = out[size_t(i)];
-    return uint32_t(out[32]) << 24 | uint32_t(out[33]) << 16 | uint32_t(out[34]) << 8 | uint32_t(out[35]);
+    for (size_t i = 0; i < 8; i++) {
+      const uint32_t v = x[i] + init[i];
+      for (size_t k = 0; k < 4; k++) key[i * 4 + k] = uint8_t(v >> (8 * k));
+    }
+    const uint32_t v = x[8] + init[8];
+    return (v & 0xFF) << 24 | (v >> 8 & 0xFF) << 16 | (v >> 16 & 0xFF) << 8 | v >> 24;
   }
 
   // RNG.next: a 32-bit number. Gen5RNG advances, then gives the upper 32 bits.
