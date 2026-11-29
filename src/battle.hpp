@@ -147,31 +147,33 @@ struct EffectState {
   uint8_t n_linked = 0;
   Condition linked_status = Condition::None;
 
-  // Kept by handlers.
+  // Kept by handlers. The numbers are counts of turns, hits and layers, a
+  // Substitute's HP, a stat, damage taken: none comes near what sixteen bits
+  // hold, and there are some 350 of these states in a battle.
   Move move = Move::None;      // choicelock, lockedmove, encore, disable, twoturnmove...
   Move last_move = Move::None; // lastMove (metronome the item)
   Item berry = Item::None;     // Cud Chew
   SparseBoosts boosts;         // Opportunist, Mirror Herb
   TypeList type_was;           // Roost
-  int32_t time = 0, start_time = 0, stage = 0, layers = 0, counter = 0, hp = 0, damage = 0;
-  int32_t multiplier = 0, num_consecutive = 0, turns = 0, hit_count = 0, contact_hit_count = 0;
-  int32_t true_duration = 0, starting_turn = 0, ending_turn = 0, bound_divisor = 0, fallen = 0;
-  int32_t def = 0, spd = 0; // Power Trick and the like keep stats under these names
+  int16_t time = 0, start_time = 0, stage = 0, layers = 0, counter = 0, hp = 0, damage = 0;
+  int16_t multiplier = 0, num_consecutive = 0, turns = 0, hit_count = 0, contact_hit_count = 0;
+  int16_t true_duration = 0, starting_turn = 0, ending_turn = 0, bound_divisor = 0, fallen = 0;
+  int16_t def = 0, spd = 0; // Power Trick and the like keep stats under these names
   int8_t slot = -1, target_slot = -1, target_loc = 0;
   Stat best_stat = Stat::Hp;
-  bool gluttony = false, unnerved = false, eject = false, embodied = false, choice_lock_set = false;
   Move choice_lock = Move::None;
-  bool ending = false, ready = false, has_dragon_type = false, busted = false, seek = false;
-  bool from_booster = false, checked_anger_shell = false, checked_berserk = false, berry_weaken = false;
-  bool inactive = false, lost_focus = false, libero = false, protean = false, started = false, resisted = false;
   Ref locked, counterpart;
-  double multiplier_real = 0; // `multiplier` when it is no whole number (Helping Hand's 1.5)
-  bool has_boosts = false; // `boosts` is there, even with nothing in it (Opportunist, Mirror Herb)
+  bool gluttony : 1 = false, unnerved : 1 = false, eject : 1 = false, embodied : 1 = false, choice_lock_set : 1 = false;
+  bool ending : 1 = false, ready : 1 = false, has_dragon_type : 1 = false, busted : 1 = false, seek : 1 = false;
+  bool from_booster : 1 = false, checked_anger_shell : 1 = false, checked_berserk : 1 = false, berry_weaken : 1 = false;
+  bool inactive : 1 = false, lost_focus : 1 = false, libero : 1 = false, protean : 1 = false, started : 1 = false, resisted : 1 = false;
+  bool has_boosts : 1 = false; // `boosts` is there, even with nothing in it (Opportunist, Mirror Herb)
   // checkedAngerShell and checkedBerserk are undefined until a handler first
   // sets them, and onTryEatItem returns them as they are: undefined lets the
   // item be eaten, false does not.
-  bool checked_anger_shell_defined = false, checked_berserk_defined = false;
-  bool got_hit = false; // Shell Trap
+  bool checked_anger_shell_defined : 1 = false, checked_berserk_defined : 1 = false;
+  bool got_hit : 1 = false; // Shell Trap
+  double multiplier_real = 0; // `multiplier` when it is no whole number (Helping Hand's 1.5)
 };
 
 // A volatile of a Pokémon (Pokemon.volatiles), kept in the order they were
