@@ -50,11 +50,46 @@ struct Relay {
     Pokemon, // a target
     Move,    // a move's id (LockMove, OverrideAction)
   } kind = Kind::Undefined;
-  double number = 0;
-  SparseBoosts stages;
-  sv::Effect effect_value;
-  TypeList type_list;
   Ref pokemon;
+  // Sixteen bytes, so that it is passed and given back in registers: an
+  // effect or a list of types in four of them, and a number or a table of
+  // boosts (packed, see pack_boosts) in eight.
+  union {
+    sv::Effect effect_value = {};
+    TypeList type_list;
+  };
+  union {
+    double number = 0;
+    uint64_t stages;
+  };
+
+  // A table of boosts in 63 bits: for each stat its place in the order they
+  // were set (from 1; 0 if it is not there) in three bits, and its stage,
+  // from -32 to 31, in six. (Belly Drum's twelve, doubled by Simple, is the
+  // most a battle asks for.)
+  static constexpr uint64_t pack_boosts(const SparseBoosts& b) {
+    uint64_t bits = 0;
+    for (uint8_t i = 0; i < b.n; i++) {
+      const int stat = b.order[i];
+      const int value = b.value[size_t(stat)];
+      if (value < -32 || value > 31) unported("a boost of more than thirty-one stages");
+      bits |= uint64_t(i + 1) << (3 * stat) | uint64_t(uint8_t(value) & 63) << (21 + 6 * stat);
+    }
+    return bits;
+  }
+  static constexpr SparseBoosts unpack_boosts(uint64_t bits) {
+    SparseBoosts b;
+    for (int stat = 0; stat < BOOST_STATS; stat++) {
+      const int place = int(bits >> (3 * stat) & 7);
+      if (!place) continue;
+      const int value = int(bits >> (21 + 6 * stat) & 63);
+      b.order[size_t(place - 1)] = uint8_t(stat);
+      b.value[size_t(stat)] = int8_t(value >= 32 ? value - 64 : value);
+      b.present |= uint8_t(1 << stat);
+      if (place > b.n) b.n = uint8_t(place);
+    }
+    return b;
+  }
 
   constexpr bool undefined() const { return kind == Kind::Undefined; }
   constexpr bool is_null() const { return kind == Kind::Null; }
@@ -62,7 +97,7 @@ struct Relay {
   constexpr bool is_true() const { return kind == Kind::True; }
   constexpr bool not_fail() const { return kind == Kind::NotFail; }
   constexpr bool is_number() const { return kind == Kind::Number; }
-  constexpr SparseBoosts boosts() const { return kind == Kind::Boosts ? stages : SparseBoosts{}; }
+  constexpr SparseBoosts boosts() const { return kind == Kind::Boosts ? unpack_boosts(stages) : SparseBoosts{}; }
   constexpr sv::Effect effect() const { return kind == Kind::Effect ? effect_value : sv::Effect{}; }
   constexpr Type type() const { return kind == Kind::Type ? type_list.list[0] : Type::None; }
   constexpr TypeList types() const { return kind == Kind::Types ? type_list : TypeList{}; }
@@ -101,6 +136,7 @@ struct Relay {
     return true;
   }
 };
+static_assert(sizeof(Relay) == 16 && std::is_trivially_copyable_v<Relay>);
 namespace relay {
 constexpr Relay of(Relay::Kind kind) {
   Relay r;
@@ -120,7 +156,7 @@ constexpr Relay number(double v) {
 constexpr Relay boolean(bool v) { return v ? yes : no; }
 constexpr Relay boosts(const SparseBoosts& b) {
   Relay r = of(Relay::Kind::Boosts);
-  r.stages = b;
+  r.stages = Relay::pack_boosts(b);
   return r;
 }
 constexpr Relay effect(Effect e) {
@@ -130,7 +166,9 @@ constexpr Relay effect(Effect e) {
 }
 constexpr Relay type(Type t) {
   Relay r = of(Relay::Kind::Type);
-  r.type_list.list[0] = t, r.type_list.n = 1;
+  TypeList one;
+  one.push(t);
+  r.type_list = one;
   return r;
 }
 constexpr Relay types(const TypeList& t) {
