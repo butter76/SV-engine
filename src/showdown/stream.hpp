@@ -118,10 +118,14 @@ struct Stream {
   void send_updates() {
     for (; sent_draws < draws.size(); sent_draws++) {
       const Draw& d = draws[sent_draws];
-      std::string line = "d ";
-      for (const int32_t argument : {d.from, d.to}) line += argument < 0 ? std::string("- ") : std::to_string(argument) + " ";
-      line += std::to_string(d.result) + " " + std::to_string(d.log_lines);
-      lines.push_back(std::move(line));
+      std::string& line = lines.emplace_back();
+      Cursor w(line, 64);
+      w.put("d ");
+      for (const int32_t argument : {d.from, d.to}) {
+        if (argument < 0) w.put("- ");
+        else w.number(argument), w.put(' ');
+      }
+      w.number(d.result), w.put(' '), w.number(d.log_lines);
     }
     if (sent_log < out.log.size()) {
       lines.push_back("U");
@@ -132,7 +136,12 @@ struct Stream {
       battle.sent_requests = true;
     }
   }
-  void send_request(int side) { lines.push_back("s " + side_id(side) + " |request|" + request_json(battle, side, names)); }
+  void send_request(int side) {
+    std::string& line = lines.emplace_back();
+    Cursor w(line, 4096);
+    w.put(side == 0 ? std::string_view("s p1 |request|") : std::string_view("s p2 |request|"));
+    write_request_json(w, battle, side, names);
+  }
 
   // `>start`, `>player p1` and `>player p2` written as one chunk.
   void start(const PRNG& prng, const Team& p1, const Team& p2) {

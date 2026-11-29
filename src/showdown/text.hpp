@@ -4,7 +4,9 @@
 
 #pragma once
 
+#include <algorithm>
 #include <charconv>
+#include <cstring>
 #include <optional>
 #include <string>
 #include <unordered_map>
@@ -148,32 +150,106 @@ inline std::optional<Team> unpack(std::string_view packed, TeamNames& names, std
 
 inline std::string side_id(int side) { return side == 0 ? "p1" : "p2"; }
 
+// Where text is written: the end of a string that is given room ahead and
+// more when it runs out, so that a request is some hundreds of bytes stored
+// and not as many small strings made, joined and thrown away. `finish` cuts
+// the string to what was written.
+struct Cursor {
+  std::string& out;
+  size_t at;
+  explicit Cursor(std::string& text, size_t room = 256) : out(text), at(text.size()) { out.resize(at + room); }
+  Cursor(const Cursor&) = delete;
+  ~Cursor() { out.resize(at); }
+  void need(size_t n) {
+    if (out.size() - at < n) out.resize(std::max(out.size() * 2, at + n));
+  }
+  void put(char ch) {
+    need(1);
+    out[at++] = ch;
+  }
+  void put(std::string_view text) {
+    need(text.size());
+    std::memcpy(out.data() + at, text.data(), text.size());
+    at += text.size();
+  }
+  void number(int64_t v) {
+    need(24);
+    at = size_t(std::to_chars(out.data() + at, out.data() + out.size(), v).ptr - out.data());
+  }
+  void side(int s) { put(s == 0 ? std::string_view("p1") : std::string_view("p2")); }
+  // JSON.stringify of a string.
+  void json(std::string_view text) {
+    need(text.size() + 2);
+    out[at++] = '"';
+    for (const char ch : text) {
+      const auto escape = [&](std::string_view with) {
+        need(with.size() + text.size() + 2);
+        std::memcpy(out.data() + at, with.data(), with.size());
+        at += with.size();
+      };
+      switch (ch) {
+      case '"': escape("\\\""); break;
+      case '\\': escape("\\\\"); break;
+      case '\n': escape("\\n"); break;
+      case '\t': escape("\\t"); break;
+      case '\r': escape("\\r"); break;
+      case '\b': escape("\\b"); break;
+      case '\f': escape("\\f"); break;
+      default:
+        if (static_cast<unsigned char>(ch) < 0x20) {
+          char buffer[8];
+          std::snprintf(buffer, sizeof buffer, "\\u%04x", ch);
+          escape(buffer);
+        } else {
+          need(2);
+          out[at++] = ch;
+        }
+      }
+    }
+    need(1);
+    out[at++] = '"';
+  }
+};
+
 // Pokemon.getUpdatedDetails: the species (two forms go by their base
 // species' name), the level unless 100, the gender, and whether shiny.
-inline std::string details_text(Species species, int level, Gender gender, bool shiny) {
+inline void write_details(Cursor& w, Species species, int level, Gender gender, bool shiny) {
   if (species == Species::GreninjaBond || species == Species::RockruffDusk) species = data(species).base_species;
-  std::string out(name_of(species));
-  if (level != 100) out += ", L" + std::to_string(level);
-  if (gender == Gender::Male) out += ", M";
-  if (gender == Gender::Female) out += ", F";
-  if (shiny) out += ", shiny";
+  w.put(name_of(species));
+  if (level != 100) w.put(", L"), w.number(level);
+  if (gender == Gender::Male) w.put(", M");
+  if (gender == Gender::Female) w.put(", F");
+  if (shiny) w.put(", shiny");
+}
+inline std::string details_text(Species species, int level, Gender gender, bool shiny) {
+  std::string out;
+  {
+    Cursor w(out, 64);
+    write_details(w, species, level, gender, shiny);
+  }
   return out;
 }
 inline std::string details_text(const Pokemon& p) { return details_text(p.details_species, p.level, p.gender, p.set.shiny); }
 
 // Pokemon.getHealth: what its own side is told, and what the other is.
-inline std::string health_text(int hp, int maxhp, Condition status, bool secret) {
-  if (!hp) return "0 fnt";
-  std::string out;
+inline void write_health(Cursor& w, int hp, int maxhp, Condition status, bool secret) {
+  if (!hp) return w.put("0 fnt");
   if (secret) {
-    out = std::to_string(hp) + "/" + std::to_string(maxhp);
+    w.number(hp), w.put('/'), w.number(maxhp);
   } else {
     // Math.ceil(100 * hp / maxhp), and never 100 when not full.
     int percentage = (100 * hp + maxhp - 1) / maxhp;
     if (percentage == 100 && hp < maxhp) percentage = 99;
-    out = std::to_string(percentage) + "/100";
+    w.number(percentage), w.put("/100");
   }
-  if (status != Condition::None) out += " " + std::string(id_of(status));
+  if (status != Condition::None) w.put(' '), w.put(id_of(status));
+}
+inline std::string health_text(int hp, int maxhp, Condition status, bool secret) {
+  std::string out;
+  {
+    Cursor w(out, 32);
+    write_health(w, hp, maxhp, status, secret);
+  }
   return out;
 }
 
@@ -187,16 +263,24 @@ inline std::string_view effect_name(EffectKind kind, uint16_t id) {
   }
   return {};
 }
-inline std::string effect_fullname(EffectKind kind, uint16_t id) {
-  if (!id) return "";
+inline void write_effect_fullname(Cursor& w, EffectKind kind, uint16_t id) {
+  if (!id) return;
   switch (kind) {
-  case EffectKind::Move: return "move: " + std::string(MOVE_NAMES[id].name);
-  case EffectKind::Ability: return "ability: " + std::string(ABILITY_NAMES[id].name);
-  case EffectKind::Item: return "item: " + std::string(ITEM_NAMES[id].name);
-  case EffectKind::Condition: return std::string(CONDITION_NAMES[id].name);
-  case EffectKind::Rule: return std::string(RULE_NAMES[id].name);
+  case EffectKind::Move: w.put("move: "); break;
+  case EffectKind::Ability: w.put("ability: "); break;
+  case EffectKind::Item: w.put("item: "); break;
+  case EffectKind::Condition:
+  case EffectKind::Rule: break;
   }
-  return "";
+  w.put(effect_name(kind, id));
+}
+inline std::string effect_fullname(EffectKind kind, uint16_t id) {
+  std::string out;
+  {
+    Cursor w(out, 64);
+    write_effect_fullname(w, kind, id);
+  }
+  return out;
 }
 
 // What a team preview shows of a Pokémon: its details without `shiny`, and
@@ -226,61 +310,71 @@ inline std::string preview_details(std::string details) {
 
 // One part of a line, as one side reads it (`secret`: the side whose
 // Pokémon it is about).
-inline void write_part(std::string& out, const Part& p, const Battle& b, const Names& names, bool secret) {
-  out += p.prefix_text();
+inline void write_part(Cursor& w, const Part& p, const Names& names, bool secret) {
+  w.put(p.prefix_text());
   switch (p.kind) {
-  case Part::Kind::Text: out += p.text(); break;
-  case Part::Kind::Number: out += std::to_string(p.number()); break;
-  case Part::Kind::Side: out += side_id(p.number()); break;
-  case Part::Kind::SideName: out += side_id(p.number()) + ": " + names.players[size_t(p.number())]; break;
-  case Part::Kind::Player: out += names.players[size_t(p.number())]; break;
+  case Part::Kind::Text: w.put(p.text()); break;
+  case Part::Kind::Number: w.number(p.number()); break;
+  case Part::Kind::Side: w.side(p.number()); break;
+  case Part::Kind::SideName: w.side(p.number()), w.put(": "), w.put(names.players[size_t(p.number())]); break;
+  case Part::Kind::Player: w.put(names.players[size_t(p.number())]); break;
   case Part::Kind::PlayerSays:
-    out += names.players[p.active ? 1 : 0];
-    out += p.text();
+    w.put(names.players[p.active ? 1 : 0]);
+    w.put(p.text());
     break;
   case Part::Kind::Pokemon:
-    out += side_id(p.pokemon().side);
-    if (p.active) out += 'a';
-    out += ": " + names.teams[p.shown().side].names[p.shown().index];
+    w.side(p.pokemon().side);
+    if (p.active) w.put('a');
+    w.put(": "), w.put(names.teams[p.shown().side].names[p.shown().index]);
     break;
-  case Part::Kind::Slot: out += side_id(p.pokemon().side) + "a"; break;
+  case Part::Kind::Slot: w.side(p.pokemon().side), w.put('a'); break;
   case Part::Kind::Details:
-    out += details_text(p.species(), p.level, p.gender, p.shiny);
-    if (p.tera != Type::None) out += ", tera:" + std::string(name_of(p.tera));
-    out += "|" + health_text(p.hp(), p.maxhp(), p.status, secret);
+    write_details(w, p.species(), p.level, p.gender, p.shiny);
+    if (p.tera != Type::None) w.put(", tera:"), w.put(name_of(p.tera));
+    w.put('|');
+    write_health(w, p.hp(), p.maxhp(), p.status, secret);
     break;
   case Part::Kind::DetailsOnly:
-    out += details_text(p.species(), p.level, p.gender, p.shiny);
-    if (p.tera != Type::None) out += ", tera:" + std::string(name_of(p.tera));
+    write_details(w, p.species(), p.level, p.gender, p.shiny);
+    if (p.tera != Type::None) w.put(", tera:"), w.put(name_of(p.tera));
     break;
-  case Part::Kind::PokeDetails: out += preview_details(details_text(p.species(), p.level, p.gender, p.shiny)); break;
-  case Part::Kind::Health: out += health_text(p.hp(), p.maxhp(), p.status, secret); break;
-  case Part::Kind::Ability: out += ABILITY_NAMES[p.id()].name; break;
-  case Part::Kind::Move: out += MOVE_NAMES[p.id()].name; break;
-  case Part::Kind::Item: out += ITEM_NAMES[p.id()].name; break;
-  case Part::Kind::Species: out += SPECIES_NAMES[p.id()].name; break;
-  case Part::Kind::Type: out += TYPE_NAMES[p.id()].name; break;
+  case Part::Kind::PokeDetails: w.put(preview_details(details_text(p.species(), p.level, p.gender, p.shiny))); break;
+  case Part::Kind::Health: write_health(w, p.hp(), p.maxhp(), p.status, secret); break;
+  case Part::Kind::Ability: w.put(ABILITY_NAMES[p.id()].name); break;
+  case Part::Kind::Move: w.put(MOVE_NAMES[p.id()].name); break;
+  case Part::Kind::Item: w.put(ITEM_NAMES[p.id()].name); break;
+  case Part::Kind::Species: w.put(SPECIES_NAMES[p.id()].name); break;
+  case Part::Kind::Type: w.put(TYPE_NAMES[p.id()].name); break;
   case Part::Kind::Types:
     for (int i = 0; i < p.big.types.n; i++) {
-      if (i) out += '/';
-      out += name_of(p.big.types.list[size_t(i)]);
+      if (i) w.put('/');
+      w.put(name_of(p.big.types.list[size_t(i)]));
     }
     break;
-  case Part::Kind::Stat: out += BOOST_NAMES[p.id()]; break;
-  case Part::Kind::Status: out += CONDITION_NAMES[p.id()].id; break;
-  case Part::Kind::Fullname: out += effect_fullname(p.effect_kind, p.id()); break;
-  case Part::Kind::Name: out += effect_name(p.effect_kind, p.id()); break;
-  case Part::Kind::Id: out += id_of(Effect{p.effect_kind, p.id()}); break;
-  case Part::Kind::Nickname: out += names.teams[p.pokemon().side].names[p.pokemon().index]; break;
+  case Part::Kind::Stat: w.put(BOOST_NAMES[p.id()]); break;
+  case Part::Kind::Status: w.put(CONDITION_NAMES[p.id()].id); break;
+  case Part::Kind::Fullname: write_effect_fullname(w, p.effect_kind, p.id()); break;
+  case Part::Kind::Name: w.put(effect_name(p.effect_kind, p.id())); break;
+  case Part::Kind::Id: w.put(id_of(Effect{p.effect_kind, p.id()})); break;
+  case Part::Kind::Nickname: w.put(names.teams[p.pokemon().side].names[p.pokemon().index]); break;
   }
-  out += p.suffix_text();
-  (void)b;
+  w.put(p.suffix_text());
 }
-inline std::string line_text(const Line& line, const Battle& b, const Names& names, bool secret) {
-  std::string out;
+inline void write_part(std::string& out, const Part& p, const Battle&, const Names& names, bool secret) {
+  Cursor w(out, 96);
+  write_part(w, p, names, secret);
+}
+inline void write_line(Cursor& w, const Line& line, const Names& names, bool secret) {
   for (int i = 0; i < line.n; i++) {
-    out += '|';
-    write_part(out, line.parts[size_t(i)], b, names, secret);
+    w.put('|');
+    write_part(w, line.parts[size_t(i)], names, secret);
+  }
+}
+inline std::string line_text(const Line& line, const Battle&, const Names& names, bool secret) {
+  std::string out;
+  {
+    Cursor w(out, 128);
+    write_line(w, line, names, secret);
   }
   return out;
 }
@@ -294,125 +388,131 @@ inline int split_side(const Line& line) {
   return -1;
 }
 // A line as Showdown's log has it: one line, or the three of a split.
-inline void write(const Line& line, const Battle& b, const Names& names, std::vector<std::string>& out, std::string_view prefix = {}) {
+inline void write(const Line& line, const Battle&, const Names& names, std::vector<std::string>& out, std::string_view prefix = {}) {
   if (line.removed) return;
   const int side = split_side(line);
-  const auto push = [&](const std::string& text) { out.push_back(std::string(prefix) + text); };
-  if (side < 0) return push(line_text(line, b, names, false));
-  push("|split|" + side_id(side));
-  push(line_text(line, b, names, true));
-  if (line.secret_side >= 0) push("");
-  else push(line_text(line, b, names, false));
+  const auto push = [&](bool secret) {
+    std::string& text = out.emplace_back();
+    Cursor w(text, 128);
+    w.put(prefix);
+    write_line(w, line, names, secret);
+  };
+  if (side < 0) return push(false);
+  {
+    std::string& text = out.emplace_back();
+    Cursor w(text, 16);
+    w.put(prefix), w.put("|split|"), w.side(side);
+  }
+  push(true);
+  if (line.secret_side >= 0) out.emplace_back(prefix);
+  else push(false);
 }
 
 // ---------------------------------------------------------------------------
 // Requests.
 // ---------------------------------------------------------------------------
 inline void append_json_string(std::string& out, std::string_view text) {
-  out += '"';
-  for (const char ch : text) {
-    switch (ch) {
-    case '"': out += "\\\""; break;
-    case '\\': out += "\\\\"; break;
-    case '\n': out += "\\n"; break;
-    case '\t': out += "\\t"; break;
-    case '\r': out += "\\r"; break;
-    case '\b': out += "\\b"; break;
-    case '\f': out += "\\f"; break;
-    default:
-      if (static_cast<unsigned char>(ch) < 0x20) {
-        char buffer[8];
-        std::snprintf(buffer, sizeof buffer, "\\u%04x", ch);
-        out += buffer;
-      } else {
-        out += ch;
-      }
-    }
-  }
-  out += '"';
+  Cursor w(out, text.size() + 16);
+  w.json(text);
 }
-
-// Side.getRequestData: each Pokémon of the side, in the side's order.
-inline void append_side_json(std::string& out, const Battle& b, int s, const Names& names) {
+inline void write_side_json(Cursor& w, const Battle& b, int s, const Names& names) {
   const Side& side = b.sides[size_t(s)];
-  out += "{\"name\":";
-  append_json_string(out, names.players[size_t(s)]);
-  out += ",\"id\":\"" + side_id(s) + "\",\"pokemon\":[";
+  const auto truth = [&](bool v) { w.put(v ? std::string_view("true") : std::string_view("false")); };
+  w.put("{\"name\":");
+  w.json(names.players[size_t(s)]);
+  w.put(",\"id\":\""), w.side(s), w.put("\",\"pokemon\":[");
+  bool reviving = false;
+  for (int i = 0; i < side.n_slot_conditions; i++) reviving |= side.slot_conditions[size_t(i)].id == Condition::RevivalBlessing;
+  std::string ident;
   for (int position = 0; position < side.size; position++) {
     const uint8_t index = index_at(side, position);
     const Pokemon& p = side.pokemon[index];
-    if (position) out += ',';
-    out += "{\"ident\":";
-    append_json_string(out, side_id(s) + ": " + names.teams[size_t(s)].names[index]);
-    out += ",\"details\":";
-    append_json_string(out, details_text(p));
-    out += ",\"condition\":\"" + health_text(p.hp, p.maxhp, p.status, true) + "\"";
-    out += std::string(",\"active\":") + (p.position < 1 ? "true" : "false");
-    out += ",\"stats\":{\"atk\":" + std::to_string(p.base_stored_stats.atk) + ",\"def\":" + std::to_string(p.base_stored_stats.def) +
-           ",\"spa\":" + std::to_string(p.base_stored_stats.spa) + ",\"spd\":" + std::to_string(p.base_stored_stats.spd) +
-           ",\"spe\":" + std::to_string(p.base_stored_stats.spe) + "}";
-    out += ",\"moves\":[";
+    if (position) w.put(',');
+    w.put("{\"ident\":");
+    ident.assign(s == 0 ? "p1: " : "p2: ");
+    ident += names.teams[size_t(s)].names[index];
+    w.json(ident);
+    w.put(",\"details\":\"");
+    write_details(w, p.details_species, p.level, p.gender, p.set.shiny);
+    w.put("\",\"condition\":\"");
+    write_health(w, p.hp, p.maxhp, p.status, true);
+    w.put("\",\"active\":"), truth(p.position < 1);
+    w.put(",\"stats\":{\"atk\":"), w.number(p.base_stored_stats.atk);
+    w.put(",\"def\":"), w.number(p.base_stored_stats.def);
+    w.put(",\"spa\":"), w.number(p.base_stored_stats.spa);
+    w.put(",\"spd\":"), w.number(p.base_stored_stats.spd);
+    w.put(",\"spe\":"), w.number(p.base_stored_stats.spe);
+    w.put("},\"moves\":[");
     for (int i = 0; i < p.moves; i++) {
-      if (i) out += ',';
-      out += "\"" + std::string(id_of(p.move_slots[size_t(i)].id)) + "\"";
+      if (i) w.put(',');
+      w.put('"'), w.put(id_of(p.move_slots[size_t(i)].id)), w.put('"');
     }
-    out += "],\"baseAbility\":\"" + std::string(id_of(p.base_ability)) + "\"";
-    out += ",\"item\":\"" + std::string(id_of(p.item)) + "\"";
-    out += ",\"pokeball\":\"" + names.teams[size_t(s)].pokeballs[index] + "\"";
-    out += ",\"ability\":\"" + std::string(id_of(p.ability)) + "\"";
+    w.put("],\"baseAbility\":\""), w.put(id_of(p.base_ability));
+    w.put("\",\"item\":\""), w.put(id_of(p.item));
+    w.put("\",\"pokeball\":\""), w.put(names.teams[size_t(s)].pokeballs[index]);
+    w.put("\",\"ability\":\""), w.put(id_of(p.ability));
     bool commanding = false;
     for (int i = 0; i < p.n_volatiles; i++) commanding |= p.volatiles[size_t(i)].id == Condition::Commanding;
-    out += std::string(",\"commanding\":") + (commanding && !p.fainted ? "true" : "false");
-    bool reviving = false;
-    for (int i = 0; i < side.n_slot_conditions; i++) reviving |= side.slot_conditions[size_t(i)].id == Condition::RevivalBlessing;
-    out += std::string(",\"reviving\":") + (p.is_active && reviving ? "true" : "false");
-    out += ",\"teraType\":\"" + std::string(name_of(p.tera_type)) + "\"";
-    out += ",\"terastallized\":\"" + std::string(p.terastallized != Type::None ? name_of(p.terastallized) : std::string_view()) + "\"}";
+    w.put("\",\"commanding\":"), truth(commanding && !p.fainted);
+    w.put(",\"reviving\":"), truth(p.is_active && reviving);
+    w.put(",\"teraType\":\""), w.put(name_of(p.tera_type));
+    w.put("\",\"terastallized\":\"");
+    if (p.terastallized != Type::None) w.put(name_of(p.terastallized));
+    w.put("\"}");
   }
-  out += "]}";
+  w.put("]}");
 }
-
-// A side's request as Showdown sends it (Battle.getRequests, JSON.stringify).
-inline std::string request_json(const Battle& b, int s, const Names& names) {
+inline void append_side_json(std::string& out, const Battle& b, int s, const Names& names) {
+  Cursor w(out, 2048);
+  write_side_json(w, b, s, names);
+}
+inline void write_request_json(Cursor& w, const Battle& b, int s, const Names& names) {
   const Request& r = b.requests[size_t(s)];
-  std::string out = "{";
+  w.put('{');
   switch (r.kind) {
-  case Request::Kind::TeamPreview: out += "\"teamPreview\":true,"; break;
-  case Request::Kind::Switch: out += "\"forceSwitch\":[true],"; break;
+  case Request::Kind::TeamPreview: w.put("\"teamPreview\":true,"); break;
+  case Request::Kind::Switch: w.put("\"forceSwitch\":[true],"); break;
   case Request::Kind::Wait:
-  case Request::Kind::None: out += "\"wait\":true,"; break;
+  case Request::Kind::None: w.put("\"wait\":true,"); break;
   case Request::Kind::Move: {
-    out += "\"active\":[{\"moves\":[";
+    w.put("\"active\":[{\"moves\":[");
     for (int i = 0; i < r.n_moves; i++) {
       const RequestMove& m = r.moves[size_t(i)];
-      if (i) out += ',';
-      out += "{\"move\":";
-      append_json_string(out, m.id == Move::Recharge ? std::string_view("Recharge") : MOVE_NAMES[uint16_t(m.id)].name);
-      out += ",\"id\":\"" + std::string(id_of(m.id)) + "\"";
+      if (i) w.put(',');
+      w.put("{\"move\":");
+      w.json(m.id == Move::Recharge ? std::string_view("Recharge") : MOVE_NAMES[uint16_t(m.id)].name);
+      w.put(",\"id\":\""), w.put(id_of(m.id)), w.put('"');
       if (!m.bare) {
-        if (m.id != Move::Struggle || m.maxpp) out += ",\"pp\":" + std::to_string(m.pp) + ",\"maxpp\":" + std::to_string(m.maxpp);
-        out += ",\"target\":\"" + std::string(TARGET_NAMES[uint8_t(m.target)]) + "\"";
-        out += std::string(",\"disabled\":") + (m.disabled ? "true" : "false");
-        if (m.has_disabled_source) out += ",\"disabledSource\":\"\"";
+        if (m.id != Move::Struggle || m.maxpp) w.put(",\"pp\":"), w.number(m.pp), w.put(",\"maxpp\":"), w.number(m.maxpp);
+        w.put(",\"target\":\""), w.put(TARGET_NAMES[uint8_t(m.target)]), w.put('"');
+        w.put(m.disabled ? std::string_view(",\"disabled\":true") : std::string_view(",\"disabled\":false"));
+        if (m.has_disabled_source) w.put(",\"disabledSource\":\"\"");
       }
-      out += '}';
+      w.put('}');
     }
-    out += ']';
-    if (r.maybe_disabled) out += ",\"maybeDisabled\":true";
-    if (r.maybe_locked) out += ",\"maybeLocked\":true";
-    if (r.trapped && !r.trapped_added) out += ",\"trapped\":true";
-    if (r.maybe_trapped) out += ",\"maybeTrapped\":true";
-    if (r.can_terastallize != Type::None) out += ",\"canTerastallize\":\"" + std::string(name_of(r.can_terastallize)) + "\"";
-    if (r.trapped && r.trapped_added) out += ",\"trapped\":true";
-    out += "}],";
+    w.put(']');
+    if (r.maybe_disabled) w.put(",\"maybeDisabled\":true");
+    if (r.maybe_locked) w.put(",\"maybeLocked\":true");
+    if (r.trapped && !r.trapped_added) w.put(",\"trapped\":true");
+    if (r.maybe_trapped) w.put(",\"maybeTrapped\":true");
+    if (r.can_terastallize != Type::None) w.put(",\"canTerastallize\":\""), w.put(name_of(r.can_terastallize)), w.put('"');
+    if (r.trapped && r.trapped_added) w.put(",\"trapped\":true");
+    w.put("}],");
     break;
   }
   }
-  out += "\"side\":";
-  append_side_json(out, b, s, names);
-  if (r.no_cancel) out += ",\"noCancel\":true";
-  if (r.update) out += ",\"update\":true";
-  out += '}';
+  w.put("\"side\":");
+  write_side_json(w, b, s, names);
+  if (r.no_cancel) w.put(",\"noCancel\":true");
+  if (r.update) w.put(",\"update\":true");
+  w.put('}');
+}
+inline std::string request_json(const Battle& b, int s, const Names& names) {
+  std::string out;
+  {
+    Cursor w(out, 4096);
+    write_request_json(w, b, s, names);
+  }
   return out;
 }
 
