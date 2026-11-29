@@ -115,15 +115,33 @@ From the pinned Showdown (`tools/dump_dex.cjs`, the checklist in
     turns it, the requests and packed teams into Showdown's text, and is what
     the tests compare.
 12. **An event nobody hears ends on one test.** Most of the events of a
-    battle find no handler anywhere. `Ctx::Present` keeps, for the two
-    Pokémon out, the sides and the field, a bit for each callback name that
-    something there has a handler under, and `run_event` first asks whether
-    any name it would look under is among them. The masks are made anew when
-    the key they were made from has changed: the statuses, abilities, items
-    and species out, the weather and terrain, and the count of states made,
-    which every volatile and condition added raises. Nothing is skipped that
-    Showdown would have found: built with `SV_CHECK_MASKS` the handlers are
-    looked for all the same, and finding one where the mask says none aborts.
+    battle (some 80 of 90 in an update) find no handler anywhere.
+    `Ctx::Present` keeps, for the two Pokémon out, the sides and the field, a
+    bit for each callback name that something there has a handler under, and
+    `run_event` first asks, in line, whether any name it would look under is
+    among them. Whether the masks still hold is three words compared: the
+    count of states made, and one word of each Pokémon out (its ability, item
+    and status, wherever they are written). Everything else that comes into
+    play raises the count as it comes: a Pokémon sent out, a weather, a
+    terrain, a volatile, a side or slot condition, a base species changed.
+    What has gone out of play may still be counted, which costs a look and
+    nothing else. A caller that would only make something to ask an unheard
+    event (the 504 bytes of a queued move, a table of boosts, a list of
+    types) asks `event_unheard` first.
+13. **Every shortcut has a long way round, and a build that takes both.**
+    With `SV_CHECK_MASKS` the handlers are looked for whatever the masks say
+    and must not be found where they say none; the masks are made anew at
+    every event and what is kept must hold every bit of them; the team index
+    kept for each position must be the one a look through the team finds.
+    The `masks_*` tests run the fixtures that way.
+14. **What a handler is passed and gives back is sixteen bytes** (`Relay`),
+    so it goes in registers: a number, or a table of boosts packed into a
+    word, or an effect, or a list of types. A state of an effect is 120
+    bytes and a battle 63 KB, which is what a search that copies battles
+    pays for each copy.
+15. **Text is written through a cursor** (`showdown::Cursor`) at the end of
+    the string it is given, with room asked for ahead: a request is some
+    hundreds of bytes stored, not as many small strings joined.
 
 ## Testing
 
@@ -213,6 +231,14 @@ through a pipe. The last runs, every game whole and with any choice:
 | Showdown's random-battle sets (`--teams randbats`) | 100,000 | 134,802,560 | 0 |
 | The sample OU teams (`tests/teams/ou`) | 40,000 | 59,047,000 | 0 |
 | The sixteen directories of `tests/teams/blocks`, a quarter of the games with `--wild 6` | 126,000 | 154,767,648 | 0 |
+
+After those the engine was gone over for speed, each step held to the engine
+before it (the stored sets line for line, and 72,000 games of random choices
+by the hash of their text). The faster engine was then held to Showdown
+again on 524,000 fresh games, none differing: 300,000 of random teams,
+100,000 with `--wild` and `--shape` (40,000 of them with `SV_CHECK_MASKS`),
+60,000 of random-battle sets, 30,000 of OU teams and 34,000 of the scenario
+and berry-cycling teams.
 
 Before them, on the engine as it then was: 2,200,000 games of random teams,
 of which seven differed (see below); 275,000 of random-battle sets and
@@ -320,11 +346,20 @@ to be wrong again.
   outside (`Stream::force`); `>tiebreak` is not there.
 - **`[Gen 9] Custom Game`** would need every `debug()` line of Showdown's
   source and its other `trunc`.
-- **Speed has had one pass**: the masks of design point 12, which made the
-  engine alone about 1.6 times as fast: 300,000 updates a second on one core,
-84,000 with Showdown's text and requests written out. What is left is spread
-  thin; the key of the masks, built for every event, is now the largest
-  single cost. `smoke/engine_bench.cpp` measures it.
+- **Speed**: about 540,000 updates a second on one core, and 237,000 with
+  Showdown's text and requests written out, where there were 282,000 and
+  80,000 before the engine was gone over for speed (design points 12 to 15). What is left is spread thin: no function
+  has a twentieth of the time. Two things tried were wrong or no better. A
+  speed that `updateSpeed` has just worked out cannot stand for the one
+  worked out again for each queued action: the handlers of `ModifySpe` are
+  put in order by their holders' speeds, the other Pokémon's has been
+  written in between, and a tie that was not one before draws (two games in
+  48,000, both after a Transform; the checking build caught it). And the
+  ChaCha block of a sodium draw written with four-lane vectors was slower
+  than the compiler's own. `smoke/engine_bench.cpp` measures;
+  `smoke/engine_fuzz.cpp` holds a change that should change nothing to the
+  engine before it, by the hash of every line of text of games of random
+  choices.
 - **The handlers are in files by batch** (`moves_1.hpp` is `acrobatics` to
   `dig`): the order they were ported in, alphabetical by id.
 
@@ -367,5 +402,6 @@ The Node tools need `SHOWDOWN`, a built checkout of the pinned commit:
 | `tools/tables_ref.cjs` | writes `tests/fixtures/tables.txt`, the facts `tests/data_test.cpp` holds the tables to |
 | `tools/teams_ref.cjs` | packs a file of exported teams as Showdown does: what `tests/export_test.cpp` compares with |
 | `smoke/engine_bench.cpp` (`engine_bench FILE [REPEATS] [alone\|text]`) | how fast the engine plays the choices of a recorded trace |
+| `smoke/engine_fuzz.cpp` (`engine_fuzz FIRST COUNT FILE...`) | a hash of all the text of games of random choices, to compare between two builds of the engine |
 | `tools/prng_ref.cjs` | prints the line `tests/prng_test.cpp` must print |
 | `tools/cc.sh` | builds the replay checker without CMake |

@@ -115,3 +115,8 @@ add_test(NAME masks_regressions COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/f
 # Not a test: how fast the engine plays the choices of a recorded trace.
 add_executable(engine_bench smoke/engine_bench.cpp)
 target_link_libraries(engine_bench PRIVATE sv_strict)
+
+# Not a test by itself: a hash of all the text of games of random choices,
+# to compare between two builds of the engine (see the file).
+add_executable(engine_fuzz smoke/engine_fuzz.cpp)
+target_link_libraries(engine_fuzz PRIVATE sv_strict)
