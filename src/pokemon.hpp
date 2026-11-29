@@ -135,7 +135,8 @@ inline bool suppressing_weather(Ctx& c) {
 inline TypeList get_types(Ctx& c, Ref r, bool exclude_added, bool preterastallized) {
   const Pokemon& p = c.b.at(r);
   if (!preterastallized && p.terastallized != Type::None && p.terastallized != Type::Stellar) return types_of({p.terastallized});
-  TypeList types = SV_EVENT(c, "Type", on(r), {}, {}, relay::types(p.types)).types();
+  // Unheard, the Type event gives the types back as they were.
+  TypeList types = event_unheard(c, event_of<"Type">(), on(r)) ? p.types : SV_EVENT(c, "Type", on(r), {}, {}, relay::types(p.types)).types();
   if (!types.n) types.push(Type::Normal);
   if (!exclude_added && p.added_type != Type::None) types.push(p.added_type);
   return types;
@@ -1316,6 +1317,7 @@ inline Relay set_weather(Ctx& c, Condition status, Ref source, SourceEffect sour
   if (!SV_SINGLE(c, "FieldStart", effect(status), &f.weather_state, FIELD, source, source_effect).truthy()) {
     f.weather = prev;
     f.weather_state = prev_state;
+    c.b.stamps++; // back in play (Ctx::Present)
     return relay::no;
   }
   each_event(c, event_of<"WeatherChange">(), source_effect, true);
@@ -1351,6 +1353,7 @@ inline bool set_terrain(Ctx& c, Condition status, Ref source, SourceEffect sourc
   if (!SV_SINGLE(c, "FieldStart", effect(status), &f.terrain_state, FIELD, source, source_effect).truthy()) {
     f.terrain = prev;
     f.terrain_state = prev_state;
+    c.b.stamps++; // back in play (Ctx::Present)
     return false;
   }
   each_event(c, event_of<"TerrainChange">(), source_effect, true);

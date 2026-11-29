@@ -270,13 +270,14 @@ struct Ctx {
     // What the masks were made from, as far as it can change without a new
     // state being made (see `present`).
     struct Key {
-      uint32_t stamps = 0;
+      // The battle's count of states made, or NEVER: nothing is known.
+      static constexpr uint32_t NEVER = 0xFFFFFFFF;
+      uint32_t stamps = NEVER;
       std::array<uint8_t, 2> active{0xFF, 0xFF};
-      bool valid = false;
-      Condition weather{}, terrain{};
       // The ability, item, last item and status of each Pokémon out, as they
-      // lie in the Pokémon.
+      // lie in the Pokémon, and where they lie.
       std::array<uint64_t, 2> held{};
+      std::array<const void*, 2> held_at{};
     } key;
     using Mask = std::array<uint64_t, (CALLBACKS + 63) / 64>;
     std::array<Mask, 2> pokemon{}, side{};
@@ -690,31 +691,28 @@ constexpr Condition species_condition(Species base_species) {
 
 // What is in play that could answer an event (Ctx::Present), made anew if
 // anything it was made from has changed. Nothing comes into play without
-// changing the key: which Pokémon are out, their statuses, abilities and
-// items, the weather and the terrain are in it, wherever they are written;
-// and `stamps` is raised by every new state (init_effect_state), by every
-// volatile, side condition and slot condition added (push_volatile,
-// push_condition), and where a Pokémon's base species is changed. What has
-// gone out of play may still be counted, which costs a look and nothing else.
+// changing the key. The statuses, abilities and items of the two Pokémon
+// out are in it, wherever they are written. Everything else raises `stamps`
+// as it comes: a new state (init_effect_state), which a Pokémon sent out, a
+// weather and a terrain are each given; a volatile, a side condition and a
+// slot condition (push_volatile, push_condition); a base species changed; a
+// weather or terrain put back when the one that replaced it would not
+// start. What has gone out of play may still be counted, which costs a look
+// and nothing else.
 //
 // The four fields of a Pokémon that the key holds lie together, and are
 // read as one word.
 static_assert(std::is_standard_layout_v<Pokemon> && sizeof(Ability) == 2 && sizeof(Item) == 2 && sizeof(Condition) == 2 &&
               offsetof(Pokemon, item) == offsetof(Pokemon, ability) + 2 && offsetof(Pokemon, status) == offsetof(Pokemon, ability) + 6);
-inline uint64_t held_of(const Pokemon& p) {
+inline uint64_t held_word(const void* at) {
   uint64_t word;
-  std::memcpy(&word, &p.ability, sizeof word);
+  std::memcpy(&word, at, sizeof word);
   return word;
 }
+inline constexpr uint64_t NOTHING_HELD = 0; // what a side with no Pokémon out is read as
 inline bool present_is_current(const Ctx& c) {
   const Ctx::Present::Key& key = c.present.key;
-  const Battle& b = c.b;
-  const Side& s0 = b.sides[0];
-  const Side& s1 = b.sides[1];
-  if (!key.valid || key.stamps != b.stamps || key.active[0] != s0.active || key.active[1] != s1.active) return false;
-  if (key.weather != b.field.weather || key.terrain != b.field.terrain) return false;
-  if (s0.active != 0xFF && key.held[0] != held_of(s0.pokemon[s0.active])) return false;
-  return s1.active == 0xFF || key.held[1] == held_of(s1.pokemon[s1.active]);
+  return key.stamps == c.b.stamps && key.held[0] == held_word(key.held_at[0]) && key.held[1] == held_word(key.held_at[1]);
 }
 // The masks of what is in play now.
 inline void make_present(const Battle& b, Ctx::Present& known) {
@@ -723,13 +721,11 @@ inline void make_present(const Battle& b, Ctx::Present& known) {
     const detail::Mask& handled = detail::TABLE.of[size_t(detail::Index::index(e))].handled;
     for (size_t w = 0; w < mask.size(); w++) mask[w] |= handled[w];
   };
-  known.key.valid = true;
   known.key.stamps = b.stamps;
-  known.key.weather = b.field.weather, known.key.terrain = b.field.terrain;
   for (int s = 0; s < 2; s++) {
     const Side& side = b.sides[size_t(s)];
     known.key.active[size_t(s)] = side.active;
-    known.key.held[size_t(s)] = 0;
+    known.key.held[size_t(s)] = NOTHING_HELD, known.key.held_at[size_t(s)] = &NOTHING_HELD;
     Ctx::Present::Mask& own = known.side[size_t(s)];
     own = {};
     for (int i = 0; i < side.n_side_conditions; i++) add(own, effect(side.side_conditions[size_t(i)].id));
@@ -737,7 +733,8 @@ inline void make_present(const Battle& b, Ctx::Present& known) {
     mask = {};
     if (side.active == 0xFF) continue;
     const Pokemon& p = side.pokemon[side.active];
-    known.key.held[size_t(s)] = held_of(p);
+    known.key.held_at[size_t(s)] = &p.ability;
+    known.key.held[size_t(s)] = held_word(&p.ability);
     add(mask, effect(p.status));
     for (int i = 0; i < p.n_volatiles; i++) add(mask, effect(p.volatiles[size_t(i)].id));
     add(mask, effect(p.ability));
@@ -774,7 +771,7 @@ inline constexpr bool CHECK_MASKS = false;
     return true;
   };
   const Ctx::Present& kept = c.present;
-  if (!within(now.pokemon[0], kept.pokemon[0]) || !within(now.pokemon[1], kept.pokemon[1]) || !within(now.side[0], kept.side[0]) ||
+  if (now.key.active != kept.key.active || !within(now.pokemon[0], kept.pokemon[0]) || !within(now.pokemon[1], kept.pokemon[1]) || !within(now.side[0], kept.side[0]) ||
       !within(now.side[1], kept.side[1]) || !within(now.field, kept.field) || !within(now.any, kept.any)) {
     std::fputs("something came into play that the masks' key did not see\n", stderr);
     std::abort();
@@ -790,7 +787,7 @@ inline const Ctx::Present& present(Ctx& c) {
 // engine (a search that copies battles and keeps one context), and two
 // battles can have the same key and different volatiles; so each call into
 // the engine begins by forgetting.
-inline void forget_present(Ctx& c) { c.present.key.valid = false; }
+inline void forget_present(Ctx& c) { c.present.key.stamps = Ctx::Present::Key::NEVER, c.present.key.held_at = {&NOTHING_HELD, &NOTHING_HELD}; }
 // Whether nothing in play has a handler under any name runEvent would look
 // under for this event. It is only known when the Pokémon the event is of
 // and the one it is from are ones out, which `known` was made from.
@@ -1008,6 +1005,10 @@ inline Relay single_event(Ctx& c, const EventNames& e, Callback name, Effect eff
   const bool has_relay = !value.undefined();
   if (!has_relay) value = relay::yes;
   if (!effect) return value;
+  // An effect with no handler under the name gives the value back whatever
+  // else is so: asked first, since most have none.
+  const Found f = custom ? custom : Found{effect, has(effect, name) ? name : NO_CALLBACK};
+  if (!f) return value;
   if (c.event_depth >= 8) unported("an event stack eight deep");
   const EffectType type = type_of(effect);
   const bool on_pokemon = t.kind == HolderKind::Pokemon;
@@ -1021,8 +1022,6 @@ inline Relay single_event(Ctx& c, const EventNames& e, Callback name, Effect eff
   if (type == EffectType::Weather && e.id != "FieldStart" && e.id != "FieldResidual" && e.id != "FieldEnd" && suppressing_weather(c)) {
     return value;
   }
-  const Found f = custom ? custom : Found{effect, has(effect, name) ? name : NO_CALLBACK};
-  if (!f) return value;
 
   const auto parent_effect = c.effect;
   const auto parent_state = c.effect_state;
