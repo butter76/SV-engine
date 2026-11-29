@@ -156,58 +156,62 @@ inline std::string side_id(int side) { return side == 0 ? "p1" : "p2"; }
 // the string to what was written.
 struct Cursor {
   std::string& out;
-  size_t at;
-  explicit Cursor(std::string& text, size_t room = 256) : out(text), at(text.size()) { out.resize(at + room); }
+  char* at;  // where the next character goes
+  char* end; // the end of the room there is
+  explicit Cursor(std::string& text, size_t room = 256) : out(text) {
+    const size_t length = out.size();
+    out.resize(length + room);
+    at = out.data() + length, end = out.data() + out.size();
+  }
   Cursor(const Cursor&) = delete;
-  ~Cursor() { out.resize(at); }
+  ~Cursor() { out.resize(size_t(at - out.data())); }
+  [[gnu::noinline]] void grow(size_t n) {
+    const size_t length = size_t(at - out.data());
+    out.resize(std::max(out.size() * 2, length + n));
+    at = out.data() + length, end = out.data() + out.size();
+  }
   void need(size_t n) {
-    if (out.size() - at < n) out.resize(std::max(out.size() * 2, at + n));
+    if (size_t(end - at) < n) [[unlikely]] grow(n);
   }
   void put(char ch) {
     need(1);
-    out[at++] = ch;
+    *at++ = ch;
   }
   void put(std::string_view text) {
     need(text.size());
-    std::memcpy(out.data() + at, text.data(), text.size());
+    std::memcpy(at, text.data(), text.size());
     at += text.size();
   }
   void number(int64_t v) {
     need(24);
-    at = size_t(std::to_chars(out.data() + at, out.data() + out.size(), v).ptr - out.data());
+    at = std::to_chars(at, end, v).ptr;
   }
   void side(int s) { put(s == 0 ? std::string_view("p1") : std::string_view("p2")); }
   // JSON.stringify of a string.
   void json(std::string_view text) {
-    need(text.size() + 2);
-    out[at++] = '"';
+    // Room for the quotes and for every character as the longest escape.
+    need(text.size() * 6 + 2);
+    *at++ = '"';
     for (const char ch : text) {
-      const auto escape = [&](std::string_view with) {
-        need(with.size() + text.size() + 2);
-        std::memcpy(out.data() + at, with.data(), with.size());
-        at += with.size();
-      };
+      const auto escape = [&](char with) { *at++ = '\\', *at++ = with; };
       switch (ch) {
-      case '"': escape("\\\""); break;
-      case '\\': escape("\\\\"); break;
-      case '\n': escape("\\n"); break;
-      case '\t': escape("\\t"); break;
-      case '\r': escape("\\r"); break;
-      case '\b': escape("\\b"); break;
-      case '\f': escape("\\f"); break;
+      case '"': escape('"'); break;
+      case '\\': escape('\\'); break;
+      case '\n': escape('n'); break;
+      case '\t': escape('t'); break;
+      case '\r': escape('r'); break;
+      case '\b': escape('b'); break;
+      case '\f': escape('f'); break;
       default:
         if (static_cast<unsigned char>(ch) < 0x20) {
-          char buffer[8];
-          std::snprintf(buffer, sizeof buffer, "\\u%04x", ch);
-          escape(buffer);
+          static constexpr char HEX[] = "0123456789abcdef";
+          *at++ = '\\', *at++ = 'u', *at++ = '0', *at++ = '0', *at++ = HEX[ch >> 4 & 15], *at++ = HEX[ch & 15];
         } else {
-          need(2);
-          out[at++] = ch;
+          *at++ = ch;
         }
       }
     }
-    need(1);
-    out[at++] = '"';
+    *at++ = '"';
   }
 };
 
