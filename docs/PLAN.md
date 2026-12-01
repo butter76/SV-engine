@@ -304,6 +304,12 @@ random-battle sets, 20,000 of them with `SV_CHECK_MASKS`; 30,000 of OU
 teams; and 34,000 of the scenario and berry-cycling teams, all with
 `SV_CHECK_MASKS`.
 
+After every line of the log was put behind its guard (`Out::quiet`, design
+point 17), with the log kept: 200,000 more, none differing (80,000 of random
+teams, 40,000 with `--wild`, `--shape` and `SV_CHECK_MASKS`, 30,000 of
+random-battle sets, 16,000 of OU teams and 34,000 of the scenario and
+berry-cycling teams with `SV_CHECK_MASKS`).
+
 Before them, on the engine as it then was: 2,200,000 games of random teams,
 of which seven differed (see below); 275,000 of random-battle sets and
 120,000 of OU teams with none; 110,000 with wild choices and 3,000
