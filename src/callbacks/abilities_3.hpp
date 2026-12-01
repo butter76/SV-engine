@@ -155,6 +155,7 @@ SV_HANDLER(Ability, Magician, onAfterMoveSecondarySelf) {
     if (your_item == Item::None) return relay::undefined;
     if (!set_item(c, user, your_item)) {
       mon(c, pokemon).item = your_item; // bypass setItem so we don't break choicelock or anything
+      held_written(c);
       return relay::undefined;
     }
     add(c, {part::text("-item"), part::pokemon(c.b, user), part::item(your_item), part::text("[from] ability: Magician"), part::of(c.b, pokemon)});
@@ -695,6 +696,7 @@ SV_HANDLER(Ability, Pickpocket, onAfterMoveSecondary) {
     if (your_item == Item::None) return relay::undefined;
     if (!set_item(c, target, your_item)) {
       sp.item = your_item;
+      held_written(c);
       return relay::undefined;
     }
     add(c, {part::text("-enditem"), part::pokemon(c.b, source), part::item(your_item), part::text("[silent]"),

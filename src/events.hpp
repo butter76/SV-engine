@@ -711,24 +711,36 @@ constexpr Condition species_condition(Species base_species) {
   return data(base_species).base_species == Species::Arceus ? Condition::Arceus : Condition::None;
 }
 
+#ifdef SV_CHECK_MASKS
+inline constexpr bool CHECK_MASKS = true;
+#else
+inline constexpr bool CHECK_MASKS = false;
+#endif
 // What is in play that could answer an event (Present), made anew if
 // anything it was made from has changed. Nothing comes into play without
-// changing the key. The statuses, abilities and items of the two Pokémon
-// out are in it, wherever they are written. Everything else raises `stamps`
-// as it comes: a new state (init_effect_state), which a Pokémon sent out, a
-// weather and a terrain are each given; a volatile, a side condition and a
-// slot condition (push_volatile, push_condition); a base species changed; a
-// weather or terrain put back when the one that replaced it would not
-// start. What has gone out of play may still be counted, which costs a look
-// and nothing else.
+// changing the key, which is one number. A new state raises `stamps`
+// (init_effect_state), and a Pokémon sent out, a weather and a terrain are
+// each given one; so does a volatile, a side condition and a slot condition
+// (push_volatile, push_condition), a base species changed, a weather or
+// terrain put back when the one that replaced it would not start. An
+// ability, an item or a status is written in some two dozen places, by the
+// engine and by handlers that go around setItem as Showdown's do, and each
+// says so (`held_written`). What has gone out of play may still be counted,
+// which costs a look and nothing else.
 //
-// The four fields of a Pokémon that the key holds lie together, and are
-// read as one word.
+// That each of those places does say so is held to with SV_CHECK_MASKS: the
+// key keeps the four fields of each Pokémon out (they lie together, and are
+// read as one word), and a word that has changed under a key that has not is
+// a place that did not.
 static_assert(std::is_standard_layout_v<Pokemon> && sizeof(Ability) == 2 && sizeof(Item) == 2 && sizeof(Condition) == 2 &&
-              offsetof(Pokemon, item) == offsetof(Pokemon, ability) + 2 && offsetof(Pokemon, status) == offsetof(Pokemon, ability) + 6);
+              offsetof(Pokemon, item) == offsetof(Pokemon, ability) + 2 && offsetof(Pokemon, last_item) == offsetof(Pokemon, ability) + 4 &&
+              offsetof(Pokemon, status) == offsetof(Pokemon, ability) + 6);
 inline uint64_t held_word(const Battle& b, uint32_t at) {
   uint64_t word;
   std::memcpy(&word, reinterpret_cast<const char*>(&b) + at, sizeof word);
+  // The last item is no part of what is in play.
+  Item none = Item::None;
+  std::memcpy(reinterpret_cast<char*>(&word) + 4, &none, sizeof none);
   return word;
 }
 inline uint32_t place_in(const Battle& b, const void* at) {
@@ -736,9 +748,17 @@ inline uint32_t place_in(const Battle& b, const void* at) {
 }
 inline bool present_is_current(const Battle& b) {
   const Present::Key& key = b.present.key;
-  return key.stamps == b.stamps && key.held[0] == held_word(b, key.held_at[0]) && key.held[1] == held_word(b, key.held_at[1]);
+  if (key.stamps != b.stamps) return false;
+  if (CHECK_MASKS && (key.held[0] != held_word(b, key.held_at[0]) || key.held[1] != held_word(b, key.held_at[1]))) {
+    std::fputs("an ability, an item or a status was written, and the masks were not told\n", stderr);
+    std::abort();
+  }
+  return true;
 }
 inline bool present_is_current(const Ctx& c) { return present_is_current(c.b); }
+// The ability, the item or the status of a Pokémon has been written: the
+// masks are to be made anew.
+inline void held_written(Ctx& c) { c.b.present.key.stamps = Present::Key::NEVER; }
 // The masks of what is in play now.
 inline void make_present(const Battle& b, Present& known) {
   const auto add = [](Present::Mask& mask, Effect e) {
@@ -779,11 +799,6 @@ inline void make_present(const Battle& b, Present& known) {
     known.any[w] = known.pokemon[0][w] | known.pokemon[1][w] | known.side[0][w] | known.side[1][w] | known.field[w] | known.format[w];
   }
 }
-#ifdef SV_CHECK_MASKS
-inline constexpr bool CHECK_MASKS = true;
-#else
-inline constexpr bool CHECK_MASKS = false;
-#endif
 [[gnu::noinline]] inline void remake_present(Ctx& c) { make_present(c.b, c.b.present); }
 // With SV_CHECK_MASKS: what is kept must have every bit that masks made now
 // would have, or the key let something into play unseen.
@@ -831,10 +846,10 @@ inline void forget_present(Ctx& c) { forget_present(c.b); }
 //
 // Asked in two steps. The first (`nobody_hears`) is one test of all that is
 // in play against all the event's names, and ends nine events in ten. For
-// what is left, the second (`nobody_hears_there`) asks of an event of a
-// Pokémon out whether the handler is where the event looks under that name:
-// paralysis has an onModifySpe, and the speed of the Pokémon across from the
-// paralysed one does not ask it.
+// what is left, the second (`heard_where`) asks of an event of a Pokémon out
+// whether the handler is where the event looks under that name: paralysis
+// has an onModifySpe, and the speed of the Pokémon across from the paralysed
+// one does not ask it. The handlers are then gathered only where it says.
 inline bool nobody_hears(const Present& known, Subject t, const EventNames& e, Ref source) {
   if (t.kind == HolderKind::Pokemon && known.key.active[t.pokemon.side] != t.pokemon.index) return false;
   if (source && known.key.active[source.side] != source.index) return false;
@@ -842,21 +857,28 @@ inline bool nobody_hears(const Present& known, Subject t, const EventNames& e, R
   for (size_t w = 0; w < known.any.size(); w++) heard |= known.any[w] & e.heard[w];
   return !heard;
 }
-inline bool nobody_hears_there(const Present& known, Subject t, const EventNames& e, Ref source) {
-  if (t.kind != HolderKind::Pokemon || known.key.active[t.pokemon.side] != t.pokemon.index) return false;
-  if (source && known.key.active[source.side] != source.index) return false;
+// Where: a bit for each place the event looks. All of them when it is not
+// known (an event of a side, or of a Pokémon that is not out).
+enum : uint8_t { HEARD_OWN = 1, HEARD_FOE = 2, HEARD_SOURCE = 4, HEARD_SIDE = 8, HEARD_FOE_SIDE = 16, HEARD_FIELD = 32, HEARD_ANYWHERE = 63 };
+inline uint8_t heard_where(const Present& known, Subject t, const EventNames& e, Ref source) {
+  if (t.kind != HolderKind::Pokemon || known.key.active[t.pokemon.side] != t.pokemon.index) return HEARD_ANYWHERE;
+  if (source && known.key.active[source.side] != source.index) return HEARD_ANYWHERE;
   const Ref target = t.pokemon;
   const Present::Mask& own = known.pokemon[target.side];
   const Present::Mask& foe = known.pokemon[target.side ^ 1];
   const Present::Mask& side = known.side[target.side];
   const Present::Mask& foe_side = known.side[target.side ^ 1];
-  uint64_t heard = 0;
+  uint64_t on_own = 0, on_foe = 0, on_source = 0, on_side = 0, on_foe_side = 0, on_field = 0;
   for (size_t w = 0; w < own.size(); w++) {
-    heard |= (own[w] & e.heard_own[w]) | (foe[w] & e.heard_foe[w]) | (side[w] & e.heard_side[w]) | (foe_side[w] & e.heard_foe_side[w]) |
-             ((known.field[w] | known.format[w]) & e.heard_field[w]);
-    if (source) heard |= known.pokemon[source.side][w] & e.heard_source[w];
+    on_own |= own[w] & e.heard_own[w];
+    on_foe |= foe[w] & e.heard_foe[w];
+    on_side |= side[w] & e.heard_side[w];
+    on_foe_side |= foe_side[w] & e.heard_foe_side[w];
+    on_field |= (known.field[w] | known.format[w]) & e.heard_field[w];
+    if (source) on_source |= known.pokemon[source.side][w] & e.heard_source[w];
   }
-  return !heard;
+  return uint8_t((on_own ? HEARD_OWN : 0) | (on_foe ? HEARD_FOE : 0) | (on_source ? HEARD_SOURCE : 0) | (on_side ? HEARD_SIDE : 0) |
+                 (on_foe_side ? HEARD_FOE_SIDE : 0) | (on_field ? HEARD_FIELD : 0));
 }
 // Whether run_event would end on its test of the masks, with nothing to call:
 // what it would then give back is what it was given (`unheard`), and a
@@ -981,7 +1003,8 @@ inline Ref ally_with_hp(const Battle& b, int side) {
 }
 
 // Battle.findEventHandlers (battle.ts:1049).
-inline void find_event_handlers(Ctx& c, Subject t, const EventNames& e, Ref source, Listeners& out, const Present* known) {
+inline void find_event_handlers(Ctx& c, Subject t, const EventNames& e, Ref source, Listeners& out, const Present* known,
+                                uint8_t where = HEARD_ANYWHERE) {
   const bool prefixed = e.prefixed;
   const bool bubble_down = t.kind == HolderKind::Side;
   int target_side = t.kind == HolderKind::Side ? t.side : -1;
@@ -1000,12 +1023,14 @@ inline void find_event_handlers(Ctx& c, Subject t, const EventNames& e, Ref sour
   };
   if (t.kind == HolderKind::Pokemon && (c.b.at(t.pokemon).is_active || (source && c.b.at(source).is_active))) {
     const Ref self = t.pokemon;
-    pokemon(self, e.on);
-    if (prefixed) {
-      if (const Ref ally = ally_with_hp(c.b, self.side)) {
+    if (where & HEARD_OWN) {
+      pokemon(self, e.on);
+      if (const Ref ally = ally_with_hp(c.b, self.side); ally && prefixed) {
         pokemon(ally, e.ally);
         pokemon(ally, e.any);
       }
+    }
+    if (prefixed && (where & HEARD_FOE)) {
       if (const Ref foe = ally_with_hp(c.b, self.side ^ 1)) {
         pokemon(foe, e.foe);
         pokemon(foe, e.any);
@@ -1013,7 +1038,7 @@ inline void find_event_handlers(Ctx& c, Subject t, const EventNames& e, Ref sour
     }
     target_side = self.side;
   }
-  if (source && prefixed) pokemon(source, e.source);
+  if (source && prefixed && (where & HEARD_SOURCE)) pokemon(source, e.source);
   for (int side = 0; target_side >= 0 && side < 2; side++) {
     if (bubble_down) {
       if (const Ref active = active_of(c.b, side)) {
@@ -1022,10 +1047,12 @@ inline void find_event_handlers(Ctx& c, Subject t, const EventNames& e, Ref sour
         if (prefixed) pokemon(active, e.any);
       }
     }
+    if (!(where & (side == target_side ? HEARD_SIDE : HEARD_FOE_SIDE))) continue;
     if (side == target_side) side_handlers(side, e.on);
     else if (prefixed) side_handlers(side, e.foe);
     if (prefixed) side_handlers(side, e.any);
   }
+  if (!(where & HEARD_FIELD)) return;
   if (e.on != NO_CALLBACK && (CHECK_MASKS || detail::test(known->field, e.on))) find_field_event_handlers(c, e.on, out, false, {}, known);
   find_battle_event_handlers(c, e.on, out);
 }
@@ -1142,7 +1169,8 @@ inline Relay run_event(Ctx& c, const EventNames& e, Subject t, Ref source = {}, 
 inline Relay run_event_heard(Ctx& c, const EventNames& e, Subject t, Ref source, const SourceEffect& source_effect, Relay value,
                              bool on_effect, bool fast_exit, bool as_array, bool nobody) {
   // (The masks are current: run_event has just asked for them.)
-  if (!nobody && nobody_hears_there(c.b.present, t, e, source)) {
+  const uint8_t where = nobody ? uint8_t(0) : heard_where(c.b.present, t, e, source);
+  if (!where) {
     nobody = true;
     if (!CHECK_MASKS && !(on_effect && has(source_effect.effect, e.on))) return unheard(value, as_array);
   }
@@ -1153,8 +1181,23 @@ inline Relay run_event_heard(Ctx& c, const EventNames& e, Subject t, Ref source,
   }
   if (!nobody || CHECK_MASKS) {
     const int before = handlers.n;
-    find_event_handlers(c, t, e, source, handlers, &c.b.present);
+    find_event_handlers(c, t, e, source, handlers, &c.b.present, CHECK_MASKS ? uint8_t(HEARD_ANYWHERE) : where);
     check_nothing_gathered(nobody, before, handlers);
+    if (CHECK_MASKS && !nobody) {
+      // Gathered only where the masks say, the handlers must be the same.
+      Listeners there;
+      find_event_handlers(c, t, e, source, there, &c.b.present, where);
+      bool same = there.n == handlers.n - before;
+      for (int i = 0; same && i < there.n; i++) {
+        const Listener& a = there.list[size_t(i)];
+        const Listener& b = handlers.list[size_t(before + i)];
+        same = a.callback.effect == b.callback.effect && a.callback.actual == b.callback.actual && a.state == b.state;
+      }
+      if (!same) {
+        std::fputs("a handler is somewhere the masks say the event does not look\n", stderr);
+        std::abort();
+      }
+    }
   }
   if (!handlers.n) return unheard(value, as_array);
 

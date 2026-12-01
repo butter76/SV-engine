@@ -230,6 +230,7 @@ SV_HANDLER(Ability, Symbiosis, onAllyAfterUseItem) {
   if (!SV_SINGLE(c, "TakeItem", effect(my_item), &mon(c, src).item_state, on(pokemon), src, c.effect, relay::effect(effect(my_item))).truthy() ||
       !set_item(c, pokemon, my_item)) {
     mon(c, src).item = my_item;
+    held_written(c);
     return relay::undefined;
   }
   add(c, {part::text("-activate"), part::pokemon(c.b, src), part::text("ability: Symbiosis"), part::item(my_item), part::of(c.b, pokemon)});

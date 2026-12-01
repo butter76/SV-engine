@@ -83,7 +83,7 @@ inline bool switch_in(Ctx& c, Ref r, Effect source_effect, bool is_drag) {
     old.skip_pursuit = false;
     old.position = p.position;
     side.at_position[old.position] = old_ref.index;
-    if (old.fainted) old.status = Condition::None;
+    if (old.fainted) old.status = Condition::None, held_written(c);
     p.position = 0;
     side.at_position[0] = r.index;
   }

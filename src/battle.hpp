@@ -430,8 +430,9 @@ struct Present {
     static constexpr uint32_t NEVER = 0xFFFFFFFF;
     uint32_t stamps = NEVER;
     std::array<uint8_t, 2> active{0xFF, 0xFF};
-    // The ability, item, last item and status of each Pokémon out, as they
-    // lie in the Pokémon, and where in the battle they lie.
+    // The ability, item and status of each Pokémon out, as they lie in the
+    // Pokémon, and where in the battle they lie: read only with
+    // SV_CHECK_MASKS, which holds every write of one to having said so.
     std::array<uint64_t, 2> held{};
     std::array<uint32_t, 2> held_at{};
   } key;

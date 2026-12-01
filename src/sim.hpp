@@ -286,6 +286,7 @@ inline void check_fainted(Ctx& c) {
     const Ref r = active_of(c.b, s);
     if (!r || !c.b.at(r).fainted) continue;
     c.b.at(r).status = Condition::Fnt;
+    held_written(c);
     c.b.at(r).switch_flag = true;
   }
 }
@@ -378,6 +379,7 @@ inline bool run_action(Ctx& c, const Action& action) {
     target.fainted = false;
     target.faint_queued = false;
     target.status = Condition::None;
+    held_written(c);
     target.hp = 1; // so that sethp works
     set_hp(c, action.target, double(target.maxhp) / 2);
     add(c, {part::text("-heal"), part::pokemon(b, action.target), part::health(b, action.target), part::text("[from] move: Revival Blessing")});

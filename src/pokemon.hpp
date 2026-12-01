@@ -474,7 +474,7 @@ inline bool forme_change(Ctx& c, Ref r, Species species, Effect source, bool is_
     }
   }
   if (is_permanent && (!source || !(source.is(Ability::Disguise) || source.is(Ability::IceFace)))) {
-    if (p.illusion && source) p.ability = Ability::None; // Illusion is not to wear off
+    if (p.illusion && source) p.ability = Ability::None, held_written(c); // Illusion is not to wear off
     const Ability ability = ability_in_slot(species, ability_slot);
     if (source || !has_flag(p.ability, AbilityFlag::Cantsuppress)) set_ability(c, r, ability, {}, {}, true);
     p.base_ability = ability;
@@ -690,6 +690,7 @@ inline Relay set_status(Ctx& c, Ref r, Condition status, Ref source, SourceEffec
     if (!result.truthy()) return result;
   }
   p.status = status;
+  held_written(c);
   p.status_state = init_effect_state(c.b, status != Condition::None, HolderKind::Pokemon, r);
   p.status_state.source = source;
   if (status != Condition::None) {
@@ -699,6 +700,7 @@ inline Relay set_status(Ctx& c, Ref r, Condition status, Ref source, SourceEffec
     }
     if (!SV_SINGLE(c, "Start", effect(status), &p.status_state, on(r), source, source_effect).truthy()) {
       p.status = prev_status;
+      held_written(c);
       p.status_state = prev_state;
       return relay::no;
     }
@@ -770,6 +772,7 @@ inline bool eat_item(Ctx& c, Ref r, bool force, Ref source, Effect source_effect
     }
     p.last_item = p.item;
     p.item = Item::None;
+    held_written(c);
     clear_effect_state(p.item_state);
     p.used_item_this_turn = true;
     p.ate_berry = true;
@@ -800,6 +803,7 @@ inline bool use_item(Ctx& c, Ref r, Ref source, Effect source_effect) {
     SV_SINGLE(c, "Use", effect(item), &p.item_state, on(r), source, source_effect);
     p.last_item = p.item;
     p.item = Item::None;
+    held_written(c);
     clear_effect_state(p.item_state);
     p.used_item_this_turn = true;
     SV_EVENT(c, "AfterUseItem", on(r), {}, {}, relay::effect(effect(item)));
@@ -815,6 +819,7 @@ inline Item take_item(Ctx& c, Ref r, Ref source) {
   const Item item = p.item;
   if (SV_EVENT(c, "TakeItem", on(r), source, {}, relay::effect(effect(item))).truthy()) {
     p.item = Item::None;
+    held_written(c);
     clear_effect_state(p.item_state);
     EffectState old_state = p.item_state;
     p.pending_staleness = Staleness::None;
@@ -835,6 +840,7 @@ inline bool set_item(Ctx& c, Ref r, Item item, Ref source, Effect effect_) {
   const Item old_item = p.item;
   EffectState old_state = p.item_state;
   p.item = item;
+  held_written(c);
   p.item_state = init_effect_state(c.b, item != Item::None, HolderKind::Pokemon, r);
   if (old_item != Item::None) SV_SINGLE(c, "End", effect(old_item), &old_state, on(r));
   if (item != Item::None) SV_SINGLE(c, "Start", effect(item), &p.item_state, on(r), source, effect_);
@@ -859,6 +865,7 @@ inline Relay set_ability(Ctx& c, Ref r, Ability ability, Ref source, Effect sour
   }
   SV_SINGLE(c, "End", effect(old_ability), &p.ability_state, on(r), source);
   p.ability = ability;
+  held_written(c);
   p.ability_state = init_effect_state(c.b, ability != Ability::None, HolderKind::Pokemon, r);
   if (source_effect && !is_from_forme_change && !is_transform) {
     if (source_effect.is(Ability::Mummy) || source_effect.is(Ability::LingeringAroma)) {
@@ -986,6 +993,7 @@ inline void clear_volatile(Ctx& c, Ref r, bool include_switch_flags) {
   p.moves = p.base_moves;
   p.transformed = false;
   p.ability = p.base_ability;
+  held_written(c);
   if (p.can_terastallize == CanTera::NotNow) p.can_terastallize = CanTera::Yes;
   for (int i = 0; i < p.n_volatiles; i++) {
     const Volatile& v = p.volatiles[size_t(i)];

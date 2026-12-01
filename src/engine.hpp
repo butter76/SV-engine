@@ -381,6 +381,7 @@ inline Relay skill_swap(Ctx& c, Ref source, Ref target) {
   SV_SINGLE(c, "End", effect(target_ability), &t.ability_state, on(target));
   s.ability = target_ability;
   t.ability = source_ability;
+  held_written(c);
   s.ability_state = init_effect_state(c.b, s.ability != Ability::None, HolderKind::Pokemon, source);
   t.ability_state = init_effect_state(c.b, t.ability != Ability::None, HolderKind::Pokemon, target);
   s.volatile_staleness = false;

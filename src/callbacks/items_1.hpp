@@ -140,6 +140,7 @@ inline void pop_air_balloon(Ctx& c, Ref target) {
   add(c, {part::text("-enditem"), part::pokemon(c.b, target), part::text("Air Balloon")});
   Pokemon& p = mon(c, target);
   p.item = Item::None;
+  held_written(c);
   clear_effect_state(p.item_state);
   SV_EVENT(c, "AfterUseItem", on(target), {}, {}, relay::effect(effect(Item::AirBalloon)));
 }

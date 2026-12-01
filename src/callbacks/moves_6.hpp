@@ -73,6 +73,7 @@ inline Relay swap_items(Ctx& c, Ref target, Ref source, Move named) {
   if (yours_refused || mine_refused || (your_item == Item::None && my_item == Item::None)) {
     if (your_item != Item::None) mon(c, target).item = your_item;
     if (my_item != Item::None) mon(c, source).item = my_item;
+    held_written(c);
     return relay::no;
   }
   if ((my_item != Item::None &&
@@ -82,6 +83,7 @@ inline Relay swap_items(Ctx& c, Ref target, Ref source, Move named) {
             .truthy())) {
     if (your_item != Item::None) mon(c, target).item = your_item;
     if (my_item != Item::None) mon(c, source).item = my_item;
+    held_written(c);
     return relay::no;
   }
   add(c, {part::text("-activate"), part::pokemon(c.b, source), part::text("move: Trick"), part::of(c.b, target)});
@@ -326,6 +328,7 @@ SV_HANDLER(Move, Thief, onAfterHit) {
            .truthy() ||
       !set_item(c, source, your_item)) {
     mon(c, target).item = your_item;
+    held_written(c);
     return relay::undefined;
   }
   add(c, {part::text("-enditem"), part::pokemon(c.b, target), part::item(your_item), part::text("[silent]"), part::text("[from] move: Thief"),

@@ -676,6 +676,7 @@ SV_HANDLER(Move, Covet, onAfterHit) {
            .truthy() ||
       !set_item(c, source, your_item)) {
     mon(c, target).item = your_item; // bypass setItem so we don't break choicelock or anything
+    held_written(c);
     return relay::undefined;
   }
   add(c, {part::text("-item"), part::pokemon(c.b, source), part::item(your_item), part::text("[from] move: Covet"), part::of(c.b, target)});
