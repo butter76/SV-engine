@@ -35,7 +35,7 @@ inline void each_event(Ctx& c, const EventNames& e, SourceEffect effect, bool ef
 
 // Whether a gathered handler's state is still the state of its effect
 // (fieldEvent's expectedStateLocation).
-inline bool still_there(Ctx& c, const Listener& h) {
+[[gnu::always_inline]] inline bool still_there(Ctx& c, const Listener& h) {
   if (!h.state) return true;
   const Effect e = h.callback.effect;
   switch (h.state->target) {
@@ -396,7 +396,7 @@ inline Relay skill_swap(Ctx& c, Ref source, Ref target) {
 // ---------------------------------------------------------------------------
 // Battle.possibleSwitches: the Pokémon behind the active one that have not
 // fainted and are not already queued to come in, by position.
-inline int possible_switches(const Battle& b, int s, std::array<uint8_t, TEAM_SIZE>* out = nullptr) {
+[[gnu::always_inline]] inline int possible_switches(const Battle& b, int s, std::array<uint8_t, TEAM_SIZE>* out = nullptr) {
   const Side& side = b.sides[size_t(s)];
   if (!side.pokemon_left) return 0;
   int n = 0;
@@ -577,7 +577,7 @@ inline Ref get_target(Ctx& c, Ref pokemon, Move move, Target target_type, int ta
 // ---------------------------------------------------------------------------
 // The queue (battle-queue.ts).
 // ---------------------------------------------------------------------------
-inline void push(Queue& q, const Action& a, int at) {
+[[gnu::always_inline]] inline void push(Queue& q, const Action& a, int at) {
   if (q.size == q.list.size()) unported("more queued actions than there is room for");
   for (int i = q.size; i > at; i--) q.list[size_t(i)] = q.list[size_t(i - 1)];
   q.list[size_t(at)] = a;

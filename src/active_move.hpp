@@ -105,7 +105,7 @@ struct ActiveMove {
 };
 
 // Dex.getActiveMove: a fresh copy of a move's data.
-constexpr ActiveMove get_active_move(Move id) {
+[[gnu::always_inline]] constexpr ActiveMove get_active_move(Move id) {
   const MoveData& d = data(id);
   ActiveMove m;
   m.id = id, m.type = d.type, m.category = d.category, m.base_power = d.base_power, m.accuracy = d.accuracy;

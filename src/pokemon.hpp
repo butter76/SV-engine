@@ -32,7 +32,7 @@ inline bool has_volatile(const Battle& b, Ref r, Condition id) {
 }
 // Volatiles that were removed are taken out of the list. Done only when no
 // event is running, since a handler may hold a state of the list.
-inline void compact_volatiles(Pokemon& p) {
+[[gnu::always_inline]] inline void compact_volatiles(Pokemon& p) {
   int kept = 0;
   for (int i = 0; i < p.n_volatiles; i++) {
     if (p.volatiles[size_t(i)].id == Condition::None) continue;
@@ -41,7 +41,7 @@ inline void compact_volatiles(Pokemon& p) {
   }
   p.n_volatiles = uint8_t(kept);
 }
-inline EffectState& push_volatile(Ctx& c, Ref r, Condition id) {
+[[gnu::always_inline]] inline EffectState& push_volatile(Ctx& c, Ref r, Condition id) {
   Pokemon& p = c.b.at(r);
   if (p.n_volatiles == MAX_VOLATILES) {
     if (c.event_depth == 0) compact_volatiles(p);

@@ -453,15 +453,15 @@ inline void append_json_string(std::string& out, std::string_view text) {
 }
 // A Pokémon's entry in a request's side, kept with what it was written
 // from. A request lists all six of a side, and between two requests most of
-// them have not changed: one that has not is copied, not written again.
+// them have not changed but in their HP and status: the entry is kept as
+// what comes before its `condition` and what comes after, and those are
+// copied when nothing they were written from has changed.
 struct PokemonJson {
   struct From {
     Species details = Species::None;
     uint8_t level = 0;
     Gender gender = Gender::None;
     bool shiny = false;
-    uint16_t hp = 0, maxhp = 0;
-    Condition status = Condition::None;
     bool active = false;
     std::array<uint16_t, 5> stats{};
     uint8_t moves = 0;
@@ -475,7 +475,7 @@ struct PokemonJson {
   bool made = false;
   From from;
   std::string name, pokeball; // the two that are text, as they were
-  std::string text;
+  std::string before, after;
 };
 struct RequestCache {
   std::array<std::array<PokemonJson, TEAM_SIZE>, 2> pokemon;
@@ -483,7 +483,6 @@ struct RequestCache {
 inline PokemonJson::From json_from(const Pokemon& p, bool reviving) {
   PokemonJson::From from;
   from.details = p.details_species, from.level = p.level, from.gender = p.gender, from.shiny = p.set.shiny;
-  from.hp = p.hp, from.maxhp = p.maxhp, from.status = p.status;
   from.active = p.position < 1;
   const Stats& stats = p.base_stored_stats;
   from.stats = {stats.atk, stats.def, stats.spa, stats.spd, stats.spe};
@@ -497,8 +496,8 @@ inline PokemonJson::From json_from(const Pokemon& p, bool reviving) {
   from.tera_type = p.tera_type, from.terastallized = p.terastallized;
   return from;
 }
-inline void write_pokemon_json(Cursor& w, int s, const PokemonJson::From& p, std::string_view name, std::string_view pokeball) {
-  const auto truth = [&](bool v) { w.put(v ? std::string_view("true") : std::string_view("false")); };
+// The entry up to its condition, and from there on.
+inline void write_pokemon_json_before(Cursor& w, int s, const PokemonJson::From& p, std::string_view name) {
   w.put("{\"ident\":");
   std::string ident(s == 0 ? "p1: " : "p2: ");
   ident += name;
@@ -506,7 +505,9 @@ inline void write_pokemon_json(Cursor& w, int s, const PokemonJson::From& p, std
   w.put(",\"details\":\"");
   write_details(w, p.details, p.level, p.gender, p.shiny);
   w.put("\",\"condition\":\"");
-  write_health(w, p.hp, p.maxhp, p.status, true);
+}
+inline void write_pokemon_json_after(Cursor& w, const PokemonJson::From& p, std::string_view pokeball) {
+  const auto truth = [&](bool v) { w.put(v ? std::string_view("true") : std::string_view("false")); };
   w.put("\",\"active\":"), truth(p.active);
   w.put(",\"stats\":{\"atk\":"), w.number(p.stats[0]);
   w.put(",\"def\":"), w.number(p.stats[1]);
@@ -529,6 +530,22 @@ inline void write_pokemon_json(Cursor& w, int s, const PokemonJson::From& p, std
   if (p.terastallized != Type::None) w.put(name_of(p.terastallized));
   w.put("\"}");
 }
+// Whether two short texts are the same, without a call for it.
+inline bool same_text(std::string_view a, std::string_view b) {
+  if (a.size() != b.size()) return false;
+  const size_t n = a.size();
+  if (n > 16) return std::memcmp(a.data(), b.data(), n) == 0;
+  const auto same = [&]<typename Word>(Word) {
+    Word a_first, a_last, b_first, b_last;
+    std::memcpy(&a_first, a.data(), sizeof a_first), std::memcpy(&a_last, a.data() + n - sizeof a_last, sizeof a_last);
+    std::memcpy(&b_first, b.data(), sizeof b_first), std::memcpy(&b_last, b.data() + n - sizeof b_last, sizeof b_last);
+    return a_first == b_first && a_last == b_last;
+  };
+  if (n >= 8) return same(uint64_t{});
+  if (n >= 4) return same(uint32_t{});
+  if (n >= 2) return same(uint16_t{});
+  return n == 0 || a[0] == b[0];
+}
 inline void write_side_json(Cursor& w, const Battle& b, int s, const Names& names, RequestCache* cache = nullptr) {
   const Side& side = b.sides[size_t(s)];
   w.put("{\"name\":");
@@ -538,24 +555,33 @@ inline void write_side_json(Cursor& w, const Battle& b, int s, const Names& name
   for (int i = 0; i < side.n_slot_conditions; i++) reviving |= side.slot_conditions[size_t(i)].id == Condition::RevivalBlessing;
   for (int position = 0; position < side.size; position++) {
     const uint8_t index = index_at(side, position);
-    const PokemonJson::From from = json_from(side.pokemon[index], reviving);
+    const Pokemon& p = side.pokemon[index];
+    const PokemonJson::From from = json_from(p, reviving);
     const std::string& name = names.teams[size_t(s)].names[index];
     const std::string& pokeball = names.teams[size_t(s)].pokeballs[index];
     if (position) w.put(',');
     if (!cache) {
-      write_pokemon_json(w, s, from, name, pokeball);
+      write_pokemon_json_before(w, s, from, name);
+      write_health(w, p.hp, p.maxhp, p.status, true);
+      write_pokemon_json_after(w, from, pokeball);
       continue;
     }
     PokemonJson& kept = cache->pokemon[size_t(s)][index];
-    if (!kept.made || !(kept.from == from) || kept.name != name || kept.pokeball != pokeball) {
-      kept.text.clear();
+    if (!kept.made || !(kept.from == from) || !same_text(kept.name, name) || !same_text(kept.pokeball, pokeball)) {
+      kept.before.clear(), kept.after.clear();
       {
-        Cursor entry(kept.text, 512);
-        write_pokemon_json(entry, s, from, name, pokeball);
+        Cursor before(kept.before, 128);
+        write_pokemon_json_before(before, s, from, name);
+      }
+      {
+        Cursor after(kept.after, 512);
+        write_pokemon_json_after(after, from, pokeball);
       }
       kept.from = from, kept.name = name, kept.pokeball = pokeball, kept.made = true;
     }
-    w.put(kept.text);
+    w.put(kept.before);
+    write_health(w, p.hp, p.maxhp, p.status, true);
+    w.put(kept.after);
   }
   w.put("]}");
 }

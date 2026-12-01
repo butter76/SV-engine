@@ -290,13 +290,60 @@ consteval Callback callback(std::string_view prefix, std::string_view event) {
 namespace detail {
 inline constexpr int MASK_WORDS = (CALLBACKS + 63) / 64;
 using Mask = std::array<uint64_t, MASK_WORDS>;
-constexpr bool test(const Mask& m, Callback c) { return m[uint8_t(c) >> 6] >> (uint8_t(c) & 63) & 1; }
-constexpr void set(Mask& m, Callback c) { m[uint8_t(c) >> 6] |= uint64_t{1} << (uint8_t(c) & 63); }
+// Where each callback's bit lies in a mask. The names one event is looked
+// for under (onX, onAllyX, onFoeX, onAnyX, onSourceX) lie in one word, so
+// that whether anything in play hears the event is one word tested; onStart
+// lies with the SwitchIn names, for which it can stand in.
+struct Slots {
+  std::array<uint8_t, 256> of{};
+};
+constexpr std::string_view event_of_name(std::string_view name) {
+  if (!name.starts_with("on")) return name;
+  std::string_view rest = name.substr(2);
+  for (const std::string_view prefix : {"Source", "Ally", "Foe", "Any"}) {
+    if (rest.starts_with(prefix) && rest.size() > prefix.size() && rest[prefix.size()] >= 'A' && rest[prefix.size()] <= 'Z') {
+      return rest.substr(prefix.size());
+    }
+  }
+  return rest == "Start" ? std::string_view("SwitchIn") : rest;
+}
+constexpr Slots make_slots() {
+  // Each callback's group: the first callback of the same event.
+  std::array<std::string_view, CALLBACKS> event{};
+  std::array<int, CALLBACKS> group{};
+  for (int i = 0; i < CALLBACKS; i++) {
+    event[size_t(i)] = event_of_name(CALLBACK_NAMES[i]);
+    group[size_t(i)] = i;
+    for (int k = 0; k < i; k++) {
+      if (event[size_t(k)].size() == event[size_t(i)].size() && event[size_t(k)] == event[size_t(i)]) {
+        group[size_t(i)] = k;
+        break;
+      }
+    }
+  }
+  Slots slots;
+  int next = 0;
+  for (int i = 0; i < CALLBACKS; i++) {
+    if (group[size_t(i)] != i) continue;
+    int size = 0;
+    for (int k = i; k < CALLBACKS; k++) size += group[size_t(k)] == i;
+    if (next % 64 + size > 64) next += 64 - next % 64; // the group whole, in the next word
+    for (int k = i; k < CALLBACKS; k++) {
+      if (group[size_t(k)] == i) slots.of[size_t(k)] = uint8_t(next++);
+    }
+  }
+  if (next > MASK_WORDS * 64) throw "the callbacks do not fit the masks' words by event";
+  return slots;
+}
+inline constexpr Slots SLOTS = make_slots();
+constexpr unsigned slot(Callback c) { return SLOTS.of[uint8_t(c)]; }
+constexpr bool test(const Mask& m, Callback c) { return m[slot(c) >> 6] >> (slot(c) & 63) & 1; }
+constexpr void set(Mask& m, Callback c) { m[slot(c) >> 6] |= uint64_t{1} << (slot(c) & 63); }
 constexpr int below(const Mask& m, Callback c) {
   int n = 0;
-  const unsigned word = uint8_t(c) >> 6;
+  const unsigned word = slot(c) >> 6;
   for (unsigned w = 0; w < word; w++) n += std::popcount(m[w]);
-  return n + std::popcount(m[word] & ((uint64_t{1} << (uint8_t(c) & 63)) - 1));
+  return n + std::popcount(m[word] & ((uint64_t{1} << (slot(c) & 63)) - 1));
 }
 } // namespace detail
 
@@ -317,6 +364,9 @@ struct EventNames {
   // (findEventHandlers): on that Pokémon, on the one across, on the source,
   // on its side, on the other side, on the field and the format.
   detail::Mask heard_own{}, heard_foe{}, heard_source{}, heard_side{}, heard_foe_side{}, heard_field{};
+  // All of them lie in one word of a mask: which, and the bits there.
+  uint8_t word = 0;
+  uint64_t heard_bits = 0, own_bits = 0, foe_bits = 0, source_bits = 0, side_bits = 0, foe_side_bits = 0, field_bits = 0;
 };
 consteval EventNames event(std::string_view id) {
   EventNames e{id, callback("", id), callback("Ally", id), callback("Foe", id), callback("Any", id),
@@ -344,6 +394,15 @@ consteval EventNames event(std::string_view id) {
   names(e.heard_side, {e.on, e.any});
   names(e.heard_foe_side, {e.foe, e.any});
   names(e.heard_field, {e.on});
+  for (int w = 0; w < detail::MASK_WORDS; w++) {
+    if (e.heard[size_t(w)]) e.word = uint8_t(w);
+  }
+  for (int w = 0; w < detail::MASK_WORDS; w++) {
+    if (w != e.word && e.heard[size_t(w)]) throw "an event's names lie in more than one word of the masks";
+  }
+  e.heard_bits = e.heard[e.word], e.own_bits = e.heard_own[e.word], e.foe_bits = e.heard_foe[e.word];
+  e.source_bits = e.heard_source[e.word], e.side_bits = e.heard_side[e.word], e.foe_side_bits = e.heard_foe_side[e.word];
+  e.field_bits = e.heard_field[e.word];
   return e;
 }
 
@@ -473,7 +532,7 @@ inline bool ported(Effect e, Callback name) {
 
 // Showdown's effectType, as far as events tell them apart.
 enum class EffectType : uint8_t { Move, Ability, Item, Condition, Status, Weather, Terrain, Rule, Pokemon };
-constexpr EffectType type_of(Effect e) {
+[[gnu::always_inline]] constexpr EffectType type_of(Effect e) {
   switch (e.kind) {
   case EffectKind::Move: return EffectType::Move;
   case EffectKind::Ability: return EffectType::Ability;
@@ -853,9 +912,7 @@ inline void forget_present(Ctx& c) { forget_present(c.b); }
 inline bool nobody_hears(const Present& known, Subject t, const EventNames& e, Ref source) {
   if (t.kind == HolderKind::Pokemon && known.key.active[t.pokemon.side] != t.pokemon.index) return false;
   if (source && known.key.active[source.side] != source.index) return false;
-  uint64_t heard = 0;
-  for (size_t w = 0; w < known.any.size(); w++) heard |= known.any[w] & e.heard[w];
-  return !heard;
+  return !(known.any[e.word] & e.heard_bits);
 }
 // Where: a bit for each place the event looks. All of them when it is not
 // known (an event of a side, or of a Pokémon that is not out).
@@ -868,15 +925,10 @@ inline uint8_t heard_where(const Present& known, Subject t, const EventNames& e,
   const Present::Mask& foe = known.pokemon[target.side ^ 1];
   const Present::Mask& side = known.side[target.side];
   const Present::Mask& foe_side = known.side[target.side ^ 1];
-  uint64_t on_own = 0, on_foe = 0, on_source = 0, on_side = 0, on_foe_side = 0, on_field = 0;
-  for (size_t w = 0; w < own.size(); w++) {
-    on_own |= own[w] & e.heard_own[w];
-    on_foe |= foe[w] & e.heard_foe[w];
-    on_side |= side[w] & e.heard_side[w];
-    on_foe_side |= foe_side[w] & e.heard_foe_side[w];
-    on_field |= (known.field[w] | known.format[w]) & e.heard_field[w];
-    if (source) on_source |= known.pokemon[source.side][w] & e.heard_source[w];
-  }
+  const size_t w = e.word;
+  const uint64_t on_own = own[w] & e.own_bits, on_foe = foe[w] & e.foe_bits, on_side = side[w] & e.side_bits;
+  const uint64_t on_foe_side = foe_side[w] & e.foe_side_bits, on_field = (known.field[w] | known.format[w]) & e.field_bits;
+  const uint64_t on_source = source ? known.pokemon[source.side][w] & e.source_bits : 0;
   return uint8_t((on_own ? HEARD_OWN : 0) | (on_foe ? HEARD_FOE : 0) | (on_source ? HEARD_SOURCE : 0) | (on_side ? HEARD_SIDE : 0) |
                  (on_foe_side ? HEARD_FOE_SIDE : 0) | (on_field ? HEARD_FIELD : 0));
 }
@@ -912,7 +964,7 @@ inline void find_pokemon_event_handlers(Ctx& c, Ref r, Callback name, Listeners&
   const int before = out.n;
   Pokemon& p = c.b.at(r);
   const Subject holder = on(r);
-  const auto add = [&](Effect e, EffectState* state, Where where) -> Listener* {
+  const auto add = [&] [[gnu::always_inline]] (Effect e, EffectState* state, Where where) -> Listener* {
     if (!e) return nullptr; // none, or a volatile that was removed
     const Found f = name == NO_CALLBACK ? Found{e} : get_callback(true, e, name);
     if (!f && !(by_duration && state->duration)) return nullptr;
@@ -972,7 +1024,7 @@ inline void find_field_event_handlers(Ctx& c, Callback name, Listeners& out, boo
   const int before = out.n;
   const bool own = custom_holder.kind == HolderKind::None;
   const Subject holder = own ? FIELD : custom_holder;
-  const auto add = [&](Effect e, EffectState* state, Where where) {
+  const auto add = [&] [[gnu::always_inline]] (Effect e, EffectState* state, Where where) {
     if (!e) return;
     const Found f = name == NO_CALLBACK ? Found{e} : get_callback(false, e, name);
     if (!f && !(by_duration && state->duration)) return;
@@ -1089,7 +1141,7 @@ inline double final_modify(Ctx& c, double value) {
 // effect's own under the name.
 [[gnu::noinline]] inline Relay single_event_found(Ctx& c, const EventNames& e, Found f, EffectState* state, Subject t, Ref source,
                                                   const SourceEffect& source_effect, Relay value, bool has_relay);
-inline Relay single_event(Ctx& c, const EventNames& e, Callback name, Effect effect, EffectState* state, Subject t,
+[[gnu::always_inline]] inline Relay single_event(Ctx& c, const EventNames& e, Callback name, Effect effect, EffectState* state, Subject t,
                           Ref source = {}, SourceEffect source_effect = {}, Relay value = relay::undefined, Found custom = {}) {
   const bool has_relay = !value.undefined();
   if (!has_relay) value = relay::yes;
@@ -1163,7 +1215,7 @@ inline Relay unheard(Relay value, bool as_array) {
 [[gnu::noinline]] inline Relay run_event_heard(Ctx& c, const EventNames& e, Subject t, Ref source, const SourceEffect& source_effect,
                                                Relay value, bool on_effect, bool fast_exit, bool as_array, bool nobody);
 // Most events are heard by nobody, and end here on a test of the masks.
-inline Relay run_event(Ctx& c, const EventNames& e, Subject t, Ref source = {}, SourceEffect source_effect = {},
+[[gnu::always_inline]] inline Relay run_event(Ctx& c, const EventNames& e, Subject t, Ref source = {}, SourceEffect source_effect = {},
                        Relay value = relay::undefined, bool on_effect = false, bool fast_exit = false, bool as_array = false) {
   if (t.kind == HolderKind::None) t = BATTLE;
   const bool nobody = nobody_hears(present(c), t, e, source);
