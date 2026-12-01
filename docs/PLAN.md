@@ -119,7 +119,10 @@ From the pinned Showdown (`tools/dump_dex.cjs`, the checklist in
     keeps, for the two Pokémon out, the sides, the field and the format, a
     bit for each callback name that something there has a handler under, and
     `run_event` first asks, in line, whether any name it would look under is
-    among them. What is left is asked again where the event looks under each
+    among them: one word of the masks, whose bits are laid out so that the
+    names of one event lie together (`detail::SLOTS`; the compiler refuses
+    an event whose names do not). What is left is asked again where the
+    event looks under each
     name (`heard_where`): paralysis has an `onModifySpe`, and the speed of
     the Pokémon across from the paralysed one does not ask it; that ends
     four in ten of the rest, and the others gather their handlers only at
@@ -148,14 +151,19 @@ From the pinned Showdown (`tools/dump_dex.cjs`, the checklist in
 14. **What a handler is passed and gives back is sixteen bytes** (`Relay`),
     so it goes in registers: a number, or a table of boosts packed into a
     word, or an effect, or a list of types. A state of an effect is 120
-    bytes and a battle 63 KB, which is what a search that copies battles
-    pays for each copy.
+    bytes and a battle 63 KB, three quarters of it room for volatiles and
+    conditions that are not there. A search that copies battles need not
+    copy that: `copy_battle` copies what is in use, some 14 KB, into a
+    battle that may hold anything, and nothing reads a place past the count
+    of what is in it.
 15. **Text is written through a cursor** (`showdown::Cursor`) at the end of
     the string it is given, with room asked for ahead: a request is some
     hundreds of bytes stored, not as many small strings joined. A request
     lists all six Pokémon of a side, and between two requests most of them
-    are as they were: each one's JSON is kept with what it was written from
-    (`RequestCache`), and copied when none of that has changed.
+    are as they were but in their HP and status: each one's JSON is kept
+    with what it was written from (`RequestCache`), as what comes before its
+    `condition` and what comes after, and copied when none of that has
+    changed.
 16. **What is asked often and seldom has work to do is answered where it is
     asked.** A function that an event is in is too large for the compiler to
     put in line, and pays for its whole frame even when it returns at once.
@@ -164,7 +172,12 @@ From the pinned Showdown (`tools/dump_dex.cjs`, the checklist in
     such handler, nobody has fainted, no Type event) and call the rest. The
     stats a set gives a species are kept (`Pokemon::spread`), since
     `setSpecies` works them out again at every switch; a handler's ranks are
-    worked out only where two handlers are to be put in order.
+    worked out only where two handlers are to be put in order. Some small
+    functions the compiler left out of line at its usual threshold (the
+    lambda that looks at each part of a Pokémon for a handler, the making of
+    a move in use, the fronts of `run_event` and `single_event` at some
+    callers) are marked to be put in whatever the threshold; a build with a
+    higher threshold gains nothing more.
 
 ## Testing
 
@@ -203,6 +216,7 @@ What `ctest` runs, from fixtures kept in the repository:
 | `replay_endless` | 4 games of berry-cycling teams that the Endless Battle Clause ends: for one side, for the other, as a tie |
 | `replay_regressions` | the 7 whole games that once differed |
 | `masks_random`, `masks_targeted`, `masks_wild`, `masks_regressions` | the same games with `SV_CHECK_MASKS`: no event that the masks end early had a handler |
+| `copy_random`, `copy_targeted`, `copy_scenarios` | `copy_battle`: the games played again with the battle copied out and back before every choice, over the battle of another game; every line of text the same |
 
 `tests/teams/` holds, beside the sample OU teams, a directory of teams for
 each batch of handlers: sets written so that every handler of the batch has a
@@ -378,12 +392,16 @@ to be wrong again.
   outside (`Stream::force`); `>tiebreak` is not there.
 - **`[Gen 9] Custom Game`** would need every `debug()` line of Showdown's
   source and its other `trunc`.
-- **Speed**: about 760,000 updates a second on one core, and 345,000 with
+- **Speed**: about 800,000 updates a second on one core, and 360,000 with
   Showdown's text and requests written out, where there were 282,000 and
   80,000 before the engine was gone over for speed (design points 12 to
   16). What is left is spread thin: the largest single part is the handlers
   of the events that are heard, and then the speeds, which Showdown works
-  out some ten times a turn. Things tried that were wrong or no better: A
+  out some ten times a turn. With the battle kept at every choice, as a
+  search keeps it, there are 440,000 by assignment and 675,000 by
+  `copy_battle`. A build without the stack protector that macOS gives every
+  function with an array is another hundredth faster; that is the builder's
+  to choose, not the engine's. Things tried that were wrong or no better: A
   speed that `updateSpeed` has just worked out cannot stand for the one
   worked out again for each queued action: the handlers of `ModifySpe` are
   put in order by their holders' speeds, the other Pokémon's has been
@@ -393,7 +411,9 @@ to be wrong again.
   compiler's own. Masks for each part of a Pokémon (its status, volatiles,
   ability and item apart) saved nothing over going through the parts, and a
   gathered handler made where it lies, or with its ranks left unwritten,
-  was no quicker than one made and copied.
+  was no quicker than one made and copied. Nor was asking the masks before
+  each gather of a field event, stopping the count of possible switches at
+  the first, or putting the tests of an unheard event in line by force.
   `smoke/engine_bench.cpp` measures;
   `smoke/engine_fuzz.cpp` holds a change that should change nothing to the
   engine before it, by the hash of every line of text of games of random
@@ -439,7 +459,7 @@ The Node tools need `SHOWDOWN`, a built checkout of the pinned commit:
 | `tools/coverage.cjs` | counts runs of each checklist function on Showdown's side over the same games |
 | `tools/tables_ref.cjs` | writes `tests/fixtures/tables.txt`, the facts `tests/data_test.cpp` holds the tables to |
 | `tools/teams_ref.cjs` | packs a file of exported teams as Showdown does: what `tests/export_test.cpp` compares with |
-| `smoke/engine_bench.cpp` (`engine_bench FILE [REPEATS] [alone\|text]`) | how fast the engine plays the choices of a recorded trace |
+| `smoke/engine_bench.cpp` (`engine_bench FILE [REPEATS] [alone\|text\|assigned\|copied]`) | how fast the engine plays the choices of a recorded trace: alone, with Showdown's text, and alone with the battle kept at every choice by assignment or by `copy_battle` |
 | `smoke/engine_fuzz.cpp` (`engine_fuzz FIRST COUNT FILE...`) | a hash of all the text of games of random choices, to compare between two builds of the engine |
 | `tools/prng_ref.cjs` | prints the line `tests/prng_test.cpp` must print |
 | `tools/cc.sh` | builds the replay checker without CMake |

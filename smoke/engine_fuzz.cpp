@@ -10,8 +10,10 @@
 // whose `T` lines are read. Odd games are on the Gen 5 generator and even
 // ones on the sodium stream. FUZZ_NAMES=1 gives players and Pokémon names
 // that need escaping and names far longer than any room first given;
-// FUZZ_DUMP=1 prints every line. Built with SV_CHECK_MASKS it also holds
-// each shortcut of the engine to the long way round.
+// FUZZ_DUMP=1 prints every line; FUZZ_COPY=1 takes the battle out with
+// copy_battle and puts it back, over the battle the game before ended with,
+// before every choice. Built with SV_CHECK_MASKS it also holds each shortcut
+// of the engine to the long way round.
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
@@ -68,6 +70,8 @@ int main(int argc, char** argv) {
     }
   }
   uint64_t total = 0xCBF29CE484222325ull, lines = 0, turns = 0, stopped = 0, choices = 0;
+  const bool through_copies = std::getenv("FUZZ_COPY") != nullptr;
+  static Battle spare, other;
   for (uint64_t g = first; g < first + count; g++) {
     uint64_t s = g * 0x2545F4914F6CDD1Dull + 1;
     uint64_t h = 0xCBF29CE484222325ull;
@@ -133,6 +137,12 @@ int main(int argc, char** argv) {
             choice = "move " + std::to_string((roll >> 8) % r.n_moves + 1);
             if (r.can_terastallize != Type::None && (roll >> 20) % 2) choice += " terastallize";
           }
+          if (through_copies) {
+            // Out through a spare and back over another game's battle.
+            copy_battle(spare, stream.battle);
+            stream.battle = other;
+            copy_battle(stream.battle, spare);
+          }
           stream.choose(side, choice);
           choices++;
           drain();
@@ -147,6 +157,7 @@ int main(int argc, char** argv) {
     hash(h, std::to_string(stream.battle.turn) + " " + std::to_string(stream.battle.winner) + " " + std::to_string(stream.battle.prng.seed));
     turns += stream.battle.turn;
     std::printf("%llu %016llx %u\n", static_cast<unsigned long long>(g), static_cast<unsigned long long>(h), unsigned(stream.battle.turn));
+    if (through_copies) other = stream.battle;
     total = (total ^ h) * 0x100000001B3ull;
   }
   std::fprintf(stderr, "games %llu..%llu: hash %016llx, %llu lines, %llu turns, %llu choices, %llu stopped, %zu teams\n",

@@ -112,6 +112,15 @@ add_test(NAME masks_targeted COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixt
 add_test(NAME masks_wild COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/wild-16.trace --complete)
 add_test(NAME masks_regressions COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/regressions.trace --complete)
 
+# copy_battle, which copies a battle without the places that are not in use:
+# games played with the battle taken out and put back before every choice,
+# through a battle that held another game, write the same text.
+add_executable(copy_test tests/copy_test.cpp)
+target_link_libraries(copy_test PRIVATE sv_strict)
+add_test(NAME copy_random COMMAND copy_test ${CMAKE_SOURCE_DIR}/tests/fixtures/random-8.trace)
+add_test(NAME copy_targeted COMMAND copy_test ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace)
+add_test(NAME copy_scenarios COMMAND copy_test ${CMAKE_SOURCE_DIR}/tests/fixtures/scenarios-32.trace)
+
 # Not a test: how fast the engine plays the choices of a recorded trace.
 add_executable(engine_bench smoke/engine_bench.cpp)
 target_link_libraries(engine_bench PRIVATE sv_strict)

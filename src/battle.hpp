@@ -10,7 +10,11 @@
 #pragma once
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
+#include <cstring>
+#include <type_traits>
+#include <algorithm>
 #include <vector>
 
 #include "data.hpp"
@@ -508,5 +512,46 @@ constexpr Ref active_of(const Battle& b, int side) {
   return index == 0xFF ? Ref{} : Ref{uint8_t(side), index};
 }
 constexpr Ref foe_active(const Battle& b, Ref r) { return active_of(b, r.side ^ 1); }
+
+// A battle copied without what is not in use. Three quarters of a battle is
+// room for volatiles and conditions that are not there (28 places for each
+// Pokémon's volatiles, most of them empty and all of them empty behind the
+// two that are out), and nothing reads a place past the count of what is in
+// it. `to` may hold anything a battle has held; afterwards it plays as `from`
+// would, and differs from it only in those places, so two battles copied
+// this way are not to be compared byte for byte. A search that copies a
+// battle at every step copies some 14 KB so, where assignment copies 63.
+namespace detail {
+template <typename T> void copy_bytes(T& to, const T& from, size_t begin, size_t end) {
+  std::memcpy(reinterpret_cast<char*>(&to) + begin, reinterpret_cast<const char*>(&from) + begin, end - begin);
+}
+} // namespace detail
+static_assert(std::is_trivially_copyable_v<Battle> && std::is_standard_layout_v<Battle> && std::is_standard_layout_v<Side> &&
+              std::is_standard_layout_v<Pokemon> && std::is_standard_layout_v<Field> && std::is_standard_layout_v<Queue>);
+inline void copy_battle(Battle& to, const Battle& from) {
+  using detail::copy_bytes;
+  copy_bytes(to, from, 0, offsetof(Battle, sides));
+  for (size_t s = 0; s < 2; s++) {
+    Side& side = to.sides[s];
+    const Side& other = from.sides[s];
+    for (size_t i = 0; i < TEAM_SIZE; i++) {
+      Pokemon& p = side.pokemon[i];
+      const Pokemon& q = other.pokemon[i];
+      copy_bytes(p, q, 0, offsetof(Pokemon, volatiles));
+      std::copy_n(q.volatiles.begin(), q.n_volatiles, p.volatiles.begin());
+      copy_bytes(p, q, offsetof(Pokemon, n_volatiles), sizeof(Pokemon));
+    }
+    copy_bytes(side, other, offsetof(Side, at_position), offsetof(Side, side_conditions));
+    std::copy_n(other.side_conditions.begin(), other.n_side_conditions, side.side_conditions.begin());
+    copy_bytes(side, other, offsetof(Side, n_side_conditions), offsetof(Side, slot_conditions));
+    std::copy_n(other.slot_conditions.begin(), other.n_slot_conditions, side.slot_conditions.begin());
+    copy_bytes(side, other, offsetof(Side, n_slot_conditions), sizeof(Side));
+  }
+  std::copy_n(from.field.pseudo_weather.begin(), from.field.pseudo_weathers, to.field.pseudo_weather.begin());
+  copy_bytes(to.field, from.field, offsetof(Field, pseudo_weathers), sizeof(Field));
+  std::copy_n(from.queue.list.begin(), from.queue.size, to.queue.list.begin());
+  to.queue.size = from.queue.size;
+  copy_bytes(to, from, offsetof(Battle, requests), sizeof(Battle));
+}
 
 } // namespace sv

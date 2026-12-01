@@ -7,7 +7,12 @@
 // log or the turn had changed. Times are of the process's CPU, so that a busy
 // machine changes them little.
 //
-// Usage: engine_bench FILE [REPEATS] [alone|text]
+// Two more ways are played only when asked for by name, for what a search
+// pays that keeps a copy of the battle at every step: `assigned`, the engine
+// alone with the battle assigned to a spare before each choice, and `copied`,
+// the same with copy_battle.
+//
+// Usage: engine_bench FILE [REPEATS] [alone|text|assigned|copied]
 
 #include <cstdio>
 #include <cstdlib>
@@ -36,7 +41,9 @@ struct Count {
 };
 
 // The engine alone: Stream::start and Stream::choose without what they write.
-void play_alone(const Game& g, Count& n) {
+// `keep`: 1 assigns the battle to a spare before each choice, 2 copies it there.
+void play_alone(const Game& g, Count& n, int keep = 0) {
+  static Battle spare;
   showdown::Stream s;
   s.out.draws = nullptr;
   s.battle.prng = g.seed;
@@ -47,6 +54,8 @@ void play_alone(const Game& g, Count& n) {
   for (const std::string& c : g.choices) {
     const size_t lines = s.out.log.size();
     const uint16_t turn = s.battle.turn;
+    if (keep == 1) spare = s.battle;
+    if (keep == 2) copy_battle(spare, s.battle);
     choose(s.ctx, c[1] - '1', std::string_view(c).substr(3));
     n.updates += s.out.log.size() != lines || s.battle.turn != turn;
   }
@@ -108,15 +117,15 @@ int main(int argc, char** argv) {
       games.back().choices.push_back(line.substr(2));
     }
   }
-  for (const char* mode : {"alone", "text"}) {
-    if (!only.empty() && only != mode) continue;
+  for (const char* mode : {"alone", "text", "assigned", "copied"}) {
+    if (only.empty() ? mode[0] != 'a' || mode[1] != 'l' ? mode[0] != 't' : false : only != mode) continue;
     Count n;
     const std::clock_t start = std::clock();
     for (int r = 0; r < repeats; r++) {
       for (const Game& g : games) {
         try {
-          if (mode[0] == 'a') play_alone(g, n);
-          else play_text(g, n);
+          if (mode[0] == 't') play_text(g, n);
+          else play_alone(g, n, mode[0] == 'c' ? 2 : mode[1] == 's' ? 1 : 0);
         } catch (const Unported&) {
           n.stopped++;
         }
@@ -124,7 +133,7 @@ int main(int argc, char** argv) {
       }
     }
     const double seconds = double(std::clock() - start) / CLOCKS_PER_SEC;
-    std::printf("%-5s %8.0f updates/s %7.0f games/s %8.0f turns/s %9.0f log lines/s  (%llu games, %llu updates, %.2f s of CPU%s)\n",
+    std::printf("%-8s %8.0f updates/s %7.0f games/s %8.0f turns/s %9.0f log lines/s  (%llu games, %llu updates, %.2f s of CPU%s)\n",
                 mode, double(n.updates) / seconds, double(n.games) / seconds, double(n.turns) / seconds, double(n.lines) / seconds,
                 static_cast<unsigned long long>(n.games), static_cast<unsigned long long>(n.updates), seconds,
                 n.stopped ? ", SOME GAMES STOPPED" : "");

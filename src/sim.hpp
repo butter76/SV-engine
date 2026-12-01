@@ -249,6 +249,10 @@ inline void end_turn(Ctx& c) {
         for (int slot = 0; slot < 4; slot++) {
           const Ability ability = data(species).abilities[size_t(slot)];
           if (ability == Ability::None) continue;
+          // An ability with no such handler is asked nothing, and all that
+          // is left of its turn is the Type event that getImmunity runs: with
+          // nobody to hear that, nothing at all.
+          if (!has(effect(ability), event_of<"FoeMaybeTrapPokemon">().on) && event_unheard(c, event_of<"Type">(), on(r))) continue;
           if (!format.obtainable_abilities) continue;
           if (slot == 2 && data(species).unreleased_hidden) continue;
           bool banned = false;
