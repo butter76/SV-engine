@@ -548,6 +548,9 @@ struct Listener {
   Ref owner;       // the Pokémon whose status, volatile, ability or item it is
   uint8_t side = 0; // of a side or slot condition
   bool ends = false; // Showdown's `end`: the effect can be ended when its duration runs out
+  Callback name = NO_CALLBACK; // the name it was looked for under, which its ranks are those of
+  // The ranks (resolve_priority), given only where there are handlers to put
+  // in order: one alone is not ranked.
   double order = 0; // 0 sorts last
   double priority = 0;
   double speed = 0;
@@ -588,8 +591,19 @@ template <typename T, typename Compare> void speed_sort(Ctx& c, std::span<T> lis
   if (list.size() == 2) {
     // Two, as the two Pokémon out are at every Update: what the loop below
     // comes to, without the loop. A tie is one draw between the two places.
+    //
+    // Which of two Pokémon is the faster is as good as a coin's toss to the
+    // processor: they change places, or do not, without a branch.
     const double delta = compare(list[0], list[1]);
-    if (delta > 0 || (delta == 0 && random(c.b, c.out, 0, 2) != 0)) std::swap(list[0], list[1]);
+    bool swap = delta > 0;
+    if (delta == 0) [[unlikely]] swap = random(c.b, c.out, 0, 2) != 0;
+    if constexpr (sizeof(T) <= 8) {
+      const T first = list[0], second = list[1];
+      list[0] = swap ? second : first;
+      list[1] = swap ? first : second;
+    } else if (swap) {
+      std::swap(list[0], list[1]);
+    }
     return;
   }
   size_t sorted = 0;
@@ -681,11 +695,15 @@ inline void resolve_priority(Ctx& c, Listener& l, Callback name) {
     }
   }
 }
-inline Listener& gather(Ctx& c, Listeners& out, Found f, EffectState* state, Subject holder, Callback name) {
-  Listener& l = out.push({.callback = f, .state = state, .stamp = state ? state->stamp : 0,
-                          .duration = state ? state->duration : int16_t(0), .holder = holder});
-  resolve_priority(c, l, name);
-  return l;
+inline Listener& gather(Listeners& out, Found f, EffectState* state, Subject holder, Callback name) {
+  return out.push({.callback = f, .state = state, .stamp = state ? state->stamp : 0,
+                   .duration = state ? state->duration : int16_t(0), .holder = holder, .name = name});
+}
+// The ranks of all that was gathered, before it is put in order. Showdown
+// ranks each handler as it finds it; nothing is changed between the finding
+// and the sorting, and what one handler alone would be ranked is never read.
+inline void resolve_priorities(Ctx& c, Listeners& l) {
+  for (int i = 0; i < l.n; i++) resolve_priority(c, l.list[size_t(i)], l.list[size_t(i)].name);
 }
 
 // The condition through which a species answers events (Arceus's onType).
@@ -876,7 +894,7 @@ inline void find_pokemon_event_handlers(Ctx& c, Ref r, Callback name, Listeners&
     if (!e) return nullptr; // none, or a volatile that was removed
     const Found f = name == NO_CALLBACK ? Found{e} : get_callback(true, e, name);
     if (!f && !(by_duration && state->duration)) return nullptr;
-    Listener& l = gather(c, out, {e, f.actual}, state, holder, name);
+    Listener& l = gather(out, {e, f.actual}, state, holder, name);
     l.ends = true, l.where = where, l.owner = r;
     return &l;
   };
@@ -887,7 +905,7 @@ inline void find_pokemon_event_handlers(Ctx& c, Ref r, Callback name, Listeners&
   if (const Condition species = species_condition(p.base_species); species != Condition::None) {
     // A species' handlers have no duration to gather them by.
     if (name != NO_CALLBACK && has(effect(species), name)) {
-      Listener& l = gather(c, out, {effect(species), name}, &p.species_state, holder, name);
+      Listener& l = gather(out, {effect(species), name}, &p.species_state, holder, name);
       l.where = Where::Species, l.owner = r;
     }
   }
@@ -916,7 +934,7 @@ inline void find_side_event_handlers(Ctx& c, int side, Callback name, Listeners&
     if (sc.id == Condition::None) continue; // removed
     const Found f = name == NO_CALLBACK ? Found{effect(sc.id)} : get_callback(false, effect(sc.id), name);
     if (!f && !(by_duration && sc.state.duration)) continue;
-    Listener& l = gather(c, out, {effect(sc.id), f.actual}, &sc.state, holder, name);
+    Listener& l = gather(out, {effect(sc.id), f.actual}, &sc.state, holder, name);
     l.ends = own, l.where = Where::SideCondition, l.side = uint8_t(side);
   }
   check_nothing_gathered(nothing, before, out);
@@ -936,7 +954,7 @@ inline void find_field_event_handlers(Ctx& c, Callback name, Listeners& out, boo
     if (!e) return;
     const Found f = name == NO_CALLBACK ? Found{e} : get_callback(false, e, name);
     if (!f && !(by_duration && state->duration)) return;
-    Listener& l = gather(c, out, {e, f.actual}, state, holder, name);
+    Listener& l = gather(out, {e, f.actual}, state, holder, name);
     l.ends = own, l.where = where;
   };
   Field& field = c.b.field;
@@ -951,7 +969,7 @@ inline void find_battle_event_handlers(Ctx& c, Callback name, Listeners& out, Su
   if (name == NO_CALLBACK) return;
   const Effect format = effect(c.b.format_data().format);
   if (!has(format, name)) return;
-  Listener& l = gather(c, out, {format, name}, nullptr, custom_holder.kind == HolderKind::None ? BATTLE : custom_holder, name);
+  Listener& l = gather(out, {format, name}, nullptr, custom_holder.kind == HolderKind::None ? BATTLE : custom_holder, name);
   l.where = Where::Format;
 }
 
@@ -1131,7 +1149,7 @@ inline Relay run_event_heard(Ctx& c, const EventNames& e, Subject t, Ref source,
   if (c.event_depth >= 8) unported("an event stack eight deep");
   Listeners handlers;
   if (on_effect && !(source_effect.move && source_effect.move->detached) && has(source_effect.effect, e.on)) {
-    gather(c, handlers, {source_effect.effect, e.on}, nullptr, t, e.on);
+    gather(handlers, {source_effect.effect, e.on}, nullptr, t, e.on);
   }
   if (!nobody || CHECK_MASKS) {
     const int before = handlers.n;
@@ -1149,6 +1167,7 @@ inline Relay run_event_heard(Ctx& c, const EventNames& e, Subject t, Ref source,
       }
     }
   };
+  if (handlers.n >= 2) resolve_priorities(c, handlers);
   if (handlers.n < 2) {
     // Nothing to put in order, and so nothing drawn.
   } else if (e.left_to_right) {

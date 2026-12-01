@@ -89,7 +89,10 @@ inline void field_event(Ctx& c, const EventNames& e, std::span<const Ref> target
     find_field_event_handlers(c, e.on, handlers, false, on(active), known);
     find_battle_event_handlers(c, e.on, handlers, on(active));
   }
-  speed_sort(c, handlers);
+  if (handlers.n >= 2) {
+    resolve_priorities(c, handlers);
+    speed_sort(c, handlers);
+  }
   const EventNames& side_event = e.residual ? event_of<"SideResidual">() : e.switch_in ? event_of<"SideSwitchIn">() : e;
   const EventNames& field_event_names = e.residual ? event_of<"FieldResidual">() : e.switch_in ? event_of<"FieldSwitchIn">() : e;
   for (int i = 0; i < handlers.n; i++) {
@@ -683,6 +686,13 @@ struct ResolvedActions {
   };
   ResolvedActions() {}
   Action& operator[](size_t i) { return list[i]; }
+};
+// A queue set aside, of which as much is written as was queued.
+struct ResolvedQueue {
+  union {
+    std::array<Action, 24> list;
+  };
+  ResolvedQueue() {}
 };
 inline int resolve_action(Ctx& c, Action& a, ResolvedActions& out, bool mid_turn = false) {
   int n = 0;

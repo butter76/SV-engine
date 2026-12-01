@@ -55,9 +55,13 @@ inline void set_player(Ctx& c, int s, const Team& team) {
   forget_present(c);
   Side& side = c.b.sides[size_t(s)];
   // A new side, made where it lies: made apart and copied in, its 30 KB
-  // would be written twice.
-  std::destroy_at(&side);
-  std::construct_at(&side);
+  // would be written twice. In a battle that has had no player set, the side
+  // is new as it is.
+  if (side.was_set) {
+    std::destroy_at(&side);
+    std::construct_at(&side);
+  }
+  side.was_set = true;
   side.size = team.size;
   for (uint8_t i = 0; i < team.size; i++) make_pokemon(c, {uint8_t(s), i}, team.sets[i]);
   side.pokemon_left = team.size;
@@ -500,7 +504,10 @@ inline bool is_choice_done(Battle& b, int s) {
 inline void commit_choices(Ctx& c) {
   Battle& b = c.b;
   update_all_speeds(c);
-  const Queue old = b.queue;
+  // What the turn still had queued (most often nothing) is set aside.
+  ResolvedQueue old;
+  const int n_old = b.queue.size;
+  std::copy_n(b.queue.list.begin(), n_old, old.list.begin());
   b.queue.size = 0;
   for (uint8_t s = 0; s < 2; s++) {
     Side& side = b.sides[s];
@@ -535,8 +542,8 @@ inline void commit_choices(Ctx& c) {
     clear_choice(c, s);
   }
   sort_queue(c);
-  if (b.queue.size + old.size > int(b.queue.list.size())) unported("more queued actions than there is room for");
-  for (int i = 0; i < old.size; i++) b.queue.list[b.queue.size++] = old.list[size_t(i)];
+  if (b.queue.size + n_old > int(b.queue.list.size())) unported("more queued actions than there is room for");
+  for (int i = 0; i < n_old; i++) b.queue.list[b.queue.size++] = old.list[size_t(i)];
   turn_loop(c);
 }
 

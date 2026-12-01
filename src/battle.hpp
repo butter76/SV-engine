@@ -337,6 +337,8 @@ struct Side {
   uint8_t active = 0xFF; // the team index of the Pokémon out, or none
   Ref fainted_last_turn, fainted_this_turn;
   ChoiceState choice;
+  // A player was set on it (set_player): until then it is as it was made.
+  bool was_set = false;
 };
 
 // A rule or a condition on the field (Field.pseudoWeather), in the order
