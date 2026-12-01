@@ -255,9 +255,9 @@ inline bool run_immunity(Ctx& c, Ref target, Type type, bool message) {
   if (not_immune > 0) return true;
   if (!message) return false;
   if (not_immune < 0 && has_ability(c, target, Ability::Levitate)) {
-    add(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Levitate")});
+    SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Levitate")});
   } else {
-    add(c, {part::text("-immune"), part::pokemon(c.b, target)});
+    SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target)});
   }
   return false;
 }
@@ -271,12 +271,12 @@ inline bool run_status_immunity(Ctx& c, Ref target, Condition what, bool message
   if (c.b.at(target).fainted) return false;
   if (what == Condition::None) return true;
   if (!get_immunity(c, what, target)) {
-    if (message) add(c, {part::text("-immune"), part::pokemon(c.b, target)});
+    if (message) SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target)});
     return false;
   }
   const Relay immunity = SV_EVENT(c, "Immunity", on(target), {}, {}, relay::effect(effect(what)));
   if (!immunity.truthy()) {
-    if (message && !immunity.is_null()) add(c, {part::text("-immune"), part::pokemon(c.b, target)});
+    if (message && !immunity.is_null()) SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target)});
     return false;
   }
   return true;
@@ -307,7 +307,7 @@ inline int run_effectiveness(Ctx& c, Ref target, ActiveMove& move) {
     if (move.category == Category::Status || move.id == Move::Struggle || !run_immunity(c, target, move) || total < 0 || p.hp < p.maxhp) {
       return total;
     }
-    add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("ability: Tera Shell")});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("ability: Tera Shell")});
     p.ability_state.resisted = true;
     return -1;
   }
@@ -456,7 +456,7 @@ inline void update_max_hp(Ctx& c, Ref r) {
   p.base_maxhp = now;
   p.hp = p.hp <= 0 ? 0 : uint16_t(std::max(1, int(now) - (int(p.maxhp) - int(p.hp))));
   p.maxhp = now;
-  if (p.hp) add(c, {part::text("-heal"), part::pokemon(c.b, r), part::health(c.b, r), part::text("[silent]")});
+  if (p.hp) SV_ADD(c, {part::text("-heal"), part::pokemon(c.b, r), part::health(c.b, r), part::text("[silent]")});
 }
 // A species' ability in a slot (0, 1, H or S), or its first.
 constexpr Ability ability_in_slot(Species s, int slot) {
@@ -473,20 +473,20 @@ inline bool forme_change(Ctx& c, Ref r, Species species, Effect source, bool is_
     p.base_species = species;
     c.b.stamps++; // a species can answer events (Present)
     p.details_species = species;
-    add(c, {part::text("detailschange"), part::pokemon(c.b, r), part::details_only(c.b, r)});
+    SV_ADD(c, {part::text("detailschange"), part::pokemon(c.b, r), part::details_only(c.b, r)});
     update_max_hp(c, r);
     if (!source) {
       p.forme_regression = true;
     } else if (source.kind == EffectKind::Item) {
       unported("a forme changed for good by an item");
     } else if (type_of(source) == EffectType::Status) {
-      add(c, {part::text("-formechange"), part::pokemon(c.b, r), part::species(species), part::text(message)});
+      SV_ADD(c, {part::text("-formechange"), part::pokemon(c.b, r), part::species(species), part::text(message)});
     }
   } else {
     if (source && source.kind == EffectKind::Ability) {
-      add(c, {part::text("-formechange"), part::pokemon(c.b, r), part::species(species), part::text(message), part::from(source)});
+      SV_ADD(c, {part::text("-formechange"), part::pokemon(c.b, r), part::species(species), part::text(message), part::from(source)});
     } else {
-      add(c, {part::text("-formechange"), part::pokemon(c.b, r), part::species(shown), part::text(message)});
+      SV_ADD(c, {part::text("-formechange"), part::pokemon(c.b, r), part::species(shown), part::text(message)});
     }
   }
   if (is_permanent && (!source || !(source.is(Ability::Disguise) || source.is(Ability::IceFace)))) {
@@ -685,9 +685,9 @@ inline Relay set_status(Ctx& c, Ref r, Condition status, Ref source, SourceEffec
   if (p.status == status) {
     const Condition of_effect = status_of(source_effect);
     if (of_effect != Condition::None && of_effect == p.status) {
-      add(c, {part::text("-fail"), part::pokemon(c.b, r), part::status(p.status)});
+      SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, r), part::status(p.status)});
     } else if (of_effect != Condition::None) {
-      add(c, {part::text("-fail"), part::pokemon(c.b, source)});
+      SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, source)});
       attr_last_move(c, "[still]");
     }
     return relay::no;
@@ -695,7 +695,7 @@ inline Relay set_status(Ctx& c, Ref r, Condition status, Ref source, SourceEffec
   if (!ignore_immunities && status != Condition::None &&
       !(has_ability(c, source, Ability::Corrosion) && (status == Condition::Tox || status == Condition::Psn))) {
     if (!run_status_immunity(c, r, status == Condition::Tox ? Condition::Psn : status)) {
-      if (status_of(source_effect) != Condition::None) add(c, {part::text("-immune"), part::pokemon(c.b, r)});
+      if (status_of(source_effect) != Condition::None) SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, r)});
       return relay::no;
     }
   }
@@ -733,9 +733,9 @@ inline Relay try_set_status(Ctx& c, Ref r, Condition status, Ref source, SourceE
 inline bool cure_status(Ctx& c, Ref r, bool silent) {
   Pokemon& p = c.b.at(r);
   if (!p.hp || p.status == Condition::None) return false;
-  add(c, {part::text("-curestatus"), part::pokemon(c.b, r), part::status(p.status), part::text(silent ? "[silent]" : "[msg]")});
+  SV_ADD(c, {part::text("-curestatus"), part::pokemon(c.b, r), part::status(p.status), part::text(silent ? "[silent]" : "[msg]")});
   if (p.status == Condition::Slp && remove_volatile(c, r, Condition::Nightmare)) {
-    add(c, {part::text("-end"), part::pokemon(c.b, r), part::text("Nightmare"), part::text("[silent]")});
+    SV_ADD(c, {part::text("-end"), part::pokemon(c.b, r), part::text("Nightmare"), part::text("[silent]")});
   }
   set_status(c, r, Condition::None);
   return true;
@@ -745,7 +745,7 @@ inline bool clear_status(Ctx& c, Ref r) {
   Pokemon& p = c.b.at(r);
   if (!p.hp || p.status == Condition::None) return false;
   if (p.status == Condition::Slp && remove_volatile(c, r, Condition::Nightmare)) {
-    add(c, {part::text("-end"), part::pokemon(c.b, r), part::text("Nightmare"), part::text("[silent]")});
+    SV_ADD(c, {part::text("-end"), part::pokemon(c.b, r), part::text("Nightmare"), part::text("[silent]")});
   }
   set_status(c, r, Condition::None);
   return true;
@@ -773,7 +773,7 @@ inline bool eat_item(Ctx& c, Ref r, bool force, Ref source, Effect source_effect
   if (source_effect.kind == EffectKind::Item && source_effect.id && p.item != source_effect.item() && source == r) return false;
   if (SV_EVENT(c, "UseItem", on(r), {}, {}, relay::effect(effect(item))).truthy() &&
       (force || SV_EVENT(c, "TryEatItem", on(r), {}, {}, relay::effect(effect(item))).truthy())) {
-    add(c, {part::text("-enditem"), part::pokemon(c.b, r), part::item(item), part::text("[eat]")});
+    SV_ADD(c, {part::text("-enditem"), part::pokemon(c.b, r), part::item(item), part::text("[eat]")});
     SV_SINGLE(c, "Eat", effect(item), &p.item_state, on(r), source, source_effect);
     SV_EVENT(c, "EatItem", on(r), source, source_effect, relay::effect(effect(item)));
     if (restorative(item)) {
@@ -808,12 +808,12 @@ inline bool use_item(Ctx& c, Ref r, Ref source, Effect source_effect) {
   if (source_effect.kind == EffectKind::Item && source_effect.id && p.item != source_effect.item() && source == r) return false;
   if (SV_EVENT(c, "UseItem", on(r), {}, {}, relay::effect(effect(item))).truthy()) {
     if (item == Item::RedCard) {
-      add(c, {part::text("-enditem"), part::pokemon(c.b, r), part::item(item), part::of(c.b, source)});
+      SV_ADD(c, {part::text("-enditem"), part::pokemon(c.b, r), part::item(item), part::of(c.b, source)});
     } else if (data(item).is_gem) {
-      add(c, {part::text("-enditem"), part::pokemon(c.b, r), part::item(item), part::text("[from] gem"),
+      SV_ADD(c, {part::text("-enditem"), part::pokemon(c.b, r), part::item(item), part::text("[from] gem"),
               part::tagged("[move] ", part::move(c.active_move ? c.active_move->id : Move::None))});
     } else {
-      add(c, {part::text("-enditem"), part::pokemon(c.b, r), part::item(item)});
+      SV_ADD(c, {part::text("-enditem"), part::pokemon(c.b, r), part::item(item)});
     }
     if (data(item).boosts) boost(c, data(item).boosts, r, source, effect(item));
     SV_SINGLE(c, "Use", effect(item), &p.item_state, on(r), source, source_effect);
@@ -885,13 +885,13 @@ inline Relay set_ability(Ctx& c, Ref r, Ability ability, Ref source, Effect sour
   p.ability_state = init_effect_state(c.b, ability != Ability::None, HolderKind::Pokemon, r);
   if (source_effect && !is_from_forme_change && !is_transform) {
     if (source_effect.is(Ability::Mummy) || source_effect.is(Ability::LingeringAroma)) {
-      add(c, {part::text("-activate"), part::pokemon(c.b, source), part::fullname(source_effect), part::pokemon(c.b, r),
+      SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, source), part::fullname(source_effect), part::pokemon(c.b, r),
               part::tagged("[ability] ", part::ability(old_ability))});
     } else if (source) {
-      add(c, {part::text("-ability"), part::pokemon(c.b, r), part::ability(ability), part::ability(old_ability),
+      SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, r), part::ability(ability), part::ability(old_ability),
               part::from(source_effect), part::of(c.b, source)});
     } else {
-      add(c, {part::text("-ability"), part::pokemon(c.b, r), part::ability(ability), part::ability(old_ability), part::from(source_effect)});
+      SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, r), part::ability(ability), part::ability(old_ability), part::from(source_effect)});
     }
   }
   if (ability != Ability::None && (!is_transform || old_ability != ability)) {
@@ -931,7 +931,7 @@ inline Relay add_volatile(Ctx& c, Ref r, Condition status, Ref source, SourceEff
     return SV_SINGLE(c, "Restart", effect(status), state, on(r), source, source_effect);
   }
   if (!run_status_immunity(c, r, status)) {
-    if (status_of(source_effect) != Condition::None) add(c, {part::text("-immune"), part::pokemon(c.b, r)});
+    if (status_of(source_effect) != Condition::None) SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, r)});
     return relay::no;
   }
   Relay result = SV_EVENT(c, "TryAddVolatile", on(r), source, source_effect, relay::effect(effect(status)));
@@ -1118,8 +1118,8 @@ inline bool transform_into(Ctx& c, Ref r, Ref into, Effect effect_) {
       }
     }
   }
-  if (effect_) add(c, {part::text("-transform"), part::pokemon(c.b, r), part::pokemon(c.b, into), part::from(effect_)});
-  else add(c, {part::text("-transform"), part::pokemon(c.b, r), part::pokemon(c.b, into)});
+  if (effect_) SV_ADD(c, {part::text("-transform"), part::pokemon(c.b, r), part::pokemon(c.b, into), part::from(effect_)});
+  else SV_ADD(c, {part::text("-transform"), part::pokemon(c.b, r), part::pokemon(c.b, into)});
   if (p.terastallized != Type::None) {
     p.known_type = true;
     p.apparent_type = types_of({p.terastallized});
@@ -1322,9 +1322,9 @@ inline Relay set_weather(Ctx& c, Condition status, Ref source, SourceEffect sour
       if (result.is_false()) {
         const bool move_sets_weather = source_effect.effect.is_move() && data(source_effect.effect.move()).hit.weather != Condition::None;
         if (move_sets_weather) {
-          add(c, {part::text("-fail"), part::pokemon(c.b, source), part::name(source_effect.effect), part::tagged("[from] ", part::id(effect(f.weather)))});
+          SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, source), part::name(source_effect.effect), part::tagged("[from] ", part::id(effect(f.weather)))});
         } else if (source_effect.effect.kind == EffectKind::Ability && source_effect.effect) {
-          add(c, {part::text("-ability"), part::pokemon(c.b, source), part::name(source_effect.effect),
+          SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, source), part::name(source_effect.effect),
                   part::tagged("[from] ", part::id(effect(f.weather))), part::text("[fail]")});
         }
       }

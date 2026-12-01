@@ -96,10 +96,10 @@ inline bool switch_in(Ctx& c, Ref r, Effect source_effect, bool is_drag) {
   p.item_state = init_effect_state(c.b, p.item != Item::None, HolderKind::Pokemon, r);
   SV_EVENT(c, "BeforeSwitchIn", on(r));
   if (source_effect) {
-    add(c, {part::text(is_drag ? "drag" : "switch"), part::pokemon(c.b, r), part::details(c.b, r),
+    SV_ADD(c, {part::text(is_drag ? "drag" : "switch"), part::pokemon(c.b, r), part::details(c.b, r),
             part::tagged("[from] ", part::name(source_effect))});
   } else {
-    add(c, {part::text(is_drag ? "drag" : "switch"), part::pokemon(c.b, r), part::details(c.b, r)});
+    SV_ADD(c, {part::text(is_drag ? "drag" : "switch"), part::pokemon(c.b, r), part::details(c.b, r)});
   }
   p.previously_switched_in++;
   if (is_drag) run_switch(c, r);
@@ -195,14 +195,14 @@ inline double modify_damage(Ctx& c, double base_damage, Ref pokemon, Ref target,
   type_mod = std::clamp(type_mod, -6, 6);
   move.hit_data_of(target).type_mod = int8_t(type_mod);
   if (type_mod > 0) {
-    if (!suppress_messages) add(c, {part::text("-supereffective"), part::pokemon(c.b, target)});
+    if (!suppress_messages) SV_ADD(c, {part::text("-supereffective"), part::pokemon(c.b, target)});
     for (int i = 0; i < type_mod; i++) base_damage *= 2;
   }
   if (type_mod < 0) {
-    if (!suppress_messages) add(c, {part::text("-resisted"), part::pokemon(c.b, target)});
+    if (!suppress_messages) SV_ADD(c, {part::text("-resisted"), part::pokemon(c.b, target)});
     for (int i = 0; i > type_mod; i--) base_damage = trunc(base_damage / 2);
   }
-  if (is_crit && !suppress_messages) add(c, {part::text("-crit"), part::pokemon(c.b, target)});
+  if (is_crit && !suppress_messages) SV_ADD(c, {part::text("-crit"), part::pokemon(c.b, target)});
   if (user.status == Condition::Brn && move.category == Category::Physical && !has_ability(c, pokemon, Ability::Guts)) {
     if (move.id != Move::Facade) base_damage = modify(base_damage, 0.5);
   }
@@ -349,7 +349,7 @@ inline Relay run_move_effects(Ctx& c, Relay damage, HitTarget& t, Ref source, Ac
       }
       if (data_.heal && !tp.fainted) {
         if (tp.hp >= tp.maxhp) {
-          add(c, {part::text("-fail"), part::pokemon(c.b, target), part::text("heal")});
+          SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, target), part::text("heal")});
           attr_last_move(c, "[still]");
           return combine_results(damage, relay::no);
         }
@@ -357,7 +357,7 @@ inline Relay run_move_effects(Ctx& c, Relay damage, HitTarget& t, Ref source, Ac
         const Relay d = heal(c, std::round(amount), target, source, move);
         if (!d.truthy() && !(d.is_number() && d.number == 0)) {
           if (!d.is_null()) {
-            add(c, {part::text("-fail"), part::pokemon(c.b, source)});
+            SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, source)});
             attr_last_move(c, "[still]");
           }
           return combine_results(damage, relay::no);
@@ -466,7 +466,7 @@ inline Relay run_move_effects(Ctx& c, Relay damage, HitTarget& t, Ref source, Ac
       !(is_move && move.selfdestruct != SelfDestruct::None)) {
     if (!is_self && !is_secondary) {
       if (did_anything.is_false()) {
-        add(c, {part::text("-fail"), part::pokemon(c.b, source)});
+        SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, source)});
         attr_last_move(c, "[still]");
       }
     }
@@ -500,7 +500,7 @@ inline Relay spread_move_hit(Ctx& c, HitTarget& t, Ref pokemon, ActiveMove& move
   }
   if (!hit_result.truthy()) {
     if (hit_result.is_false()) {
-      add(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
+      SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
       attr_last_move(c, "[still]");
     }
     return relay::no;
@@ -582,7 +582,7 @@ inline Relay spread_move_hit(Ctx& c, HitTarget& t, Ref pokemon, ActiveMove& move
       if (drag.truthy()) {
         c.b.at(t.pokemon).force_switch_flag = true;
       } else if (drag.is_false() && move.category == Category::Status) {
-        add(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
+        SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
         attr_last_move(c, "[still]");
         dmg = relay::no;
       }
@@ -609,7 +609,7 @@ inline Relay try_move_hit(Ctx& c, Ref target, bool has_target, Ref pokemon, Acti
   if (hit_result.truthy()) hit_result = SV_EVENT(c, "PrepareHit", on(pokemon), target, move);
   if (!hit_result.truthy()) {
     if (hit_result.is_false()) {
-      add(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
+      SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
       attr_last_move(c, "[still]");
     }
     return relay::no;
@@ -618,7 +618,7 @@ inline Relay try_move_hit(Ctx& c, Ref target, bool has_target, Ref pokemon, Acti
   else hit_result = SV_EVENT(c, "TryHitSide", subject, pokemon, move);
   if (!hit_result.truthy()) {
     if (hit_result.is_false()) {
-      add(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
+      SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
       attr_last_move(c, "[still]");
     }
     return relay::no;
@@ -687,7 +687,7 @@ inline Relay hit_step_move_hit_loop(Ctx& c, Ref target, Ref pokemon, ActiveMove&
     move.last_hit = hit == target_hits;
     copy = {target, TargetState::There};
     if (move.smart_target != Tri::Undefined) {
-      if (hit > 1) add_move(c, {part::text("-anim"), part::pokemon(c.b, pokemon), part::move(move.id), part::pokemon(c.b, target)});
+      if (hit > 1) SV_ADD_MOVE(c, {part::text("-anim"), part::pokemon(c.b, pokemon), part::move(move.id), part::pokemon(c.b, target)});
       else retarget_last_move(c, target);
     }
     // like this (Triple Kick)
@@ -717,7 +717,7 @@ inline Relay hit_step_move_hit_loop(Ctx& c, Ref target, Ref pokemon, ActiveMove&
   if (null_damage) dmg = relay::no;
   resolve_faints(c, false, false, !user.hp);
   if (move.multihit[0] && move.smart_target == Tri::Undefined) {
-    add(c, {part::text("-hitcount"), part::pokemon(c.b, target), part::number(hit - 1)});
+    SV_ADD(c, {part::text("-hitcount"), part::pokemon(c.b, target), part::number(hit - 1)});
   }
   if (move.total_damage || (move.struggle_recoil && dmg.is_number() && dmg.number == 0 && bool(copy))) {
     apply_recoil_damage(c, move.total_damage, move, pokemon);
@@ -729,7 +729,7 @@ inline Relay hit_step_move_hit_loop(Ctx& c, Ref target, Ref pokemon, ActiveMove&
       tp.times_attacked = uint16_t(tp.times_attacked + (move.smart_target == Tri::True ? 1 : hit - 1));
     }
   }
-  if (move.ohko != Ohko::None && !c.b.at(target).hp) add(c, {part::text("-ohko")});
+  if (move.ohko != Ohko::None && !c.b.at(target).hp) SV_ADD(c, {part::text("-ohko")});
   if (!dmg.truthy_or_zero()) return dmg;
   each_event(c, event_of<"Update">());
   if (!suppressing_secondaries(c)) {
@@ -757,7 +757,7 @@ inline bool try_spread_move_hit(Ctx& c, Ref target, Ref pokemon, ActiveMove& mov
   if (hit_result.truthy()) hit_result = SV_EVENT(c, "PrepareHit", on(pokemon), target, move);
   if (!hit_result.truthy()) {
     if (hit_result.is_false()) {
-      add(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
+      SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
       attr_last_move(c, "[still]");
     }
     return hit_result.not_fail();
@@ -784,7 +784,7 @@ inline bool try_spread_move_hit(Ctx& c, Ref target, Ref pokemon, ActiveMove& mov
           move.smart_target = Tri::False;
         } else {
           if (!move.spread_hit) attr_last_move(c, "[miss]");
-          add(c, {part::text("-miss"), part::pokemon(c.b, pokemon), part::pokemon(c.b, target)});
+          SV_ADD(c, {part::text("-miss"), part::pokemon(c.b, pokemon), part::pokemon(c.b, target)});
         }
       }
       if (!step(result)) break;
@@ -793,7 +793,7 @@ inline bool try_spread_move_hit(Ctx& c, Ref target, Ref pokemon, ActiveMove& mov
     {
       Relay result = SV_EVENT(c, "TryHit", on(target), pokemon, move, relay::undefined, false, false, true);
       if (!result.is_true() && result.is_false()) {
-        add(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
+        SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
         attr_last_move(c, "[still]");
       }
       if (!result.not_fail() && !result.truthy()) result = relay::no;
@@ -805,17 +805,17 @@ inline bool try_spread_move_hit(Ctx& c, Ref target, Ref pokemon, ActiveMove& mov
     {
       bool ok = true;
       if (move.has_flag(MoveFlag::Powder) && target != pokemon && !get_immunity(c, Condition::Powder, target)) {
-        add(c, {part::text("-immune"), part::pokemon(c.b, target)});
+        SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target)});
         ok = false;
       } else if (!SV_SINGLE(c, "TryImmunity", own, nullptr, on(target), pokemon, move).truthy()) {
-        add(c, {part::text("-immune"), part::pokemon(c.b, target)});
+        SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target)});
         ok = false;
       } else if (move.prankster_boosted && has_ability(c, pokemon, Ability::Prankster) && !is_ally(target, pokemon) &&
                  !get_immunity(c, Condition::Prankster, target)) {
         if (c.b.at(target).illusion || !(move.hit.status != Condition::None && !get_immunity(c, move.hit.status, target))) {
           hint(c, "Since gen 7, Dark is immune to Prankster moves.");
         }
-        add(c, {part::text("-immune"), part::pokemon(c.b, target)});
+        SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target)});
         ok = false;
       }
       if (!step(relay::boolean(ok))) break;
@@ -835,7 +835,7 @@ inline bool try_spread_move_hit(Ctx& c, Ref target, Ref pokemon, ActiveMove& mov
             value += user.level - c.b.at(target).level;
             accuracy = relay::number(value);
           } else {
-            add(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[ohko]")});
+            SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[ohko]")});
             immune = true;
           }
         }
@@ -869,7 +869,7 @@ inline bool try_spread_move_hit(Ctx& c, Ref target, Ref pokemon, ActiveMove& mov
             move.smart_target = Tri::False;
           } else {
             if (!move.spread_hit) attr_last_move(c, "[miss]");
-            add(c, {part::text("-miss"), part::pokemon(c.b, pokemon), part::pokemon(c.b, target)});
+            SV_ADD(c, {part::text("-miss"), part::pokemon(c.b, pokemon), part::pokemon(c.b, target)});
           }
           if (move.ohko == Ohko::None && has_item(c, pokemon, Item::BlunderPolicy) && use_item(c, pokemon)) {
             boost(c, sparse({{SPE, 2}}), pokemon);
@@ -891,9 +891,9 @@ inline bool try_spread_move_hit(Ctx& c, Ref target, Ref pokemon, ActiveMove& mov
       }
       if (broke) {
         if (move.id == Move::Feint) {
-          add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Feint")});
+          SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("move: Feint")});
         } else {
-          add(c, {part::text("-activate"), part::pokemon(c.b, target), part::move_fullname(move.id), part::text("[broken]")});
+          SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, target), part::move_fullname(move.id), part::text("[broken]")});
         }
         delete_volatile(c, target, Condition::Stall);
       }
@@ -1023,7 +1023,7 @@ inline Relay use_move_inner(Ctx& c, ActiveMove& move, Ref pokemon, UseMoveOption
   if (base_target != move.target) target = get_random_target(c, pokemon, move.id, move.target);
   if (!still_a_move.truthy() || user.fainted) return relay::no;
 
-  {
+  if (!c.out.quiet) {
     Line line = make_line({part::text("move"), part::pokemon(c.b, pokemon), part::move(move.id),
                            target ? part::pokemon(c.b, target) : part::text("null")});
     if (source_effect) line.parts[line.n++] = part::from(source_effect.effect);
@@ -1033,7 +1033,7 @@ inline Relay use_move_inner(Ctx& c, ActiveMove& move, Ref pokemon, UseMoveOption
   }
   if (!target) {
     attr_last_move(c, "[notarget]");
-    add(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
+    SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
     return relay::no;
   }
   const MoveTargets targets = get_move_targets(c, pokemon, move, target);
@@ -1063,7 +1063,7 @@ inline Relay use_move_inner(Ctx& c, ActiveMove& move, Ref pokemon, UseMoveOption
   } else {
     if (!targets.n) {
       attr_last_move(c, "[notarget]");
-      add(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
+      SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, pokemon)});
       return relay::no;
     }
     move_result = try_spread_move_hit(c, targets.targets[0], pokemon, move);
@@ -1159,7 +1159,7 @@ inline void run_move_object(Ctx& c, ActiveMove& base, Ref pokemon, int target_lo
     if (locked == Move::None) {
       if (!deduct_pp(c, pokemon, base_move->id) && move->id != Move::Struggle) {
         // `recharge` is no move of Showdown's data: its name there is its id.
-        add(c, {part::text("cant"), part::pokemon(c.b, pokemon), part::text("nopp"),
+        SV_ADD(c, {part::text("cant"), part::pokemon(c.b, pokemon), part::text("nopp"),
                 move->id == Move::Recharge ? part::text("recharge") : part::move(move->id)});
         clear_active_move(c, true);
         user.move_this_turn_result = MoveResult::False;
@@ -1186,7 +1186,7 @@ inline void run_move_object(Ctx& c, ActiveMove& base, Ref pokemon, int target_lo
   SV_SINGLE(c, "AfterMove", move->own(), nullptr, on(pokemon), target, *move);
   SV_EVENT(c, "AfterMove", on(pokemon), target, *move);
   if (move->has_flag(MoveFlag::Cantusetwice) && remove_volatile(c, pokemon, condition_of(move->id))) {
-    add(c, {part::text("-hint"), part::between("Some effects can force a Pokemon to use ", part::move(move->id), " again in a row.")});
+    SV_ADD(c, {part::text("-hint"), part::between("Some effects can force a Pokemon to use ", part::move(move->id), " again in a row.")});
   }
   // Dancer's activation order is unlike any other event's, so it is handled apart.
   if (move->has_flag(MoveFlag::Dance) && did_something && !move->is_external) {
@@ -1194,7 +1194,7 @@ inline void run_move_object(Ctx& c, ActiveMove& base, Ref pokemon, int target_lo
     if (other && !c.b.at(other).fainted && has_ability(c, other, Ability::Dancer) && !is_semi_invulnerable(c, other)) {
       const Ref target_of_first = c.active_target;
       if (!resolve_faints(c) && !c.b.at(other).fainted) {
-        add(c, {part::text("-activate"), part::pokemon(c.b, other), part::text("ability: Dancer")});
+        SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, other), part::text("ability: Dancer")});
         const Ref dancers_target = !is_ally(target_of_first, other) && is_ally(pokemon, other) ? target_of_first : pokemon;
         const Move danced = move->id;
         run_move(c, danced, other, get_loc_of(other, dancers_target), {.source_effect = effect(Ability::Dancer), .external_move = true});
@@ -1226,7 +1226,7 @@ inline void terastallize(Ctx& c, Ref pokemon) {
     const Species seen = data(c.b.at(p.illusion).species).base_species;
     if (seen == Species::Ogerpon || seen == Species::Terapagos) SV_SINGLE(c, "End", effect(Ability::Illusion), &p.ability_state, on(pokemon));
   }
-  add(c, {part::text("-terastallize"), part::pokemon(c.b, pokemon), part::type(type)});
+  SV_ADD(c, {part::text("-terastallize"), part::pokemon(c.b, pokemon), part::type(type)});
   p.terastallized = type;
   for (Pokemon& ally : c.b.sides[pokemon.side].pokemon) ally.can_terastallize = CanTera::No;
   p.added_type = Type::None;

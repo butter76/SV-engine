@@ -44,7 +44,7 @@ inline Relay resist_berry(Ctx& c, Ref target, Type type) {
     const bool hit_sub = has_volatile(c.b, target, Condition::Substitute) && !move.has_flag(MoveFlag::Bypasssub) && !move.infiltrates;
     if (hit_sub) return relay::undefined;
     if (eat_item(c, target)) {
-      add(c, {part::text("-enditem"), part::pokemon(c.b, target), part::name(c.effect), part::text("[weaken]")});
+      SV_ADD(c, {part::text("-enditem"), part::pokemon(c.b, target), part::name(c.effect), part::text("[weaken]")});
       chain_modify(c, 0.5);
     }
   }
@@ -239,7 +239,7 @@ SV_HANDLER(Item, LeppaBerry, onEat) {
   if (!slot) return relay::undefined;
   const int added_pp = has_ability(c, pokemon, Ability::Ripen) ? 20 : 10;
   slot->pp = uint8_t(std::min<int>(slot->pp + added_pp, slot->maxpp));
-  add(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("item: Leppa Berry"), part::move(slot->id), part::text("[consumed]")});
+  SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("item: Leppa Berry"), part::move(slot->id), part::text("[consumed]")});
   return relay::undefined;
 }
 
@@ -351,7 +351,7 @@ inline void mental_herb(Ctx& c, Ref pokemon, bool attract_first) {
   for (const Condition second : MENTAL) {
     remove_volatile(c, pokemon, second);
     if (attract_first && second == Condition::Attract) {
-      add(c, {part::text("-end"), part::pokemon(c.b, pokemon), part::text("move: Attract"), part::text("[from] item: Mental Herb")});
+      SV_ADD(c, {part::text("-end"), part::pokemon(c.b, pokemon), part::text("move: Attract"), part::text("[from] item: Mental Herb")});
     }
   }
 }
@@ -432,7 +432,7 @@ SV_HANDLER(Item, MicleBerry, onEat) {
 SV_HANDLER(Condition, MicleBerry, onSourceAccuracy) {
   // onSourceAccuracy(accuracy, target, source, move): the source is the user.
   if (c.event.move->ohko == Ohko::None) {
-    add(c, {part::text("-enditem"), part::pokemon(c.b, source), part::text("Micle Berry")});
+    SV_ADD(c, {part::text("-enditem"), part::pokemon(c.b, source), part::text("Micle Berry")});
     remove_volatile(c, source, Condition::MicleBerry);
     if (value.is_number()) chain_modify(c, 4915, 4096);
   }

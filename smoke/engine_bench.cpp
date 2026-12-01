@@ -7,12 +7,13 @@
 // log or the turn had changed. Times are of the process's CPU, so that a busy
 // machine changes them little.
 //
-// Two more ways are played only when asked for by name, for what a search
-// pays that keeps a copy of the battle at every step: `assigned`, the engine
-// alone with the battle assigned to a spare before each choice, and `copied`,
-// the same with copy_battle.
+// Three more ways are played only when asked for by name, for what a search
+// does: `assigned`, the engine alone with the battle assigned to a spare
+// before each choice; `copied`, the same with copy_battle; and `quiet`, the
+// engine alone with no log kept (Out::quiet), whose updates are counted as
+// those of the same games played with one.
 //
-// Usage: engine_bench FILE [REPEATS] [alone|text|assigned|copied]
+// Usage: engine_bench FILE [REPEATS] [alone|text|assigned|copied|quiet]
 
 #include <cstdio>
 #include <cstdlib>
@@ -34,6 +35,7 @@ struct Game {
   Team teams[2];
   showdown::TeamNames text[2];
   std::vector<std::string> choices; // `p1 move 2`
+  uint64_t updates = 0;             // as the game played with its log counts them
 };
 
 struct Count {
@@ -42,10 +44,11 @@ struct Count {
 
 // The engine alone: Stream::start and Stream::choose without what they write.
 // `keep`: 1 assigns the battle to a spare before each choice, 2 copies it there.
-void play_alone(const Game& g, Count& n, int keep = 0) {
+void play_alone(const Game& g, Count& n, int keep = 0, bool quiet = false) {
   static Battle spare;
   showdown::Stream s;
   s.out.draws = nullptr;
+  s.out.quiet = quiet;
   s.battle.prng = g.seed;
   construct(s.ctx);
   set_player(s.ctx, 0, g.teams[0]);
@@ -57,8 +60,9 @@ void play_alone(const Game& g, Count& n, int keep = 0) {
     if (keep == 1) spare = s.battle;
     if (keep == 2) copy_battle(spare, s.battle);
     choose(s.ctx, c[1] - '1', std::string_view(c).substr(3));
-    n.updates += s.out.log.size() != lines || s.battle.turn != turn;
+    if (!quiet) n.updates += s.out.log.size() != lines || s.battle.turn != turn;
   }
+  if (quiet) n.updates += g.updates;
   n.choices += g.choices.size();
   n.lines += s.out.log.size();
   n.turns += s.battle.turn;
@@ -117,7 +121,18 @@ int main(int argc, char** argv) {
       games.back().choices.push_back(line.substr(2));
     }
   }
-  for (const char* mode : {"alone", "text", "assigned", "copied"}) {
+  if (only == "quiet") {
+    // What each game counts as its updates, from a first playing with the log.
+    for (Game& g : games) {
+      Count counted;
+      try {
+        play_alone(g, counted);
+      } catch (const Unported&) {
+      }
+      g.updates = counted.updates;
+    }
+  }
+  for (const char* mode : {"alone", "text", "assigned", "copied", "quiet"}) {
     if (only.empty() ? mode[0] != 'a' || mode[1] != 'l' ? mode[0] != 't' : false : only != mode) continue;
     Count n;
     const std::clock_t start = std::clock();
@@ -125,7 +140,7 @@ int main(int argc, char** argv) {
       for (const Game& g : games) {
         try {
           if (mode[0] == 't') play_text(g, n);
-          else play_alone(g, n, mode[0] == 'c' ? 2 : mode[1] == 's' ? 1 : 0);
+          else play_alone(g, n, mode[0] == 'c' ? 2 : mode[1] == 's' ? 1 : 0, mode[0] == 'q');
         } catch (const Unported&) {
           n.stopped++;
         }

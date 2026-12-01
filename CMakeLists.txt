@@ -121,6 +121,15 @@ add_test(NAME copy_random COMMAND copy_test ${CMAKE_SOURCE_DIR}/tests/fixtures/r
 add_test(NAME copy_targeted COMMAND copy_test ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace)
 add_test(NAME copy_scenarios COMMAND copy_test ${CMAKE_SOURCE_DIR}/tests/fixtures/scenarios-32.trace)
 
+# Out::quiet, with which no log is kept: the games played with the log and
+# without are at the same place after every choice (the generator, the
+# requests, every Pokémon's HP, status, item, boosts, volatiles and PP).
+add_executable(quiet_test tests/quiet_test.cpp)
+target_link_libraries(quiet_test PRIVATE sv_strict)
+add_test(NAME quiet_random COMMAND quiet_test ${CMAKE_SOURCE_DIR}/tests/fixtures/random-8.trace)
+add_test(NAME quiet_targeted COMMAND quiet_test ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace)
+add_test(NAME quiet_scenarios COMMAND quiet_test ${CMAKE_SOURCE_DIR}/tests/fixtures/scenarios-32.trace)
+
 # Not a test: how fast the engine plays the choices of a recorded trace.
 add_executable(engine_bench smoke/engine_bench.cpp)
 target_link_libraries(engine_bench PRIVATE sv_strict)

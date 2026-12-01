@@ -49,7 +49,7 @@ SV_HANDLER(Ability, StickyHold, onTakeItem) {
   if (!c.active_move) unported("Sticky Hold with no move in use"); // Showdown throws
   if (!mon(c, pokemon).hp || mon(c, pokemon).item == Item::StickyBarb) return relay::undefined;
   if ((source && source != pokemon) || c.active_move->id == Move::KnockOff) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Sticky Hold")});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Sticky Hold")});
     return relay::no;
   }
   return relay::undefined;
@@ -60,7 +60,7 @@ SV_HANDLER(Ability, StormDrain, onTryHit) {
   const Ref target = t.pokemon;
   if (target != source && c.event.move->type == Type::Water) {
     if (!boost(c, sparse({{SPA, 1}})).truthy()) {
-      add(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Storm Drain")});
+      SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Storm Drain")});
     }
     return relay::null;
   }
@@ -76,7 +76,7 @@ SV_HANDLER(Ability, StormDrain, onAnyRedirectTarget) {
   // validTarget(holder, source, type)
   if (valid_target_loc(get_loc_of(source, holder(c)), redirect_target)) {
     if (move.smart_target == Tri::True) move.smart_target = Tri::False;
-    if (holder(c) != t.pokemon) add(c, {part::text("-activate"), part::pokemon(c.b, holder(c)), part::text("ability: Storm Drain")});
+    if (holder(c) != t.pokemon) SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, holder(c)), part::text("ability: Storm Drain")});
     return relay::pokemon(holder(c));
   }
   return relay::undefined;
@@ -92,7 +92,7 @@ SV_HANDLER(Ability, StrongJaw, onBasePower) {
 SV_HANDLER(Ability, Sturdy, onTryHit) {
   // onTryHit(pokemon, target, move)
   if (c.event.move->ohko != Ohko::None) {
-    add(c, {part::text("-immune"), part::pokemon(c.b, t.pokemon), part::text("[from] ability: Sturdy")});
+    SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, t.pokemon), part::text("[from] ability: Sturdy")});
     return relay::null;
   }
   return relay::undefined;
@@ -101,7 +101,7 @@ SV_HANDLER(Ability, Sturdy, onDamage) {
   // onDamage(damage, target, source, effect)
   const Pokemon& target = mon(c, t.pokemon);
   if (target.hp == target.maxhp && value.number >= target.hp && source_effect.is_move()) {
-    add(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Sturdy")});
+    SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Sturdy")});
     return relay::number(target.hp - 1);
   }
   return relay::undefined;
@@ -109,7 +109,7 @@ SV_HANDLER(Ability, Sturdy, onDamage) {
 
 // --- suctioncups ---
 SV_HANDLER(Ability, SuctionCups, onDragOut) {
-  add(c, {part::text("-activate"), part::pokemon(c.b, t.pokemon), part::text("ability: Suction Cups")});
+  SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, t.pokemon), part::text("ability: Suction Cups")});
   return relay::null;
 }
 
@@ -121,11 +121,11 @@ SV_HANDLER(Ability, SupersweetSyrup, onStart) {
   const Ref pokemon = t.pokemon;
   if (mon(c, pokemon).syrup_triggered) return relay::undefined;
   mon(c, pokemon).syrup_triggered = true;
-  add(c, {part::text("-ability"), part::pokemon(c.b, pokemon), part::text("Supersweet Syrup")});
+  SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, pokemon), part::text("Supersweet Syrup")});
   // pokemon.adjacentFoes()
   if (const Ref target = ally_with_hp(c.b, pokemon.side ^ 1)) {
     if (has_volatile(c.b, target, Condition::Substitute)) {
-      add(c, {part::text("-immune"), part::pokemon(c.b, target)});
+      SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target)});
     } else {
       boost(c, sparse({{EVASION, -1}}), target, pokemon, {}, true);
     }
@@ -139,9 +139,9 @@ SV_HANDLER(Ability, SupremeOverlord, onStart) {
   const Ref pokemon = t.pokemon;
   const int total_fainted = c.b.sides[pokemon.side].total_fainted;
   if (total_fainted) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Supreme Overlord")});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Supreme Overlord")});
     const int fallen = std::min(total_fainted, 5);
-    add(c, {part::text("-start"), part::pokemon(c.b, pokemon), part::text(FALLEN[fallen]), part::text("[silent]")});
+    SV_ADD(c, {part::text("-start"), part::pokemon(c.b, pokemon), part::text(FALLEN[fallen]), part::text("[silent]")});
     c.effect_state->fallen = fallen;
   }
   return relay::undefined;
@@ -149,7 +149,7 @@ SV_HANDLER(Ability, SupremeOverlord, onStart) {
 SV_HANDLER(Ability, SupremeOverlord, onEnd) {
   const Ref pokemon = t.pokemon;
   if (mon(c, pokemon).being_called_back || !c.effect_state->fallen) return relay::undefined;
-  add(c, {part::text("-end"), part::pokemon(c.b, pokemon), part::text(FALLEN[c.effect_state->fallen]), part::text("[silent]")});
+  SV_ADD(c, {part::text("-end"), part::pokemon(c.b, pokemon), part::text(FALLEN[c.effect_state->fallen]), part::text("[silent]")});
   return relay::undefined;
 }
 SV_HANDLER(Ability, SupremeOverlord, onBasePower) {
@@ -179,14 +179,14 @@ SV_SAME_HANDLER(Ability, Swarm, onModifySpA, Ability, Swarm, onModifyAtk)
 SV_HANDLER(Ability, SweetVeil, onAllySetStatus) {
   // onAllySetStatus(status, target, source, effect)
   if (value.effect().is(Condition::Slp)) {
-    add(c, {part::text("-block"), part::pokemon(c.b, t.pokemon), part::text("ability: Sweet Veil"), part::of(c.b, holder(c))});
+    SV_ADD(c, {part::text("-block"), part::pokemon(c.b, t.pokemon), part::text("ability: Sweet Veil"), part::of(c.b, holder(c))});
     return relay::null;
   }
   return relay::undefined;
 }
 SV_HANDLER(Ability, SweetVeil, onAllyTryAddVolatile) {
   if (value.effect().is(Condition::Yawn)) {
-    add(c, {part::text("-block"), part::pokemon(c.b, t.pokemon), part::text("ability: Sweet Veil"), part::of(c.b, holder(c))});
+    SV_ADD(c, {part::text("-block"), part::pokemon(c.b, t.pokemon), part::text("ability: Sweet Veil"), part::of(c.b, holder(c))});
     return relay::null;
   }
   return relay::undefined;
@@ -202,7 +202,7 @@ SV_HANDLER(Ability, SwiftSwim, onModifySpe) {
 // --- swordofruin ---
 SV_HANDLER(Ability, SwordOfRuin, onStart) {
   if (suppressing_ability(c, t.pokemon)) return relay::undefined;
-  add(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Sword of Ruin")});
+  SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Sword of Ruin")});
   return relay::undefined;
 }
 SV_HANDLER(Ability, SwordOfRuin, onAnyModifyDef) {
@@ -233,7 +233,7 @@ SV_HANDLER(Ability, Symbiosis, onAllyAfterUseItem) {
     held_written(c);
     return relay::undefined;
   }
-  add(c, {part::text("-activate"), part::pokemon(c.b, src), part::text("ability: Symbiosis"), part::item(my_item), part::of(c.b, pokemon)});
+  SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, src), part::text("ability: Symbiosis"), part::item(my_item), part::of(c.b, pokemon)});
   return relay::undefined;
 }
 
@@ -245,7 +245,7 @@ SV_HANDLER(Ability, Synchronize, onAfterSetStatus) {
   if (source_effect && id_of(source_effect) == "toxicspikes") return relay::undefined;
   const Condition status = value.effect().condition();
   if (status == Condition::Slp || status == Condition::Frz) return relay::undefined;
-  add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("ability: Synchronize")});
+  SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("ability: Synchronize")});
   // `{status: status.id, id: 'synchronize'}`: an object made up to pass for a
   // status move, with an id and a status and no type.
   SourceEffect made_up(effect(Ability::Synchronize));
@@ -257,7 +257,7 @@ SV_HANDLER(Ability, Synchronize, onAfterSetStatus) {
 // --- tabletsofruin ---
 SV_HANDLER(Ability, TabletsOfRuin, onStart) {
   if (suppressing_ability(c, t.pokemon)) return relay::undefined;
-  add(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Tablets of Ruin")});
+  SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Tablets of Ruin")});
   return relay::undefined;
 }
 SV_HANDLER(Ability, TabletsOfRuin, onAnyModifyAtk) {
@@ -285,7 +285,7 @@ SV_HANDLER(Ability, TanglingHair, onDamagingHit) {
   // onDamagingHit(damage, target, source, move)
   const Ref target = t.pokemon;
   if (check_move_makes_contact(c, *c.event.move, source, target, true)) {
-    add(c, {part::text("-ability"), part::pokemon(c.b, target), part::text("Tangling Hair")});
+    SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, target), part::text("Tangling Hair")});
     boost(c, sparse({{SPE, -1}}), source, target, {}, true);
   }
   return relay::undefined;
@@ -302,7 +302,7 @@ SV_HANDLER(Ability, Technician, onBasePower) {
 SV_HANDLER(Ability, Telepathy, onTryHit) {
   const Ref target = t.pokemon;
   if (target != source && is_ally(target, source) && c.event.move->category != Category::Status) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("ability: Telepathy")});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("ability: Telepathy")});
     return relay::null;
   }
   return relay::undefined;
@@ -313,7 +313,7 @@ SV_HANDLER(Ability, TeraformZero, onAfterTerastallization) {
   const Ref pokemon = t.pokemon;
   if (mon(c, pokemon).base_species != Species::TerapagosStellar) return relay::undefined;
   if (c.b.field.weather != Condition::None || c.b.field.terrain != Condition::None) {
-    add(c, {part::text("-ability"), part::pokemon(c.b, pokemon), part::text("Teraform Zero")});
+    SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, pokemon), part::text("Teraform Zero")});
     clear_weather(c);
     clear_terrain(c);
   }
@@ -326,7 +326,7 @@ SV_HANDLER(Ability, TeraShift, onSwitchIn) {
   if (data(mon(c, pokemon).base_species).base_species != Species::Terapagos) return relay::undefined;
   // species.forme !== 'Terastal'
   if (mon(c, pokemon).species != Species::TerapagosTerastal) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Tera Shift")});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Tera Shift")});
     forme_change(c, pokemon, Species::TerapagosTerastal, c.effect, true);
   }
   return relay::undefined;
@@ -334,7 +334,7 @@ SV_HANDLER(Ability, TeraShift, onSwitchIn) {
 
 // --- teravolt ---
 SV_HANDLER(Ability, Teravolt, onStart) {
-  add(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Teravolt")});
+  SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Teravolt")});
   return relay::undefined;
 }
 SV_HANDLER(Ability, Teravolt, onModifyMove) {
@@ -350,7 +350,7 @@ SV_HANDLER(Ability, ThermalExchange, onDamagingHit) {
 SV_HANDLER(Ability, ThermalExchange, onUpdate) {
   const Ref pokemon = t.pokemon;
   if (mon(c, pokemon).status == Condition::Brn) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Thermal Exchange")});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Thermal Exchange")});
     cure_status(c, pokemon);
   }
   return relay::undefined;
@@ -359,7 +359,7 @@ SV_HANDLER(Ability, ThermalExchange, onSetStatus) {
   // onSetStatus(status, target, source, effect)
   if (!value.effect().is(Condition::Brn)) return relay::undefined;
   if (effect_names_status(c, source_effect)) {
-    add(c, {part::text("-immune"), part::pokemon(c.b, t.pokemon), part::text("[from] ability: Thermal Exchange")});
+    SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, t.pokemon), part::text("[from] ability: Thermal Exchange")});
   }
   return relay::no;
 }
@@ -415,7 +415,7 @@ SV_HANDLER(Ability, ToxicDebris, onDamagingHit) {
   const int side = is_ally(source, target) ? source.side ^ 1 : source.side;
   const EffectState* toxic_spikes = side_condition_state(c.b, side, Condition::ToxicSpikes);
   if (c.event.move->category == Category::Physical && (!toxic_spikes || toxic_spikes->layers < 2)) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("ability: Toxic Debris")});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("ability: Toxic Debris")});
     add_side_condition(c, side, Condition::ToxicSpikes, target);
   }
   return relay::undefined;
@@ -429,7 +429,7 @@ SV_HANDLER(Ability, Trace, onStart) {
   if (const Ref foe = ally_with_hp(c.b, pokemon.side ^ 1); foe && mon(c, foe).ability == Ability::NoAbility) c.effect_state->seek = false;
   // The interaction with Ability Shield is like that with No Ability.
   if (has_item(c, pokemon, Item::AbilityShield)) {
-    add(c, {part::text("-block"), part::pokemon(c.b, pokemon), part::text("item: Ability Shield")});
+    SV_ADD(c, {part::text("-block"), part::pokemon(c.b, pokemon), part::text("item: Ability Shield")});
     c.effect_state->seek = false;
   }
   if (c.effect_state->seek) SV_SINGLE(c, "Update", c.effect, c.effect_state, on(pokemon));
@@ -473,7 +473,7 @@ SV_HANDLER(Ability, Truant, onStart) {
 SV_HANDLER(Ability, Truant, onBeforeMove) {
   const Ref pokemon = t.pokemon;
   if (remove_volatile(c, pokemon, Condition::Truant)) {
-    add(c, {part::text("cant"), part::pokemon(c.b, pokemon), part::text("ability: Truant")});
+    SV_ADD(c, {part::text("cant"), part::pokemon(c.b, pokemon), part::text("ability: Truant")});
     return relay::no;
   }
   add_volatile(c, pokemon, Condition::Truant);
@@ -482,7 +482,7 @@ SV_HANDLER(Ability, Truant, onBeforeMove) {
 
 // --- turboblaze ---
 SV_HANDLER(Ability, Turboblaze, onStart) {
-  add(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Turboblaze")});
+  SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Turboblaze")});
   return relay::undefined;
 }
 SV_HANDLER(Ability, Turboblaze, onModifyMove) {
@@ -534,7 +534,7 @@ SV_HANDLER(Condition, Unburden, onModifySpe) {
 // --- unnerve ---
 SV_HANDLER(Ability, Unnerve, onStart) {
   if (c.effect_state->unnerved) return relay::undefined;
-  add(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Unnerve")});
+  SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Unnerve")});
   c.effect_state->unnerved = true;
   return relay::undefined;
 }
@@ -554,7 +554,7 @@ SV_HANDLER(Ability, UnseenFist, onModifyMove) {
 // --- vesselofruin ---
 SV_HANDLER(Ability, VesselOfRuin, onStart) {
   if (suppressing_ability(c, t.pokemon)) return relay::undefined;
-  add(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Vessel of Ruin")});
+  SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, t.pokemon), part::text("Vessel of Ruin")});
   return relay::undefined;
 }
 SV_HANDLER(Ability, VesselOfRuin, onAnyModifySpA) {
@@ -580,7 +580,7 @@ SV_HANDLER(Ability, VictoryStar, onAnyModifyAccuracy) {
 SV_HANDLER(Ability, VitalSpirit, onUpdate) {
   const Ref pokemon = t.pokemon;
   if (mon(c, pokemon).status == Condition::Slp) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Vital Spirit")});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Vital Spirit")});
     cure_status(c, pokemon);
   }
   return relay::undefined;
@@ -588,13 +588,13 @@ SV_HANDLER(Ability, VitalSpirit, onUpdate) {
 SV_HANDLER(Ability, VitalSpirit, onSetStatus) {
   if (!value.effect().is(Condition::Slp)) return relay::undefined;
   if (effect_names_status(c, source_effect)) {
-    add(c, {part::text("-immune"), part::pokemon(c.b, t.pokemon), part::text("[from] ability: Vital Spirit")});
+    SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, t.pokemon), part::text("[from] ability: Vital Spirit")});
   }
   return relay::no;
 }
 SV_HANDLER(Ability, VitalSpirit, onTryAddVolatile) {
   if (value.effect().is(Condition::Yawn)) {
-    add(c, {part::text("-immune"), part::pokemon(c.b, t.pokemon), part::text("[from] ability: Vital Spirit")});
+    SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, t.pokemon), part::text("[from] ability: Vital Spirit")});
     return relay::null;
   }
   return relay::undefined;
@@ -605,7 +605,7 @@ SV_HANDLER(Ability, VoltAbsorb, onTryHit) {
   const Ref target = t.pokemon;
   if (target != source && c.event.move->type == Type::Electric) {
     if (!heal(c, double(mon(c, target).base_maxhp) / 4).truthy()) {
-      add(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Volt Absorb")});
+      SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Volt Absorb")});
     }
     return relay::null;
   }
@@ -623,7 +623,7 @@ SV_HANDLER(Ability, WaterAbsorb, onTryHit) {
   const Ref target = t.pokemon;
   if (target != source && c.event.move->type == Type::Water) {
     if (!heal(c, double(mon(c, target).base_maxhp) / 4).truthy()) {
-      add(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Water Absorb")});
+      SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Water Absorb")});
     }
     return relay::null;
   }
@@ -644,7 +644,7 @@ SV_SAME_HANDLER(Ability, WaterBubble, onModifySpA, Ability, WaterBubble, onModif
 SV_HANDLER(Ability, WaterBubble, onUpdate) {
   const Ref pokemon = t.pokemon;
   if (mon(c, pokemon).status == Condition::Brn) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Water Bubble")});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Water Bubble")});
     cure_status(c, pokemon);
   }
   return relay::undefined;
@@ -652,7 +652,7 @@ SV_HANDLER(Ability, WaterBubble, onUpdate) {
 SV_HANDLER(Ability, WaterBubble, onSetStatus) {
   if (!value.effect().is(Condition::Brn)) return relay::undefined;
   if (effect_names_status(c, source_effect)) {
-    add(c, {part::text("-immune"), part::pokemon(c.b, t.pokemon), part::text("[from] ability: Water Bubble")});
+    SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, t.pokemon), part::text("[from] ability: Water Bubble")});
   }
   return relay::no;
 }
@@ -667,7 +667,7 @@ SV_HANDLER(Ability, WaterCompaction, onDamagingHit) {
 SV_HANDLER(Ability, WaterVeil, onUpdate) {
   const Ref pokemon = t.pokemon;
   if (mon(c, pokemon).status == Condition::Brn) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Water Veil")});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Water Veil")});
     cure_status(c, pokemon);
   }
   return relay::undefined;
@@ -675,7 +675,7 @@ SV_HANDLER(Ability, WaterVeil, onUpdate) {
 SV_HANDLER(Ability, WaterVeil, onSetStatus) {
   if (!value.effect().is(Condition::Brn)) return relay::undefined;
   if (effect_names_status(c, source_effect)) {
-    add(c, {part::text("-immune"), part::pokemon(c.b, t.pokemon), part::text("[from] ability: Water Veil")});
+    SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, t.pokemon), part::text("[from] ability: Water Veil")});
   }
   return relay::no;
 }
@@ -691,7 +691,7 @@ SV_HANDLER(Ability, WellBakedBody, onTryHit) {
   const Ref target = t.pokemon;
   if (target != source && c.event.move->type == Type::Fire) {
     if (!boost(c, sparse({{DEF, 2}})).truthy()) {
-      add(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Well-Baked Body")});
+      SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Well-Baked Body")});
     }
     return relay::null;
   }
@@ -712,7 +712,7 @@ SV_HANDLER(Ability, WhiteSmoke, onTryBoost) {
     }
   }
   if (show_msg && !effect_has_secondaries(c, source_effect) && id_of(source_effect) != "octolock") {
-    add(c, {part::text("-fail"), part::pokemon(c.b, target), part::text("unboost"), part::text("[from] ability: White Smoke"),
+    SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, target), part::text("unboost"), part::text("[from] ability: White Smoke"),
             part::of(c.b, target)});
   }
   return relay::boosts(boosts);
@@ -732,7 +732,7 @@ SV_HANDLER(Ability, WimpOut, onEmergencyExit) {
     }
   }
   p.switch_flag = true;
-  add(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("ability: Wimp Out")});
+  SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, target), part::text("ability: Wimp Out")});
   return relay::undefined;
 }
 
@@ -757,7 +757,7 @@ SV_HANDLER(Ability, WindRider, onTryHit) {
   const Ref target = t.pokemon;
   if (target != source && c.event.move->has_flag(MoveFlag::Wind)) {
     if (!boost(c, sparse({{ATK, 1}}), target, target).truthy()) {
-      add(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Wind Rider")});
+      SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Wind Rider")});
     }
     return relay::null;
   }
@@ -778,7 +778,7 @@ SV_HANDLER(Ability, WonderGuard, onTryHit) {
     if (move.smart_target == Tri::True) {
       move.smart_target = Tri::False;
     } else {
-      add(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Wonder Guard")});
+      SV_ADD(c, {part::text("-immune"), part::pokemon(c.b, target), part::text("[from] ability: Wonder Guard")});
     }
     return relay::null;
   }
@@ -846,7 +846,7 @@ SV_HANDLER(Ability, ZeroToHero, onSwitchIn) {
   Pokemon& p = mon(c, pokemon);
   if (data(p.base_species).base_species != Species::Palafin) return relay::undefined;
   if (!p.hero_message_displayed && p.species == Species::PalafinHero) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Zero to Hero")});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("ability: Zero to Hero")});
     p.hero_message_displayed = true;
   }
   return relay::undefined;

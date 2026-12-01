@@ -180,6 +180,7 @@ inline Relay boost(Ctx& c, const SparseBoosts& given, Ref target, Ref source, So
       boost_by_ = -boost_by_;
     }
     const auto line = [&](std::initializer_list<Part> extra) {
+      if (c.out.quiet) return;
       Line l = make_line({part::text(msg), part::pokemon(c.b, target), part::stat(stat), part::number(boost_by_)});
       for (const Part& x : extra) l.parts[l.n++] = x;
       c.out.log.push_back(l);
@@ -188,7 +189,7 @@ inline Relay boost(Ctx& c, const SparseBoosts& given, Ref target, Ref source, So
     if (boost_by_) {
       success = true;
       if (id == "bellydrum" || id == "angerpoint") {
-        add(c, {part::text("-setboost"), part::pokemon(c.b, target), part::text("atk"), part::number(p.boosts.atk), part::from(e)});
+        SV_ADD(c, {part::text("-setboost"), part::pokemon(c.b, target), part::text("atk"), part::number(p.boosts.atk), part::from(e)});
       } else if (id == "zpower") {
         line({part::text("[zeffect]")});
       } else if (e.kind == EffectKind::Move && e) {
@@ -197,7 +198,7 @@ inline Relay boost(Ctx& c, const SparseBoosts& given, Ref target, Ref source, So
         line({part::tagged("[from] item: ", part::item(e.item()))});
       } else {
         if (e.kind == EffectKind::Ability && e && !boosted) {
-          add(c, {part::text("-ability"), part::pokemon(c.b, target), part::ability(e.ability()), part::text("boost")});
+          SV_ADD(c, {part::text("-ability"), part::pokemon(c.b, target), part::ability(e.ability()), part::text("boost")});
           boosted = true;
         }
         line({});
@@ -246,21 +247,21 @@ inline Relay spread_damage(Ctx& c, Relay amount, bool has_target, Ref target, Re
   const auto health = [&] { return part::health(c.b, target); };
   if (id == "partiallytrapped") {
     const EffectState* state = volatile_state(c.b, target, Condition::Partiallytrapped);
-    add(c, {part::text("-damage"), part::pokemon(c.b, target), health(), part::from(state ? state->source_effect : Effect{}),
+    SV_ADD(c, {part::text("-damage"), part::pokemon(c.b, target), health(), part::from(state ? state->source_effect : Effect{}),
             part::text("[partiallytrapped]")});
   } else if (id == "powder") {
-    add(c, {part::text("-damage"), part::pokemon(c.b, target), health(), part::text("[silent]")});
+    SV_ADD(c, {part::text("-damage"), part::pokemon(c.b, target), health(), part::text("[silent]")});
   } else if (id == "confused") {
-    add(c, {part::text("-damage"), part::pokemon(c.b, target), health(), part::text("[from] confusion")});
+    SV_ADD(c, {part::text("-damage"), part::pokemon(c.b, target), health(), part::text("[from] confusion")});
   } else if (e.is_move() || !e) {
-    add(c, {part::text("-damage"), part::pokemon(c.b, target), health()});
+    SV_ADD(c, {part::text("-damage"), part::pokemon(c.b, target), health()});
   } else {
     // `tox` is written as `psn`.
     const Part from = e.is(Condition::Tox) ? part::text("[from] psn") : part::from(e);
     if (source && (source != target || e.kind == EffectKind::Ability)) {
-      add(c, {part::text("-damage"), part::pokemon(c.b, target), health(), from, part::of(c.b, source)});
+      SV_ADD(c, {part::text("-damage"), part::pokemon(c.b, target), health(), from, part::of(c.b, source)});
     } else {
-      add(c, {part::text("-damage"), part::pokemon(c.b, target), health(), from});
+      SV_ADD(c, {part::text("-damage"), part::pokemon(c.b, target), health(), from});
     }
   }
   if (dealt && e.is_move()) {
@@ -288,11 +289,11 @@ inline double direct_damage(Ctx& c, double amount, Ref target, Ref source, Effec
   amount = damage_pokemon(c, target, amount, source, effect.effect);
   const std::string_view id = effect.effect ? id_of(effect.effect) : std::string_view();
   if (id == "strugglerecoil") {
-    add(c, {part::text("-damage"), part::pokemon(c.b, target), part::health(c.b, target), part::text("[from] recoil")});
+    SV_ADD(c, {part::text("-damage"), part::pokemon(c.b, target), part::health(c.b, target), part::text("[from] recoil")});
   } else if (id == "confusion") {
-    add(c, {part::text("-damage"), part::pokemon(c.b, target), part::health(c.b, target), part::text("[from] confusion")});
+    SV_ADD(c, {part::text("-damage"), part::pokemon(c.b, target), part::health(c.b, target), part::text("[from] confusion")});
   } else {
-    add(c, {part::text("-damage"), part::pokemon(c.b, target), part::health(c.b, target)});
+    SV_ADD(c, {part::text("-damage"), part::pokemon(c.b, target), part::health(c.b, target)});
   }
   return amount;
 }
@@ -313,20 +314,20 @@ inline Relay heal(Ctx& c, double amount, Ref target, Ref source, SourceEffect ef
   const std::string_view id = e ? id_of(e) : std::string_view();
   const auto health = [&] { return part::health(c.b, target); };
   if (id == "leechseed" || id == "rest") {
-    add(c, {part::text("-heal"), part::pokemon(c.b, target), health(), part::text("[silent]")});
+    SV_ADD(c, {part::text("-heal"), part::pokemon(c.b, target), health(), part::text("[silent]")});
   } else if (id == "drain") {
-    add(c, {part::text("-heal"), part::pokemon(c.b, target), health(), part::text("[from] drain"), part::of(c.b, source)});
+    SV_ADD(c, {part::text("-heal"), part::pokemon(c.b, target), health(), part::text("[from] drain"), part::of(c.b, source)});
   } else if (id == "wish") {
   } else if (id == "zpower") {
-    add(c, {part::text("-heal"), part::pokemon(c.b, target), health(), part::text("[zeffect]")});
+    SV_ADD(c, {part::text("-heal"), part::pokemon(c.b, target), health(), part::text("[zeffect]")});
   } else if (!e || e.is_move()) {
     // An effect with no id is no move, and has no full name to write.
-    if (!e) add(c, {part::text("-heal"), part::pokemon(c.b, target), health(), part::text("[from] undefined")});
-    else add(c, {part::text("-heal"), part::pokemon(c.b, target), health()});
+    if (!e) SV_ADD(c, {part::text("-heal"), part::pokemon(c.b, target), health(), part::text("[from] undefined")});
+    else SV_ADD(c, {part::text("-heal"), part::pokemon(c.b, target), health()});
   } else if (source && source != target) {
-    add(c, {part::text("-heal"), part::pokemon(c.b, target), health(), part::from(e), part::of(c.b, source)});
+    SV_ADD(c, {part::text("-heal"), part::pokemon(c.b, target), health(), part::from(e), part::of(c.b, source)});
   } else {
-    add(c, {part::text("-heal"), part::pokemon(c.b, target), health(), part::from(e)});
+    SV_ADD(c, {part::text("-heal"), part::pokemon(c.b, target), health(), part::from(e)});
   }
   SV_EVENT(c, "Heal", on(target), source, effect, relay::number(healed));
   return healed < 0 ? relay::no : relay::number(healed);
@@ -339,8 +340,8 @@ inline double randomizer(Ctx& c, double base_damage) { return trunc(trunc(base_d
 inline bool check_move_makes_contact(Ctx& c, ActiveMove& move, Ref attacker, Ref defender, bool announce_pads) {
   if (move.has_flag(MoveFlag::Contact) && has_item(c, attacker, Item::ProtectivePads)) {
     if (announce_pads) {
-      add(c, {part::text("-activate"), part::pokemon(c.b, defender), part::fullname(c.effect)});
-      add(c, {part::text("-activate"), part::pokemon(c.b, attacker), part::text("item: Protective Pads")});
+      SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, defender), part::fullname(c.effect)});
+      SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, attacker), part::text("item: Protective Pads")});
     }
     return false;
   }
@@ -371,10 +372,10 @@ inline Relay skill_swap(Ctx& c, Ref source, Ref target) {
   const Relay source_can_be_set = SV_EVENT(c, "SetAbility", on(source), source, source_effect, relay::effect(effect(target_ability)));
   if (!source_can_be_set.truthy()) return source_can_be_set;
   if (is_ally(source, target)) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, source), part::text("Skill Swap"), part::text(""), part::text(""), part::of(c.b, target)});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, source), part::text("Skill Swap"), part::text(""), part::text(""), part::of(c.b, target)});
     hint(c, "Skill Swap does not announce the abilities of the Pokémon when used between allies.");
   } else {
-    add(c, {part::text("-activate"), part::pokemon(c.b, source), part::text("Skill Swap"), part::ability(target_ability),
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, source), part::text("Skill Swap"), part::ability(target_ability),
             part::ability(source_ability), part::of(c.b, target)});
   }
   SV_SINGLE(c, "End", effect(source_ability), &s.ability_state, on(source));
@@ -430,9 +431,9 @@ inline Ref get_random_switchable(Ctx& c, int side) {
 inline void win(Ctx& c, int side) {
   if (c.b.ended) return;
   c.b.winner = side < 0 ? int8_t(2) : int8_t(side);
-  add(c, {part::text("")});
-  if (side < 0) add(c, {part::text("tie")});
-  else add(c, {part::text("win"), part::player(side)});
+  SV_ADD(c, {part::text("")});
+  if (side < 0) SV_ADD(c, {part::text("tie")});
+  else SV_ADD(c, {part::text("win"), part::player(side)});
   c.b.ended = true;
   c.b.request_state = RequestState::None;
   for (Request& r : c.b.requests) r = Request{};
@@ -476,7 +477,7 @@ inline bool resolve_queued_faints(Ctx& c, bool last_faint_first, bool check_win_
     Pokemon& p = b.at(f.target);
     if (!p.fainted && SV_EVENT(c, "BeforeFaint", on(f.target), f.source, f.effect).truthy()) {
       const Ref illusion = p.illusion;
-      add(c, {part::text("faint"), part::pokemon(b, f.target)});
+      SV_ADD(c, {part::text("faint"), part::pokemon(b, f.target)});
       Side& side = b.sides[f.target.side];
       if (side.pokemon_left) side.pokemon_left--;
       if (side.total_fainted < 100) side.total_fainted++;
@@ -496,7 +497,7 @@ inline bool resolve_queued_faints(Ctx& c, bool last_faint_first, bool check_win_
       p.terastallized = Type::None;
       if (p.forme_regression) {
         p.details_species = p.species;
-        if (!illusion) add(c, {part::text("detailschange"), part::pokemon(b, f.target), part::details_only(b, f.target), part::text("[silent]")});
+        if (!illusion) SV_ADD(c, {part::text("detailschange"), part::pokemon(b, f.target), part::details_only(b, f.target), part::text("[silent]")});
         update_max_hp(c, f.target);
         p.forme_regression = false;
       }
@@ -900,7 +901,7 @@ inline void make_request(Ctx& c, RequestState type) {
   Battle& b = c.b;
   b.request_state = type;
   for (int s = 0; s < 2; s++) clear_choice(c, s);
-  if (type == RequestState::TeamPreview) add(c, {part::text("teampreview")});
+  if (type == RequestState::TeamPreview) SV_ADD(c, {part::text("teampreview")});
   int asked = 0;
   for (uint8_t s = 0; s < 2; s++) {
     const Side& side = b.sides[s];

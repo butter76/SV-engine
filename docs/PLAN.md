@@ -178,6 +178,13 @@ From the pinned Showdown (`tools/dump_dex.cjs`, the checklist in
     a move in use, the fronts of `run_event` and `single_event` at some
     callers) are marked to be put in whatever the threshold; a build with a
     higher threshold gains nothing more.
+17. **The log can be left unwritten.** A search that plays games out reads
+    the battle and not the log. With `Out::quiet` no line is written, and
+    since every line is written through a guard at the place it is made
+    (`SV_ADD`), what the line would have been made of is not made either.
+    The battle is played the same, draw for draw: no line's parts do
+    anything but read, and the two that ran an event to be written run it
+    before the guard.
 
 ## Testing
 
@@ -216,6 +223,7 @@ What `ctest` runs, from fixtures kept in the repository:
 | `replay_endless` | 4 games of berry-cycling teams that the Endless Battle Clause ends: for one side, for the other, as a tie |
 | `replay_regressions` | the 7 whole games that once differed |
 | `masks_random`, `masks_targeted`, `masks_wild`, `masks_regressions` | the same games with `SV_CHECK_MASKS`: no event that the masks end early had a handler |
+| `quiet_random`, `quiet_targeted`, `quiet_scenarios` | `Out::quiet`: the games played with the log and without are at the same place after every choice (the generator, the requests, every Pokémon's HP, status, item, boosts, volatiles and PP) |
 | `copy_random`, `copy_targeted`, `copy_scenarios` | `copy_battle`: the games played again with the battle copied out and back before every choice, over the battle of another game; every line of text the same |
 
 `tests/teams/` holds, beside the sample OU teams, a directory of teams for
@@ -409,7 +417,7 @@ to be wrong again.
   of the events that are heard, and then the speeds, which Showdown works
   out some ten times a turn. With the battle kept at every choice, as a
   search keeps it, there are 440,000 by assignment and 675,000 by
-  `copy_battle`. A build without the stack protector that macOS gives every
+  `copy_battle`; and with no log kept (`Out::quiet`), 850,000. A build without the stack protector that macOS gives every
   function with an array is another hundredth faster; that is the builder's
   to choose, not the engine's. Things tried that were wrong or no better: A
   speed that `updateSpeed` has just worked out cannot stand for the one
@@ -469,7 +477,7 @@ The Node tools need `SHOWDOWN`, a built checkout of the pinned commit:
 | `tools/coverage.cjs` | counts runs of each checklist function on Showdown's side over the same games |
 | `tools/tables_ref.cjs` | writes `tests/fixtures/tables.txt`, the facts `tests/data_test.cpp` holds the tables to |
 | `tools/teams_ref.cjs` | packs a file of exported teams as Showdown does: what `tests/export_test.cpp` compares with |
-| `smoke/engine_bench.cpp` (`engine_bench FILE [REPEATS] [alone\|text\|assigned\|copied]`) | how fast the engine plays the choices of a recorded trace: alone, with Showdown's text, and alone with the battle kept at every choice by assignment or by `copy_battle` |
+| `smoke/engine_bench.cpp` (`engine_bench FILE [REPEATS] [alone\|text\|assigned\|copied\|quiet]`) | how fast the engine plays the choices of a recorded trace: alone, with Showdown's text, alone with the battle kept at every choice by assignment or by `copy_battle`, and alone with no log kept |
 | `smoke/engine_fuzz.cpp` (`engine_fuzz FIRST COUNT FILE...`) | a hash of all the text of games of random choices, to compare between two builds of the engine |
 | `tools/prng_ref.cjs` | prints the line `tests/prng_test.cpp` must print |
 | `tools/cc.sh` | builds the replay checker without CMake |

@@ -7,7 +7,7 @@
 namespace sv {
 
 SV_HANDLER(Rule, HPPercentageMod, onBegin) {
-  add(c, {part::text("rule"), part::text("HP Percentage Mod: HP is shown in percentages")});
+  SV_ADD(c, {part::text("rule"), part::text("HP Percentage Mod: HP is shown in percentages")});
   c.b.report_percentages = true;
   return relay::undefined;
 }
@@ -16,31 +16,31 @@ SV_HANDLER(Rule, CancelMod, onBegin) {
   return relay::undefined;
 }
 SV_HANDLER(Rule, EndlessBattleClause, onBegin) {
-  add(c, {part::text("rule"), part::text("Endless Battle Clause: Forcing endless battles is banned")});
+  SV_ADD(c, {part::text("rule"), part::text("Endless Battle Clause: Forcing endless battles is banned")});
   return relay::undefined;
 }
 SV_HANDLER(Rule, SpeciesClause, onBegin) {
-  add(c, {part::text("rule"), part::text("Species Clause: Limit one of each Pokemon")});
+  SV_ADD(c, {part::text("rule"), part::text("Species Clause: Limit one of each Pokemon")});
   return relay::undefined;
 }
 SV_HANDLER(Rule, OHKOClause, onBegin) {
-  add(c, {part::text("rule"), part::text("OHKO Clause: OHKO moves are banned")});
+  SV_ADD(c, {part::text("rule"), part::text("OHKO Clause: OHKO moves are banned")});
   return relay::undefined;
 }
 SV_HANDLER(Rule, EvasionItemsClause, onBegin) {
-  add(c, {part::text("rule"), part::text("Evasion Items Clause: Evasion items are banned")});
+  SV_ADD(c, {part::text("rule"), part::text("Evasion Items Clause: Evasion items are banned")});
   return relay::undefined;
 }
 SV_HANDLER(Rule, EvasionMovesClause, onBegin) {
-  add(c, {part::text("rule"), part::text("Evasion Moves Clause: Evasion moves are banned")});
+  SV_ADD(c, {part::text("rule"), part::text("Evasion Moves Clause: Evasion moves are banned")});
   return relay::undefined;
 }
 SV_HANDLER(Rule, EvasionAbilitiesClause, onBegin) {
-  add(c, {part::text("rule"), part::text("Evasion Abilities Clause: Evasion abilities are banned")});
+  SV_ADD(c, {part::text("rule"), part::text("Evasion Abilities Clause: Evasion abilities are banned")});
   return relay::undefined;
 }
 SV_HANDLER(Rule, SleepMovesClause, onBegin) {
-  add(c, {part::text("rule"), part::text("Sleep Moves Clause: Sleep-inducing moves are banned")});
+  SV_ADD(c, {part::text("rule"), part::text("Sleep Moves Clause: Sleep-inducing moves are banned")});
   return relay::undefined;
 }
 
@@ -48,12 +48,12 @@ SV_HANDLER(Rule, SleepMovesClause, onBegin) {
 // which the format does not have.
 SV_HANDLER(Rule, TeamPreview, onBegin) { return relay::undefined; }
 SV_HANDLER(Rule, TeamPreview, onTeamPreview) {
-  add(c, {part::text("clearpoke")});
+  SV_ADD(c, {part::text("clearpoke")});
   for (uint8_t s = 0; s < 2; s++) {
     const Side& side = c.b.sides[s];
     for (int position = 0; position < side.size; position++) {
       const Ref r{s, index_at(side, position)};
-      add(c, {part::text("poke"), part::side(s), part::poke_details(c.b, r), part::text("")});
+      SV_ADD(c, {part::text("poke"), part::side(s), part::poke_details(c.b, r), part::text("")});
     }
   }
   make_request(c, RequestState::TeamPreview);

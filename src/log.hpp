@@ -253,6 +253,11 @@ struct Out {
   uint32_t log_lines = 0;      // as Showdown counts them: a split line is three
   int32_t last_move_line = -1; // Battle.lastMoveLine: the `move` line a later attribute is added to
   std::vector<Draw>* draws = nullptr;
+  // The log is not kept: nothing is written to it, and what its lines would
+  // have been made of is not made. The battle is played the same, draw for
+  // draw; a search that plays games out and reads only the battle sets this.
+  // (The count of lines a draw is recorded with is then not kept either.)
+  bool quiet = false;
 };
 
 // Battle.random(n) and Battle.random(m, n) (battle.ts:347), which

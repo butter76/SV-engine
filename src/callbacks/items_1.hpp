@@ -38,7 +38,7 @@ inline Relay resist_berry(Ctx& c, Ref target, Type type, bool super_effective_on
   const bool hit_sub = has_volatile(c.b, target, Condition::Substitute) && !move.has_flag(MoveFlag::Bypasssub) && !move.infiltrates;
   if (hit_sub) return relay::undefined;
   if (eat_item(c, target)) {
-    add(c, {part::text("-enditem"), part::pokemon(c.b, target), part::name(c.effect), part::text("[weaken]")});
+    SV_ADD(c, {part::text("-enditem"), part::pokemon(c.b, target), part::name(c.effect), part::text("[weaken]")});
     chain_modify(c, 0.5);
   }
   return relay::undefined;
@@ -77,9 +77,9 @@ inline bool some_switch_flag_is_true(Ctx& c) {
 SV_HANDLER(Item, AbilityShield, onSetAbility) {
   // onSetAbility(ability, target, source, effect)
   if (source_effect.is_ability() && !source_effect.is(Ability::Trace)) {
-    add(c, {part::text("-ability"), source ? part::pokemon(c.b, source) : part::text(""), part::name(source_effect)});
+    SV_ADD(c, {part::text("-ability"), source ? part::pokemon(c.b, source) : part::text(""), part::name(source_effect)});
   }
-  add(c, {part::text("-block"), part::pokemon(c.b, t.pokemon), part::text("item: Ability Shield")});
+  SV_ADD(c, {part::text("-block"), part::pokemon(c.b, t.pokemon), part::text("item: Ability Shield")});
   return relay::null;
 }
 
@@ -131,13 +131,13 @@ SV_HANDLER(Item, AguavBerry, onEat) {
 // --- airballoon ---
 SV_HANDLER(Item, AirBalloon, onStart) {
   if (!ignoring_item(c, t.pokemon) && !pseudo_weather_state(c.b, effect(Condition::Gravity))) {
-    add(c, {part::text("-item"), part::pokemon(c.b, t.pokemon), part::text("Air Balloon")});
+    SV_ADD(c, {part::text("-item"), part::pokemon(c.b, t.pokemon), part::text("Air Balloon")});
   }
   return relay::undefined;
 }
 // The balloon pops: it is gone without having been used.
 inline void pop_air_balloon(Ctx& c, Ref target) {
-  add(c, {part::text("-enditem"), part::pokemon(c.b, target), part::text("Air Balloon")});
+  SV_ADD(c, {part::text("-enditem"), part::pokemon(c.b, target), part::text("Air Balloon")});
   Pokemon& p = mon(c, target);
   p.item = Item::None;
   held_written(c);
@@ -328,7 +328,7 @@ SV_HANDLER(Item, ClearAmulet, onTryBoost) {
   // `effect.secondaries`: only a move has any.
   const bool secondaries = c.event.move ? c.event.move->has_secondaries() : source_effect.is_move() && data(source_effect.move()).n_secondaries > 0;
   if (show_msg && !secondaries && !(source_effect && id_of(source_effect) == "octolock")) {
-    add(c, {part::text("-fail"), part::pokemon(c.b, target), part::text("unboost"), part::text("[from] item: Clear Amulet"), part::of(c.b, target)});
+    SV_ADD(c, {part::text("-fail"), part::pokemon(c.b, target), part::text("unboost"), part::text("[from] item: Clear Amulet"), part::of(c.b, target)});
   }
   return relay::boosts(b);
 }
@@ -372,7 +372,7 @@ SV_HANDLER(Item, CustapBerry, onFractionalPriority) {
   if (c.event.move->category == Category::Status && has_ability(c, pokemon, Ability::MyceliumMight)) return relay::undefined;
   if (value.number <= 0 && in_a_pinch(c, pokemon)) {
     if (eat_item(c, pokemon)) {
-      add(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("item: Custap Berry"), part::text("[consumed]")});
+      SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("item: Custap Berry"), part::text("[consumed]")});
       return relay::number(0.1);
     }
   }
@@ -549,7 +549,7 @@ SV_HANDLER(Item, FocusBand, onDamage) {
   // whatever the damage.
   const Pokemon& p = mon(c, t.pokemon);
   if (random_chance(c, 1, 10) && value.number >= p.hp && source_effect.is_move()) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, t.pokemon), part::text("item: Focus Band")});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, t.pokemon), part::text("item: Focus Band")});
     return relay::number(p.hp - 1);
   }
   return relay::undefined;

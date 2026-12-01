@@ -60,6 +60,11 @@ inline void add_move(Ctx& c, std::initializer_list<Part> parts) {
   c.out.last_move_line = int32_t(c.out.log.size());
   add(c, parts);
 }
+// A line of the log is written through these: with `Out::quiet` nothing is
+// written, and what the line would have been made of is not made.
+#define SV_ADD(c, ...) ((c).out.quiet ? void() : ::sv::add(c, __VA_ARGS__))
+#define SV_ADD_SPLIT(c, ...) ((c).out.quiet ? void() : ::sv::add_split(c, __VA_ARGS__))
+#define SV_ADD_MOVE(c, ...) ((c).out.quiet ? void() : ::sv::add_move(c, __VA_ARGS__))
 // attrLastMove. `[still]` blanks the target of a `move` line, and takes an
 // `-anim` line out altogether.
 inline void attr_last_move(Ctx& c, std::string_view attribute) {
@@ -102,8 +107,8 @@ inline void hint(Ctx& c, std::string_view text, int once_bit = -1, int side = -1
     if (c.b.hints & bit) return;
     c.b.hints |= bit;
   }
-  if (side >= 0) add_split(c, side, {part::text("-hint"), part::text(text)});
-  else add(c, {part::text("-hint"), part::text(text)});
+  if (side >= 0) SV_ADD_SPLIT(c, side, {part::text("-hint"), part::text(text)});
+  else SV_ADD(c, {part::text("-hint"), part::text(text)});
 }
 
 // Battle.random and its kin, through the battle's generator.

@@ -31,7 +31,7 @@ inline Relay i3_resist_berry(Ctx& c, Ref target, Type type) {
     const bool hit_sub = has_volatile(c.b, target, Condition::Substitute) && !move.has_flag(MoveFlag::Bypasssub) && !move.infiltrates;
     if (hit_sub) return relay::undefined;
     if (eat_item(c, target)) {
-      add(c, {part::text("-enditem"), part::pokemon(c.b, target), part::name(c.effect), part::text("[weaken]")});
+      SV_ADD(c, {part::text("-enditem"), part::pokemon(c.b, target), part::name(c.effect), part::text("[weaken]")});
       chain_modify(c, 0.5);
     }
   }
@@ -85,7 +85,7 @@ SV_HANDLER(Item, PowerHerb, onChargeMove) {
   const Ref pokemon = t.pokemon;
   if (use_item(c, pokemon)) {
     attr_last_move(c, "[still]");
-    add_move(c, {part::text("-anim"), part::pokemon(c.b, pokemon), part::move(c.event.move->id), part::pokemon(c.b, source)});
+    SV_ADD_MOVE(c, {part::text("-anim"), part::pokemon(c.b, pokemon), part::move(c.event.move->id), part::pokemon(c.b, source)});
     return relay::no;
   }
   return relay::undefined;
@@ -121,7 +121,7 @@ SV_HANDLER(Item, QuickClaw, onFractionalPriority) {
   const Ref pokemon = t.pokemon;
   if (c.event.move->category == Category::Status && has_ability(c, pokemon, Ability::MyceliumMight)) return relay::undefined;
   if (value.number <= 0 && random_chance(c, 1, 5)) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("item: Quick Claw")});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("item: Quick Claw")});
     return relay::number(0.1);
   }
   return relay::undefined;
@@ -229,7 +229,7 @@ SV_HANDLER(Item, SafetyGoggles, onTryHit) {
   const Ref pokemon = t.pokemon;
   const ActiveMove& move = *c.event.move;
   if (move.has_flag(MoveFlag::Powder) && pokemon != source && get_immunity(c, Condition::Powder, pokemon)) {
-    add(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("item: Safety Goggles"), part::move(move.id)});
+    SV_ADD(c, {part::text("-activate"), part::pokemon(c.b, pokemon), part::text("item: Safety Goggles"), part::move(move.id)});
     return relay::null;
   }
   return relay::undefined;
@@ -477,7 +477,7 @@ SV_HANDLER(Item, WhiteHerb, flingEffect) {
   }
   if (activate) {
     set_boost(c, pokemon, boosts);
-    add(c, {part::text("-clearnegativeboost"), part::pokemon(c.b, pokemon), part::text("[silent]")});
+    SV_ADD(c, {part::text("-clearnegativeboost"), part::pokemon(c.b, pokemon), part::text("[silent]")});
   }
   return relay::undefined;
 }
@@ -488,7 +488,7 @@ SV_HANDLER(Item, WhiteHerb, onAnyAfterMove) { return i3_white_herb_start(c, hold
 SV_HANDLER(Item, WhiteHerb, onResidual) { return i3_white_herb_start(c, t.pokemon); }
 SV_HANDLER(Item, WhiteHerb, onUse) {
   set_boost(c, t.pokemon, c.effect_state->boosts);
-  add(c, {part::text("-clearnegativeboost"), part::pokemon(c.b, t.pokemon), part::text("[silent]")});
+  SV_ADD(c, {part::text("-clearnegativeboost"), part::pokemon(c.b, t.pokemon), part::text("[silent]")});
   return relay::undefined;
 }
 

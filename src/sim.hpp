@@ -65,7 +65,7 @@ inline void set_player(Ctx& c, int s, const Team& team) {
   side.size = team.size;
   for (uint8_t i = 0; i < team.size; i++) make_pokemon(c, {uint8_t(s), i}, team.sets[i]);
   side.pokemon_left = team.size;
-  add(c, {part::text("player"), part::side(s), part::player(s), part::text(""), part::text("")});
+  SV_ADD(c, {part::text("player"), part::side(s), part::player(s), part::text(""), part::text("")});
 }
 
 // Battle's constructor (battle.ts): the game type's line. No rule of the
@@ -86,7 +86,7 @@ inline constexpr detail::Mask NOT_ON_THE_FIELD = [] {
 }();
 inline void construct(Ctx& c) {
   forget_present(c);
-  add(c, {part::text("gametype"), part::text("singles")});
+  SV_ADD(c, {part::text("gametype"), part::text("singles")});
   const FormatData& format = c.b.format_data();
   for (int i = 0; i < format.n_rules; i++) {
     const Effect rule = effect(format.rules[size_t(i)]);
@@ -105,8 +105,8 @@ inline void start(Ctx& c) {
   Battle& b = c.b;
   b.started = true;
   const FormatData& format = b.format_data();
-  add(c, {part::text("gen"), part::number(9)});
-  add(c, {part::text("tier"), part::text(RULE_NAMES[uint8_t(format.format)].name)});
+  SV_ADD(c, {part::text("gen"), part::number(9)});
+  SV_ADD(c, {part::text("tier"), part::text(RULE_NAMES[uint8_t(format.format)].name)});
   SV_SINGLE(c, "Begin", effect(format.format), nullptr, BATTLE);
   for (int i = 0; i < format.n_rules; i++) SV_SINGLE(c, "Begin", effect(format.rules[size_t(i)]), nullptr, BATTLE);
   // runPickTeam.
@@ -126,16 +126,16 @@ inline bool maybe_trigger_endless_battle_clause(Ctx& c, const std::array<bool, 2
   if (b.turn <= 100) return false;
   // The turn limit, which is not part of the clause, and its warnings.
   if (b.turn > 1000) {
-    add(c, {part::text("message"), part::text("It is turn 1000. You have hit the turn limit!")});
+    SV_ADD(c, {part::text("message"), part::text("It is turn 1000. You have hit the turn limit!")});
     win(c, -1);
     return true;
   }
   if ((b.turn >= 500 && b.turn % 100 == 0) || (b.turn >= 900 && b.turn % 10 == 0) || b.turn >= 990) {
     const int left = 1000 - b.turn;
     if (left == 1) {
-      add(c, {part::text("bigerror"), part::text("You will auto-tie if the battle doesn't end in 1 turn (on turn 1000).")});
+      SV_ADD(c, {part::text("bigerror"), part::text("You will auto-tie if the battle doesn't end in 1 turn (on turn 1000).")});
     } else {
-      add(c, {part::text("bigerror"), part::between("You will auto-tie if the battle doesn't end in ", part::number(left), " turns (on turn 1000).")});
+      SV_ADD(c, {part::text("bigerror"), part::between("You will auto-tie if the battle doesn't end in ", part::number(left), " turns (on turn 1000).")});
     }
   }
   if (!b.format_data().endless_battle_clause) return false;
@@ -169,13 +169,13 @@ inline bool maybe_trigger_endless_battle_clause(Ctx& c, const std::array<bool, 2
   }
   if (loses[0] != loses[1]) {
     const int loser = loses[0] ? 0 : 1;
-    add(c, {part::text("-message"),
+    SV_ADD(c, {part::text("-message"),
             part::player_says(loser, "'s team started with the rudimentary means to perform restorative berry-cycling and thus loses.")});
     win(c, loser ^ 1);
     return true;
   }
   if (loses[0]) {
-    add(c, {part::text("-message"), part::text("Each side's team started with the rudimentary means to perform restorative berry-cycling.")});
+    SV_ADD(c, {part::text("-message"), part::text("Each side's team started with the rudimentary means to perform restorative berry-cycling.")});
   }
   win(c, -1);
   return true;
@@ -229,10 +229,10 @@ inline void end_turn(Ctx& c) {
         const Ref seen = p.illusion ? p.illusion : r;
         const TypeList real = get_types(c, seen, true);
         if (!(real == b.at(seen).apparent_type)) {
-          add(c, {part::text("-start"), part::pokemon(b, r), part::text("typechange"), part::types(real), part::text("[silent]")});
+          SV_ADD(c, {part::text("-start"), part::pokemon(b, r), part::text("typechange"), part::types(real), part::text("[silent]")});
           b.at(seen).apparent_type = real;
           if (p.added_type != Type::None) {
-            add(c, {part::text("-start"), part::pokemon(b, r), part::text("typeadd"), part::type(p.added_type), part::text("[silent]")});
+            SV_ADD(c, {part::text("-start"), part::pokemon(b, r), part::text("typeadd"), part::type(p.added_type), part::text("[silent]")});
           }
         }
       }
@@ -286,7 +286,7 @@ inline void end_turn(Ctx& c) {
     b.field.pseudo_weathers = uint8_t(kept);
   }
   if (maybe_trigger_endless_battle_clause(c, trapped, stale)) return;
-  add(c, {part::text("turn"), part::number(b.turn)});
+  SV_ADD(c, {part::text("turn"), part::number(b.turn)});
   make_request(c, RequestState::Move);
 }
 
@@ -317,9 +317,9 @@ inline bool run_action(Ctx& c, const Action& action) {
     for (int s = 0; s < 2; s++) {
       Side& side = b.sides[size_t(s)];
       if (side.pokemon_left) side.pokemon_left = side.size;
-      add(c, {part::text("teamsize"), part::side(s), part::number(side.size)});
+      SV_ADD(c, {part::text("teamsize"), part::side(s), part::number(side.size)});
     }
-    add(c, {part::text("start")});
+    SV_ADD(c, {part::text("start")});
     // BattleStart on the condition each Pokémon's species has, if any.
     for (uint8_t s = 0; s < 2; s++) {
       for (int position = 0; position < b.sides[s].size; position++) {
@@ -394,21 +394,21 @@ inline bool run_action(Ctx& c, const Action& action) {
     held_written(c);
     target.hp = 1; // so that sethp works
     set_hp(c, action.target, double(target.maxhp) / 2);
-    add(c, {part::text("-heal"), part::pokemon(b, action.target), part::health(b, action.target), part::text("[from] move: Revival Blessing")});
+    SV_ADD(c, {part::text("-heal"), part::pokemon(b, action.target), part::health(b, action.target), part::text("[from] move: Revival Blessing")});
     remove_slot_condition(c, action.pokemon.side, Condition::RevivalBlessing);
     break;
   }
   case Choice::RunSwitch: run_switch(c, action.pokemon); break;
   case Choice::BeforeTurn: each_event(c, event_of<"BeforeTurn">()); break;
   case Choice::Residual: {
-    add(c, {part::text("")});
+    SV_ADD(c, {part::text("")});
     clear_active_move(c, true);
     update_all_speeds(c);
     std::array<Ref, 2> actives;
     n_residual = all_active(b, actives);
     for (int i = 0; i < n_residual; i++) residual_pokemon[size_t(i)] = actives[size_t(i)], residual_hp[size_t(i)] = b.at(actives[size_t(i)]).hp;
     field_event(c, event_of<"Residual">());
-    if (!b.ended) add(c, {part::text("upkeep")});
+    if (!b.ended) SV_ADD(c, {part::text("upkeep")});
     break;
   }
   }
@@ -476,7 +476,7 @@ inline bool run_action(Ctx& c, const Action& action) {
 // Battle.turnLoop (battle.ts:2997). The clock's line is not written.
 inline void turn_loop(Ctx& c) {
   Battle& b = c.b;
-  add(c, {part::text("")});
+  SV_ADD(c, {part::text("")});
   b.request_state = RequestState::None;
   if (!b.mid_turn) {
     insert_choice(c, {.choice = Choice::BeforeTurn});
