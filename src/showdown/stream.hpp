@@ -158,7 +158,6 @@ struct Stream {
   // time. Battle.win, and Battle.lose, which in singles is the other's win.
   void force(std::string_view command) {
     lines.push_back("x " + std::string(command));
-    forget_present(ctx);
     if (command == "forcetie") win(ctx, -1);
     else if (command == "forcewin p1" || command == "forcelose p2") win(ctx, 0);
     else if (command == "forcewin p2" || command == "forcelose p1") win(ctx, 1);

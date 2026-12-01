@@ -13,9 +13,9 @@ namespace sv {
 // The beginning.
 // ---------------------------------------------------------------------------
 // Pokemon's constructor (pokemon.ts) for the Pokémon at `r`, from its set.
+// (The side is new: set_player has just made it.)
 inline void make_pokemon(Ctx& c, Ref r, const Set& set) {
   Pokemon& p = c.b.at(r);
-  p = Pokemon{};
   p.set = set;
   p.base_species = p.species = p.details_species = set.species;
   p.level = uint8_t(std::clamp<int>(set.level, 1, MAX_LEVEL));
@@ -54,7 +54,10 @@ inline void make_pokemon(Ctx& c, Ref r, const Set& set) {
 inline void set_player(Ctx& c, int s, const Team& team) {
   forget_present(c);
   Side& side = c.b.sides[size_t(s)];
-  side = Side{};
+  // A new side, made where it lies: made apart and copied in, its 30 KB
+  // would be written twice.
+  std::destroy_at(&side);
+  std::construct_at(&side);
   side.size = team.size;
   for (uint8_t i = 0; i < team.size; i++) make_pokemon(c, {uint8_t(s), i}, team.sets[i]);
   side.pokemon_left = team.size;
@@ -495,7 +498,6 @@ inline bool is_choice_done(Battle& b, int s) {
 // Battle.commitChoices (battle.ts): the chosen actions are queued and sorted,
 // ahead of whatever the turn still had queued, and the turn goes on.
 inline void commit_choices(Ctx& c) {
-  forget_present(c);
   Battle& b = c.b;
   update_all_speeds(c);
   const Queue old = b.queue;
@@ -619,7 +621,6 @@ struct MoveChoice {
 // Side.chooseMove (side.ts). With nothing but `terastallize` set it is the
 // default choice.
 inline ChoiceResult choose_move(Ctx& c, int s, const MoveChoice& choice) {
-  forget_present(c);
   using Error = ChoiceResult::Error;
   Battle& b = c.b;
   Side& side = b.sides[size_t(s)];
@@ -749,7 +750,6 @@ inline ChoiceResult choose_move(Ctx& c, int s, int number, bool terastallize_) {
 
 // Side.choosePass (side.ts).
 inline ChoiceResult choose_pass(Ctx& c, int s) {
-  forget_present(c);
   using Error = ChoiceResult::Error;
   Battle& b = c.b;
   Side& side = b.sides[size_t(s)];
@@ -775,7 +775,6 @@ inline ChoiceResult choose_pass(Ctx& c, int s) {
 // wrote, and a 0 is not a default choice: Showdown takes what is no place for
 // a name, and has no Pokémon of that name (but see Stream::choose).
 inline ChoiceResult choose_switch(Ctx& c, int s, int number, bool literal = false) {
-  forget_present(c);
   using Error = ChoiceResult::Error;
   Battle& b = c.b;
   Side& side = b.sides[size_t(s)];
@@ -841,7 +840,6 @@ inline ChoiceResult choose_switch(Ctx& c, int s, int number, bool literal = fals
 // parseInt made nothing of.
 inline constexpr int NOT_A_NUMBER = INT32_MIN;
 inline ChoiceResult choose_team(Ctx& c, int s, std::span<const int> numbers) {
-  forget_present(c);
   using Error = ChoiceResult::Error;
   Battle& b = c.b;
   Side& side = b.sides[size_t(s)];
@@ -875,7 +873,6 @@ inline ChoiceResult choose_team(Ctx& c, int s, std::span<const int> numbers) {
 // says the request changed and is sent again; nothing is refused but an undo
 // that would tell the player something.
 inline ChoiceResult undo_choice(Ctx& c, int s) {
-  forget_present(c);
   Battle& b = c.b;
   Side& side = b.sides[size_t(s)];
   const RequestState state = request_state(b, s);
@@ -932,7 +929,6 @@ inline std::string choice_id(std::string_view text) {
 // (A Pokémon chosen by its nickname is read by Stream::choose, which has the
 // nicknames.)
 inline ChoiceResult choose(Ctx& c, int s, std::string_view input) {
-  forget_present(c);
   using Error = ChoiceResult::Error;
   Battle& b = c.b;
   Side& side = b.sides[size_t(s)];

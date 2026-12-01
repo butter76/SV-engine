@@ -550,8 +550,9 @@ SV_HANDLER(Move, Instruct, onHit) {
   add(c, {part::text("-singleturn"), part::pokemon(c.b, target), part::text("move: Instruct"), part::of(c.b, source)});
   // prioritizeAction(resolveAction({...})[0]): the action is not in the
   // queue, so it is only put at its front.
-  std::array<Action, 4> resolved;
-  resolve_action(c, {.choice = Choice::Move, .pokemon = target, .move = last_move, .target_loc = p.last_move_target_loc}, resolved);
+  ResolvedActions resolved;
+  Action instructed{.choice = Choice::Move, .pokemon = target, .move = last_move, .target_loc = p.last_move_target_loc};
+  resolve_action(c, instructed, resolved);
   Action action = resolved[0];
   action.source_effect = Effect{};
   action.order = 3;

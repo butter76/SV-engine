@@ -1249,7 +1249,7 @@ inline void terastallize(Ctx& c, Ref pokemon) {
   if (data(p.species).base_species == Species::Morpeko && !p.transformed && p.base_species != p.species) {
     p.forme_regression = true;
     p.base_species = p.species;
-    c.b.stamps++; // a species can answer events (Ctx::Present)
+    c.b.stamps++; // a species can answer events (Present)
     p.details_species = p.species;
   }
   SV_EVENT(c, "AfterTerastallization", on(pokemon));

@@ -51,7 +51,7 @@ inline EffectState& push_volatile(Ctx& c, Ref r, Condition id) {
   v.id = id;
   v.state = EffectState{};
   // Something new is in play: what was known of who hears which event
-  // (Ctx::Present) is to be made anew.
+  // (Present) is to be made anew.
   c.b.stamps++;
   return v.state;
 }
@@ -455,7 +455,7 @@ inline bool forme_change(Ctx& c, Ref r, Species species, Effect source, bool is_
   const Species shown = p.illusion ? c.b.at(p.illusion).species : species;
   if (is_permanent) {
     p.base_species = species;
-    c.b.stamps++; // a species can answer events (Ctx::Present)
+    c.b.stamps++; // a species can answer events (Present)
     p.details_species = species;
     add(c, {part::text("detailschange"), part::pokemon(c.b, r), part::details_only(c.b, r)});
     update_max_hp(c, r);
@@ -916,7 +916,7 @@ inline Relay add_volatile(Ctx& c, Ref r, Condition status, Ref source, SourceEff
   const bool known = present_is_current(c);
   EffectState& state = push_volatile(c, r, status);
   state = init_effect_state(c.b, true, HolderKind::Pokemon, r);
-  came_into_play(c, known, effect(status), c.present.pokemon[r.side]);
+  came_into_play(c, known, effect(status), c.b.present.pokemon[r.side]);
   state.source = source;
   state.source_slot = int8_t(source.side);
   state.source_effect = source_effect.effect;
@@ -1209,7 +1209,7 @@ inline Relay add_side_condition(Ctx& c, int side, Condition status, Ref source, 
   const bool known = present_is_current(c);
   EffectState& state = push_condition(c, s.side_conditions, s.n_side_conditions, status);
   state = init_effect_state(c.b, true, HolderKind::Side, {}, side);
-  came_into_play(c, known, effect(status), c.present.side[size_t(side)]);
+  came_into_play(c, known, effect(status), c.b.present.side[size_t(side)]);
   state.source = source;
   state.source_slot = int8_t(source.side);
   state.duration = data(status).duration;
@@ -1244,7 +1244,7 @@ inline Relay add_slot_condition(Ctx& c, int side, Condition status, Ref source, 
   const bool known = present_is_current(c);
   EffectState& state = push_condition(c, s.slot_conditions, s.n_slot_conditions, status);
   state = init_effect_state(c.b, true, HolderKind::Side, {}, side);
-  came_into_play(c, known, effect(status), c.present.pokemon[size_t(side)]);
+  came_into_play(c, known, effect(status), c.b.present.pokemon[size_t(side)]);
   state.source = source;
   state.source_slot = int8_t(source.side);
   state.is_slot_condition = true;
@@ -1323,7 +1323,7 @@ inline Relay set_weather(Ctx& c, Condition status, Ref source, SourceEffect sour
   if (!SV_SINGLE(c, "FieldStart", effect(status), &f.weather_state, FIELD, source, source_effect).truthy()) {
     f.weather = prev;
     f.weather_state = prev_state;
-    c.b.stamps++; // back in play (Ctx::Present)
+    c.b.stamps++; // back in play (Present)
     return relay::no;
   }
   each_event(c, event_of<"WeatherChange">(), source_effect, true);
@@ -1359,7 +1359,7 @@ inline bool set_terrain(Ctx& c, Condition status, Ref source, SourceEffect sourc
   if (!SV_SINGLE(c, "FieldStart", effect(status), &f.terrain_state, FIELD, source, source_effect).truthy()) {
     f.terrain = prev;
     f.terrain_state = prev_state;
-    c.b.stamps++; // back in play (Ctx::Present)
+    c.b.stamps++; // back in play (Present)
     return false;
   }
   each_event(c, event_of<"TerrainChange">(), source_effect, true);

@@ -74,16 +74,19 @@ inline bool still_there(Ctx& c, const Listener& h) {
 inline void field_event(Ctx& c, const EventNames& e, std::span<const Ref> targets) {
   const bool residual = e.residual;
   Listeners handlers;
-  find_field_event_handlers(c, e.field, handlers, residual);
+  // What is in play tells where there is nothing to gather, but for what
+  // Residual gathers by its duration.
+  const Present* const known = &present(c);
+  find_field_event_handlers(c, e.field, handlers, residual, {}, known);
   for (int s = 0; s < 2; s++) {
-    find_side_event_handlers(c, s, e.side, handlers, residual);
+    find_side_event_handlers(c, s, e.side, handlers, residual, {}, known);
     const Ref active = active_of(c.b, s);
     if (!active) continue;
-    if (e.switch_in) find_pokemon_event_handlers(c, active, e.any, handlers);
+    if (e.switch_in) find_pokemon_event_handlers(c, active, e.any, handlers, false, known);
     if (!targets.empty() && std::find(targets.begin(), targets.end(), active) == targets.end()) continue;
-    find_pokemon_event_handlers(c, active, e.on, handlers, residual);
-    find_side_event_handlers(c, s, e.on, handlers, false, on(active));
-    find_field_event_handlers(c, e.on, handlers, false, on(active));
+    find_pokemon_event_handlers(c, active, e.on, handlers, residual, known);
+    find_side_event_handlers(c, s, e.on, handlers, false, on(active), known);
+    find_field_event_handlers(c, e.on, handlers, false, on(active), known);
     find_battle_event_handlers(c, e.on, handlers, on(active));
   }
   speed_sort(c, handlers);
@@ -471,7 +474,7 @@ inline bool resolve_faints(Ctx& c, bool last_faint_first, bool check_win_if_no_f
       SV_SINGLE(c, "End", effect(p.item), &p.item_state, on(f.target));
       if (p.forme_regression && !p.transformed) {
         p.base_species = p.set.species;
-        b.stamps++; // a species can answer events (Ctx::Present)
+        b.stamps++; // a species can answer events (Present)
         p.base_ability = p.set.ability;
       }
       clear_volatile(c, f.target, false);
@@ -672,10 +675,19 @@ inline void get_action_speed(Ctx& c, Action& a) {
 
 // BattleQueue.resolveAction (battle-queue.ts:166): the action, and before it
 // the actions it brings with it.
-inline int resolve_action(Ctx& c, Action a, std::array<Action, 4>& out, bool mid_turn = false) {
+// (The action is the caller's own, changed where it is: a copy made here
+// would be read back out of the pieces it had just been written in.)
+struct ResolvedActions {
+  union {
+    std::array<Action, 4> list; // nothing is read of it past what was written
+  };
+  ResolvedActions() {}
+  Action& operator[](size_t i) { return list[i]; }
+};
+inline int resolve_action(Ctx& c, Action& a, ResolvedActions& out, bool mid_turn = false) {
   int n = 0;
-  const auto prepend = [&](const Action& first) {
-    std::array<Action, 4> inner;
+  const auto prepend = [&](Action first) {
+    ResolvedActions inner;
     const int k = resolve_action(c, first, inner);
     for (int i = n - 1; i >= 0; i--) out[size_t(i + k)] = out[size_t(i)];
     for (int i = 0; i < k; i++) out[size_t(i)] = inner[size_t(i)];
@@ -734,7 +746,7 @@ inline int resolve_action(Ctx& c, Action a, std::array<Action, 4>& out, bool mid
 }
 // BattleQueue.addChoice.
 inline void add_choice(Ctx& c, Action a) {
-  std::array<Action, 4> resolved;
+  ResolvedActions resolved;
   const int n = resolve_action(c, a, resolved);
   for (int i = 0; i < n; i++) push(c.b.queue, resolved[size_t(i)], c.b.queue.size);
 }
@@ -742,7 +754,7 @@ inline void add_choice(Ctx& c, Action a) {
 // ties with, the place is drawn.
 inline void insert_choice(Ctx& c, Action a, bool mid_turn) {
   if (a.pokemon) update_speed(c, a.pokemon);
-  std::array<Action, 4> resolved;
+  ResolvedActions resolved;
   const int n = resolve_action(c, a, resolved, mid_turn);
   Queue& q = c.b.queue;
   int first = -1, last = -1;

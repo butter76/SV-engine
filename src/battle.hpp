@@ -413,6 +413,33 @@ struct Request {
   bool update = false; // sent again after a refused choice changed it
 };
 
+// The names that anything now in play has a handler under: for each Pokémon
+// out, each side and the field, a bit a callback. Most events find no handler
+// anywhere, and with this they find that out by a test each (`present`,
+// `find_event_handlers`, events.hpp). It is made anew when what it was made
+// from has changed, which the key tells. It is no part of the game's state,
+// only of what is known of it; it lies in the battle so that it is the
+// battle's own wherever the battle is copied to.
+struct Present {
+  // What the masks were made from, as far as it can change without a new
+  // state being made (see `present`).
+  struct Key {
+    // The battle's count of states made, or NEVER: nothing is known.
+    static constexpr uint32_t NEVER = 0xFFFFFFFF;
+    uint32_t stamps = NEVER;
+    std::array<uint8_t, 2> active{0xFF, 0xFF};
+    // The ability, item, last item and status of each Pokémon out, as they
+    // lie in the Pokémon, and where in the battle they lie.
+    std::array<uint64_t, 2> held{};
+    std::array<uint32_t, 2> held_at{};
+  } key;
+  using Mask = std::array<uint64_t, (CALLBACKS + 63) / 64>;
+  std::array<Mask, 2> pokemon{}, side{};
+  Mask field{};
+  Mask format{}; // the format's own
+  Mask any{}; // all of them
+};
+
 struct Battle {
   PRNG prng{};
   std::array<Side, 2> sides{};
@@ -449,6 +476,7 @@ struct Battle {
   // What a refused choice left for the formatter to say.
   std::array<Move, 2> refused_move{};
   std::array<int8_t, 2> struggle_notice{-1, -1};
+  Present present;
 
   Pokemon& at(Ref r) { return sides[r.side].pokemon[r.index]; }
   const Pokemon& at(Ref r) const { return sides[r.side].pokemon[r.index]; }
