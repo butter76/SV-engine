@@ -98,9 +98,9 @@ inline std::string error_text(const ChoiceResult& r, const Battle& b, const Name
   return "";
 }
 
-// A battle as it is made, made once: one more is a copy of it, which is
-// quicker than making it field by field.
-inline const Battle NEW_BATTLE{};
+// A battle as it is made, made by the compiler: one more is a copy of it,
+// which is quicker than making it field by field.
+inline constexpr Battle NEW_BATTLE{};
 
 struct Stream {
   Battle battle = NEW_BATTLE;

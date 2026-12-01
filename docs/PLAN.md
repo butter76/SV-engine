@@ -115,23 +115,34 @@ From the pinned Showdown (`tools/dump_dex.cjs`, the checklist in
     turns it, the requests and packed teams into Showdown's text, and is what
     the tests compare.
 12. **An event nobody hears ends on one test.** Most of the events of a
-    battle (some 80 of 90 in an update) find no handler anywhere.
-    `Ctx::Present` keeps, for the two Pokémon out, the sides and the field, a
+    battle (some 60 of 67 in an update) find no handler anywhere. `Present`
+    keeps, for the two Pokémon out, the sides, the field and the format, a
     bit for each callback name that something there has a handler under, and
     `run_event` first asks, in line, whether any name it would look under is
-    among them. Whether the masks still hold is three words compared: the
-    count of states made, and one word of each Pokémon out (its ability, item
-    and status, wherever they are written). Everything else that comes into
-    play raises the count as it comes: a Pokémon sent out, a weather, a
-    terrain, a volatile, a side or slot condition, a base species changed.
-    What has gone out of play may still be counted, which costs a look and
-    nothing else. A caller that would only make something to ask an unheard
-    event (the 504 bytes of a queued move, a table of boosts, a list of
-    types) asks `event_unheard` first.
+    among them. What is left is asked again where the event looks under each
+    name (`heard_where`): paralysis has an `onModifySpe`, and the speed of
+    the Pokémon across from the paralysed one does not ask it; that ends
+    four in ten of the rest, and the others gather their handlers only at
+    the places it names. Whether the masks still hold is one number
+    compared, the count of states made. Whatever comes into play raises it
+    as it comes (a Pokémon sent out, a weather, a terrain, a volatile, a
+    side or slot condition, a base species changed) or says so
+    (`held_written`: an ability, an item or a status, written in some two
+    dozen places). What has gone out of play may still be counted, which
+    costs a look and nothing else. The masks lie in the battle, so that a
+    battle copied takes them along and a search that puts one battle in the
+    place of another has nothing to forget; whoever writes into a battle by
+    hand what brings a handler into play calls `forget_present`. A caller
+    that would only make something to ask an unheard event (the 504 bytes of
+    a queued move, a table of boosts, a list of types) asks `event_unheard`
+    first.
 13. **Every shortcut has a long way round, and a build that takes both.**
     With `SV_CHECK_MASKS` the handlers are looked for whatever the masks say
-    and must not be found where they say none; the masks are made anew at
-    every event and what is kept must hold every bit of them; the team index
+    and must not be found where they say none, nor anywhere but at the
+    places they name; the masks are made anew at every event and what is
+    kept must hold every bit of them; the ability, item and status of each
+    Pokémon out are kept beside the key, and one that has changed under a
+    key that has not is a place that wrote and did not say; the team index
     kept for each position must be the one a look through the team finds.
     The `masks_*` tests run the fixtures that way.
 14. **What a handler is passed and gives back is sixteen bytes** (`Relay`),
@@ -141,7 +152,19 @@ From the pinned Showdown (`tools/dump_dex.cjs`, the checklist in
     pays for each copy.
 15. **Text is written through a cursor** (`showdown::Cursor`) at the end of
     the string it is given, with room asked for ahead: a request is some
-    hundreds of bytes stored, not as many small strings joined.
+    hundreds of bytes stored, not as many small strings joined. A request
+    lists all six Pokémon of a side, and between two requests most of them
+    are as they were: each one's JSON is kept with what it was written from
+    (`RequestCache`), and copied when none of that has changed.
+16. **What is asked often and seldom has work to do is answered where it is
+    asked.** A function that an event is in is too large for the compiler to
+    put in line, and pays for its whole frame even when it returns at once.
+    `run_event`, `single_event`, `resolve_faints` and `get_types` each test
+    in line for the case with nothing to do (nobody hears, the effect has no
+    such handler, nobody has fainted, no Type event) and call the rest. The
+    stats a set gives a species are kept (`Pokemon::spread`), since
+    `setSpecies` works them out again at every switch; a handler's ranks are
+    worked out only where two handlers are to be put in order.
 
 ## Testing
 
@@ -239,6 +262,15 @@ again on 524,000 fresh games, none differing: 300,000 of random teams,
 100,000 with `--wild` and `--shape` (40,000 of them with `SV_CHECK_MASKS`),
 60,000 of random-battle sets, 30,000 of OU teams and 34,000 of the scenario
 and berry-cycling teams.
+
+It was gone over a second time (2026-11-30), held the same way at each step
+(the stored sets, and 192,000 games of random choices, 48,000 of them with
+`SV_CHECK_MASKS`), and then to Showdown on 514,000 more fresh games, none
+differing: 200,000 of random teams and 60,000 with `--wild` and `--shape`;
+120,000 of random teams with `SV_CHECK_MASKS`, 80,000 of them with `--wild`
+and `--shape`; 70,000 of random-battle sets, 20,000 of them with
+`SV_CHECK_MASKS`; 30,000 of OU teams; and 34,000 of the scenario and
+berry-cycling teams, all with `SV_CHECK_MASKS`.
 
 Before them, on the engine as it then was: 2,200,000 games of random teams,
 of which seven differed (see below); 275,000 of random-battle sets and
@@ -346,17 +378,23 @@ to be wrong again.
   outside (`Stream::force`); `>tiebreak` is not there.
 - **`[Gen 9] Custom Game`** would need every `debug()` line of Showdown's
   source and its other `trunc`.
-- **Speed**: about 540,000 updates a second on one core, and 237,000 with
+- **Speed**: about 760,000 updates a second on one core, and 345,000 with
   Showdown's text and requests written out, where there were 282,000 and
-  80,000 before the engine was gone over for speed (design points 12 to 15). What is left is spread thin: no function
-  has a twentieth of the time. Two things tried were wrong or no better. A
+  80,000 before the engine was gone over for speed (design points 12 to
+  16). What is left is spread thin: the largest single part is the handlers
+  of the events that are heard, and then the speeds, which Showdown works
+  out some ten times a turn. Things tried that were wrong or no better: A
   speed that `updateSpeed` has just worked out cannot stand for the one
   worked out again for each queued action: the handlers of `ModifySpe` are
   put in order by their holders' speeds, the other Pokémon's has been
   written in between, and a tie that was not one before draws (two games in
-  48,000, both after a Transform; the checking build caught it). And the
-  ChaCha block of a sodium draw written with four-lane vectors was slower
-  than the compiler's own. `smoke/engine_bench.cpp` measures;
+  48,000, both after a Transform; the checking build caught it). The ChaCha
+  block of a sodium draw written with four-lane vectors was slower than the
+  compiler's own. Masks for each part of a Pokémon (its status, volatiles,
+  ability and item apart) saved nothing over going through the parts, and a
+  gathered handler made where it lies, or with its ranks left unwritten,
+  was no quicker than one made and copied.
+  `smoke/engine_bench.cpp` measures;
   `smoke/engine_fuzz.cpp` holds a change that should change nothing to the
   engine before it, by the hash of every line of text of games of random
   choices.
