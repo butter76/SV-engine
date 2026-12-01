@@ -98,8 +98,12 @@ inline std::string error_text(const ChoiceResult& r, const Battle& b, const Name
   return "";
 }
 
+// A battle as it is made, made once: one more is a copy of it, which is
+// quicker than making it field by field.
+inline const Battle NEW_BATTLE{};
+
 struct Stream {
-  Battle battle;
+  Battle battle = NEW_BATTLE;
   Out out;
   std::vector<Draw> draws;
   Ctx ctx;

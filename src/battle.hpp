@@ -232,6 +232,10 @@ struct Pokemon {
   uint8_t base_moves = 0;
   std::array<uint8_t, MOVE_SLOTS> pp_ups{};
   Stats base_stored_stats, stored_stats;
+  // The stats the set gives a species, as last worked out (set_species).
+  Species spread_of = Species::None;
+  uint16_t spread_hp = 0;
+  Stats spread;
   Boosts boosts;
   TypeList types;
   Type added_type = Type::None;

@@ -70,6 +70,20 @@ inline void set_player(Ctx& c, int s, const Team& team) {
 
 // Battle's constructor (battle.ts): the game type's line. No rule of the
 // format has a handler that would put it on the field.
+// The names under which a rule is heard only before the battle, or not by
+// the battle at all: a rule with no handler but under these is not put on
+// the field.
+inline constexpr detail::Mask NOT_ON_THE_FIELD = [] {
+  detail::Mask mask{};
+  for (int cb = 0; cb < CALLBACKS; cb++) {
+    const std::string_view name = CALLBACK_NAMES[cb];
+    if (name == "onBegin" || name == "onTeamPreview" || name == "onBattleStart" || name == "onValidateRule" ||
+        name == "onValidateTeam" || name == "onChangeSet" || name == "onValidateSet") {
+      detail::set(mask, Callback(cb));
+    }
+  }
+  return mask;
+}();
 inline void construct(Ctx& c) {
   forget_present(c);
   add(c, {part::text("gametype"), part::text("singles")});
@@ -77,15 +91,9 @@ inline void construct(Ctx& c) {
   for (int i = 0; i < format.n_rules; i++) {
     const Effect rule = effect(format.rules[size_t(i)]);
     const detail::Mask& handled = detail::TABLE.of[size_t(detail::Index::index(rule))].handled;
-    for (int cb = 0; cb < CALLBACKS; cb++) {
-      if (!detail::test(handled, Callback(cb))) continue;
-      const std::string_view name = CALLBACK_NAMES[cb];
-      if (name != "onBegin" && name != "onTeamPreview" && name != "onBattleStart" && name != "onValidateRule" &&
-          name != "onValidateTeam" && name != "onChangeSet" && name != "onValidateSet") {
-        add_pseudo_weather(c, rule);
-        break;
-      }
-    }
+    uint64_t on_the_field = 0;
+    for (size_t w = 0; w < handled.size(); w++) on_the_field |= handled[w] & ~NOT_ON_THE_FIELD[w];
+    if (on_the_field) add_pseudo_weather(c, rule);
   }
 }
 

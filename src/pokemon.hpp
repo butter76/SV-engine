@@ -132,11 +132,14 @@ inline bool suppressing_weather(Ctx& c) {
 // Types.
 // ---------------------------------------------------------------------------
 // Pokemon.getTypes.
+[[gnu::noinline]] inline TypeList heard_types(Ctx& c, Ref r) {
+  return SV_EVENT(c, "Type", on(r), {}, {}, relay::types(c.b.at(r).types)).types();
+}
 inline TypeList get_types(Ctx& c, Ref r, bool exclude_added, bool preterastallized) {
   const Pokemon& p = c.b.at(r);
   if (!preterastallized && p.terastallized != Type::None && p.terastallized != Type::Stellar) return types_of({p.terastallized});
   // Unheard, the Type event gives the types back as they were.
-  TypeList types = event_unheard(c, event_of<"Type">(), on(r)) ? p.types : SV_EVENT(c, "Type", on(r), {}, {}, relay::types(p.types)).types();
+  TypeList types = event_unheard(c, event_of<"Type">(), on(r)) ? p.types : heard_types(c, r);
   if (!types.n) types.push(Type::Normal);
   if (!exclude_added && p.added_type != Type::None) types.push(p.added_type);
   return types;
@@ -172,12 +175,18 @@ inline bool add_type(Ctx& c, Ref r, Type type) {
 }
 
 // What a type can be immune to, of the things runStatusImmunity is asked.
-constexpr int immunity_of(Condition what) {
-  for (int i = 0; i < IMMUNITIES; i++) {
-    if (IMMUNITY_NAMES[i] == id_of(what)) return i;
+// (Found by its name once for each condition, by the compiler.)
+inline constexpr std::array<int8_t, CONDITIONS> IMMUNITY_OF = [] {
+  std::array<int8_t, CONDITIONS> of{};
+  for (int condition = 0; condition < CONDITIONS; condition++) {
+    of[size_t(condition)] = -1;
+    for (int i = 0; i < IMMUNITIES; i++) {
+      if (IMMUNITY_NAMES[i] == CONDITION_NAMES[condition].id) of[size_t(condition)] = int8_t(i);
+    }
   }
-  return -1;
-}
+  return of;
+}();
+constexpr int immunity_of(Condition what) { return IMMUNITY_OF[uint16_t(what)]; }
 // Dex.getImmunity of a type, against a list of types.
 constexpr bool types_not_immune(const TypeList& types, Type attacking) {
   for (int i = 0; i < types.n; i++) {
@@ -423,9 +432,16 @@ inline bool set_species(Ctx& c, Ref r, Species raw, Effect, bool is_transform) {
   p.added_type = Type::None;
   p.known_type = true;
   p.weight_hg = species.weight_hg;
-  const uint16_t hp = uint16_t(stat_modify(species, p.set, Stat::Hp));
-  Stats stats;
-  for (const Stat s : {Stat::Atk, Stat::Def, Stat::Spa, Stat::Spd, Stat::Spe}) stats[s] = uint16_t(stat_modify(species, p.set, s));
+  // setSpecies works the stats out of the set at every call, and it is
+  // called at every switch (clearVolatile) for the species the Pokémon had:
+  // the set does not change, and what it last gave that species is kept.
+  if (p.spread_of != raw) {
+    p.spread_hp = uint16_t(stat_modify(species, p.set, Stat::Hp));
+    for (const Stat s : {Stat::Atk, Stat::Def, Stat::Spa, Stat::Spd, Stat::Spe}) p.spread[s] = uint16_t(stat_modify(species, p.set, s));
+    p.spread_of = raw;
+  }
+  const uint16_t hp = p.spread_hp;
+  const Stats stats = p.spread;
   if (!p.maxhp) p.base_maxhp = p.maxhp = p.hp = hp;
   if (!is_transform) p.base_stored_stats = stats;
   p.stored_stats = stats;

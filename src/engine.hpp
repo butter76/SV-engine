@@ -450,11 +450,18 @@ inline bool check_win(Ctx& c, Ref last_fainted) {
 inline bool check_win(Ctx& c) { return check_win(c, Ref{}); }
 
 // Battle.resolveFaints (battle.ts:2561).
+[[gnu::noinline]] inline bool resolve_queued_faints(Ctx& c, bool last_faint_first, bool check_win_);
+// (Asked after every handler of a field event and every step of a move,
+// and most often nobody has fainted: that much is answered where it is
+// asked.)
 inline bool resolve_faints(Ctx& c, bool last_faint_first, bool check_win_if_no_faints, bool check_win_) {
+  if (c.b.ended) return false;
+  if (!c.b.faints) return check_win_if_no_faints && check_win(c);
+  return resolve_queued_faints(c, last_faint_first, check_win_);
+}
+inline bool resolve_queued_faints(Ctx& c, bool last_faint_first, bool check_win_) {
   Battle& b = c.b;
-  if (b.ended) return false;
   const int length = b.faints;
-  if (!length) return check_win_if_no_faints && check_win(c);
   if (last_faint_first) {
     const Battle::Faint last = b.faint_queue[size_t(b.faints - 1)];
     for (int i = b.faints - 1; i > 0; i--) b.faint_queue[size_t(i)] = b.faint_queue[size_t(i - 1)];

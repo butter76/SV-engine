@@ -1149,10 +1149,14 @@ template <EventId Id> constexpr const EventNames& event_of() { return EVENT<Id>;
 // run as Showdown runs one whose target is a list of one Pokémon: a handler's
 // answer is kept only if it is falsy, and the result is not modified.
 // What runEvent comes to with no handler to call.
+// (A whole number modified by 1 is itself, until 4096 times it no longer
+// fits in the 32 bits that `trunc` keeps; and a zero comes out without its
+// sign.)
 inline Relay unheard(Relay value, bool as_array) {
   if (value.undefined() || value.is_null()) return relay::yes;
   if (!as_array && value.is_number() && value.number >= 0 && value.number == std::floor(value.number)) {
-    value.number = modify(value.number, 1);
+    if (value.number < 1048576) value.number += 0.0;
+    else value.number = modify(value.number, 1);
   }
   return value;
 }
