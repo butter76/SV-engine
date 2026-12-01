@@ -286,6 +286,16 @@ and `--shape`; 70,000 of random-battle sets, 20,000 of them with
 `SV_CHECK_MASKS`; 30,000 of OU teams; and 34,000 of the scenario and
 berry-cycling teams, all with `SV_CHECK_MASKS`.
 
+And a third time the same day (what the compiler left out of line, the
+masks' bits laid out by event, `copy_battle`), held as before and with
+192,000 games of random choices played through `copy_battle`, and then to
+Showdown on 444,000 fresh games, none differing: 150,000 of random teams
+and 60,000 with `--wild` and `--shape`; 100,000 of random teams with
+`SV_CHECK_MASKS`, 60,000 of them with `--wild` and `--shape`; 70,000 of
+random-battle sets, 20,000 of them with `SV_CHECK_MASKS`; 30,000 of OU
+teams; and 34,000 of the scenario and berry-cycling teams, all with
+`SV_CHECK_MASKS`.
+
 Before them, on the engine as it then was: 2,200,000 games of random teams,
 of which seven differed (see below); 275,000 of random-battle sets and
 120,000 of OU teams with none; 110,000 with wild choices and 3,000
