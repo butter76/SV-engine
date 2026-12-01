@@ -109,6 +109,11 @@ struct Stream {
   Ctx ctx;
   Names names;
   std::vector<std::string> lines;
+  // With `joined` set, the lines go into `text` instead, each ended by a
+  // newline: the same characters, and no string made for each line. Whoever
+  // reads `text` clears it, and it keeps its room.
+  bool joined = false;
+  std::string text;
   size_t sent_log = 0, sent_draws = 0;
   RequestCache requests; // each Pokémon's part of the last request it was in
 
@@ -120,32 +125,57 @@ struct Stream {
   // Battle.sendUpdates (battle.ts:3325): the new log lines, then the requests
   // if they were not sent yet. The draws made since the last call come
   // first, as the recorder writes them when they are made.
+  // What `fn` writes, to wherever the lines go.
+  template <typename Fn> void write_lines(Fn&& fn) {
+    if (joined) {
+      Cursor w(text, 1024);
+      fn(Lines{nullptr, &w});
+    } else {
+      fn(Lines{&lines, nullptr});
+    }
+  }
   void send_updates() {
+    write_lines([&](const Lines& to) { send_updates(to); });
+  }
+  void send_updates(const Lines& to) {
     for (; sent_draws < draws.size(); sent_draws++) {
       const Draw& d = draws[sent_draws];
-      std::string& line = lines.emplace_back();
-      Cursor w(line, 64);
-      w.put("d ");
-      for (const int32_t argument : {d.from, d.to}) {
-        if (argument < 0) w.put("- ");
-        else w.number(argument), w.put(' ');
-      }
-      w.number(d.result), w.put(' '), w.number(d.log_lines);
+      to.line(64, [&](Cursor& w) {
+        w.put("d ");
+        for (const int32_t argument : {d.from, d.to}) {
+          if (argument < 0) w.put("- ");
+          else w.number(argument), w.put(' ');
+        }
+        w.number(d.result), w.put(' '), w.number(d.log_lines);
+      });
     }
     if (sent_log < out.log.size()) {
-      lines.push_back("U");
-      for (; sent_log < out.log.size(); sent_log++) write(out.log[sent_log], battle, names, lines, "u ");
+      to.line(1, [](Cursor& w) { w.put('U'); });
+      for (; sent_log < out.log.size(); sent_log++) write(out.log[sent_log], battle, names, to, "u ");
     }
     if (!battle.sent_requests) {
-      for (int side = 0; side < 2; side++) send_request(side);
+      for (int side = 0; side < 2; side++) send_request(to, side);
       battle.sent_requests = true;
     }
   }
+  void send_request(const Lines& to, int side) {
+    to.line(4096, [&](Cursor& w) {
+      w.put(side == 0 ? std::string_view("s p1 |request|") : std::string_view("s p2 |request|"));
+      write_request_json(w, battle, side, names, &requests);
+    });
+  }
   void send_request(int side) {
-    std::string& line = lines.emplace_back();
-    Cursor w(line, 4096);
-    w.put(side == 0 ? std::string_view("s p1 |request|") : std::string_view("s p2 |request|"));
-    write_request_json(w, battle, side, names, &requests);
+    write_lines([&](const Lines& to) { send_request(to, side); });
+  }
+  // A line made of pieces.
+  void send(std::initializer_list<std::string_view> pieces) {
+    size_t length = 0;
+    for (const std::string_view piece : pieces) length += piece.size();
+    write_lines([&](const Lines& to) {
+      to.line(length, [&](Cursor& w) {
+        for (const std::string_view piece : pieces) w.put(piece);
+      });
+    });
   }
 
   // `>start`, `>player p1` and `>player p2` written as one chunk.
@@ -162,7 +192,7 @@ struct Stream {
   // outside, as a server ends it for a player who forfeits or runs out of
   // time. Battle.win, and Battle.lose, which in singles is the other's win.
   void force(std::string_view command) {
-    lines.push_back("x " + std::string(command));
+    send({"x ", command});
     if (command == "forcetie") win(ctx, -1);
     else if (command == "forcewin p1" || command == "forcelose p2") win(ctx, 0);
     else if (command == "forcewin p2" || command == "forcelose p1") win(ctx, 1);
@@ -172,11 +202,11 @@ struct Stream {
 
   // `>p1 switch 3`: Battle.choose, then the updates.
   void choose(int side, std::string_view text) {
-    lines.push_back("c " + side_id(side) + " " + std::string(text));
+    send({"c ", side == 0 ? "p1 " : "p2 ", text});
     // `>p1 undo`: Battle.undoChoice.
     if (text == "undo") {
       const ChoiceResult result = undo_choice(ctx, side);
-      if (!result) lines.push_back("s " + side_id(side) + " |error|[Invalid choice] " + error_text(result, battle, names, text));
+      if (!result) send({"s ", side == 0 ? "p1" : "p2", " |error|[Invalid choice] ", error_text(result, battle, names, text)});
       else if (result.updated) send_request(side);
       send_updates();
       return;
@@ -251,8 +281,8 @@ struct Stream {
     if (!result) {
       // Side.emitChoiceError (side.ts:527).
       if (!result.silent) {
-        lines.push_back("s " + side_id(side) + " |error|[" + (result.updated ? "Unavailable" : "Invalid") + " choice] " +
-                        error_text(result, battle, names, text));
+        send({"s ", side == 0 ? "p1" : "p2", " |error|[", result.updated ? "Unavailable" : "Invalid", " choice] ",
+              error_text(result, battle, names, text)});
       }
       if (result.updated) send_request(side);
     }

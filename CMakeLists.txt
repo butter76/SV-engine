@@ -130,6 +130,14 @@ add_test(NAME quiet_random COMMAND quiet_test ${CMAKE_SOURCE_DIR}/tests/fixtures
 add_test(NAME quiet_targeted COMMAND quiet_test ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace)
 add_test(NAME quiet_scenarios COMMAND quiet_test ${CMAKE_SOURCE_DIR}/tests/fixtures/scenarios-32.trace)
 
+# Stream::joined, with which the text is written into one string and not a
+# string a line: the one string is the lines, each ended by a newline.
+add_executable(joined_test tests/joined_test.cpp)
+target_link_libraries(joined_test PRIVATE sv_strict)
+add_test(NAME joined_random COMMAND joined_test ${CMAKE_SOURCE_DIR}/tests/fixtures/random-8.trace)
+add_test(NAME joined_wild COMMAND joined_test ${CMAKE_SOURCE_DIR}/tests/fixtures/wild-16.trace)
+add_test(NAME joined_forced COMMAND joined_test ${CMAKE_SOURCE_DIR}/tests/fixtures/forced-3.trace)
+
 # Not a test: how fast the engine plays the choices of a recorded trace.
 add_executable(engine_bench smoke/engine_bench.cpp)
 target_link_libraries(engine_bench PRIVATE sv_strict)

@@ -163,7 +163,10 @@ From the pinned Showdown (`tools/dump_dex.cjs`, the checklist in
     are as they were but in their HP and status: each one's JSON is kept
     with what it was written from (`RequestCache`), as what comes before its
     `condition` and what comes after, and copied when none of that has
-    changed.
+    changed. The lines are each a string (`Stream::lines`), which is a
+    block asked for and given back for nearly every line; with
+    `Stream::joined` they go into one string that keeps its room, each ended
+    by a newline.
 16. **What is asked often and seldom has work to do is answered where it is
     asked.** A function that an event is in is too large for the compiler to
     put in line, and pays for its whole frame even when it returns at once.
@@ -224,6 +227,7 @@ What `ctest` runs, from fixtures kept in the repository:
 | `replay_regressions` | the 7 whole games that once differed |
 | `masks_random`, `masks_targeted`, `masks_wild`, `masks_regressions` | the same games with `SV_CHECK_MASKS`: no event that the masks end early had a handler |
 | `quiet_random`, `quiet_targeted`, `quiet_scenarios` | `Out::quiet`: the games played with the log and without are at the same place after every choice (the generator, the requests, every Pokémon's HP, status, item, boosts, volatiles and PP) |
+| `joined_random`, `joined_wild`, `joined_forced` | `Stream::joined`: the text written into one string is the lines, each ended by a newline |
 | `copy_random`, `copy_targeted`, `copy_scenarios` | `copy_battle`: the games played again with the battle copied out and back before every choice, over the battle of another game; every line of text the same |
 
 `tests/teams/` holds, beside the sample OU teams, a directory of teams for
@@ -423,7 +427,9 @@ to be wrong again.
   of the events that are heard, and then the speeds, which Showdown works
   out some ten times a turn. With the battle kept at every choice, as a
   search keeps it, there are 440,000 by assignment and 675,000 by
-  `copy_battle`; and with no log kept (`Out::quiet`), 850,000. A build without the stack protector that macOS gives every
+  `copy_battle`; and with no log kept (`Out::quiet`), 850,000. With the
+  text written into one string (`Stream::joined`) and not a string a line,
+  there are 390,000 where the lines give 358,000. A build without the stack protector that macOS gives every
   function with an array is another hundredth faster; that is the builder's
   to choose, not the engine's. Things tried that were wrong or no better: A
   speed that `updateSpeed` has just worked out cannot stand for the one
@@ -483,7 +489,7 @@ The Node tools need `SHOWDOWN`, a built checkout of the pinned commit:
 | `tools/coverage.cjs` | counts runs of each checklist function on Showdown's side over the same games |
 | `tools/tables_ref.cjs` | writes `tests/fixtures/tables.txt`, the facts `tests/data_test.cpp` holds the tables to |
 | `tools/teams_ref.cjs` | packs a file of exported teams as Showdown does: what `tests/export_test.cpp` compares with |
-| `smoke/engine_bench.cpp` (`engine_bench FILE [REPEATS] [alone\|text\|assigned\|copied\|quiet]`) | how fast the engine plays the choices of a recorded trace: alone, with Showdown's text, alone with the battle kept at every choice by assignment or by `copy_battle`, and alone with no log kept |
+| `smoke/engine_bench.cpp` (`engine_bench FILE [REPEATS] [alone\|text\|assigned\|copied\|quiet\|joined]`) | how fast the engine plays the choices of a recorded trace: alone, with Showdown's text, alone with the battle kept at every choice by assignment or by `copy_battle`, alone with no log kept, and with the text written into one string |
 | `smoke/engine_fuzz.cpp` (`engine_fuzz FIRST COUNT FILE...`) | a hash of all the text of games of random choices, to compare between two builds of the engine |
 | `tools/prng_ref.cjs` | prints the line `tests/prng_test.cpp` must print |
 | `tools/cc.sh` | builds the replay checker without CMake |

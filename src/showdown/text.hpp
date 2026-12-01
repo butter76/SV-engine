@@ -423,25 +423,41 @@ inline int split_side(const Line& line) {
   }
   return -1;
 }
+// Where lines of text go: each a string of its own, or all into one string,
+// each ended by a newline. A string a line and thrown away after is an
+// allocation a line; one string that keeps its room is none.
+struct Lines {
+  std::vector<std::string>* each = nullptr;
+  Cursor* joined = nullptr; // at the end of the one string
+  // One line, written by `fn` through the cursor it is given.
+  template <typename Fn> void line(size_t room, Fn&& fn) const {
+    if (joined) {
+      fn(*joined);
+      joined->put('\n');
+    } else {
+      Cursor w(each->emplace_back(), room);
+      fn(w);
+    }
+  }
+};
 // A line as Showdown's log has it: one line, or the three of a split.
-inline void write(const Line& line, const Battle&, const Names& names, std::vector<std::string>& out, std::string_view prefix = {}) {
+inline void write(const Line& line, const Battle&, const Names& names, const Lines& out, std::string_view prefix = {}) {
   if (line.removed) return;
   const int side = split_side(line);
   const auto push = [&](bool secret) {
-    std::string& text = out.emplace_back();
-    Cursor w(text, 128);
-    w.put(prefix);
-    write_line(w, line, names, secret);
+    out.line(128, [&](Cursor& w) {
+      w.put(prefix);
+      write_line(w, line, names, secret);
+    });
   };
   if (side < 0) return push(false);
-  {
-    std::string& text = out.emplace_back();
-    Cursor w(text, 16);
-    w.put(prefix), w.put("|split|"), w.side(side);
-  }
+  out.line(16, [&](Cursor& w) { w.put(prefix), w.put("|split|"), w.side(side); });
   push(true);
-  if (line.secret_side >= 0) out.emplace_back(prefix);
+  if (line.secret_side >= 0) out.line(prefix.size(), [&](Cursor& w) { w.put(prefix); });
   else push(false);
+}
+inline void write(const Line& line, const Battle& b, const Names& names, std::vector<std::string>& out, std::string_view prefix = {}) {
+  write(line, b, names, Lines{&out, nullptr}, prefix);
 }
 
 // ---------------------------------------------------------------------------

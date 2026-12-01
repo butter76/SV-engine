@@ -7,13 +7,14 @@
 // log or the turn had changed. Times are of the process's CPU, so that a busy
 // machine changes them little.
 //
-// Three more ways are played only when asked for by name, for what a search
-// does: `assigned`, the engine alone with the battle assigned to a spare
-// before each choice; `copied`, the same with copy_battle; and `quiet`, the
-// engine alone with no log kept (Out::quiet), whose updates are counted as
-// those of the same games played with one.
+// More ways are played only when asked for by name. For what a search does:
+// `assigned`, the engine alone with the battle assigned to a spare before
+// each choice; `copied`, the same with copy_battle; and `quiet`, the engine
+// alone with no log kept (Out::quiet), whose updates are counted as those of
+// the same games played with one. And `joined`, the text written into one
+// string (Stream::joined) and not a string a line.
 //
-// Usage: engine_bench FILE [REPEATS] [alone|text|assigned|copied|quiet]
+// Usage: engine_bench FILE [REPEATS] [alone|text|assigned|copied|quiet|joined]
 
 #include <cstdio>
 #include <cstdlib>
@@ -68,8 +69,9 @@ void play_alone(const Game& g, Count& n, int keep = 0, bool quiet = false) {
   n.turns += s.battle.turn;
 }
 
-void play_text(const Game& g, Count& n) {
+void play_text(const Game& g, Count& n, bool joined = false) {
   showdown::Stream s;
+  s.joined = joined;
   for (int i = 0; i < 2; i++) s.names.teams[size_t(i)] = g.text[i];
   s.start(g.seed, g.teams[0], g.teams[1]);
   for (const std::string& c : g.choices) {
@@ -77,6 +79,7 @@ void play_text(const Game& g, Count& n) {
     const uint16_t turn = s.battle.turn;
     s.choose(c[1] - '1', std::string_view(c).substr(3));
     s.lines.clear();
+    s.text.clear();
     n.updates += s.out.log.size() != lines || s.battle.turn != turn;
   }
   n.choices += g.choices.size();
@@ -132,14 +135,14 @@ int main(int argc, char** argv) {
       g.updates = counted.updates;
     }
   }
-  for (const char* mode : {"alone", "text", "assigned", "copied", "quiet"}) {
+  for (const char* mode : {"alone", "text", "assigned", "copied", "quiet", "joined"}) {
     if (only.empty() ? mode[0] != 'a' || mode[1] != 'l' ? mode[0] != 't' : false : only != mode) continue;
     Count n;
     const std::clock_t start = std::clock();
     for (int r = 0; r < repeats; r++) {
       for (const Game& g : games) {
         try {
-          if (mode[0] == 't') play_text(g, n);
+          if (mode[0] == 't' || mode[0] == 'j') play_text(g, n, mode[0] == 'j');
           else play_alone(g, n, mode[0] == 'c' ? 2 : mode[1] == 's' ? 1 : 0, mode[0] == 'q');
         } catch (const Unported&) {
           n.stopped++;
