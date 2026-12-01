@@ -106,6 +106,7 @@ struct Stream {
   Names names;
   std::vector<std::string> lines;
   size_t sent_log = 0, sent_draws = 0;
+  RequestCache requests; // each Pokémon's part of the last request it was in
 
   Stream() : ctx(battle, out) {
     out.draws = &draws;
@@ -140,7 +141,7 @@ struct Stream {
     std::string& line = lines.emplace_back();
     Cursor w(line, 4096);
     w.put(side == 0 ? std::string_view("s p1 |request|") : std::string_view("s p2 |request|"));
-    write_request_json(w, battle, side, names);
+    write_request_json(w, battle, side, names, &requests);
   }
 
   // `>start`, `>player p1` and `>player p2` written as one chunk.
