@@ -26,7 +26,8 @@
 'use strict';
 const {showdown, FORMATS} = require('./lib.cjs');
 
-const {Dex} = showdown();
+const path = require('path');
+const {Dex, Teams, root} = showdown();
 const dex = Dex.mod('gen9');
 const legal = e => e.exists && !e.isNonstandard;
 const id = v => (v === undefined || v === null || v === '' || v === false ? '-' : String(v).toLowerCase().replace(/[^a-z0-9]+/g, '') || 'unknown');
@@ -179,7 +180,7 @@ for (const n of dex.natures.all()) {
 // ---------------------------------------------------------------------------
 // The formats the engine runs: the rules in the rule table's order, which is
 // the order the battle goes through them in, and what else the simulator
-// asks the rule table (battle.ts:1762, 1770 and 1871).
+// asks the rule table (battle.ts:1762, 1770 and 1871; pokemon.ts:570).
 // ---------------------------------------------------------------------------
 const rules = [];
 FORMATS.forEach((formatId, i) => {
@@ -188,8 +189,9 @@ FORMATS.forEach((formatId, i) => {
   const mine = [...table.keys()].filter(k => !'+*-!'.includes(k.charAt(0))).map(k => dex.formats.get(k)).filter(r => r.exists);
   const hackmons = (table.has('+hackmons') || !table.has('obtainableabilities')) && !format.team;
   const banned = [...table.keys()].filter(k => k.startsWith('-ability:')).map(k => within('ability', k.slice(9))).filter(a => a !== '-');
-  fact('format', i, format.id, mine.map(r => r.id).join(','), bit(!hackmons) + bit(table.has('endlessbattleclause')), banned.sort().join(',') || '-');
-  for (const r of [format, ...mine]) if (!rules.includes(r)) rules.push(r);
+  fact('format', i, format.id, mine.map(r => r.id).join(','), bit(!hackmons) + bit(table.has('endlessbattleclause')) + bit(table.has('illusionlevelmod')),
+    banned.sort().join(',') || '-');
+  for (const r of [format, ...mine]) if (!rules.some(o => o.id === r.id)) rules.push(r);
 });
 for (const r of rules) fact('name rule', r.id, r.name);
 
@@ -243,6 +245,32 @@ for (const it of items) {
 }
 for (const c of conditions) handlers('condition', c.id, c);
 for (const r of rules) handlers('rule', r.id, r);
+
+// ---------------------------------------------------------------------------
+// The random-battle sets (data/random-battles/gen9/sets.json) in their order,
+// and of each species what the team generator asks: its level, the forms
+// getForme gives it (asked of the generator itself, once for each thing its
+// draw could be) and whether it draws, the gender it is given, and the item
+// and move it must have.
+// ---------------------------------------------------------------------------
+{
+  const sets = require(path.join(root, 'dist', 'data', 'random-battles', 'gen9', 'sets.json'));
+  const generator = Teams.getGenerator('gen9randombattle');
+  Object.entries(sets).forEach(([sid, entry], i) => {
+    const sp = dex.species.get(sid);
+    let drawn = 0, pick = 0;
+    generator.sample = list => { drawn = list.length; return list[pick]; };
+    const formes = [generator.getForme(sp)];
+    for (pick = 1; pick < drawn; pick++) formes.push(generator.getForme(sp));
+    const required = sp.requiredItems || [];
+    fact('randomset', i, sid, entry.level, formes.map(id).join(','), bit(drawn),
+      sp.baseSpecies === 'Greninja' ? 'M' : or(sp.gender), id(required[0]), bit(required.length && sp.baseSpecies !== 'Arceus'),
+      id(sp.requiredMove));
+    entry.sets.forEach((set, k) => {
+      fact('randomset-set', i, k, id(set.role), set.movepool.map(id).join(','), set.abilities.map(id).join(','), set.teraTypes.map(id).join(','));
+    });
+  });
+}
 
 lines.sort();
 process.stdout.write(lines.join('\n') + '\n');

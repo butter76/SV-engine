@@ -2408,6 +2408,7 @@ inline constexpr int CONDITIONS = 171;
 enum class Rule : uint8_t {
   None,
   FormatOU,
+  FormatRandomBattle,
   Standard,
   StandardAG,
   Obtainable,
@@ -2427,8 +2428,11 @@ enum class Rule : uint8_t {
   EvasionMovesClause,
   EvasionAbilitiesClause,
   SleepMovesClause,
+  PotD,
+  SleepClauseMod,
+  IllusionLevelMod,
 };
-inline constexpr int RULES = 21;
+inline constexpr int RULES = 25;
 
 enum class Nature : uint8_t {
   None,

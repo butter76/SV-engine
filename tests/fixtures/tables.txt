@@ -577,7 +577,8 @@ condition yawn move condition 2 0 10
 condition zacian standalone condition 0 0 00
 condition zamazenta standalone condition 0 0 00
 condition zenmode ability condition 0 0 00
-format 0 gen9ou standard,standardag,obtainable,obtainablemoves,obtainableabilities,obtainableformes,evlimit,obtainablemisc,teampreview,hppercentagemod,cancelmod,endlessbattleclause,speciesclause,nicknameclause,ohkoclause,evasionitemsclause,evasionmovesclause,evasionabilitiesclause,sleepmovesclause 11 arenatrap,moody,sandveil,shadowtag,snowcloak
+format 0 gen9ou standard,standardag,obtainable,obtainablemoves,obtainableabilities,obtainableformes,evlimit,obtainablemisc,teampreview,hppercentagemod,cancelmod,endlessbattleclause,speciesclause,nicknameclause,ohkoclause,evasionitemsclause,evasionmovesclause,evasionabilitiesclause,sleepmovesclause 110 arenatrap,moody,sandveil,shadowtag,snowcloak
+format 1 gen9randombattle potd,obtainable,obtainablemoves,obtainableabilities,obtainableformes,evlimit,obtainablemisc,speciesclause,hppercentagemod,cancelmod,sleepclausemod,illusionlevelmod 101 -
 forme alcremiecaramelswirl Caramel-Swirl
 forme alcremielemoncream Lemon-Cream
 forme alcremiematchacream Matcha-Cream
@@ -2346,10 +2347,14 @@ handler rule evasionabilitiesclause onBegin 0 0 0
 handler rule evasionitemsclause onBegin 0 0 0
 handler rule evasionmovesclause onBegin 0 0 0
 handler rule hppercentagemod onBegin 0 0 0
+handler rule illusionlevelmod onBegin 0 0 0
 handler rule nicknameclause onValidateTeam 0 0 0
 handler rule obtainable onValidateTeam 0 0 0
 handler rule obtainablemisc onChangeSet 0 0 0
 handler rule ohkoclause onBegin 0 0 0
+handler rule potd onBegin 0 0 0
+handler rule sleepclausemod onBegin 0 0 0
+handler rule sleepclausemod onSetStatus 0 0 0
 handler rule sleepmovesclause onBegin 0 0 0
 handler rule speciesclause onBegin 0 0 0
 handler rule speciesclause onValidateTeam 0 0 0
@@ -5625,7 +5630,9 @@ name rule evasionitemsclause Evasion Items Clause
 name rule evasionmovesclause Evasion Moves Clause
 name rule evlimit EV Limit
 name rule gen9ou [Gen 9] OU
+name rule gen9randombattle [Gen 9] Random Battle
 name rule hppercentagemod HP Percentage Mod
+name rule illusionlevelmod Illusion Level Mod
 name rule nicknameclause Nickname Clause
 name rule obtainable Obtainable
 name rule obtainableabilities Obtainable Abilities
@@ -5633,6 +5640,8 @@ name rule obtainableformes Obtainable Formes
 name rule obtainablemisc Obtainable Misc
 name rule obtainablemoves Obtainable Moves
 name rule ohkoclause OHKO Clause
+name rule potd PotD
+name rule sleepclausemod Sleep Clause Mod
 name rule sleepmovesclause Sleep Moves Clause
 name rule speciesclause Species Clause
 name rule standard Standard
@@ -6610,6 +6619,1394 @@ nature relaxed def spe
 nature sassy spd spe
 nature serious - -
 nature timid spe atk
+randomset 0 venusaur 84 venusaur 0 - - 0 -
+randomset 1 charizard 85 charizard 0 - - 0 -
+randomset 10 ninetales 85 ninetales 0 - - 0 -
+randomset 100 piloswine 85 piloswine 0 - - 0 -
+randomset 101 delibird 100 delibird 0 - - 0 -
+randomset 102 skarmory 80 skarmory 0 - - 0 -
+randomset 103 houndoom 87 houndoom 0 - - 0 -
+randomset 104 kingdra 84 kingdra 0 - - 0 -
+randomset 105 donphan 84 donphan 0 - - 0 -
+randomset 106 porygon2 81 porygon2 0 N - 0 -
+randomset 107 stantler 90 stantler 0 - - 0 -
+randomset 108 smeargle 95 smeargle 0 - - 0 -
+randomset 109 hitmontop 88 hitmontop 0 M - 0 -
+randomset 11 ninetalesalola 78 ninetalesalola 0 - - 0 -
+randomset 110 chansey 85 chansey 0 F - 0 -
+randomset 111 blissey 85 blissey 0 F - 0 -
+randomset 112 raikou 82 raikou 0 N - 0 -
+randomset 113 entei 78 entei 0 N - 0 -
+randomset 114 suicune 82 suicune 0 N - 0 -
+randomset 115 tyranitar 78 tyranitar 0 - - 0 -
+randomset 116 lugia 73 lugia 0 N - 0 -
+randomset 117 hooh 71 hooh 0 N - 0 -
+randomset 118 sceptile 87 sceptile 0 - - 0 -
+randomset 119 blaziken 76 blaziken 0 - - 0 -
+randomset 12 wigglytuff 96 wigglytuff 0 - - 0 -
+randomset 120 swampert 82 swampert 0 - - 0 -
+randomset 121 mightyena 96 mightyena 0 - - 0 -
+randomset 122 ludicolo 90 ludicolo 0 - - 0 -
+randomset 123 shiftry 89 shiftry 0 - - 0 -
+randomset 124 pelipper 86 pelipper 0 - - 0 -
+randomset 125 gardevoir 83 gardevoir 0 - - 0 -
+randomset 126 masquerain 87 masquerain 0 - - 0 -
+randomset 127 breloom 83 breloom 0 - - 0 -
+randomset 128 vigoroth 85 vigoroth 0 - - 0 -
+randomset 129 slaking 84 slaking 0 - - 0 -
+randomset 13 vileplume 85 vileplume 0 - - 0 -
+randomset 130 hariyama 87 hariyama 0 - - 0 -
+randomset 131 sableye 87 sableye 0 - - 0 -
+randomset 132 medicham 86 medicham 0 - - 0 -
+randomset 133 plusle 95 plusle 0 - - 0 -
+randomset 134 minun 95 minun 0 - - 0 -
+randomset 135 volbeat 90 volbeat 0 M - 0 -
+randomset 136 illumise 91 illumise 0 F - 0 -
+randomset 137 swalot 90 swalot 0 - - 0 -
+randomset 138 camerupt 91 camerupt 0 - - 0 -
+randomset 139 torkoal 88 torkoal 0 - - 0 -
+randomset 14 venomoth 84 venomoth 0 - - 0 -
+randomset 140 grumpig 92 grumpig 0 - - 0 -
+randomset 141 flygon 82 flygon 0 - - 0 -
+randomset 142 cacturne 92 cacturne 0 - - 0 -
+randomset 143 altaria 89 altaria 0 - - 0 -
+randomset 144 zangoose 85 zangoose 0 - - 0 -
+randomset 145 seviper 93 seviper 0 - - 0 -
+randomset 146 whiscash 88 whiscash 0 - - 0 -
+randomset 147 crawdaunt 84 crawdaunt 0 - - 0 -
+randomset 148 milotic 83 milotic 0 - - 0 -
+randomset 149 banette 93 banette 0 - - 0 -
+randomset 15 dugtrio 84 dugtrio 0 - - 0 -
+randomset 150 tropius 91 tropius 0 - - 0 -
+randomset 151 chimecho 93 chimecho 0 - - 0 -
+randomset 152 glalie 96 glalie 0 - - 0 -
+randomset 153 luvdisc 100 luvdisc 0 - - 0 -
+randomset 154 salamence 77 salamence 0 - - 0 -
+randomset 155 metagross 79 metagross 0 N - 0 -
+randomset 156 regirock 83 regirock 0 N - 0 -
+randomset 157 regice 88 regice 0 N - 0 -
+randomset 158 registeel 81 registeel 0 N - 0 -
+randomset 159 latias 79 latias 0 F - 0 -
+randomset 16 dugtrioalola 84 dugtrioalola 0 - - 0 -
+randomset 160 latios 78 latios 0 M - 0 -
+randomset 161 kyogre 71 kyogre 0 N - 0 -
+randomset 162 groudon 72 groudon 0 N - 0 -
+randomset 163 rayquaza 72 rayquaza 0 N - 0 -
+randomset 164 jirachi 80 jirachi 0 N - 0 -
+randomset 165 deoxys 74 deoxys 0 N - 0 -
+randomset 166 deoxysattack 72 deoxysattack 0 N - 0 -
+randomset 167 deoxysdefense 84 deoxysdefense 0 N - 0 -
+randomset 168 deoxysspeed 82 deoxysspeed 0 N - 0 -
+randomset 169 torterra 78 torterra 0 - - 0 -
+randomset 17 persian 92 persian 0 - - 0 -
+randomset 170 infernape 82 infernape 0 - - 0 -
+randomset 171 empoleon 84 empoleon 0 - - 0 -
+randomset 172 staraptor 79 staraptor 0 - - 0 -
+randomset 173 kricketune 99 kricketune 0 - - 0 -
+randomset 174 luxray 88 luxray 0 - - 0 -
+randomset 175 rampardos 90 rampardos 0 - - 0 -
+randomset 176 bastiodon 89 bastiodon 0 - - 0 -
+randomset 177 vespiquen 99 vespiquen 0 F - 0 -
+randomset 178 pachirisu 96 pachirisu 0 - - 0 -
+randomset 179 floatzel 86 floatzel 0 - - 0 -
+randomset 18 persianalola 86 persianalola 0 - - 0 -
+randomset 180 gastrodon 86 gastrodon,gastrodoneast 1 - - 0 -
+randomset 181 ambipom 84 ambipom 0 - - 0 -
+randomset 182 drifblim 86 drifblim 0 - - 0 -
+randomset 183 mismagius 86 mismagius 0 - - 0 -
+randomset 184 honchkrow 86 honchkrow 0 - - 0 -
+randomset 185 skuntank 84 skuntank 0 - - 0 -
+randomset 186 bronzong 88 bronzong 0 N - 0 -
+randomset 187 spiritomb 89 spiritomb 0 - - 0 -
+randomset 188 garchomp 74 garchomp 0 - - 0 -
+randomset 189 lucario 84 lucario 0 - - 0 -
+randomset 19 golduck 90 golduck 0 - - 0 -
+randomset 190 hippowdon 82 hippowdon 0 - - 0 -
+randomset 191 toxicroak 84 toxicroak 0 - - 0 -
+randomset 192 lumineon 93 lumineon 0 - - 0 -
+randomset 193 abomasnow 84 abomasnow 0 - - 0 -
+randomset 194 weavile 79 weavile 0 - - 0 -
+randomset 195 sneasler 74 sneasler 0 - - 0 -
+randomset 196 magnezone 84 magnezone 0 N - 0 -
+randomset 197 rhyperior 82 rhyperior 0 - - 0 -
+randomset 198 electivire 84 electivire 0 - - 0 -
+randomset 199 magmortar 88 magmortar 0 - - 0 -
+randomset 2 blastoise 80 blastoise 0 - - 0 -
+randomset 20 annihilape 76 annihilape 0 - - 0 -
+randomset 200 yanmega 82 yanmega 0 - - 0 -
+randomset 201 leafeon 88 leafeon 0 - - 0 -
+randomset 202 glaceon 94 glaceon 0 - - 0 -
+randomset 203 gliscor 76 gliscor 0 - - 0 -
+randomset 204 mamoswine 81 mamoswine 0 - - 0 -
+randomset 205 porygonz 83 porygonz 0 N - 0 -
+randomset 206 gallade 80 gallade 0 M - 0 -
+randomset 207 probopass 91 probopass 0 - - 0 -
+randomset 208 dusknoir 89 dusknoir 0 - - 0 -
+randomset 209 froslass 87 froslass 0 F - 0 -
+randomset 21 arcanine 84 arcanine 0 - - 0 -
+randomset 210 rotom 88 rotom 0 N - 0 -
+randomset 211 rotomwash 82 rotomwash 0 N - 0 -
+randomset 212 rotomheat 83 rotomheat 0 N - 0 -
+randomset 213 rotomfrost 87 rotomfrost 0 N - 0 -
+randomset 214 rotomfan 86 rotomfan 0 N - 0 -
+randomset 215 rotommow 87 rotommow 0 N - 0 -
+randomset 216 uxie 83 uxie 0 N - 0 -
+randomset 217 mesprit 85 mesprit 0 N - 0 -
+randomset 218 azelf 82 azelf 0 N - 0 -
+randomset 219 dialga 73 dialga 0 N - 0 -
+randomset 22 arcaninehisui 79 arcaninehisui 0 - - 0 -
+randomset 220 dialgaorigin 73 dialgaorigin 0 N adamantcrystal 1 -
+randomset 221 palkia 75 palkia 0 N - 0 -
+randomset 222 palkiaorigin 72 palkiaorigin 0 N lustrousglobe 1 -
+randomset 223 heatran 79 heatran 0 - - 0 -
+randomset 224 regigigas 84 regigigas 0 N - 0 -
+randomset 225 giratina 75 giratina 0 N - 0 -
+randomset 226 giratinaorigin 72 giratinaorigin 0 N griseouscore 1 -
+randomset 227 cresselia 80 cresselia 0 F - 0 -
+randomset 228 phione 91 phione 0 N - 0 -
+randomset 229 manaphy 78 manaphy 0 N - 0 -
+randomset 23 poliwrath 88 poliwrath 0 - - 0 -
+randomset 230 darkrai 77 darkrai 0 N - 0 -
+randomset 231 shaymin 82 shaymin 0 N - 0 -
+randomset 232 shayminsky 73 shayminsky 0 N - 0 -
+randomset 233 arceus 68 arceus 0 N - 0 -
+randomset 234 arceusbug 73 arceusbug 0 N insectplate 0 -
+randomset 235 arceusdark 71 arceusdark 0 N dreadplate 0 -
+randomset 236 arceusdragon 71 arceusdragon 0 N dracoplate 0 -
+randomset 237 arceuselectric 70 arceuselectric 0 N zapplate 0 -
+randomset 238 arceusfairy 69 arceusfairy 0 N pixieplate 0 -
+randomset 239 arceusfighting 70 arceusfighting 0 N fistplate 0 -
+randomset 24 victreebel 90 victreebel 0 - - 0 -
+randomset 240 arceusfire 72 arceusfire 0 N flameplate 0 -
+randomset 241 arceusflying 69 arceusflying 0 N skyplate 0 -
+randomset 242 arceusghost 69 arceusghost 0 N spookyplate 0 -
+randomset 243 arceusgrass 73 arceusgrass 0 N meadowplate 0 -
+randomset 244 arceusground 70 arceusground 0 N earthplate 0 -
+randomset 245 arceusice 72 arceusice 0 N icicleplate 0 -
+randomset 246 arceuspoison 70 arceuspoison 0 N toxicplate 0 -
+randomset 247 arceuspsychic 70 arceuspsychic 0 N mindplate 0 -
+randomset 248 arceusrock 74 arceusrock 0 N stoneplate 0 -
+randomset 249 arceussteel 70 arceussteel 0 N ironplate 0 -
+randomset 25 tentacruel 84 tentacruel 0 - - 0 -
+randomset 250 arceuswater 71 arceuswater 0 N splashplate 0 -
+randomset 251 serperior 79 serperior 0 - - 0 -
+randomset 252 emboar 84 emboar 0 - - 0 -
+randomset 253 samurott 88 samurott 0 - - 0 -
+randomset 254 samurotthisui 77 samurotthisui 0 - - 0 -
+randomset 255 zebstrika 87 zebstrika 0 - - 0 -
+randomset 256 excadrill 79 excadrill 0 - - 0 -
+randomset 257 gurdurr 85 gurdurr 0 - - 0 -
+randomset 258 conkeldurr 80 conkeldurr 0 - - 0 -
+randomset 259 leavanny 86 leavanny 0 - - 0 -
+randomset 26 golem 87 golem 0 - - 0 -
+randomset 260 whimsicott 84 whimsicott 0 - - 0 -
+randomset 261 lilligant 86 lilligant 0 F - 0 -
+randomset 262 lilliganthisui 79 lilliganthisui 0 F - 0 -
+randomset 263 basculin 86 basculin,basculinbluestriped 1 - - 0 -
+randomset 264 basculegion 80 basculegion 0 M - 0 -
+randomset 265 basculegionf 83 basculegionf 0 F - 0 -
+randomset 266 krookodile 79 krookodile 0 - - 0 -
+randomset 267 scrafty 83 scrafty 0 - - 0 -
+randomset 268 zoroark 83 zoroark 0 - - 0 -
+randomset 269 zoroarkhisui 80 zoroarkhisui 0 - - 0 -
+randomset 27 golemalola 93 golemalola 0 - - 0 -
+randomset 270 cinccino 83 cinccino 0 - - 0 -
+randomset 271 gothitelle 90 gothitelle 0 - - 0 -
+randomset 272 reuniclus 88 reuniclus 0 - - 0 -
+randomset 273 swanna 89 swanna 0 - - 0 -
+randomset 274 sawsbuck 88 sawsbuck,sawsbucksummer,sawsbuckautumn,sawsbuckwinter 1 - - 0 -
+randomset 275 amoonguss 82 amoonguss 0 - - 0 -
+randomset 276 alomomola 87 alomomola 0 - - 0 -
+randomset 277 galvantula 82 galvantula 0 - - 0 -
+randomset 278 eelektross 87 eelektross 0 - - 0 -
+randomset 279 chandelure 83 chandelure 0 - - 0 -
+randomset 28 slowbro 85 slowbro 0 - - 0 -
+randomset 280 haxorus 78 haxorus 0 - - 0 -
+randomset 281 beartic 91 beartic 0 - - 0 -
+randomset 282 cryogonal 89 cryogonal 0 N - 0 -
+randomset 283 mienshao 83 mienshao 0 - - 0 -
+randomset 284 golurk 87 golurk 0 N - 0 -
+randomset 285 bisharp 79 bisharp 0 - - 0 -
+randomset 286 braviary 85 braviary 0 M - 0 -
+randomset 287 braviaryhisui 85 braviaryhisui 0 M - 0 -
+randomset 288 mandibuzz 85 mandibuzz 0 F - 0 -
+randomset 289 hydreigon 79 hydreigon 0 - - 0 -
+randomset 29 slowbrogalar 87 slowbrogalar 0 - - 0 -
+randomset 290 volcarona 77 volcarona 0 - - 0 -
+randomset 291 cobalion 80 cobalion 0 N - 0 -
+randomset 292 terrakion 79 terrakion 0 N - 0 -
+randomset 293 virizion 82 virizion 0 N - 0 -
+randomset 294 tornadus 82 tornadus 0 M - 0 -
+randomset 295 tornadustherian 79 tornadustherian 0 M - 0 -
+randomset 296 thundurus 80 thundurus 0 M - 0 -
+randomset 297 thundurustherian 80 thundurustherian 0 M - 0 -
+randomset 298 reshiram 76 reshiram 0 N - 0 -
+randomset 299 zekrom 71 zekrom 0 N - 0 -
+randomset 3 arbok 87 arbok 0 - - 0 -
+randomset 30 dodrio 85 dodrio 0 - - 0 -
+randomset 300 landorus 75 landorus 0 M - 0 -
+randomset 301 landorustherian 76 landorustherian 0 M - 0 -
+randomset 302 kyurem 77 kyurem 0 N - 0 -
+randomset 303 kyuremwhite 73 kyuremwhite 0 N - 0 -
+randomset 304 kyuremblack 71 kyuremblack 0 N - 0 -
+randomset 305 keldeoresolute 79 keldeoresolute 0 N - 0 secretsword
+randomset 306 meloetta 82 meloetta 0 N - 0 -
+randomset 307 chesnaught 84 chesnaught 0 - - 0 -
+randomset 308 delphox 84 delphox 0 - - 0 -
+randomset 309 greninja 80 greninja 0 M - 0 -
+randomset 31 dewgong 94 dewgong 0 - - 0 -
+randomset 310 greninjabond 80 greninjabond 0 M - 0 -
+randomset 311 talonflame 83 talonflame 0 - - 0 -
+randomset 312 vivillon 83 vivillon,vivillonarchipelago,vivilloncontinental,vivillonelegant,vivillongarden,vivillonhighplains,vivillonicysnow,vivillonjungle,vivillonmarine,vivillonmodern,vivillonmonsoon,vivillonocean,vivillonpolar,vivillonriver,vivillonsandstorm,vivillonsavanna,vivillonsun,vivillontundra 1 - - 0 -
+randomset 313 pyroar 88 pyroar 0 - - 0 -
+randomset 314 florges 85 florges,florgesblue,florgesorange,florgeswhite,florgesyellow 1 F - 0 -
+randomset 315 gogoat 88 gogoat 0 - - 0 -
+randomset 316 meowstic 89 meowstic 0 M - 0 -
+randomset 317 meowsticf 89 meowsticf 0 F - 0 -
+randomset 318 malamar 82 malamar 0 - - 0 -
+randomset 319 dragalge 88 dragalge 0 - - 0 -
+randomset 32 muk 86 muk 0 - - 0 -
+randomset 320 clawitzer 87 clawitzer 0 - - 0 -
+randomset 321 sylveon 85 sylveon 0 - - 0 -
+randomset 322 hawlucha 80 hawlucha 0 - - 0 -
+randomset 323 dedenne 88 dedenne 0 - - 0 -
+randomset 324 carbink 90 carbink 0 N - 0 -
+randomset 325 goodra 85 goodra 0 - - 0 -
+randomset 326 goodrahisui 82 goodrahisui 0 - - 0 -
+randomset 327 klefki 84 klefki 0 - - 0 -
+randomset 328 trevenant 89 trevenant 0 - - 0 -
+randomset 329 avalugg 88 avalugg 0 - - 0 -
+randomset 33 mukalola 82 mukalola 0 - - 0 -
+randomset 330 avalugghisui 91 avalugghisui 0 - - 0 -
+randomset 331 noivern 82 noivern 0 - - 0 -
+randomset 332 diancie 82 diancie 0 N - 0 -
+randomset 333 hoopa 85 hoopa 0 N - 0 -
+randomset 334 hoopaunbound 80 hoopaunbound 0 N - 0 -
+randomset 335 volcanion 79 volcanion 0 N - 0 -
+randomset 336 decidueye 88 decidueye 0 - - 0 -
+randomset 337 decidueyehisui 87 decidueyehisui 0 - - 0 -
+randomset 338 incineroar 82 incineroar 0 - - 0 -
+randomset 339 primarina 83 primarina 0 - - 0 -
+randomset 34 cloyster 80 cloyster 0 - - 0 -
+randomset 340 toucannon 88 toucannon 0 - - 0 -
+randomset 341 gumshoos 95 gumshoos 0 - - 0 -
+randomset 342 vikavolt 83 vikavolt 0 - - 0 -
+randomset 343 crabominable 90 crabominable 0 - - 0 -
+randomset 344 oricorio 84 oricorio 0 - - 0 -
+randomset 345 oricoriopompom 82 oricoriopompom 0 - - 0 -
+randomset 346 oricoriopau 87 oricoriopau 0 - - 0 -
+randomset 347 oricoriosensu 85 oricoriosensu 0 - - 0 -
+randomset 348 ribombee 83 ribombee 0 - - 0 -
+randomset 349 lycanroc 86 lycanroc 0 - - 0 -
+randomset 35 gengar 81 gengar 0 - - 0 -
+randomset 350 lycanrocmidnight 88 lycanrocmidnight 0 - - 0 -
+randomset 351 lycanrocdusk 81 lycanrocdusk 0 - - 0 -
+randomset 352 toxapex 82 toxapex 0 - - 0 -
+randomset 353 mudsdale 83 mudsdale 0 - - 0 -
+randomset 354 araquanid 82 araquanid 0 - - 0 -
+randomset 355 lurantis 87 lurantis 0 - - 0 -
+randomset 356 salazzle 83 salazzle 0 F - 0 -
+randomset 357 tsareena 87 tsareena 0 F - 0 -
+randomset 358 comfey 85 comfey 0 - - 0 -
+randomset 359 oranguru 92 oranguru 0 - - 0 -
+randomset 36 hypno 95 hypno 0 - - 0 -
+randomset 360 passimian 83 passimian 0 - - 0 -
+randomset 361 palossand 89 palossand 0 - - 0 -
+randomset 362 minior 79 minior,miniororange,minioryellow,miniorgreen,miniorblue,miniorindigo,miniorviolet 1 N - 0 -
+randomset 363 komala 87 komala 0 - - 0 -
+randomset 364 mimikyu 79 mimikyu 0 - - 0 -
+randomset 365 bruxish 85 bruxish 0 - - 0 -
+randomset 366 kommoo 77 kommoo 0 - - 0 -
+randomset 367 solgaleo 74 solgaleo 0 N - 0 -
+randomset 368 lunala 70 lunala 0 N - 0 -
+randomset 369 necrozma 80 necrozma 0 N - 0 -
+randomset 37 electrode 93 electrode 0 N - 0 -
+randomset 370 necrozmaduskmane 69 necrozmaduskmane 0 N - 0 -
+randomset 371 necrozmadawnwings 76 necrozmadawnwings 0 N - 0 -
+randomset 372 magearna 77 magearna,magearnaoriginal 1 N - 0 -
+randomset 373 rillaboom 79 rillaboom 0 - - 0 -
+randomset 374 cinderace 77 cinderace 0 - - 0 -
+randomset 375 inteleon 81 inteleon 0 - - 0 -
+randomset 376 greedent 86 greedent 0 - - 0 -
+randomset 377 corviknight 80 corviknight 0 - - 0 -
+randomset 378 drednaw 81 drednaw 0 - - 0 -
+randomset 379 coalossal 89 coalossal 0 - - 0 -
+randomset 38 electrodehisui 87 electrodehisui 0 N - 0 -
+randomset 380 flapple 88 flapple 0 - - 0 -
+randomset 381 appletun 92 appletun 0 - - 0 -
+randomset 382 sandaconda 84 sandaconda 0 - - 0 -
+randomset 383 cramorant 86 cramorant 0 - - 0 -
+randomset 384 barraskewda 81 barraskewda 0 - - 0 -
+randomset 385 toxtricity 82 toxtricity 0 - - 0 -
+randomset 386 polteageist 78 polteageist,polteageistantique 1 N - 0 -
+randomset 387 hatterene 85 hatterene 0 F - 0 -
+randomset 388 grimmsnarl 83 grimmsnarl 0 M - 0 -
+randomset 389 perrserker 89 perrserker 0 - - 0 -
+randomset 39 exeggutor 89 exeggutor 0 - - 0 -
+randomset 390 alcremie 90 alcremie,alcremierubycream,alcremiematchacream,alcremiemintcream,alcremielemoncream,alcremiesaltedcream,alcremierubyswirl,alcremiecaramelswirl,alcremierainbowswirl 1 F - 0 -
+randomset 391 falinks 84 falinks 0 N - 0 -
+randomset 392 pincurchin 100 pincurchin 0 - - 0 -
+randomset 393 frosmoth 82 frosmoth 0 - - 0 -
+randomset 394 stonjourner 91 stonjourner 0 - - 0 -
+randomset 395 eiscue 88 eiscue 0 - - 0 -
+randomset 396 indeedee 84 indeedee 0 M - 0 -
+randomset 397 indeedeef 90 indeedeef 0 F - 0 -
+randomset 398 morpeko 88 morpeko 0 - - 0 -
+randomset 399 copperajah 86 copperajah 0 - - 0 -
+randomset 4 pikachu 93 pikachu,pikachuoriginal,pikachuhoenn,pikachusinnoh,pikachuunova,pikachukalos,pikachualola,pikachupartner,pikachuworld 1 - - 0 -
+randomset 40 exeggutoralola 89 exeggutoralola 0 - - 0 -
+randomset 400 duraludon 82 duraludon 0 - - 0 -
+randomset 401 dragapult 77 dragapult 0 - - 0 -
+randomset 402 zacian 69 zacian 0 N - 0 -
+randomset 403 zaciancrowned 64 zacian 0 N rustedsword 1 -
+randomset 404 zamazenta 71 zamazenta 0 N - 0 -
+randomset 405 zamazentacrowned 68 zamazenta 0 N rustedshield 1 -
+randomset 406 eternatus 69 eternatus 0 N - 0 -
+randomset 407 urshifu 74 urshifu 0 - - 0 -
+randomset 408 urshifurapidstrike 75 urshifurapidstrike 0 - - 0 -
+randomset 409 zarude 77 zarude,zarudedada 1 N - 0 -
+randomset 41 hitmonlee 85 hitmonlee 0 M - 0 -
+randomset 410 regieleki 79 regieleki 0 N - 0 -
+randomset 411 regidrago 77 regidrago 0 N - 0 -
+randomset 412 glastrier 86 glastrier 0 N - 0 -
+randomset 413 spectrier 75 spectrier 0 N - 0 -
+randomset 414 calyrex 93 calyrex 0 N - 0 -
+randomset 415 calyrexice 72 calyrexice 0 N - 0 -
+randomset 416 calyrexshadow 64 calyrexshadow 0 N - 0 -
+randomset 417 wyrdeer 87 wyrdeer 0 - - 0 -
+randomset 418 kleavor 78 kleavor 0 - - 0 -
+randomset 419 ursaluna 79 ursaluna 0 - - 0 -
+randomset 42 hitmonchan 87 hitmonchan 0 M - 0 -
+randomset 420 ursalunabloodmoon 79 ursalunabloodmoon 0 M - 0 -
+randomset 421 enamorus 79 enamorus 0 F - 0 -
+randomset 422 enamorustherian 83 enamorustherian 0 F - 0 -
+randomset 423 meowscarada 78 meowscarada 0 - - 0 -
+randomset 424 skeledirge 79 skeledirge 0 - - 0 -
+randomset 425 quaquaval 79 quaquaval 0 - - 0 -
+randomset 426 oinkologne 92 oinkologne 0 M - 0 -
+randomset 427 oinkolognef 91 oinkolognef 0 F - 0 -
+randomset 428 spidops 96 spidops 0 - - 0 -
+randomset 429 lokix 82 lokix 0 - - 0 -
+randomset 43 weezing 88 weezing 0 - - 0 -
+randomset 430 pawmot 80 pawmot 0 - - 0 -
+randomset 431 maushold 76 maushold,mausholdfour 1 N - 0 -
+randomset 432 dachsbun 92 dachsbun 0 - - 0 -
+randomset 433 arboliva 91 arboliva 0 - - 0 -
+randomset 434 squawkabilly 85 squawkabilly 0 - - 0 -
+randomset 435 squawkabillywhite 89 squawkabillywhite 0 - - 0 -
+randomset 436 squawkabillyblue 85 squawkabillyblue 0 - - 0 -
+randomset 437 squawkabillyyellow 89 squawkabillyyellow 0 - - 0 -
+randomset 438 garganacl 80 garganacl 0 - - 0 -
+randomset 439 armarouge 80 armarouge 0 - - 0 -
+randomset 44 weezinggalar 86 weezinggalar 0 - - 0 -
+randomset 440 ceruledge 78 ceruledge 0 - - 0 -
+randomset 441 bellibolt 84 bellibolt 0 - - 0 -
+randomset 442 kilowattrel 83 kilowattrel 0 - - 0 -
+randomset 443 mabosstiff 86 mabosstiff 0 - - 0 -
+randomset 444 grafaiai 86 grafaiai 0 - - 0 -
+randomset 445 brambleghast 88 brambleghast 0 - - 0 -
+randomset 446 toedscruel 87 toedscruel 0 - - 0 -
+randomset 447 klawf 90 klawf 0 - - 0 -
+randomset 448 scovillain 91 scovillain 0 - - 0 -
+randomset 449 rabsca 91 rabsca 0 - - 0 -
+randomset 45 rhydon 85 rhydon 0 - - 0 -
+randomset 450 espathra 80 espathra 0 - - 0 -
+randomset 451 tinkaton 82 tinkaton 0 F - 0 -
+randomset 452 wugtrio 91 wugtrio 0 - - 0 -
+randomset 453 bombirdier 85 bombirdier 0 - - 0 -
+randomset 454 palafin 77 palafin 0 - - 0 -
+randomset 455 revavroom 79 revavroom 0 - - 0 -
+randomset 456 cyclizar 84 cyclizar 0 - - 0 -
+randomset 457 orthworm 88 orthworm 0 - - 0 -
+randomset 458 glimmora 75 glimmora 0 - - 0 -
+randomset 459 houndstone 86 houndstone 0 - - 0 -
+randomset 46 scyther 82 scyther 0 - - 0 -
+randomset 460 flamigo 82 flamigo 0 - - 0 -
+randomset 461 cetitan 82 cetitan 0 - - 0 -
+randomset 462 veluza 85 veluza 0 - - 0 -
+randomset 463 dondozo 78 dondozo 0 - - 0 -
+randomset 464 tatsugiri 87 tatsugiri 0 - - 0 -
+randomset 465 farigiraf 89 farigiraf 0 - - 0 -
+randomset 466 dudunsparce 83 dudunsparce,dudunsparcethreesegment 1 - - 0 -
+randomset 467 kingambit 74 kingambit 0 - - 0 -
+randomset 468 greattusk 77 greattusk 0 N - 0 -
+randomset 469 brutebonnet 79 brutebonnet 0 N - 0 -
+randomset 47 tauros 82 tauros 0 M - 0 -
+randomset 470 sandyshocks 80 sandyshocks 0 N - 0 -
+randomset 471 screamtail 84 screamtail 0 N - 0 -
+randomset 472 fluttermane 74 fluttermane 0 N - 0 -
+randomset 473 slitherwing 81 slitherwing 0 N - 0 -
+randomset 474 roaringmoon 72 roaringmoon 0 N - 0 -
+randomset 475 walkingwake 79 walkingwake 0 N - 0 -
+randomset 476 irontreads 77 irontreads 0 N - 0 -
+randomset 477 ironmoth 78 ironmoth 0 N - 0 -
+randomset 478 ironhands 79 ironhands 0 N - 0 -
+randomset 479 ironjugulis 77 ironjugulis 0 N - 0 -
+randomset 48 taurospaldeacombat 82 taurospaldeacombat 0 M - 0 -
+randomset 480 ironthorns 81 ironthorns 0 N - 0 -
+randomset 481 ironbundle 78 ironbundle 0 N - 0 -
+randomset 482 ironvaliant 78 ironvaliant 0 N - 0 -
+randomset 483 ironleaves 80 ironleaves 0 N - 0 -
+randomset 484 baxcalibur 75 baxcalibur 0 - - 0 -
+randomset 485 gholdengo 77 gholdengo 0 N - 0 -
+randomset 486 tinglu 78 tinglu 0 N - 0 -
+randomset 487 chienpao 72 chienpao 0 N - 0 -
+randomset 488 wochien 83 wochien 0 N - 0 -
+randomset 489 chiyu 77 chiyu 0 N - 0 -
+randomset 49 taurospaldeablaze 81 taurospaldeablaze 0 M - 0 -
+randomset 490 koraidon 64 koraidon 0 N - 0 -
+randomset 491 miraidon 65 miraidon 0 N - 0 -
+randomset 492 dipplin 88 dipplin 0 - - 0 -
+randomset 493 sinistcha 83 sinistcha,sinistchamasterpiece 1 N - 0 -
+randomset 494 okidogi 77 okidogi 0 M - 0 -
+randomset 495 munkidori 79 munkidori 0 M - 0 -
+randomset 496 fezandipiti 82 fezandipiti 0 M - 0 -
+randomset 497 ogerpon 80 ogerpon 0 F - 0 -
+randomset 498 ogerponwellspring 76 ogerponwellspring 0 F wellspringmask 1 -
+randomset 499 ogerponhearthflame 74 ogerponhearthflame 0 F hearthflamemask 1 -
+randomset 5 raichu 88 raichu 0 - - 0 -
+randomset 50 taurospaldeaaqua 81 taurospaldeaaqua 0 M - 0 -
+randomset 500 ogerponcornerstone 76 ogerponcornerstone 0 F cornerstonemask 1 -
+randomset 501 archaludon 77 archaludon 0 - - 0 -
+randomset 502 hydrapple 83 hydrapple 0 - - 0 -
+randomset 503 gougingfire 74 gougingfire 0 N - 0 -
+randomset 504 ragingbolt 78 ragingbolt 0 N - 0 -
+randomset 505 ironboulder 77 ironboulder 0 N - 0 -
+randomset 506 ironcrown 78 ironcrown 0 N - 0 -
+randomset 507 terapagos 77 terapagos 0 - - 0 -
+randomset 508 pecharunt 77 pecharunt 0 N - 0 -
+randomset 51 gyarados 79 gyarados 0 - - 0 -
+randomset 52 lapras 87 lapras 0 - - 0 -
+randomset 53 ditto 87 ditto 0 N - 0 -
+randomset 54 vaporeon 86 vaporeon 0 - - 0 -
+randomset 55 jolteon 84 jolteon 0 - - 0 -
+randomset 56 flareon 90 flareon 0 - - 0 -
+randomset 57 snorlax 82 snorlax 0 - - 0 -
+randomset 58 articuno 86 articuno 0 N - 0 -
+randomset 59 articunogalar 84 articunogalar 0 N - 0 -
+randomset 6 raichualola 87 raichualola 0 - - 0 -
+randomset 60 zapdos 78 zapdos 0 N - 0 -
+randomset 61 zapdosgalar 77 zapdosgalar 0 N - 0 -
+randomset 62 moltres 81 moltres 0 N - 0 -
+randomset 63 moltresgalar 79 moltresgalar 0 N - 0 -
+randomset 64 dragonite 74 dragonite 0 - - 0 -
+randomset 65 mewtwo 72 mewtwo 0 N - 0 -
+randomset 66 mew 82 mew 0 N - 0 -
+randomset 67 meganium 90 meganium 0 - - 0 -
+randomset 68 typhlosion 84 typhlosion 0 - - 0 -
+randomset 69 typhlosionhisui 83 typhlosionhisui 0 - - 0 -
+randomset 7 sandslash 89 sandslash 0 - - 0 -
+randomset 70 feraligatr 79 feraligatr 0 - - 0 -
+randomset 71 furret 94 furret 0 - - 0 -
+randomset 72 noctowl 95 noctowl 0 - - 0 -
+randomset 73 ariados 95 ariados 0 - - 0 -
+randomset 74 lanturn 89 lanturn 0 - - 0 -
+randomset 75 ampharos 88 ampharos 0 - - 0 -
+randomset 76 bellossom 84 bellossom 0 - - 0 -
+randomset 77 azumarill 82 azumarill 0 - - 0 -
+randomset 78 sudowoodo 94 sudowoodo 0 - - 0 -
+randomset 79 politoed 88 politoed 0 - - 0 -
+randomset 8 sandslashalola 88 sandslashalola 0 - - 0 -
+randomset 80 jumpluff 87 jumpluff 0 - - 0 -
+randomset 81 sunflora 100 sunflora 0 - - 0 -
+randomset 82 quagsire 84 quagsire 0 - - 0 -
+randomset 83 clodsire 81 clodsire 0 - - 0 -
+randomset 84 espeon 84 espeon 0 - - 0 -
+randomset 85 umbreon 84 umbreon 0 - - 0 -
+randomset 86 slowking 88 slowking 0 - - 0 -
+randomset 87 slowkinggalar 85 slowkinggalar 0 - - 0 -
+randomset 88 misdreavus 90 misdreavus 0 - - 0 -
+randomset 89 girafarig 89 girafarig 0 - - 0 -
+randomset 9 clefable 83 clefable 0 - - 0 -
+randomset 90 forretress 84 forretress 0 - - 0 -
+randomset 91 dunsparce 86 dunsparce 0 - - 0 -
+randomset 92 granbull 88 granbull 0 - - 0 -
+randomset 93 qwilfish 86 qwilfish 0 - - 0 -
+randomset 94 qwilfishhisui 83 qwilfishhisui 0 - - 0 -
+randomset 95 overqwil 82 overqwil 0 - - 0 -
+randomset 96 scizor 79 scizor 0 - - 0 -
+randomset 97 heracross 80 heracross 0 - - 0 -
+randomset 98 ursaring 84 ursaring 0 - - 0 -
+randomset 99 magcargo 95 magcargo 0 - - 0 -
+randomset-set 0 0 bulkysupport gigadrain,leechseed,sleeppowder,sludgebomb,substitute chlorophyll,overgrow steel,water
+randomset-set 0 1 bulkyattacker earthpower,energyball,knockoff,sleeppowder,sludgebomb,synthesis,toxic chlorophyll,overgrow dark,steel,water
+randomset-set 1 0 fastattacker earthquake,flamethrower,focusblast,hurricane,willowisp blaze dragon,fire,ground
+randomset-set 1 1 setupsweeper dragondance,earthquake,flareblitz,outrage,swordsdance blaze dragon,ground
+randomset-set 10 0 setupsweeper fireblast,nastyplot,scorchingsands,solarbeam drought fire,grass
+randomset-set 100 0 bulkysupport earthquake,iceshard,iciclecrash,roar,stealthrock thickfat dragon,poison
+randomset-set 101 0 fastattacker bravebird,drillrun,iceshard,icespinner,spikes hustle flying,ground,ice
+randomset-set 101 1 fastsupport bravebird,freezedry,rapidspin,spikes insomnia,vitalspirit ghost
+randomset-set 102 0 bulkysetup bodypress,bravebird,irondefense,roost sturdy fighting
+randomset-set 102 1 bulkyattacker bodypress,bravebird,roost,spikes,stealthrock sturdy dragon,fighting
+randomset-set 102 2 bulkysupport bravebird,roost,spikes,stealthrock,whirlwind sturdy dragon
+randomset-set 103 0 fastattacker darkpulse,fireblast,nastyplot,sludgebomb,suckerpunch flashfire dark,fire,poison
+randomset-set 104 0 fastattacker dracometeor,hurricane,raindance,wavecrash swiftswim water
+randomset-set 104 1 setupsweeper dragondance,outrage,waterfall,wavecrash sniper,swiftswim water
+randomset-set 104 2 fastbulkysetup dragondance,ironhead,outrage,wavecrash sniper,swiftswim steel
+randomset-set 105 0 bulkysupport earthquake,iceshard,icespinner,knockoff,rapidspin,stealthrock sturdy dragon,steel,water
+randomset-set 106 0 bulkysupport discharge,icebeam,recover,triattack download electric,ghost,poison
+randomset-set 106 1 terablastuser recover,shadowball,terablast,thunderwave download fairy,fighting
+randomset-set 107 0 bulkyattacker bodyslam,earthquake,throatchop,thunderwave intimidate fairy,ghost,ground,poison
+randomset-set 107 1 terablastuser calmmind,earthpower,shadowball,terablast intimidate fairy
+randomset-set 108 0 fastsupport ceaselessedge,spore,stealthrock,stickyweb,whirlwind owntempo ghost
+randomset-set 108 1 setupsweeper populationbomb,powertrip,shellsmash,spore technician ghost,normal
+randomset-set 109 0 bulkysupport closecombat,earthquake,rapidspin,stoneedge,suckerpunch intimidate steel
+randomset-set 109 1 bulkysetup bulkup,closecombat,rapidspin,tripleaxel technician ice
+randomset-set 11 0 fastsupport auroraveil,blizzard,encore,moonblast,nastyplot snowwarning steel,water
+randomset-set 11 1 fastattacker auroraveil,blizzard,freezedry,moonblast snowwarning steel,water
+randomset-set 110 0 bulkysupport healbell,seismictoss,softboiled,stealthrock,thunderwave naturalcure dark,fairy,ghost,poison
+randomset-set 111 0 bulkysupport healbell,seismictoss,softboiled,stealthrock,thunderwave naturalcure dark,fairy,ghost,poison
+randomset-set 112 0 bulkysetup calmmind,scald,substitute,thunderbolt pressure grass,water
+randomset-set 112 1 bulkyattacker calmmind,scald,shadowball,thunderbolt,voltswitch pressure electric,water
+randomset-set 112 2 fastsupport calmmind,scald,thunderbolt,voltswitch pressure electric,flying,water
+randomset-set 113 0 wallbreaker extremespeed,flareblitz,sacredfire,stompingtantrum innerfocus fire,normal
+randomset-set 113 1 fastattacker extremespeed,flareblitz,sacredfire,stoneedge innerfocus fire,normal
+randomset-set 114 0 bulkyattacker calmmind,rest,scald,sleeptalk pressure dragon,steel
+randomset-set 114 1 bulkysetup calmmind,icebeam,scald,substitute pressure dragon,steel
+randomset-set 114 2 fastsupport calmmind,protect,scald,substitute pressure steel
+randomset-set 115 0 bulkysetup dragondance,earthquake,icepunch,knockoff,stoneedge sandstream ghost,rock
+randomset-set 115 1 bulkysupport dragontail,earthquake,icebeam,knockoff,stealthrock,stoneedge,thunderwave sandstream ghost,rock
+randomset-set 116 0 bulkysetup aeroblast,calmmind,earthpower,recover multiscale ground,steel
+randomset-set 116 1 setupsweeper aeroblast,calmmind,psychicnoise,recover multiscale steel
+randomset-set 117 0 bulkyattacker bravebird,earthquake,recover,sacredfire regenerator ground,steel
+randomset-set 118 0 fastattacker earthquake,focusblast,gigadrain,leafstorm,rockslide,shedtail overgrow grass,ground,steel
+randomset-set 118 1 fastsupport focusblast,gigadrain,leechseed,substitute overgrow steel
+randomset-set 118 2 setupsweeper earthquake,leafblade,rockslide,swordsdance overgrow rock
+randomset-set 119 0 setupsweeper closecombat,flareblitz,knockoff,protect,stoneedge,swordsdance speedboost dark,fighting
+randomset-set 12 0 bulkysupport alluringvoice,dazzlinggleam,fireblast,knockoff,protect,thunderwave,wish competitive poison,steel
+randomset-set 120 0 bulkysupport earthquake,flipturn,icebeam,knockoff,roar,stealthrock,yawn damp,torrent poison,steel
+randomset-set 121 0 bulkyattacker crunch,playrough,poisonfang,suckerpunch,taunt,throatchop intimidate fairy,poison
+randomset-set 121 1 avpivot crunch,playrough,poisonfang,suckerpunch,superfang,throatchop intimidate fairy,poison
+randomset-set 122 0 setupsweeper gigadrain,hydropump,icebeam,raindance swiftswim grass,steel,water
+randomset-set 122 1 fastattacker gigadrain,hydropump,icebeam,leafstorm swiftswim grass,water
+randomset-set 123 0 fastsupport defog,knockoff,leafstorm,suckerpunch,willowisp windrider dark,poison
+randomset-set 123 1 fastbulkysetup knockoff,leafblade,suckerpunch,swordsdance windrider dark,poison
+randomset-set 123 2 setupsweeper knockoff,leafblade,lowkick,tailwind windrider dark,fighting
+randomset-set 124 0 bulkyattacker hurricane,hydropump,knockoff,roost,surf,uturn drizzle ground,water
+randomset-set 124 1 wallbreaker hurricane,hydropump,uturn,weatherball drizzle flying,water
+randomset-set 125 0 fastattacker calmmind,focusblast,healingwish,moonblast,mysticalfire,psychic,psyshock,trick trace fairy,fighting,fire
+randomset-set 126 0 setupsweeper bugbuzz,hurricane,hydropump,quiverdance intimidate water
+randomset-set 126 1 fastsupport bugbuzz,hurricane,hydropump,stickyweb,stunspore,uturn intimidate ground,steel,water
+randomset-set 127 0 fastattacker bulletseed,machpunch,rocktomb,spore,swordsdance technician fighting,rock
+randomset-set 128 0 bulkysetup bodyslam,bulkup,knockoff,slackoff vitalspirit ghost
+randomset-set 128 1 bulkyattacker bodyslam,bulkup,earthquake,slackoff vitalspirit ground
+randomset-set 129 0 fastattacker doubleedge,earthquake,gigaimpact,knockoff truant normal
+randomset-set 129 1 wallbreaker doubleedge,earthquake,gigaimpact,knockoff truant ghost,ground
+randomset-set 13 0 bulkyattacker gigadrain,leechseed,sleeppowder,sludgebomb,strengthsap effectspore steel,water
+randomset-set 130 0 wallbreaker bulletpunch,closecombat,facade,fakeout,headlongrush,knockoff guts normal
+randomset-set 130 1 avpivot bulletpunch,closecombat,headlongrush,heavyslam,knockoff,stoneedge thickfat steel
+randomset-set 131 0 bulkysupport encore,knockoff,recover,thunderwave,willowisp prankster poison,steel
+randomset-set 132 0 fastattacker bulletpunch,closecombat,icepunch,poisonjab,trick,zenheadbutt purepower fighting
+randomset-set 133 0 setupsweeper alluringvoice,encore,grassknot,nastyplot,thunderbolt lightningrod electric,fairy,grass
+randomset-set 134 0 setupsweeper alluringvoice,encore,grassknot,nastyplot,thunderbolt voltabsorb electric,fairy,grass
+randomset-set 135 0 bulkysupport encore,roost,thunderwave,uturn prankster steel,water
+randomset-set 135 1 bulkyattacker encore,lunge,roost,thunderwave prankster steel,water
+randomset-set 136 0 bulkysupport bugbuzz,encore,roost,thunderwave prankster steel,water
+randomset-set 137 0 bulkyattacker clearsmog,earthquake,encore,icebeam,knockoff,painsplit,sludgebomb,thunderwave,toxicspikes liquidooze dark
+randomset-set 137 1 bulkysupport earthquake,protect,sludgebomb,toxic liquidooze ground
+randomset-set 137 2 bulkysetup earthquake,gunkshot,knockoff,swordsdance liquidooze dark,ground
+randomset-set 138 0 bulkysupport earthquake,overheat,roar,stealthrock,willowisp solidrock grass,water
+randomset-set 139 0 wallbreaker earthquake,fireblast,lavaplume,rapidspin,solarbeam,stealthrock,yawn drought grass
+randomset-set 139 1 bulkysupport lavaplume,rapidspin,solarbeam,stealthrock,yawn drought dragon,grass
+randomset-set 14 0 setupsweeper bugbuzz,quiverdance,sleeppowder,sludgewave tintedlens bug,poison,steel,water
+randomset-set 140 0 bulkysetup dazzlinggleam,earthpower,nastyplot,psychic,psyshock,shadowball thickfat fairy,ground
+randomset-set 140 1 bulkysetup focusblast,nastyplot,psychic,psyshock,shadowball thickfat fighting
+randomset-set 140 2 bulkyattacker earthpower,focusblast,psychic,psyshock,shadowball,trick thickfat fighting,ghost,ground,psychic
+randomset-set 141 0 fastattacker dragondance,earthquake,outrage,stoneedge,uturn levitate ground,rock,steel
+randomset-set 142 0 wallbreaker focusblast,knockoff,leafstorm,spikes,suckerpunch,toxicspikes waterabsorb dark,grass,poison
+randomset-set 142 1 setupsweeper knockoff,seedbomb,suckerpunch,swordsdance waterabsorb dark,poison
+randomset-set 143 0 bulkysupport bravebird,defog,earthquake,haze,roost,willowisp naturalcure steel
+randomset-set 143 1 bulkysetup bravebird,dragondance,earthquake,roost naturalcure ground,steel
+randomset-set 144 0 fastattacker closecombat,facade,knockoff,quickattack,swordsdance toxicboost normal
+randomset-set 145 0 fastattacker earthquake,flamethrower,gigadrain,glare,gunkshot,knockoff,switcheroo infiltrator dark,fire,grass,ground,poison
+randomset-set 145 1 bulkysetup earthquake,gunkshot,swordsdance,trailblaze infiltrator,shedskin grass,ground
+randomset-set 146 0 bulkysupport earthquake,hydropump,icebeam,spikes,stealthrock oblivious ghost,poison,steel
+randomset-set 146 1 setupsweeper dragondance,earthquake,liquidation,stoneedge oblivious ground,steel
+randomset-set 147 0 fastattacker aquajet,closecombat,crabhammer,dragondance,knockoff adaptability fighting
+randomset-set 147 1 setupsweeper aquajet,crabhammer,dragondance,knockoff adaptability water
+randomset-set 148 0 bulkyattacker dragontail,haze,icebeam,recover,scald competitive dragon,steel
+randomset-set 149 0 wallbreaker gunkshot,poltergeist,shadowsneak,swordsdance,thunderwave cursedbody,insomnia ghost,poison
+randomset-set 15 0 fastattacker earthquake,stoneedge,suckerpunch,swordsdance arenatrap dark,fairy,flying,ghost,ground
+randomset-set 15 1 wallbreaker earthquake,stoneedge,suckerpunch,throatchop arenatrap dark,ground
+randomset-set 150 0 bulkysupport airslash,leechseed,protect,substitute harvest steel
+randomset-set 150 1 setupsweeper dragondance,dualwingbeat,earthquake,leafblade,synthesis harvest ground
+randomset-set 151 0 bulkysupport encore,healbell,knockoff,psychicnoise,recover,thunderwave levitate dark,electric,poison,steel
+randomset-set 151 1 bulkysetup calmmind,dazzlinggleam,psychicnoise,psyshock,recover levitate electric,fairy,poison,steel
+randomset-set 151 2 bulkyattacker cosmicpower,dazzlinggleam,recover,storedpower levitate steel
+randomset-set 152 0 fastsupport earthquake,freezedry,spikes,taunt innerfocus ghost,ground,water
+randomset-set 153 0 fastsupport endeavor,flipturn,substitute,surf swiftswim ghost,ground
+randomset-set 153 1 fastsupport endeavor,substitute,surf,whirlpool swiftswim ghost,ground
+randomset-set 154 0 setupsweeper dragondance,dualwingbeat,earthquake,outrage,roost intimidate,moxie dragon,ground,steel
+randomset-set 155 0 bulkysetup agility,earthquake,heavyslam,knockoff,psychicfangs clearbody ground
+randomset-set 155 1 bulkysupport bulletpunch,earthquake,heavyslam,knockoff,psychicfangs,stealthrock clearbody water
+randomset-set 156 0 bulkyattacker bodypress,irondefense,stealthrock,stoneedge,thunderwave clearbody fighting
+randomset-set 156 1 bulkysetup bodypress,curse,irondefense,rest,stoneedge clearbody fighting
+randomset-set 157 0 bulkyattacker bodypress,icebeam,rest,sleeptalk,thunderwave,thunderbolt clearbody electric
+randomset-set 158 0 bulkysetup bodypress,irondefense,ironhead,rest clearbody fighting
+randomset-set 158 1 bulkysupport bodypress,irondefense,ironhead,stealthrock,thunderwave clearbody fighting
+randomset-set 159 0 fastbulkysetup calmmind,dracometeor,psyshock,recover levitate steel
+randomset-set 16 0 fastattacker earthquake,ironhead,stealthrock,stoneedge,suckerpunch,swordsdance sandforce,tanglinghair ground,steel
+randomset-set 160 0 bulkysetup calmmind,dracometeor,psyshock,recover levitate steel
+randomset-set 160 1 fastattacker aurasphere,dracometeor,flipturn,lusterpurge levitate dragon,psychic,steel
+randomset-set 160 2 bulkyattacker aurasphere,dracometeor,lusterpurge,recover levitate dragon,fighting,steel
+randomset-set 161 0 fastattacker icebeam,originpulse,thunder,waterspout drizzle water
+randomset-set 161 1 bulkysetup calmmind,icebeam,originpulse,thunder drizzle dragon,electric,steel
+randomset-set 162 0 bulkyattacker heatcrash,precipiceblades,roar,spikes,stealthrock,stoneedge,thunderwave,willowisp drought fire
+randomset-set 162 1 bulkysetup heatcrash,precipiceblades,stoneedge,swordsdance,thunderwave drought fire
+randomset-set 163 0 setupsweeper dragonascent,dragondance,earthquake,outrage airlock flying,steel
+randomset-set 163 1 fastattacker dragonascent,earthquake,extremespeed,swordsdance,uturn airlock normal
+randomset-set 163 2 fastbulkysetup dragonascent,earthquake,scaleshot,swordsdance airlock dragon,flying,steel
+randomset-set 164 0 fastsupport bodyslam,ironhead,protect,wish serenegrace water
+randomset-set 164 1 bulkyattacker bodyslam,drainpunch,ironhead,stealthrock,uturn serenegrace fighting,water
+randomset-set 164 2 bulkysupport healingwish,ironhead,protect,psychic,uturn,wish serenegrace water
+randomset-set 165 0 fastattacker extremespeed,knockoff,psychoboost,superpower pressure dark,fighting,normal,psychic
+randomset-set 165 1 wallbreaker icebeam,knockoff,psychoboost,superpower pressure dark,fighting,psychic
+randomset-set 166 0 fastattacker extremespeed,knockoff,psychoboost,superpower pressure dark,fighting,normal,psychic
+randomset-set 166 1 wallbreaker icebeam,knockoff,psychoboost,superpower pressure dark,fighting,psychic
+randomset-set 167 0 bulkysetup cosmicpower,nightshade,recover,storedpower pressure steel
+randomset-set 167 1 bulkysupport knockoff,psychicnoise,recover,spikes,stealthrock,teleport pressure dark,fairy,steel
+randomset-set 168 0 fastsupport knockoff,psychoboost,spikes,stealthrock,superpower,taunt pressure dark,fighting,ghost,steel
+randomset-set 168 1 setupsweeper darkpulse,focusblast,nastyplot,psychoboost pressure dark,fighting,psychic
+randomset-set 169 0 setupsweeper bulletseed,headlongrush,rockblast,shellsmash overgrow grass,ground,rock,water
+randomset-set 17 0 wallbreaker doubleedge,knockoff,switcheroo,uturn limber ghost,normal
+randomset-set 17 1 fastattacker doubleedge,fakeout,knockoff,uturn technician normal
+randomset-set 170 0 fastattacker closecombat,grassknot,gunkshot,knockoff,machpunch,overheat,stoneedge blaze,ironfist dark,fighting,fire
+randomset-set 170 1 fastsupport closecombat,flareblitz,gunkshot,knockoff,machpunch,stoneedge,swordsdance,uturn blaze,ironfist dark,fighting,fire
+randomset-set 171 0 bulkysupport flipturn,icebeam,knockoff,roost,stealthrock,surf,yawn competitive flying,grass
+randomset-set 172 0 fastattacker bravebird,closecombat,doubleedge,quickattack,uturn reckless fighting,flying
+randomset-set 173 0 fastsupport knockoff,pounce,stickyweb,taunt technician ghost
+randomset-set 174 0 setupsweeper facade,playrough,supercellslam,throatchop,trailblaze guts normal
+randomset-set 174 1 avpivot icefang,playrough,throatchop,voltswitch,wildcharge intimidate electric,fairy
+randomset-set 175 0 fastattacker earthquake,firepunch,headsmash,rockslide sheerforce fire,ground,rock
+randomset-set 175 1 wallbreaker earthquake,firepunch,rockslide,zenheadbutt sheerforce fire,psychic,rock
+randomset-set 176 0 bulkysetup bodypress,foulplay,irondefense,rest soundproof fighting
+randomset-set 177 0 bulkysupport airslash,hurricane,roost,spikes,toxic,toxicspikes,uturn pressure steel
+randomset-set 178 0 avpivot nuzzle,superfang,thunderbolt,uturn voltabsorb flying
+randomset-set 178 1 fastsupport discharge,encore,superfang,uturn voltabsorb flying
+randomset-set 179 0 wallbreaker crunch,flipturn,icespinner,wavecrash waterveil water
+randomset-set 179 1 bulkysetup bulkup,icespinner,taunt,wavecrash waterveil steel,water
+randomset-set 18 0 fastbulkysetup burningjealousy,darkpulse,hypnosis,nastyplot,thunderbolt furcoat electric
+randomset-set 18 1 terablastuser darkpulse,nastyplot,terablast,thunderbolt furcoat fairy,poison
+randomset-set 18 2 fastsupport foulplay,knockoff,partingshot,taunt,thunderwave furcoat fairy,ghost,poison
+randomset-set 180 0 bulkyattacker clearsmog,earthquake,icebeam,recover,spikes,stealthrock,surf stormdrain poison,steel
+randomset-set 180 1 bulkysupport earthquake,recover,sludgebomb,stealthrock,surf stormdrain poison
+randomset-set 181 0 fastattacker doubleedge,knockoff,lowkick,tripleaxel,uturn technician ice
+randomset-set 181 1 wallbreaker doubleedge,fakeout,knockoff,lowkick,uturn technician normal
+randomset-set 182 0 bulkyattacker airslash,calmmind,defog,shadowball,strengthsap aftermath,unburden dark,fairy,steel
+randomset-set 183 0 wallbreaker dazzlinggleam,energyball,mysticalfire,shadowball,thunderbolt,trick levitate electric,fairy,fire,ghost
+randomset-set 183 1 setupsweeper dazzlinggleam,mysticalfire,nastyplot,shadowball,substitute,thunderbolt levitate electric,fairy
+randomset-set 183 2 terablastuser nastyplot,shadowball,substitute,terablast levitate fighting
+randomset-set 184 0 fastattacker bravebird,heatwave,suckerpunch,uturn moxie dark,flying
+randomset-set 184 1 wallbreaker bravebird,heatwave,lashout,suckerpunch,thunderwave moxie dark,flying
+randomset-set 185 0 fastsupport fireblast,gunkshot,knockoff,suckerpunch,taunt,toxicspikes aftermath dark,poison
+randomset-set 186 0 bulkysupport earthquake,hypnosis,ironhead,psychic,psychicnoise,stealthrock levitate electric,water
+randomset-set 186 1 bulkysetup bodypress,irondefense,ironhead,psychicnoise,rest levitate fighting
+randomset-set 187 0 bulkysupport foulplay,painsplit,poltergeist,shadowsneak,suckerpunch,toxic,willowisp infiltrator ghost,poison,steel
+randomset-set 188 0 fastsupport dragontail,earthquake,outrage,spikes,stealthrock roughskin ground,steel
+randomset-set 188 1 setupsweeper earthquake,firefang,ironhead,scaleshot,stoneedge,swordsdance roughskin fire,ground,steel
+randomset-set 189 0 fastattacker closecombat,extremespeed,meteormash,stoneedge,swordsdance justified normal
+randomset-set 189 1 setupsweeper aurasphere,flashcannon,focusblast,nastyplot,vacuumwave innerfocus fighting
+randomset-set 19 0 bulkysetup encore,grassknot,hydropump,icebeam,nastyplot cloudnine,swiftswim water
+randomset-set 19 1 fastattacker flipturn,grassknot,hydropump,icebeam,nastyplot cloudnine,swiftswim grass,water
+randomset-set 190 0 bulkysupport earthquake,slackoff,stealthrock,stoneedge,whirlwind sandstream dragon,rock,steel
+randomset-set 190 1 bulkysetup curse,earthquake,slackoff,stoneedge sandstream rock,steel
+randomset-set 191 0 fastattacker closecombat,earthquake,gunkshot,knockoff,suckerpunch,swordsdance dryskin dark
+randomset-set 191 1 setupsweeper closecombat,earthquake,gunkshot,suckerpunch,swordsdance dryskin dark,fighting,ground
+randomset-set 192 0 fastsupport encore,hydropump,icebeam,uturn stormdrain dragon,fire,ground,steel
+randomset-set 192 1 fastattacker alluringvoice,encore,hydropump,icebeam stormdrain fairy,water
+randomset-set 193 0 bulkysupport auroraveil,blizzard,earthquake,iceshard,woodhammer snowwarning ghost,water
+randomset-set 194 0 fastattacker iceshard,knockoff,lowkick,swordsdance,tripleaxel pickpocket dark,fighting,ice
+randomset-set 195 0 fastattacker closecombat,direclaw,throatchop,uturn poisontouch dark,fighting
+randomset-set 195 1 setupsweeper acrobatics,closecombat,direclaw,swordsdance unburden flying
+randomset-set 196 0 fastattacker bodypress,flashcannon,thunderbolt,voltswitch analytic,magnetpull electric,fighting,flying
+randomset-set 196 1 avpivot bodypress,discharge,flashcannon,mirrorcoat,thunderbolt,voltswitch analytic,magnetpull flying
+randomset-set 196 2 bulkysetup bodypress,discharge,flashcannon,irondefense,thunderbolt analytic,magnetpull fighting
+randomset-set 197 0 bulkysetup earthquake,icepunch,megahorn,rockpolish,stoneedge solidrock bug,ground,rock
+randomset-set 197 1 bulkyattacker dragontail,earthquake,icepunch,megahorn,stoneedge solidrock bug,dragon,grass,steel
+randomset-set 198 0 fastattacker earthquake,flamethrower,icepunch,knockoff,supercellslam,voltswitch motordrive dark,flying,ground
+randomset-set 198 1 setupsweeper bulkup,earthquake,icepunch,supercellslam motordrive flying,ground
+randomset-set 199 0 wallbreaker fireblast,focusblast,knockoff,scorchingsands,taunt,thunderbolt flamebody electric,fighting,water
+randomset-set 199 1 fastattacker earthquake,fireblast,focusblast,knockoff,thunderbolt,willowisp flamebody electric,fighting,water
+randomset-set 2 0 setupsweeper earthquake,hydropump,icebeam,shellsmash torrent ground,steel,water
+randomset-set 2 1 terablastuser hydropump,icebeam,shellsmash,terablast torrent electric,grass
+randomset-set 20 0 bulkysetup bulkup,drainpunch,gunkshot,ragefist,rest,taunt defiant fairy,ghost,steel,water
+randomset-set 200 0 wallbreaker airslash,bugbuzz,gigadrain,uturn tintedlens bug
+randomset-set 200 1 terablastuser airslash,bugbuzz,protect,terablast speedboost ground
+randomset-set 201 0 setupsweeper doubleedge,knockoff,leafblade,substitute,swordsdance,synthesis chlorophyll dark,normal
+randomset-set 202 0 bulkysetup calmmind,freezedry,protect,wish icebody water
+randomset-set 202 1 bulkyattacker freezedry,mudshot,protect,wish icebody ground
+randomset-set 203 0 fastsupport earthquake,protect,substitute,toxic poisonheal water
+randomset-set 203 1 bulkysupport earthquake,knockoff,protect,toxic,toxicspikes poisonheal water
+randomset-set 204 0 wallbreaker earthquake,iceshard,iciclecrash,knockoff,stealthrock thickfat ground,ice
+randomset-set 205 0 terablastuser agility,nastyplot,shadowball,terablast adaptability fighting
+randomset-set 205 1 fastattacker icebeam,nastyplot,shadowball,thunderbolt,triattack,trick adaptability,download electric,ghost
+randomset-set 206 0 fastattacker leafblade,nightslash,psychocut,sacredsword sharpness dark,fighting,grass
+randomset-set 206 1 setupsweeper agility,nightslash,psychocut,sacredsword sharpness dark,fighting
+randomset-set 207 0 bulkysetup bodypress,flashcannon,irondefense,powergem,rest,thunderwave magnetpull fighting
+randomset-set 208 0 wallbreaker earthquake,leechlife,painsplit,poltergeist,shadowsneak,trick frisk ghost,ground
+randomset-set 208 1 bulkysupport earthquake,painsplit,poltergeist,shadowsneak,willowisp frisk dark,fairy
+randomset-set 208 2 bulkyattacker focuspunch,painsplit,poltergeist,substitute frisk fighting
+randomset-set 209 0 fastsupport destinybond,poltergeist,spikes,taunt,tripleaxel,willowisp cursedbody ghost,ice
+randomset-set 21 0 bulkyattacker closecombat,extremespeed,flareblitz,morningsun,roar,willowisp intimidate fighting,normal
+randomset-set 210 0 fastattacker nastyplot,shadowball,thunderbolt,trick,voltswitch,willowisp levitate electric,ghost
+randomset-set 211 0 bulkyattacker hydropump,nastyplot,painsplit,thunderbolt,trick,voltswitch,willowisp levitate electric,steel
+randomset-set 211 1 bulkysupport discharge,hydropump,painsplit,voltswitch,willowisp levitate electric,steel
+randomset-set 212 0 bulkyattacker nastyplot,overheat,painsplit,thunderbolt,voltswitch,willowisp levitate electric,fire,steel
+randomset-set 212 1 bulkysupport discharge,overheat,painsplit,voltswitch,willowisp levitate electric,steel
+randomset-set 213 0 fastattacker blizzard,nastyplot,thunderbolt,voltswitch,willowisp levitate electric
+randomset-set 214 0 bulkyattacker airslash,nastyplot,thunderwave,thunderbolt,voltswitch,willowisp levitate electric,steel
+randomset-set 215 0 bulkyattacker leafstorm,nastyplot,thunderbolt,trick,voltswitch,willowisp levitate electric,grass
+randomset-set 216 0 bulkysupport encore,knockoff,psychicnoise,stealthrock,thunderwave,uturn,yawn levitate dark,electric,steel
+randomset-set 216 1 bulkysetup drainingkiss,encore,nastyplot,psychicnoise,psyshock,substitute levitate fairy
+randomset-set 217 0 fastattacker dazzlinggleam,icebeam,nastyplot,psychic,shadowball,thunderbolt,trick,uturn levitate electric,fairy
+randomset-set 217 1 bulkysupport encore,knockoff,psychicnoise,stealthrock,thunderwave,uturn levitate dark,electric,steel
+randomset-set 217 2 bulkyattacker drainpunch,icebeam,knockoff,psychicnoise,stealthrock,thunderwave,thunderbolt,uturn levitate dark,fighting
+randomset-set 218 0 fastsupport encore,explosion,fireblast,knockoff,psychic,stealthrock,taunt,uturn levitate dark,fire
+randomset-set 218 1 fastattacker dazzlinggleam,fireblast,nastyplot,psychic,psyshock,uturn levitate fairy,fire,psychic
+randomset-set 219 0 bulkyattacker dracometeor,fireblast,heavyslam,stealthrock,thunderwave pressure dragon,flying,steel
+randomset-set 219 1 avpivot dracometeor,dragontail,fireblast,heavyslam pressure dragon,flying,steel
+randomset-set 22 0 fastattacker closecombat,extremespeed,flareblitz,headsmash,wildcharge rockhead fire,normal,rock
+randomset-set 22 1 bulkyattacker extremespeed,flareblitz,headsmash,morningsun rockhead fire,grass,normal,rock
+randomset-set 220 0 fastattacker dracometeor,fireblast,flashcannon,heavyslam,stealthrock,thunderwave pressure dragon,flying,steel
+randomset-set 220 1 bulkyattacker dracometeor,dragontail,fireblast,flashcannon,heavyslam,stealthrock pressure dragon,flying,steel
+randomset-set 221 0 fastattacker dracometeor,fireblast,hydropump,spacialrend pressure dragon,fire,water
+randomset-set 221 1 bulkyattacker dracometeor,fireblast,hydropump,spacialrend,thunderwave pressure dragon,fire,water
+randomset-set 222 0 bulkyattacker dracometeor,fireblast,hydropump,spacialrend,thunderwave pressure dragon,fire,water
+randomset-set 223 0 bulkysupport earthpower,heavyslam,lavaplume,magmastorm,stealthrock flashfire flying,grass
+randomset-set 224 0 bulkysupport bodyslam,knockoff,rest,sleeptalk slowstart ghost
+randomset-set 224 1 bulkyattacker bodyslam,knockoff,protect,substitute slowstart ghost,poison
+randomset-set 225 0 bulkyattacker dragontail,rest,shadowball,sleeptalk,willowisp pressure fairy
+randomset-set 225 1 bulkysetup calmmind,dragonpulse,rest,sleeptalk pressure fairy
+randomset-set 225 2 bulkysupport defog,dragontail,rest,shadowball,willowisp pressure fairy
+randomset-set 226 0 fastattacker defog,dracometeor,dragontail,poltergeist,shadowsneak,willowisp levitate dragon,fairy,ghost,steel
+randomset-set 227 0 bulkysetup calmmind,moonblast,moonlight,psyshock,thunderbolt levitate electric,fairy,poison,steel
+randomset-set 228 0 bulkysetup rest,scald,sleeptalk,takeheart hydration dragon,steel
+randomset-set 228 1 bulkyattacker grassknot,icebeam,scald,takeheart hydration grass,steel
+randomset-set 229 0 bulkysetup energyball,hydropump,icebeam,surf,tailglow hydration grass,water
+randomset-set 23 0 setupsweeper closecombat,knockoff,liquidation,raindance swiftswim dark,fighting,water
+randomset-set 23 1 avpivot circlethrow,closecombat,knockoff,liquidation waterabsorb dark,fighting,steel
+randomset-set 23 2 bulkysetup bulkup,drainpunch,icepunch,knockoff,liquidation,poisonjab waterabsorb fighting,steel,water
+randomset-set 230 0 setupsweeper darkpulse,focusblast,hypnosis,nastyplot,sludgebomb,substitute baddreams poison
+randomset-set 231 0 bulkyattacker airslash,earthpower,seedflare,synthesis naturalcure ground,steel
+randomset-set 231 1 bulkysupport airslash,leechseed,seedflare,substitute naturalcure steel
+randomset-set 232 0 fastattacker airslash,dazzlinggleam,earthpower,seedflare serenegrace flying,grass,ground
+randomset-set 232 1 bulkysupport airslash,leechseed,seedflare,substitute serenegrace steel
+randomset-set 232 2 bulkyattacker airslash,earthpower,seedflare,synthesis serenegrace steel,water
+randomset-set 233 0 fastbulkysetup earthquake,extremespeed,recover,shadowclaw,swordsdance multitype ghost
+randomset-set 233 1 setupsweeper earthquake,extremespeed,recover,swordsdance multitype normal
+randomset-set 234 0 bulkysetup calmmind,earthpower,fireblast,judgment,recover multitype fire,ground
+randomset-set 235 0 bulkysetup calmmind,dazzlinggleam,judgment,recover,sludgebomb multitype fairy,poison
+randomset-set 236 0 setupsweeper extremespeed,flareblitz,heavyslam,outrage,swordsdance multitype fire
+randomset-set 236 1 bulkysetup dragondance,flareblitz,heavyslam,outrage multitype fire,steel
+randomset-set 236 2 fastbulkysetup calmmind,fireblast,judgment,recover,sludgebomb multitype fire
+randomset-set 237 0 bulkysetup calmmind,icebeam,judgment,recover multitype electric,ice
+randomset-set 238 0 bulkysetup calmmind,earthpower,judgment,recover multitype ground,steel
+randomset-set 239 0 fastbulkysetup bodypress,cosmicpower,recover,storedpower multitype steel
+randomset-set 239 1 bulkysetup bodypress,irondefense,recover,shadowball multitype steel
+randomset-set 24 0 setupsweeper poisonjab,powerwhip,suckerpunch,swordsdance chlorophyll dark,grass
+randomset-set 24 1 wallbreaker knockoff,powerwhip,sleeppowder,sludgewave,strengthsap,suckerpunch chlorophyll grass,steel
+randomset-set 24 2 fastattacker powerwhip,sludgewave,sunnyday,weatherball chlorophyll fire
+randomset-set 240 0 setupsweeper earthquake,extremespeed,flareblitz,recover,swordsdance multitype fire,ground
+randomset-set 240 1 fastbulkysetup dragondance,earthquake,flareblitz,recover multitype fire,ground
+randomset-set 240 2 bulkysetup calmmind,earthpower,energyball,judgment,recover multitype grass,ground
+randomset-set 241 0 bulkysetup calmmind,earthpower,judgment,recover multitype ground,steel
+randomset-set 242 0 bulkyattacker calmmind,focusblast,judgment,recover,willowisp multitype dark,fighting
+randomset-set 243 0 setupsweeper calmmind,earthpower,icebeam,judgment multitype ground
+randomset-set 243 1 bulkysetup calmmind,fireblast,judgment,recover multitype fire
+randomset-set 244 0 bulkysetup calmmind,fireblast,icebeam,judgment,recover multitype dragon,fire,steel
+randomset-set 244 1 setupsweeper earthquake,extremespeed,stoneedge,swordsdance multitype normal
+randomset-set 244 2 fastbulkysetup dragondance,earthquake,recover,stoneedge multitype ground,steel
+randomset-set 245 0 bulkysetup calmmind,earthpower,judgment,recover,thunderbolt multitype electric,ground
+randomset-set 246 0 setupsweeper dragondance,earthquake,flareblitz,gunkshot,liquidation,recover,swordsdance multitype ground
+randomset-set 246 1 fastbulkysetup earthquake,extremespeed,gunkshot,swordsdance multitype ground,normal
+randomset-set 247 0 bulkysetup bodypress,cosmicpower,recover,storedpower multitype steel
+randomset-set 248 0 bulkysetup calmmind,earthpower,fireblast,judgment,recover multitype dragon,ground
+randomset-set 248 1 setupsweeper dragondance,earthquake,recover,stoneedge,swordsdance multitype ground
+randomset-set 249 0 bulkysupport earthquake,judgment,recover,willowisp multitype ghost
+randomset-set 249 1 bulkysetup calmmind,earthpower,judgment,recover multitype ghost
+randomset-set 25 0 bulkysupport flipturn,haze,knockoff,rapidspin,sludgebomb,surf,toxic,toxicspikes liquidooze flying,grass
+randomset-set 250 0 bulkysupport calmmind,icebeam,judgment,recover,willowisp multitype steel
+randomset-set 251 0 terablastuser glare,leafstorm,leechseed,substitute,synthesis,terablast contrary fire,rock
+randomset-set 251 1 fastattacker dragonpulse,glare,leafstorm,leechseed,substitute,synthesis contrary dragon,grass,water
+randomset-set 252 0 avpivot closecombat,flareblitz,knockoff,scald,suckerpunch,wildcharge reckless dark,electric,fire,water
+randomset-set 252 1 fastattacker closecombat,flareblitz,headsmash,knockoff,wildcharge reckless fire
+randomset-set 252 2 bulkysetup bulkup,drainpunch,flareblitz,trailblaze reckless fighting,grass
+randomset-set 253 0 avpivot aquajet,flipturn,grassknot,hydropump,icebeam,knockoff,megahorn,sacredsword torrent dark,grass,water
+randomset-set 253 1 setupsweeper aquajet,knockoff,liquidation,megahorn,sacredsword,swordsdance torrent dark,water
+randomset-set 254 0 fastattacker ceaselessedge,flipturn,razorshell,sacredsword,suckerpunch,swordsdance sharpness dark,poison,water
+randomset-set 255 0 fastattacker highhorsepower,overheat,supercellslam,voltswitch sapsipper ground
+randomset-set 256 0 bulkysetup earthquake,ironhead,rapidspin,swordsdance moldbreaker,sandrush grass,ground,water
+randomset-set 256 1 avpivot earthquake,ironhead,rapidspin,rockslide moldbreaker,sandrush grass,water
+randomset-set 257 0 bulkyattacker bulkup,defog,drainpunch,knockoff,machpunch guts steel
+randomset-set 258 0 wallbreaker closecombat,facade,knockoff,machpunch guts normal
+randomset-set 259 0 fastsupport knockoff,leafblade,lunge,stickyweb chlorophyll,swarm ghost,rock
+randomset-set 259 1 fastattacker bulletseed,knockoff,stickyweb,tripleaxel chlorophyll ghost,rock
+randomset-set 26 0 bulkyattacker earthquake,explosion,rockpolish,stealthrock,stoneedge sturdy grass,ground,steel
+randomset-set 260 0 fastsupport encore,gigadrain,moonblast,stunspore,uturn prankster poison,steel
+randomset-set 260 1 bulkysupport encore,leechseed,moonblast,substitute prankster poison,steel
+randomset-set 261 0 terablastuser gigadrain,quiverdance,sleeppowder,terablast chlorophyll fire,rock
+randomset-set 261 1 setupsweeper alluringvoice,petaldance,quiverdance,sleeppowder owntempo fairy,grass
+randomset-set 262 0 setupsweeper closecombat,icespinner,leafblade,sleeppowder,victorydance hustle fighting,steel
+randomset-set 263 0 wallbreaker aquajet,doubleedge,flipturn,wavecrash adaptability water
+randomset-set 264 0 avpivot aquajet,flipturn,shadowball,wavecrash adaptability water
+randomset-set 265 0 wallbreaker flipturn,hydropump,icebeam,shadowball adaptability water
+randomset-set 265 1 avpivot flipturn,hydropump,shadowball,wavecrash adaptability water
+randomset-set 266 0 fastattacker earthquake,gunkshot,knockoff,stealthrock,stoneedge intimidate ground,poison
+randomset-set 266 1 bulkysetup bulkup,earthquake,gunkshot,knockoff intimidate poison
+randomset-set 267 0 bulkysetup bulkup,drainpunch,knockoff,rest shedskin poison
+randomset-set 267 1 bulkyattacker dragondance,drainpunch,knockoff,poisonjab intimidate poison
+randomset-set 268 0 wallbreaker darkpulse,flamethrower,focusblast,psychic,sludgebomb,trick,uturn illusion poison
+randomset-set 268 1 setupsweeper darkpulse,encore,focusblast,nastyplot,psychic,sludgebomb illusion poison
+randomset-set 269 0 wallbreaker bittermalice,flamethrower,focusblast,hypervoice,nastyplot,trick,uturn illusion fighting,normal
+randomset-set 269 1 fastattacker focusblast,hypervoice,poltergeist,willowisp illusion fighting,normal
+randomset-set 27 0 setupsweeper doubleedge,earthquake,rockpolish,stoneedge galvanize flying,grass
+randomset-set 27 1 wallbreaker doubleedge,earthquake,explosion,stoneedge galvanize electric,grass,ground
+randomset-set 270 0 fastattacker bulletseed,tailslap,tidyup,tripleaxel,uturn technician grass,ice,normal
+randomset-set 271 0 bulkysetup calmmind,darkpulse,focusblast,psychicnoise,thunderbolt shadowtag dark,electric,fairy,fighting,flying,ghost,ground,steel
+randomset-set 271 1 fastattacker darkpulse,focusblast,psychic,trick shadowtag dark,fairy,fighting,flying,ghost,ground,psychic,steel
+randomset-set 272 0 bulkysetup calmmind,focusblast,psychic,psyshock,recover magicguard fighting,steel
+randomset-set 273 0 bulkysupport bravebird,defog,flipturn,hydropump,knockoff,roost hydration ground
+randomset-set 274 0 setupsweeper doubleedge,highhorsepower,hornleech,swordsdance sapsipper ground,normal
+randomset-set 274 1 fastattacker headbutt,highhorsepower,hornleech,swordsdance serenegrace normal
+randomset-set 275 0 bulkysupport clearsmog,gigadrain,sludgebomb,spore,toxic regenerator steel,water
+randomset-set 275 1 bulkyattacker gigadrain,sludgebomb,spore,stompingtantrum regenerator steel,water
+randomset-set 276 0 bulkysupport flipturn,protect,scald,wish regenerator poison,steel
+randomset-set 276 1 fastsupport flipturn,protect,scald,wish regenerator poison,steel
+randomset-set 277 0 fastsupport bugbuzz,energyball,stickyweb,thunder,voltswitch compoundeyes electric
+randomset-set 278 0 bulkysetup coil,drainpunch,firepunch,knockoff,supercellslam levitate fighting
+randomset-set 278 1 avpivot closecombat,discharge,dragontail,flamethrower,gigadrain,knockoff,uturn levitate poison,steel
+randomset-set 279 0 fastbulkysetup calmmind,energyball,fireblast,flamecharge,painsplit,shadowball,substitute,willowisp flamebody,flashfire fire,ghost,grass
+randomset-set 279 1 fastattacker energyball,fireblast,shadowball,trick flashfire fire,ghost,grass
+randomset-set 28 0 bulkyattacker calmmind,psychicnoise,psyshock,scald,slackoff,thunderwave regenerator fairy,poison
+randomset-set 28 1 avpivot bodypress,fireblast,futuresight,icebeam,psychicnoise,scald regenerator fairy,fighting
+randomset-set 28 2 bulkysetup bodypress,irondefense,scald,slackoff regenerator fighting
+randomset-set 280 0 setupsweeper closecombat,dragondance,earthquake,ironhead,outrage moldbreaker steel
+randomset-set 280 1 fastbulkysetup closecombat,earthquake,ironhead,scaleshot,swordsdance moldbreaker steel
+randomset-set 281 0 wallbreaker aquajet,closecombat,earthquake,iciclecrash,snowscape,swordsdance slushrush,swiftswim fighting,ground
+randomset-set 282 0 bulkysupport flashcannon,freezedry,haze,rapidspin,recover levitate poison,steel
+randomset-set 282 1 terablastuser icebeam,rapidspin,recover,terablast levitate electric
+randomset-set 283 0 wallbreaker highjumpkick,knockoff,poisonjab,stoneedge,uturn reckless fighting
+randomset-set 283 1 avpivot closecombat,fakeout,knockoff,uturn regenerator dark,steel
+randomset-set 283 2 setupsweeper closecombat,knockoff,poisonjab,swordsdance,tripleaxel regenerator dark,fighting,poison
+randomset-set 284 0 wallbreaker dynamicpunch,earthquake,poltergeist,stealthrock,stoneedge noguard fighting,ghost,ground
+randomset-set 285 0 bulkyattacker ironhead,stealthrock,suckerpunch,swordsdance,throatchop defiant flying,ghost
+randomset-set 286 0 fastbulkysetup bravebird,bulkup,closecombat,roost defiant fighting,steel
+randomset-set 287 0 setupsweeper agility,heatwave,hurricane,psychic sheerforce fairy,fire,psychic,steel
+randomset-set 287 1 wallbreaker esperwing,hurricane,uturn,vacuumwave tintedlens fairy,fighting,psychic,steel
+randomset-set 287 2 bulkyattacker calmmind,defog,esperwing,hurricane,roost tintedlens fairy,psychic,steel
+randomset-set 288 0 bulkysupport defog,foulplay,roost,toxic,uturn overcoat steel
+randomset-set 288 1 bulkyattacker bravebird,defog,foulplay,knockoff,roost,toxic overcoat steel
+randomset-set 289 0 fastattacker darkpulse,dracometeor,fireblast,flashcannon,nastyplot,uturn levitate dark,dragon,fire,steel
+randomset-set 29 0 avpivot earthquake,fireblast,foulplay,psychic,shellsidearm,surf regenerator dark,ground,poison,water
+randomset-set 29 1 wallbreaker fireblast,psychic,shellsidearm,trickroom regenerator poison,psychic
+randomset-set 29 2 bulkyattacker earthquake,fireblast,haze,psychic,shellsidearm,slackoff,thunderwave regenerator dark,ground,poison
+randomset-set 290 0 fastbulkysetup bugbuzz,fierydance,fireblast,gigadrain,morningsun,quiverdance flamebody,swarm fire,grass,steel
+randomset-set 290 1 terablastuser bugbuzz,fierydance,fireblast,gigadrain,quiverdance,terablast flamebody,swarm ground,water
+randomset-set 291 0 fastbulkysetup closecombat,ironhead,stoneedge,swordsdance,taunt justified fighting
+randomset-set 291 1 bulkysetup aurasphere,calmmind,flashcannon,vacuumwave justified fighting,ghost,water
+randomset-set 291 2 bulkysupport bodypress,irondefense,ironhead,stealthrock,thunderwave,voltswitch justified ghost,water
+randomset-set 292 0 setupsweeper closecombat,earthquake,stoneedge,swordsdance justified fighting,ground
+randomset-set 292 1 wallbreaker closecombat,earthquake,quickattack,stoneedge justified fighting,ground
+randomset-set 293 0 setupsweeper closecombat,leafblade,stoneedge,swordsdance justified rock
+randomset-set 294 0 fastattacker bleakwindstorm,focusblast,grassknot,heatwave,nastyplot,uturn defiant,prankster fighting,fire,flying
+randomset-set 295 0 fastattacker bleakwindstorm,focusblast,grassknot,heatwave,nastyplot,uturn regenerator fighting,fire,flying
+randomset-set 295 1 avpivot bleakwindstorm,heatwave,knockoff,uturn regenerator dark,steel
+randomset-set 296 0 fastattacker focusblast,grassknot,knockoff,nastyplot,sludgewave,taunt,thunderwave,thunderbolt,uturn defiant,prankster electric,grass,steel
+randomset-set 296 1 terablastuser focusblast,nastyplot,terablast,thunderbolt defiant flying
+randomset-set 296 2 wallbreaker acrobatics,focusblast,grassknot,knockoff,taunt,thunderwave,thunderbolt,uturn defiant,prankster electric,flying,grass,steel
+randomset-set 297 0 fastattacker focusblast,grassknot,nastyplot,psychic,sludgewave,thunderbolt,voltswitch voltabsorb electric,poison,psychic
+randomset-set 297 1 terablastuser focusblast,nastyplot,terablast,thunderbolt voltabsorb flying
+randomset-set 298 0 fastattacker blueflare,dracometeor,dragontail,earthpower,willowisp turboblaze fire,ground
+randomset-set 298 1 setupsweeper dragondance,flareblitz,outrage,stoneedge turboblaze dragon,fire
+randomset-set 299 0 setupsweeper boltstrike,dragondance,outrage,substitute teravolt electric,fairy,grass,steel
+randomset-set 3 0 fastsupport earthquake,glare,gunkshot,knockoff,suckerpunch,toxicspikes intimidate dark,ground
+randomset-set 3 1 bulkysetup coil,earthquake,gunkshot,trailblaze intimidate grass,ground
+randomset-set 3 2 bulkyattacker coil,earthquake,gunkshot,suckerpunch intimidate dark,ground
+randomset-set 30 0 setupsweeper bravebird,doubleedge,drillrun,knockoff,swordsdance earlybird flying,ground,normal
+randomset-set 30 1 fastattacker bravebird,doubleedge,drillrun,knockoff,quickattack earlybird flying,ground,normal
+randomset-set 300 0 fastattacker earthpower,focusblast,nastyplot,psychic,rockslide,sludgewave,stealthrock sheerforce ground,poison
+randomset-set 301 0 bulkysupport earthquake,stealthrock,stoneedge,taunt,uturn intimidate ground,water
+randomset-set 302 0 terablastuser dragondance,iciclespear,scaleshot,terablast pressure ground
+randomset-set 302 1 wallbreaker dracometeor,earthpower,freezedry,icebeam,outrage pressure ground
+randomset-set 303 0 fastattacker dracometeor,earthpower,freezedry,icebeam turboblaze dragon,ice
+randomset-set 303 1 bulkyattacker dracometeor,freezedry,fusionflare,icebeam turboblaze dragon,fire,ice
+randomset-set 304 0 setupsweeper dragondance,fusionbolt,iciclespear,scaleshot teravolt electric
+randomset-set 304 1 terablastuser dragondance,iciclespear,scaleshot,terablast teravolt ground
+randomset-set 305 0 fastattacker airslash,calmmind,flipturn,hydropump,secretsword,vacuumwave justified fighting,water
+randomset-set 305 1 bulkysetup calmmind,hydropump,secretsword,substitute,surf justified steel
+randomset-set 306 0 bulkyattacker calmmind,focusblast,hypervoice,psyshock,uturn serenegrace fighting,normal,psychic
+randomset-set 306 1 wallbreaker closecombat,knockoff,relicsong,tripleaxel serenegrace dark,fighting
+randomset-set 307 0 bulkysupport bodypress,knockoff,spikes,synthesis,woodhammer bulletproof steel,water
+randomset-set 307 1 fastbulkysetup bodypress,irondefense,synthesis,trailblaze bulletproof steel
+randomset-set 308 0 fastattacker fireblast,focusblast,grassknot,nastyplot,psyshock blaze fighting,fire,grass
+randomset-set 309 0 fastattacker darkpulse,grassknot,gunkshot,hydropump,icebeam,toxicspikes,uturn protean dark,poison,water
+randomset-set 309 1 wallbreaker grassknot,gunkshot,hydropump,icebeam,spikes,uturn protean poison
+randomset-set 31 0 bulkyattacker encore,flipturn,knockoff,surf,tripleaxel thickfat dragon,grass,ground,poison,steel
+randomset-set 31 1 bulkysupport encore,flipturn,hydropump,icebeam,knockoff,surf thickfat dragon,grass,ground,poison,steel
+randomset-set 310 0 fastattacker darkpulse,gunkshot,hydropump,icebeam battlebond poison,water
+randomset-set 311 0 bulkyattacker bravebird,defog,overheat,roost,taunt,uturn,willowisp flamebody dragon,ground
+randomset-set 311 1 terablastuser bravebird,flareblitz,swordsdance,terablast flamebody,galewings ground
+randomset-set 312 0 fastbulkysetup bugbuzz,hurricane,quiverdance,sleeppowder compoundeyes flying,steel
+randomset-set 312 1 terablastuser hurricane,quiverdance,sleeppowder,terablast compoundeyes ground
+randomset-set 313 0 fastattacker darkpulse,fireblast,hypervoice,taunt,willowisp,workup unnerve fire
+randomset-set 314 0 bulkysetup calmmind,moonblast,protect,wish flowerveil steel
+randomset-set 314 1 terablastuser calmmind,moonblast,synthesis,terablast flowerveil ground
+randomset-set 315 0 bulkysetup bulkup,earthquake,hornleech,milkdrink,rockslide sapsipper ground,water
+randomset-set 316 0 bulkysupport alluringvoice,lightscreen,psychicnoise,reflect,thunderwave,yawn prankster fairy
+randomset-set 317 0 setupsweeper alluringvoice,darkpulse,nastyplot,psychic,psyshock,thunderbolt competitive dark,electric,fairy
+randomset-set 318 0 bulkysetup knockoff,rest,sleeptalk,superpower contrary fighting,poison,steel
+randomset-set 318 1 fastbulkysetup knockoff,psychocut,rest,superpower contrary fighting,poison,steel
+randomset-set 319 0 bulkyattacker dracometeor,dragontail,flipturn,focusblast,sludgewave,toxic,toxicspikes adaptability fighting
+randomset-set 32 0 bulkyattacker drainpunch,gunkshot,haze,icepunch,knockoff,poisonjab,shadowsneak,toxicspikes poisontouch dark
+randomset-set 32 1 avpivot drainpunch,gunkshot,icepunch,knockoff,poisonjab,shadowsneak poisontouch dark
+randomset-set 320 0 wallbreaker aurasphere,darkpulse,dragonpulse,icebeam,uturn,waterpulse megalauncher dark,dragon,fighting
+randomset-set 320 1 avpivot aurasphere,darkpulse,dragonpulse,uturn,waterpulse megalauncher dragon
+randomset-set 321 0 bulkysetup calmmind,hypervoice,protect,wish pixilate steel
+randomset-set 322 0 setupsweeper acrobatics,bravebird,closecombat,encore,stoneedge,swordsdance,throatchop unburden fighting,flying
+randomset-set 323 0 fastsupport dazzlinggleam,nuzzle,superfang,thunderbolt,uturn cheekpouch flying
+randomset-set 324 0 fastbulkysetup bodypress,irondefense,moonblast,rest,rockpolish clearbody,sturdy fighting
+randomset-set 325 0 avpivot dracometeor,dragontail,earthquake,fireblast,knockoff,powerwhip,scald,sludgebomb sapsipper fire,grass,ground,poison,steel,water
+randomset-set 326 0 avpivot dracometeor,dragontail,earthquake,fireblast,heavyslam,hydropump,knockoff,thunderbolt sapsipper dragon,flying,ground,water
+randomset-set 327 0 bulkysupport magnetrise,playrough,spikes,thunderwave prankster water
+randomset-set 327 1 bulkyattacker dazzlinggleam,foulplay,spikes,thunderwave prankster flying,water
+randomset-set 328 0 wallbreaker drainpunch,hornleech,poltergeist,rest,willowisp,woodhammer naturalcure fighting
+randomset-set 328 1 bulkysupport drainpunch,poltergeist,protect,toxic harvest dark,fairy,fighting,steel
+randomset-set 329 0 bulkysupport avalanche,bodypress,curse,rapidspin,recover sturdy fighting
+randomset-set 33 0 avpivot drainpunch,gunkshot,icepunch,knockoff,poisonjab,shadowsneak poisontouch fighting
+randomset-set 330 0 bulkyattacker avalanche,bodypress,rapidspin,recover,stoneedge sturdy flying,ghost,poison
+randomset-set 331 0 fastattacker boomburst,dracometeor,flamethrower,hurricane,uturn infiltrator normal
+randomset-set 331 1 fastsupport defog,dracometeor,flamethrower,hurricane,roost infiltrator fire
+randomset-set 332 0 bulkyattacker bodypress,diamondstorm,earthpower,moonblast,rockpolish,stealthrock clearbody fighting
+randomset-set 332 1 bulkysetup calmmind,diamondstorm,drainingkiss,earthpower clearbody fairy,water
+randomset-set 333 0 fastattacker focusblast,nastyplot,psychic,psyshock,shadowball,trick magician fighting,ghost,psychic
+randomset-set 334 0 wallbreaker drainpunch,gunkshot,hyperspacefury,trick,zenheadbutt magician dark,fighting,poison
+randomset-set 334 1 bulkyattacker focusblast,gunkshot,hyperspacefury,psychic,trick magician fighting,poison
+randomset-set 335 0 bulkyattacker earthpower,flamecharge,flamethrower,haze,sludgebomb,steameruption waterabsorb fire,ground,water
+randomset-set 336 0 fastsupport defog,knockoff,leafstorm,roost,spiritshackle,uturn overgrow dark,ghost,grass
+randomset-set 336 1 setupsweeper leafblade,poltergeist,shadowsneak,swordsdance overgrow ghost
+randomset-set 337 0 bulkyattacker defog,knockoff,leafblade,roost,suckerpunch,swordsdance,triplearrows,uturn scrappy steel,water
+randomset-set 338 0 avpivot closecombat,fakeout,knockoff,overheat,uturn intimidate fighting,water
+randomset-set 338 1 fastattacker closecombat,earthquake,flareblitz,knockoff,partingshot,willowisp intimidate fighting,water
+randomset-set 338 2 setupsweeper flareblitz,knockoff,swordsdance,trailblaze intimidate grass
+randomset-set 339 0 wallbreaker flipturn,hydropump,moonblast,psychic torrent water
+randomset-set 339 1 bulkysetup calmmind,drainingkiss,moonblast,psychicnoise liquidvoice fairy,poison,steel
+randomset-set 339 2 bulkyattacker calmmind,drainingkiss,psychic,sparklingaria torrent fairy,poison,steel
+randomset-set 34 0 fastattacker drillrun,iciclespear,rockblast,shellsmash skilllink ground
+randomset-set 34 1 setupsweeper hydropump,iciclespear,rockblast,shellsmash skilllink ice,rock
+randomset-set 340 0 bulkysupport beakblast,boomburst,bulletseed,knockoff,roost,uturn keeneye,skilllink steel
+randomset-set 341 0 wallbreaker doubleedge,earthquake,knockoff,uturn stakeout normal
+randomset-set 341 1 fastattacker doubleedge,earthquake,knockoff,uturn adaptability,stakeout ground
+randomset-set 342 0 bulkysupport bugbuzz,discharge,energyball,stickyweb,thunderbolt,voltswitch levitate electric
+randomset-set 343 0 wallbreaker closecombat,drainpunch,earthquake,gunkshot,icehammer,knockoff ironfist fighting,ground
+randomset-set 343 1 avpivot drainpunch,earthquake,icehammer,knockoff ironfist fighting,ground,water
+randomset-set 344 0 setupsweeper hurricane,quiverdance,revelationdance,roost dancer ground
+randomset-set 345 0 setupsweeper hurricane,quiverdance,revelationdance,roost dancer ground
+randomset-set 346 0 setupsweeper hurricane,quiverdance,revelationdance,roost dancer fighting,ground
+randomset-set 347 0 setupsweeper hurricane,quiverdance,revelationdance,roost dancer fighting
+randomset-set 348 0 fastsupport bugbuzz,moonblast,stickyweb,stunspore,uturn shielddust ghost
+randomset-set 348 1 terablastuser bugbuzz,moonblast,quiverdance,terablast shielddust ground
+randomset-set 349 0 fastattacker accelerock,closecombat,crunch,psychicfangs,stealthrock,stoneedge,swordsdance,taunt sandrush fighting
+randomset-set 35 0 wallbreaker focusblast,nastyplot,shadowball,sludgewave,trick cursedbody dark,fighting,ghost
+randomset-set 35 1 fastattacker encore,focusblast,shadowball,sludgewave,toxicspikes,willowisp cursedbody dark,fighting,ghost
+randomset-set 350 0 fastattacker closecombat,knockoff,playrough,stealthrock,stoneedge,suckerpunch,swordsdance noguard fighting
+randomset-set 351 0 setupsweeper accelerock,closecombat,psychicfangs,stoneedge,swordsdance toughclaws fighting
+randomset-set 351 1 wallbreaker accelerock,closecombat,psychicfangs,stoneedge,throatchop toughclaws fighting
+randomset-set 352 0 bulkysupport haze,liquidation,recover,toxic,toxicspikes regenerator fairy,flying,grass,steel
+randomset-set 353 0 bulkyattacker earthquake,heavyslam,roar,stealthrock,stoneedge stamina steel
+randomset-set 354 0 bulkyattacker hydropump,leechlife,liquidation,mirrorcoat,stickyweb waterbubble ground,steel,water
+randomset-set 355 0 bulkyattacker defog,knockoff,leafstorm,superpower,synthesis contrary fighting
+randomset-set 355 1 avpivot knockoff,leafstorm,leechlife,superpower contrary fighting,steel,water
+randomset-set 356 0 fastsupport flamethrower,protect,substitute,toxic corrosion flying,grass
+randomset-set 356 1 terablastuser fireblast,nastyplot,sludgewave,terablast corrosion grass
+randomset-set 357 0 fastsupport highjumpkick,knockoff,powerwhip,rapidspin,synthesis,tripleaxel,uturn queenlymajesty fighting,steel
+randomset-set 358 0 bulkysetup calmmind,drainingkiss,gigadrain,storedpower triage fairy,poison,steel
+randomset-set 358 1 terablastuser calmmind,drainingkiss,encore,gigadrain,synthesis,taunt,terablast triage ground
+randomset-set 359 0 bulkyattacker focusblast,nastyplot,psychic,psyshock,thunderbolt innerfocus electric,fighting,psychic
+randomset-set 359 1 wallbreaker focusblast,hypervoice,nastyplot,psyshock,thunderbolt,trick innerfocus electric,fighting,normal,psychic
+randomset-set 36 0 bulkysupport encore,knockoff,psychicnoise,thunderwave,toxic insomnia dark,fairy,steel
+randomset-set 36 1 bulkyattacker focusblast,protect,psychicnoise,toxic insomnia dark,fighting,steel
+randomset-set 360 0 fastattacker closecombat,earthquake,gunkshot,knockoff,rockslide,uturn defiant dark,fighting,poison
+randomset-set 360 1 bulkysetup bulkup,drainpunch,gunkshot,knockoff defiant dark,poison,steel
+randomset-set 361 0 bulkysupport earthpower,shadowball,shoreup,sludgebomb,stealthrock watercompaction poison,water
+randomset-set 362 0 setupsweeper acrobatics,earthquake,powergem,shellsmash shieldsdown flying,ground,steel,water
+randomset-set 363 0 bulkysupport bodyslam,earthquake,knockoff,rapidspin,uturn comatose ghost
+randomset-set 364 0 setupsweeper drainpunch,playrough,shadowsneak,swordsdance disguise fairy,fighting
+randomset-set 364 1 fastbulkysetup playrough,shadowclaw,shadowsneak,swordsdance disguise fairy,ghost
+randomset-set 365 0 fastattacker aquajet,crunch,flipturn,icefang,psychicfangs,swordsdance,wavecrash strongjaw dark,psychic
+randomset-set 366 0 fastbulkysetup boomburst,clangingscales,clangoroussoul,drainpunch,ironhead soundproof normal,steel
+randomset-set 366 1 setupsweeper closecombat,ironhead,scaleshot,swordsdance soundproof steel
+randomset-set 367 0 bulkysetup closecombat,earthquake,flamecharge,knockoff,psychic,sunsteelstrike fullmetalbody dark,fighting,ground
+randomset-set 367 1 bulkyattacker closecombat,earthquake,knockoff,morningsun,psychicfangs,roar,sunsteelstrike,teleport fullmetalbody water
+randomset-set 368 0 bulkysetup calmmind,focusblast,moonblast,moongeistbeam,moonlight shadowshield fairy,fighting
+randomset-set 368 1 fastbulkysetup calmmind,moongeistbeam,moonlight,psyshock shadowshield dark,fairy
+randomset-set 369 0 setupsweeper dragondance,earthquake,knockoff,photongeyser,swordsdance prismarmor dark,ground,steel
+randomset-set 369 1 bulkysetup dragondance,earthquake,knockoff,photongeyser prismarmor dark,ground,steel
+randomset-set 369 2 bulkysetup calmmind,earthpower,heatwave,moonlight,photongeyser prismarmor fairy,ground,steel
+randomset-set 37 0 fastsupport explosion,foulplay,taunt,thunderwave,thunderbolt,voltswitch aftermath,soundproof,static dark,electric
+randomset-set 37 1 terablastuser taunt,terablast,thunderbolt,voltswitch aftermath,soundproof,static ice
+randomset-set 370 0 bulkysetup dragondance,earthquake,morningsun,sunsteelstrike prismarmor ground,steel,water
+randomset-set 370 1 bulkysetup dragondance,earthquake,photongeyser,sunsteelstrike prismarmor ground,steel,water
+randomset-set 371 0 bulkysetup calmmind,moongeistbeam,moonlight,photongeyser prismarmor dark,fairy
+randomset-set 371 1 setupsweeper brickbreak,dragondance,moongeistbeam,photongeyser prismarmor fighting
+randomset-set 372 0 bulkyattacker aurasphere,flashcannon,fleurcannon,painsplit,spikes,thunderwave,voltswitch soulheart fairy,fighting,water
+randomset-set 372 1 bulkysetup calmmind,flashcannon,fleurcannon,shiftgear soulheart fairy,flying,water
+randomset-set 372 2 terablastuser fleurcannon,ironhead,shiftgear,terablast soulheart ground
+randomset-set 373 0 wallbreaker grassyglide,knockoff,swordsdance,uturn,woodhammer grassysurge grass
+randomset-set 373 1 fastattacker grassyglide,highhorsepower,swordsdance,uturn,woodhammer grassysurge grass
+randomset-set 374 0 wallbreaker gunkshot,highjumpkick,pyroball,uturn libero fire
+randomset-set 374 1 fastsupport courtchange,pyroball,uturn,willowisp libero grass
+randomset-set 374 2 fastattacker courtchange,gunkshot,highjumpkick,pyroball,uturn libero fighting
+randomset-set 375 0 wallbreaker hydropump,icebeam,scald,uturn torrent water
+randomset-set 376 0 bulkysetup bodyslam,doubleedge,earthquake,knockoff,swordsdance cheekpouch ghost,ground
+randomset-set 377 0 bulkysupport bodypress,bravebird,defog,roost,uturn mirrorarmor,pressure dragon
+randomset-set 378 0 setupsweeper crunch,liquidation,shellsmash,stoneedge strongjaw dark
+randomset-set 378 1 fastbulkysetup earthquake,liquidation,shellsmash,stoneedge shellarmor,swiftswim ground,water
+randomset-set 379 0 bulkysupport flamethrower,overheat,rapidspin,spikes,stealthrock,stoneedge,willowisp flamebody ghost,grass,water
+randomset-set 38 0 fastattacker gigadrain,leafstorm,taunt,thunderwave,thunderbolt,voltswitch aftermath,soundproof,static electric,grass
+randomset-set 38 1 fastsupport gigadrain,leechseed,substitute,thunderbolt soundproof poison
+randomset-set 380 0 fastattacker dragondance,gravapple,outrage,suckerpunch,uturn hustle dragon,steel
+randomset-set 380 1 terablastuser dragondance,gravapple,outrage,terablast hustle fire
+randomset-set 381 0 bulkyattacker appleacid,dracometeor,dragonpulse,dragontail,leechseed,recover thickfat steel
+randomset-set 382 0 bulkysetup coil,earthquake,glare,rest,stoneedge shedskin dragon,steel
+randomset-set 382 1 bulkyattacker earthquake,glare,rest,stealthrock,stoneedge shedskin dragon,water
+randomset-set 382 2 fastbulkysetup coil,earthquake,rockblast,scaleshot shedskin dragon
+randomset-set 383 0 bulkysupport bravebird,defog,roost,surf gulpmissile ground
+randomset-set 384 0 wallbreaker closecombat,flipturn,poisonjab,psychicfangs,throatchop,waterfall swiftswim fighting,water
+randomset-set 385 0 fastattacker boomburst,overdrive,sludgewave,voltswitch punkrock normal
+randomset-set 385 1 setupsweeper boomburst,gunkshot,overdrive,shiftgear punkrock normal
+randomset-set 386 0 terablastuser shadowball,shellsmash,storedpower,strengthsap,terablast cursedbody fighting
+randomset-set 386 1 setupsweeper shadowball,shellsmash,storedpower,strengthsap cursedbody dark,psychic
+randomset-set 387 0 bulkysetup calmmind,drainingkiss,mysticalfire,psychic,psyshock magicbounce fairy,steel
+randomset-set 387 1 avpivot drainingkiss,mysticalfire,nuzzle,psychic,psychicnoise magicbounce fairy,steel
+randomset-set 388 0 bulkysupport lightscreen,partingshot,reflect,spiritbreak,thunderwave prankster poison,steel
+randomset-set 388 1 bulkyattacker partingshot,spiritbreak,suckerpunch,taunt,thunderwave prankster poison,steel
+randomset-set 389 0 fastattacker closecombat,ironhead,knockoff,stealthrock,uturn toughclaws fighting
+randomset-set 39 0 bulkysupport leechseed,psychic,psychicnoise,sleeppowder,sludgebomb,substitute harvest steel
+randomset-set 39 1 bulkyattacker leechseed,protect,psychicnoise,substitute harvest steel
+randomset-set 39 2 bulkysetup calmmind,gigadrain,psychic,psyshock,sleeppowder,substitute harvest steel
+randomset-set 390 0 bulkysetup alluringvoice,calmmind,psyshock,recover aromaveil poison,steel
+randomset-set 390 1 terablastuser alluringvoice,calmmind,recover,terablast aromaveil ground
+randomset-set 391 0 setupsweeper closecombat,ironhead,knockoff,noretreat defiant dark,steel
+randomset-set 392 0 bulkyattacker discharge,recover,scald,spikes,thunderbolt,toxicspikes electricsurge water
+randomset-set 392 1 bulkysetup curse,liquidation,recover,zingzap electricsurge grass,water
+randomset-set 393 0 terablastuser bugbuzz,gigadrain,icebeam,quiverdance,terablast icescales ground
+randomset-set 393 1 setupsweeper bugbuzz,gigadrain,hurricane,icebeam,quiverdance icescales water
+randomset-set 394 0 fastattacker earthquake,heatcrash,rockpolish,stealthrock,stoneedge powerspot fire,ground
+randomset-set 395 0 setupsweeper bellydrum,icespinner,ironhead,liquidation,zenheadbutt iceface water
+randomset-set 395 1 terablastuser bellydrum,icespinner,liquidation,terablast iceface electric,ground
+randomset-set 396 0 fastattacker calmmind,dazzlinggleam,expandingforce,healingwish,hypervoice,shadowball psychicsurge psychic
+randomset-set 397 0 fastattacker calmmind,dazzlinggleam,healingwish,hypervoice,psychic,psyshock,shadowball psychicsurge fairy,psychic
+randomset-set 398 0 fastsupport aurawheel,partingshot,protect,rapidspin hungerswitch electric
+randomset-set 398 1 bulkyattacker aurawheel,knockoff,protect,rapidspin hungerswitch electric
+randomset-set 399 0 wallbreaker earthquake,ironhead,playrough,rockslide,stealthrock,superpower sheerforce fairy
+randomset-set 399 1 bulkyattacker earthquake,heatcrash,heavyslam,knockoff,stoneedge,supercellslam,superpower heavymetal fire,flying
+randomset-set 4 0 fastattacker fakeout,knockoff,playrough,surf,voltswitch,volttackle lightningrod water
+randomset-set 40 0 wallbreaker dracometeor,flamethrower,gigadrain,leafstorm frisk fire
+randomset-set 40 1 fastattacker dracometeor,dragontail,flamethrower,knockoff,moonlight,sleeppowder,stunspore,woodhammer harvest fire
+randomset-set 40 2 bulkysetup calmmind,dragonpulse,flamethrower,gigadrain harvest fire,steel
+randomset-set 400 0 bulkyattacker bodypress,dracometeor,dragontail,flashcannon,irondefense,stealthrock,thunderwave lightmetal fighting
+randomset-set 401 0 fastattacker dracometeor,fireblast,shadowball,uturn infiltrator dragon,fire,ghost
+randomset-set 401 1 terablastuser dragondance,dragondarts,fireblast,terablast clearbody ghost
+randomset-set 401 2 fastsupport dragondarts,hex,uturn,willowisp cursedbody,infiltrator dragon,fairy
+randomset-set 402 0 fastattacker closecombat,crunch,playrough,psychicfangs,swordsdance,wildcharge intrepidsword fighting
+randomset-set 403 0 setupsweeper behemothblade,closecombat,playrough,swordsdance intrepidsword fighting
+randomset-set 404 0 bulkyattacker closecombat,crunch,ironhead,psychicfangs,stoneedge dauntlessshield dark,fighting,steel
+randomset-set 404 1 bulkysetup bodypress,crunch,irondefense,ironhead,rest,stoneedge,substitute dauntlessshield steel
+randomset-set 405 0 bulkysetup bodypress,heavyslam,irondefense,stoneedge dauntlessshield fighting,ghost
+randomset-set 406 0 bulkyattacker dynamaxcannon,fireblast,recover,sludgebomb pressure dragon,fire
+randomset-set 406 1 bulkysupport dynamaxcannon,flamethrower,recover,toxic,toxicspikes pressure dragon,water
+randomset-set 406 2 setupsweeper dynamaxcannon,fireblast,meteorbeam,sludgebomb pressure dragon,fire,poison
+randomset-set 407 0 fastattacker closecombat,poisonjab,suckerpunch,swordsdance,uturn,wickedblow unseenfist dark,fighting,poison
+randomset-set 408 0 fastattacker aquajet,closecombat,icespinner,surgingstrikes,swordsdance,uturn unseenfist water
+randomset-set 409 0 fastbulkysetup closecombat,knockoff,powerwhip,swordsdance,synthesis leafguard dark,fighting,grass
+randomset-set 409 1 fastattacker closecombat,knockoff,powerwhip,uturn leafguard dark,fighting,grass
+randomset-set 41 0 fastattacker highjumpkick,knockoff,machpunch,poisonjab,stoneedge reckless fighting
+randomset-set 41 1 setupsweeper closecombat,knockoff,poisonjab,stoneedge,swordsdance unburden dark,fighting,poison
+randomset-set 410 0 fastsupport explosion,rapidspin,thunderbolt,voltswitch transistor electric
+randomset-set 410 1 terablastuser rapidspin,terablast,thunderbolt,voltswitch transistor ice
+randomset-set 411 0 setupsweeper dracometeor,dragondance,earthquake,outrage dragonsmaw dragon
+randomset-set 411 1 terablastuser dragonclaw,dragondance,earthquake,terablast dragonsmaw steel
+randomset-set 411 2 fastattacker dracometeor,dragonenergy,earthquake,outrage dragonsmaw dragon
+randomset-set 412 0 bulkyattacker closecombat,heavyslam,highhorsepower,iciclecrash,swordsdance chillingneigh fighting,ground,steel
+randomset-set 413 0 setupsweeper darkpulse,drainingkiss,nastyplot,shadowball,substitute,willowisp grimneigh dark,fairy
+randomset-set 413 1 terablastuser nastyplot,shadowball,substitute,terablast,willowisp grimneigh fighting
+randomset-set 414 0 bulkysetup calmmind,encore,gigadrain,leechseed,psychic,psyshock unnerve steel
+randomset-set 414 1 bulkyattacker bodypress,encore,gigadrain,leechseed,psychic,psyshock unnerve fighting,steel
+randomset-set 415 0 bulkysetup agility,closecombat,glaciallance,highhorsepower asoneglastrier fighting,ground
+randomset-set 415 1 wallbreaker closecombat,glaciallance,highhorsepower,trickroom asoneglastrier fighting,ground
+randomset-set 416 0 fastattacker astralbarrage,nastyplot,pollenpuff,psyshock,trick asonespectrier dark,ghost
+randomset-set 417 0 bulkyattacker bodyslam,earthquake,megahorn,psychicnoise,thunderwave intimidate ground
+randomset-set 418 0 bulkyattacker closecombat,defog,stoneaxe,swordsdance,uturn,xscissor sharpness bug,fighting,rock
+randomset-set 419 0 bulkyattacker crunch,facade,headlongrush,swordsdance,throatchop,trailblaze guts normal
+randomset-set 42 0 setupsweeper drainpunch,icepunch,knockoff,machpunch,rapidspin,swordsdance ironfist dark,fighting
+randomset-set 42 1 bulkysetup bulkup,drainpunch,knockoff,poisonjab,rapidspin ironfist dark,poison,steel
+randomset-set 42 2 bulkysupport drainpunch,encore,knockoff,poisonjab,rapidspin,taunt ironfist steel
+randomset-set 420 0 bulkyattacker bloodmoon,calmmind,earthpower,moonlight mindseye ghost,normal,poison
+randomset-set 420 1 bulkysetup bloodmoon,calmmind,moonlight,vacuumwave mindseye fighting,ghost,normal,poison
+randomset-set 421 0 setupsweeper playrough,substitute,superpower,taunt,zenheadbutt contrary fighting
+randomset-set 421 1 fastbulkysetup calmmind,earthpower,moonblast,mysticalfire,substitute cutecharm ground
+randomset-set 422 0 bulkyattacker earthpower,moonblast,mysticalfire,psychic,superpower overcoat fairy,ground
+randomset-set 422 1 bulkysetup agility,earthpower,moonblast,mysticalfire,superpower overcoat ground
+randomset-set 423 0 fastsupport flowertrick,knockoff,toxicspikes,tripleaxel,uturn protean dark,grass
+randomset-set 424 0 bulkyattacker flamecharge,shadowball,slackoff,torchsong unaware fairy,water
+randomset-set 424 1 bulkysupport hex,slackoff,torchsong,willowisp unaware fairy,water
+randomset-set 425 0 wallbreaker aquastep,closecombat,knockoff,tripleaxel,uturn moxie fighting,water
+randomset-set 425 1 setupsweeper aquastep,closecombat,encore,knockoff,swordsdance,tripleaxel moxie fighting,steel,water
+randomset-set 425 2 bulkyattacker aquastep,closecombat,rapidspin,roost,swordsdance moxie steel
+randomset-set 426 0 bulkysetup bodyslam,curse,doubleedge,highhorsepower,lashout thickfat ground
+randomset-set 427 0 bulkysetup bodyslam,curse,doubleedge,highhorsepower,lashout thickfat ground
+randomset-set 427 1 bulkysupport bodyslam,curse,rest,sleeptalk aromaveil,thickfat fairy,poison
+randomset-set 428 0 bulkysupport circlethrow,knockoff,spikes,stickyweb,toxicspikes,uturn stakeout ghost
+randomset-set 429 0 wallbreaker firstimpression,knockoff,leechlife,suckerpunch tintedlens bug
+randomset-set 429 1 fastattacker firstimpression,knockoff,suckerpunch,uturn tintedlens bug
+randomset-set 429 2 setupsweeper knockoff,leechlife,suckerpunch,swordsdance tintedlens dark
+randomset-set 43 0 bulkyattacker fireblast,gunkshot,painsplit,sludgebomb,toxicspikes,willowisp levitate steel
+randomset-set 430 0 fastattacker closecombat,doubleshock,knockoff,nuzzle,revivalblessing voltabsorb electric
+randomset-set 430 1 wallbreaker closecombat,doubleshock,icepunch,revivalblessing ironfist electric
+randomset-set 431 0 setupsweeper bite,encore,populationbomb,tidyup technician ghost,normal
+randomset-set 432 0 bulkysupport bodypress,playrough,protect,wish,yawn wellbakedbody steel
+randomset-set 433 0 bulkyattacker earthpower,energyball,hypervoice,strengthsap seedsower grass,ground,poison
+randomset-set 433 1 bulkysupport hypervoice,leechseed,protect,substitute harvest poison,water
+randomset-set 434 0 wallbreaker bravebird,facade,protect,quickattack,uturn guts normal
+randomset-set 435 0 wallbreaker bravebird,doubleedge,foulplay,partingshot,quickattack hustle flying,normal
+randomset-set 436 0 wallbreaker bravebird,facade,protect,quickattack,uturn guts normal
+randomset-set 437 0 wallbreaker bravebird,doubleedge,foulplay,partingshot,quickattack hustle flying,normal
+randomset-set 438 0 bulkyattacker earthquake,protect,recover,saltcure,stealthrock purifyingsalt dragon,ghost
+randomset-set 438 1 bulkysupport bodypress,protect,recover,saltcure,stealthrock purifyingsalt dragon,ghost
+randomset-set 438 2 bulkysetup bodypress,irondefense,recover,saltcure purifyingsalt dragon,ghost
+randomset-set 439 0 wallbreaker armorcannon,aurasphere,energyball,focusblast,psyshock weakarmor fighting,fire,grass,psychic
+randomset-set 439 1 setupsweeper armorcannon,energyball,meteorbeam,psyshock weakarmor fire,grass
+randomset-set 44 0 bulkysupport defog,fireblast,gunkshot,painsplit,strangesteam,willowisp levitate steel
+randomset-set 440 0 setupsweeper bitterblade,closecombat,poltergeist,shadowsneak,swordsdance weakarmor fighting,fire,ghost
+randomset-set 441 0 bulkyattacker muddywater,slackoff,thunderbolt,toxic,voltswitch electromorphosis electric,water
+randomset-set 442 0 bulkyattacker discharge,hurricane,roost,thunderbolt,uturn voltabsorb steel,water
+randomset-set 443 0 bulkyattacker crunch,playrough,psychicfangs,wildcharge stakeout dark,fairy
+randomset-set 444 0 avpivot gunkshot,knockoff,superfang,uturn poisontouch dark
+randomset-set 444 1 fastsupport encore,gunkshot,knockoff,partingshot prankster dark
+randomset-set 444 2 setupsweeper gunkshot,knockoff,lowkick,swordsdance poisontouch dark
+randomset-set 445 0 fastsupport leechseed,poltergeist,powerwhip,rapidspin,spikes,strengthsap,substitute windrider fairy,steel,water
+randomset-set 446 0 bulkysupport earthpower,gigadrain,knockoff,leafstorm,rapidspin,spore,toxic myceliummight water
+randomset-set 447 0 fastattacker crabhammer,highhorsepower,knockoff,stealthrock,stoneedge regenerator dark,ground,rock,water
+randomset-set 447 1 setupsweeper crabhammer,highhorsepower,knockoff,stoneedge,swordsdance angershell dark,ground,rock,water
+randomset-set 448 0 bulkyattacker flamethrower,leechseed,protect,substitute chlorophyll steel
+randomset-set 448 1 fastattacker energyball,flamethrower,leafstorm,overheat chlorophyll fire,grass
+randomset-set 448 2 wallbreaker energyball,fireblast,stompingtantrum,sunnyday chlorophyll fire,ground
+randomset-set 449 0 wallbreaker bugbuzz,earthpower,psychic,recover,revivalblessing,trickroom synchronize steel
+randomset-set 45 0 bulkyattacker earthquake,megahorn,stealthrock,stoneedge,swordsdance lightningrod dragon,fairy,flying,grass,water
+randomset-set 450 0 wallbreaker dazzlinggleam,luminacrash,shadowball,uturn speedboost fairy,psychic
+randomset-set 450 1 fastbulkysetup calmmind,dazzlinggleam,protect,roost,storedpower,substitute speedboost fairy
+randomset-set 451 0 bulkyattacker encore,gigatonhammer,knockoff,playrough,stealthrock,thunderwave moldbreaker water
+randomset-set 451 1 bulkysetup gigatonhammer,knockoff,playrough,protect,swordsdance moldbreaker steel
+randomset-set 452 0 fastattacker aquajet,liquidation,stompingtantrum,throatchop gooey dark,ground,water
+randomset-set 453 0 fastattacker bravebird,knockoff,roost,stoneedge,suckerpunch,uturn rockypayload rock
+randomset-set 453 1 bulkysupport bravebird,knockoff,roost,stealthrock,suckerpunch,uturn bigpecks dark,steel
+randomset-set 454 0 wallbreaker closecombat,flipturn,jetpunch,wavecrash zerotohero fighting,water
+randomset-set 454 1 bulkysetup bulkup,drainpunch,icepunch,jetpunch,wavecrash zerotohero dragon,steel
+randomset-set 455 0 fastattacker gunkshot,highhorsepower,ironhead,shiftgear filter ground
+randomset-set 456 0 fastsupport dracometeor,knockoff,rapidspin,shedtail,taunt regenerator dragon,fairy,ghost,steel
+randomset-set 457 0 bulkysetup bodypress,coil,irontail,rest eartheater electric,fighting
+randomset-set 457 1 bulkyattacker bodypress,heavyslam,shedtail,spikes,stealthrock eartheater electric,fighting,ghost,poison
+randomset-set 458 0 fastsupport earthpower,mortalspin,powergem,sludgewave,spikes,stealthrock toxicdebris ground
+randomset-set 458 1 setupsweeper earthpower,energyball,meteorbeam,sludgewave toxicdebris grass
+randomset-set 459 0 bulkyattacker bodypress,playrough,poltergeist,roar,shadowsneak,trick,willowisp fluffy fighting
+randomset-set 459 1 bulkysupport bodypress,poltergeist,rest,sleeptalk fluffy fighting
+randomset-set 459 2 avpivot bodypress,playrough,poltergeist,shadowsneak fluffy fairy,fighting
+randomset-set 46 0 setupsweeper bugbite,closecombat,dualwingbeat,swordsdance technician fighting
+randomset-set 46 1 fastsupport closecombat,defog,dualwingbeat,uturn technician fighting
+randomset-set 460 0 fastattacker bravebird,closecombat,throatchop,uturn scrappy fighting
+randomset-set 460 1 setupsweeper bravebird,closecombat,roost,swordsdance,throatchop scrappy fighting,steel
+randomset-set 461 0 wallbreaker earthquake,iceshard,iciclecrash,liquidation,superpower sheerforce water
+randomset-set 461 1 bulkysetup bellydrum,earthquake,iceshard,icespinner slushrush,thickfat ice
+randomset-set 462 0 fastattacker aquacutter,aquajet,flipturn,nightslash,psychocut sharpness dark,water
+randomset-set 462 1 setupsweeper aquacutter,filletaway,nightslash,psychocut sharpness dark,psychic,water
+randomset-set 463 0 bulkysetup curse,rest,sleeptalk,wavecrash unaware dragon,fairy
+randomset-set 464 0 fastsupport dracometeor,nastyplot,rapidspin,surf stormdrain steel,water
+randomset-set 464 1 fastsupport dracometeor,hydropump,nastyplot,rapidspin stormdrain steel,water
+randomset-set 465 0 bulkysupport bodyslam,protect,psychicnoise,wish sapsipper fairy,ground,water
+randomset-set 466 0 bulkysupport earthquake,glare,headbutt,roost serenegrace ghost,ground
+randomset-set 466 1 bulkysetup boomburst,calmmind,earthpower,roost,shadowball rattled ghost,poison
+randomset-set 466 2 bulkyattacker boomburst,earthquake,roost,toxic rattled ghost,ground,poison
+randomset-set 467 0 bulkyattacker ironhead,kowtowcleave,suckerpunch,swordsdance supremeoverlord dark,flying,ghost
+randomset-set 468 0 fastbulkysetup bulkup,closecombat,earthquake,rapidspin,stoneedge protosynthesis ground,steel
+randomset-set 468 1 bulkysetup bulkup,closecombat,earthquake,rapidspin,stoneedge protosynthesis ground,steel
+randomset-set 468 2 bulkysupport closecombat,headlongrush,icespinner,knockoff,rapidspin,stealthrock,stoneedge protosynthesis ground,steel
+randomset-set 469 0 bulkyattacker closecombat,crunch,spore,suckerpunch protosynthesis fighting,poison
+randomset-set 469 1 bulkysupport crunch,seedbomb,spore,suckerpunch protosynthesis dark,poison
+randomset-set 47 0 fastattacker bodyslam,closecombat,earthquake,throatchop sheerforce fighting,ground,normal
+randomset-set 47 1 wallbreaker bodyslam,closecombat,throatchop,zenheadbutt sheerforce fighting,normal,psychic
+randomset-set 470 0 fastsupport earthpower,spikes,stealthrock,thunderwave,thunderbolt,voltswitch protosynthesis electric,grass,ground
+randomset-set 471 0 bulkysupport encore,playrough,protect,thunderwave,wish protosynthesis poison,steel
+randomset-set 471 1 bulkyattacker dazzlinggleam,encore,protect,thunderwave,wish protosynthesis poison,steel
+randomset-set 472 0 setupsweeper calmmind,moonblast,mysticalfire,psyshock,shadowball,thunderbolt protosynthesis electric,fairy,fire,ghost
+randomset-set 472 1 wallbreaker moonblast,mysticalfire,psyshock,shadowball,thunderbolt protosynthesis fairy
+randomset-set 473 0 fastbulkysetup acrobatics,bulkup,closecombat,earthquake,flamecharge,leechlife,wildcharge protosynthesis electric,flying
+randomset-set 473 1 fastattacker closecombat,earthquake,firstimpression,flareblitz,uturn,wildcharge protosynthesis bug,electric,fighting,fire
+randomset-set 473 2 fastsupport closecombat,morningsun,uturn,willowisp protosynthesis fire,steel
+randomset-set 474 0 setupsweeper dragondance,earthquake,ironhead,knockoff,outrage,roost protosynthesis dark,dragon,fairy,ground,poison,steel
+randomset-set 474 1 fastbulkysetup acrobatics,dragondance,ironhead,knockoff,outrage protosynthesis flying,steel
+randomset-set 474 2 bulkyattacker ironhead,knockoff,outrage,uturn protosynthesis dark,dragon,steel
+randomset-set 475 0 wallbreaker dracometeor,flamethrower,flipturn,hydropump protosynthesis fire,water
+randomset-set 475 1 fastattacker dracometeor,flamethrower,hydrosteam,sunnyday protosynthesis fire
+randomset-set 476 0 bulkysupport earthquake,ironhead,knockoff,rapidspin,stealthrock,voltswitch quarkdrive dragon,ghost,water
+randomset-set 477 0 fastattacker energyball,fierydance,fireblast,morningsun,sludgewave,toxicspikes,uturn quarkdrive fire,grass
+randomset-set 478 0 avpivot closecombat,drainpunch,fakeout,heavyslam,icepunch,thunderpunch,voltswitch,wildcharge quarkdrive electric,fighting
+randomset-set 478 1 bulkyattacker drainpunch,icepunch,swordsdance,thunderpunch,wildcharge quarkdrive fighting,flying,steel
+randomset-set 479 0 wallbreaker darkpulse,earthpower,fireblast,hurricane,hydropump,uturn quarkdrive dark,flying,ground
+randomset-set 479 1 setupsweeper darkpulse,earthpower,hurricane,meteorbeam quarkdrive dark,ground
+randomset-set 48 0 wallbreaker bulkup,closecombat,earthquake,ironhead,stoneedge,throatchop intimidate dark,fighting,steel
+randomset-set 480 0 fastbulkysetup dragondance,earthquake,icepunch,stoneedge,wildcharge quarkdrive flying,grass,ground,rock
+randomset-set 481 0 fastattacker encore,flipturn,freezedry,hydropump,icebeam quarkdrive ice,water
+randomset-set 482 0 setupsweeper closecombat,knockoff,spiritbreak,swordsdance quarkdrive dark,fighting
+randomset-set 482 1 fastattacker calmmind,closecombat,moonblast,psychic quarkdrive fairy,fighting,steel
+randomset-set 482 2 wallbreaker closecombat,encore,knockoff,moonblast quarkdrive dark,fairy,fighting,steel
+randomset-set 483 0 wallbreaker closecombat,leafblade,megahorn,psyblade,swordsdance quarkdrive fighting
+randomset-set 484 0 fastattacker earthquake,glaiverush,iceshard,iciclecrash thermalexchange dragon,ground
+randomset-set 484 1 setupsweeper dragondance,earthquake,glaiverush,iciclecrash thermalexchange dragon,ground
+randomset-set 484 2 bulkysetup earthquake,iciclespear,scaleshot,swordsdance thermalexchange dragon,ground
+randomset-set 485 0 bulkyattacker focusblast,makeitrain,nastyplot,shadowball,trick goodasgold fighting,ghost,steel
+randomset-set 485 1 bulkysupport makeitrain,nastyplot,recover,shadowball,thunderwave goodasgold dark,steel,water
+randomset-set 486 0 bulkysupport earthquake,spikes,stealthrock,throatchop,whirlwind vesselofruin ghost,poison
+randomset-set 486 1 bulkyattacker earthquake,heavyslam,payback,ruination,spikes,stealthrock vesselofruin ghost,poison,steel
+randomset-set 487 0 wallbreaker crunch,iceshard,iciclecrash,sacredsword,throatchop swordofruin dark,fighting,ice
+randomset-set 487 1 setupsweeper iceshard,iciclecrash,sacredsword,suckerpunch,swordsdance,throatchop swordofruin dark,fighting,ice
+randomset-set 488 0 bulkysupport gigadrain,knockoff,leechseed,protect,ruination,stunspore tabletsofruin poison
+randomset-set 489 0 setupsweeper darkpulse,fireblast,nastyplot,psychic,willowisp beadsofruin dark,fire
+randomset-set 489 1 fastattacker darkpulse,flamethrower,overheat,psychic beadsofruin dark,fire
+randomset-set 49 0 fastbulkysetup bulkup,closecombat,ragingbull,substitute cudchew water
+randomset-set 49 1 wallbreaker closecombat,flareblitz,stoneedge,wildcharge intimidate fighting
+randomset-set 490 0 fastattacker closecombat,flareblitz,outrage,uturn orichalcumpulse fire
+randomset-set 490 1 setupsweeper collisioncourse,flareblitz,scaleshot,swordsdance orichalcumpulse fire
+randomset-set 491 0 setupsweeper calmmind,dracometeor,dragonpulse,electrodrift hadronengine electric
+randomset-set 491 1 fastattacker dracometeor,electrodrift,overheat,voltswitch hadronengine electric
+randomset-set 492 0 bulkyattacker dragonpulse,dragontail,gigadrain,recover,suckerpunch stickyhold steel
+randomset-set 493 0 bulkysetup calmmind,matchagotcha,shadowball,strengthsap heatproof steel
+randomset-set 494 0 bulkysetup bulkup,drainpunch,gunkshot,knockoff toxicchain dark
+randomset-set 494 1 avpivot drainpunch,gunkshot,highhorsepower,knockoff,psychicfangs toxicchain dark
+randomset-set 495 0 fastattacker focusblast,nastyplot,psyshock,sludgewave,uturn toxicchain fighting,poison
+randomset-set 495 1 avpivot fakeout,focusblast,psychicnoise,sludgewave,uturn toxicchain dark
+randomset-set 496 0 bulkyattacker beatup,gunkshot,moonblast,roost,uturn toxicchain dark,steel,water
+randomset-set 496 1 terablastuser gunkshot,playrough,swordsdance,terablast toxicchain ground
+randomset-set 497 0 fastsupport encore,ivycudgel,knockoff,spikes,superpower,synthesis,uturn defiant grass
+randomset-set 497 1 setupsweeper ivycudgel,knockoff,superpower,swordsdance defiant grass
+randomset-set 498 0 bulkyattacker encore,ivycudgel,spikes,synthesis,uturn,woodhammer waterabsorb water
+randomset-set 498 1 setupsweeper hornleech,ivycudgel,knockoff,playrough,powerwhip,swordsdance waterabsorb water
+randomset-set 499 0 setupsweeper hornleech,ivycudgel,knockoff,powerwhip,stompingtantrum,swordsdance,trailblaze moldbreaker fire
+randomset-set 5 0 fastsupport alluringvoice,encore,focusblast,grassknot,knockoff,nastyplot,nuzzle,surf,thunderbolt,voltswitch lightningrod grass,water
+randomset-set 5 1 terablastuser encore,focusblast,nastyplot,surf,terablast,thunderbolt lightningrod ice
+randomset-set 50 0 fastbulkysetup bulkup,closecombat,liquidation,substitute cudchew steel,water
+randomset-set 50 1 wallbreaker aquajet,closecombat,stoneedge,wavecrash intimidate water
+randomset-set 50 2 setupsweeper aquajet,bulkup,closecombat,liquidation intimidate water
+randomset-set 500 0 bulkyattacker encore,ivycudgel,powerwhip,spikes,superpower,synthesis sturdy rock
+randomset-set 500 1 setupsweeper hornleech,ivycudgel,powerwhip,superpower,swordsdance sturdy rock
+randomset-set 501 0 bulkysetup earthquake,ironhead,outrage,swordsdance stamina ground
+randomset-set 501 1 bulkyattacker bodypress,dracometeor,dragontail,flashcannon,stealthrock,thunderwave,thunderbolt stamina fighting
+randomset-set 502 0 avpivot dragontail,earthpower,ficklebeam,gigadrain,leafstorm regenerator steel
+randomset-set 502 1 fastbulkysetup earthpower,ficklebeam,gigadrain,nastyplot,recover regenerator steel
+randomset-set 502 2 wallbreaker dracometeor,earthpower,ficklebeam,leafstorm regenerator dragon,steel
+randomset-set 503 0 setupsweeper dragondance,earthquake,heatcrash,outrage protosynthesis ground
+randomset-set 503 1 bulkysetup dragondance,heatcrash,morningsun,outrage protosynthesis fairy
+randomset-set 504 0 avpivot discharge,dracometeor,thunderbolt,thunderclap,voltswitch protosynthesis electric
+randomset-set 504 1 bulkysetup calmmind,dracometeor,thunderbolt,thunderclap protosynthesis electric,fairy
+randomset-set 504 2 fastbulkysetup calmmind,dragonpulse,thunderbolt,thunderclap protosynthesis electric,fairy
+randomset-set 505 0 setupsweeper closecombat,mightycleave,swordsdance,zenheadbutt quarkdrive fighting
+randomset-set 505 1 fastbulkysetup closecombat,mightycleave,swordsdance,zenheadbutt quarkdrive fighting
+randomset-set 506 0 bulkysetup calmmind,focusblast,psyshock,tachyoncutter quarkdrive fighting,steel
+randomset-set 506 1 wallbreaker focusblast,psyshock,tachyoncutter,voltswitch quarkdrive fighting,steel
+randomset-set 507 0 setupsweeper calmmind,darkpulse,rapidspin,rest,terastarstorm terashift stellar
+randomset-set 507 1 fastbulkysetup calmmind,earthpower,rapidspin,rest,terastarstorm terashift stellar
+randomset-set 508 0 bulkyattacker malignantchain,nastyplot,partingshot,recover,shadowball poisonpuppeteer dark
+randomset-set 51 0 setupsweeper dragondance,earthquake,stoneedge,temperflare,waterfall intimidate,moxie ground
+randomset-set 51 1 terablastuser dragondance,earthquake,terablast,waterfall intimidate,moxie flying
+randomset-set 52 0 wallbreaker freezedry,hydropump,icebeam,sparklingaria waterabsorb ice,water
+randomset-set 52 1 bulkyattacker freezedry,rest,sleeptalk,sparklingaria waterabsorb dragon,ghost,ground,poison,steel
+randomset-set 52 2 setupsweeper dragondance,earthquake,iciclespear,waterfall waterabsorb ground
+randomset-set 53 0 fastsupport transform imposter ghost,steel
+randomset-set 54 0 bulkysupport flipturn,icebeam,protect,scald,wish waterabsorb ghost,ground,poison
+randomset-set 54 1 bulkysetup calmmind,protect,scald,wish waterabsorb ghost,ground,poison
+randomset-set 54 2 bulkyattacker haze,protect,roar,scald,wish waterabsorb ghost,ground,poison
+randomset-set 55 0 fastattacker alluringvoice,calmmind,shadowball,thunderbolt,voltswitch voltabsorb electric,fairy
+randomset-set 55 1 fastsupport alluringvoice,calmmind,thunderbolt,voltswitch voltabsorb electric,fairy,flying
+randomset-set 55 2 terablastuser calmmind,substitute,terablast,thunderbolt voltabsorb ice
+randomset-set 56 0 setupsweeper facade,flareblitz,quickattack,trailblaze,willowisp guts normal
+randomset-set 57 0 bulkyattacker bodyslam,curse,rest,sleeptalk thickfat fairy,poison
+randomset-set 57 1 bulkysetup bodyslam,crunch,curse,earthquake,rest thickfat ground,poison
+randomset-set 58 0 bulkysupport bravebird,freezedry,haze,roost,substitute,uturn pressure ground,steel
+randomset-set 59 0 fastbulkysetup calmmind,hurricane,psyshock,recover competitive steel
+randomset-set 6 0 fastattacker alluringvoice,focusblast,grassknot,psychic,psyshock,surf,thunderbolt,voltswitch surgesurfer fairy,fighting,grass,water
+randomset-set 6 1 setupsweeper alluringvoice,focusblast,grassknot,nastyplot,psyshock,surf,thunderbolt surgesurfer fairy,fighting,grass,water
+randomset-set 60 0 bulkyattacker discharge,heatwave,hurricane,roost,thunderbolt,uturn static electric,steel
+randomset-set 61 0 fastattacker bravebird,bulkup,closecombat,knockoff,uturn defiant dark,fighting,steel
+randomset-set 62 0 bulkyattacker bravebird,fireblast,roost,scorchingsands,uturn,willowisp flamebody dragon,ground,steel
+randomset-set 63 0 bulkysetup agility,fierywrath,hurricane,nastyplot,rest berserk dark,steel
+randomset-set 64 0 bulkysetup dragondance,earthquake,outrage,roost multiscale ground,steel
+randomset-set 64 1 setupsweeper dragondance,earthquake,ironhead,outrage multiscale steel
+randomset-set 64 2 terablastuser dragondance,earthquake,outrage,terablast multiscale flying
+randomset-set 65 0 setupsweeper aurasphere,darkpulse,fireblast,nastyplot,psystrike,recover pressure,unnerve dark,fighting,fire,psychic
+randomset-set 66 0 bulkysupport encore,knockoff,psychic,psychicnoise,stealthrock,toxicspikes,uturn,willowisp synchronize dark,fairy,steel
+randomset-set 66 1 setupsweeper closecombat,knockoff,leechlife,psychicfangs,swordsdance synchronize fighting
+randomset-set 66 2 fastbulkysetup aurasphere,bugbuzz,darkpulse,earthpower,fireblast,hydropump,nastyplot,psychic,psyshock synchronize dark,fighting,fire,ground,psychic,water
+randomset-set 67 0 bulkyattacker dragontail,encore,energyball,knockoff,leechseed,synthesis overgrow poison,steel,water
+randomset-set 67 1 bulkysetup earthquake,knockoff,petalblizzard,swordsdance overgrow ground,steel,water
+randomset-set 68 0 fastattacker eruption,fireblast,focusblast,scorchingsands blaze,flashfire fire
+randomset-set 69 0 fastbulkysetup calmmind,fireblast,focusblast,shadowball,substitute,willowisp blaze fighting,fire,ghost
+randomset-set 69 1 fastattacker eruption,fireblast,focusblast,shadowball blaze fire
+randomset-set 7 0 bulkysupport earthquake,knockoff,rapidspin,spikes,stoneedge,swordsdance sandrush dragon,steel,water
+randomset-set 70 0 fastbulkysetup crunch,dragondance,icepunch,liquidation sheerforce dark,dragon,steel,water
+randomset-set 70 1 setupsweeper dragondance,icepunch,liquidation,trailblaze sheerforce grass,water
+randomset-set 71 0 wallbreaker doubleedge,knockoff,trick,uturn frisk ghost,normal
+randomset-set 71 1 setupsweeper brickbreak,doubleedge,knockoff,tidyup frisk ghost,normal
+randomset-set 72 0 bulkyattacker calmmind,defog,hurricane,hypervoice,nastyplot,roost tintedlens ground,normal,steel
+randomset-set 73 0 fastsupport knockoff,megahorn,poisonjab,stickyweb,suckerpunch,toxicspikes insomnia,swarm ghost
+randomset-set 74 0 fastsupport scald,thunderwave,thunderbolt,voltswitch voltabsorb flying
+randomset-set 74 1 bulkyattacker icebeam,scald,thunderwave,thunderbolt voltabsorb flying
+randomset-set 75 0 wallbreaker agility,dazzlinggleam,focusblast,thunderbolt,voltswitch static electric,fairy
+randomset-set 75 1 avpivot dazzlinggleam,discharge,dragontail,focusblast,thunderbolt,voltswitch static fairy
+randomset-set 76 0 bulkysetup gigadrain,moonblast,quiverdance,sludgebomb,strengthsap chlorophyll fairy,poison
+randomset-set 76 1 terablastuser gigadrain,quiverdance,strengthsap,terablast chlorophyll fire,rock
+randomset-set 77 0 bulkyattacker aquajet,bellydrum,icespinner,knockoff,liquidation,playrough,superpower hugepower water
+randomset-set 78 0 bulkyattacker earthquake,headsmash,stealthrock,suckerpunch,woodhammer rockhead grass,rock
+randomset-set 79 0 bulkyattacker encore,haze,hydropump,hypnosis,icebeam,rest,surf drizzle steel,water
+randomset-set 79 1 fastattacker focusblast,hydropump,icebeam,weatherball drizzle water
+randomset-set 8 0 bulkysupport earthquake,ironhead,knockoff,rapidspin,spikes,tripleaxel slushrush flying,water
+randomset-set 8 1 setupsweeper earthquake,iceshard,knockoff,rapidspin,swordsdance,tripleaxel slushrush ground
+randomset-set 80 0 bulkysupport acrobatics,leechseed,strengthsap,substitute infiltrator steel
+randomset-set 80 1 bulkyattacker acrobatics,encore,sleeppowder,strengthsap,uturn infiltrator steel
+randomset-set 81 0 wallbreaker dazzlinggleam,earthpower,leafstorm,sludgebomb chlorophyll fairy,grass,ground,poison
+randomset-set 81 1 setupsweeper earthpower,solarbeam,sunnyday,weatherball chlorophyll fire
+randomset-set 82 0 bulkysupport earthquake,icebeam,recover,spikes,toxic unaware fairy,poison,steel
+randomset-set 83 0 bulkysupport earthquake,gunkshot,poisonjab,recover,spikes,toxic unaware,waterabsorb flying,steel
+randomset-set 83 1 bulkyattacker curse,earthquake,gunkshot,poisonjab,recover,stealthrock,toxicspikes unaware,waterabsorb flying,steel
+randomset-set 84 0 fastattacker alluringvoice,calmmind,morningsun,psychic,psyshock,shadowball,trick magicbounce fairy,psychic
+randomset-set 85 0 bulkysupport foulplay,protect,toxic,wish synchronize poison
+randomset-set 86 0 bulkyattacker chillyreception,psychicnoise,psyshock,scald,slackoff,thunderwave regenerator dragon,fairy
+randomset-set 86 1 fastsupport chillyreception,futuresight,scald,slackoff regenerator dragon,fairy
+randomset-set 87 0 bulkyattacker chillyreception,fireblast,psychicnoise,psyshock,slackoff,sludgebomb,thunderwave,toxicspikes regenerator dark,fairy
+randomset-set 87 1 avpivot fireblast,futuresight,psychicnoise,sludgebomb,surf regenerator dark,fairy,water
+randomset-set 88 0 bulkysetup calmmind,drainingkiss,shadowball,willowisp levitate fairy
+randomset-set 89 0 bulkysetup dazzlinggleam,nastyplot,psychic,psyshock,shadowball,thunderbolt sapsipper electric,fairy,psychic
+randomset-set 89 1 fastbulkysetup hypervoice,nastyplot,psyshock,thunderbolt sapsipper electric,normal
+randomset-set 9 0 bulkysupport fireblast,knockoff,moonblast,moonlight,stealthrock,thunderwave magicguard,unaware poison,steel
+randomset-set 9 1 bulkysetup calmmind,fireblast,moonblast,moonlight magicguard,unaware fire,steel
+randomset-set 90 0 bulkysupport ironhead,rapidspin,stealthrock,toxicspikes,voltswitch sturdy water
+randomset-set 90 1 bulkyattacker bodypress,ironhead,rapidspin,spikes,stealthrock sturdy fighting,water
+randomset-set 90 2 bulkysupport ironhead,rapidspin,spikes,stealthrock,thunderwave sturdy water
+randomset-set 91 0 bulkysetup bodyslam,coil,earthquake,roost serenegrace ghost,ground
+randomset-set 92 0 bulkyattacker earthquake,encore,playrough,thunderwave intimidate ground
+randomset-set 92 1 bulkysupport earthquake,playrough,roar,thunderwave intimidate ground
+randomset-set 93 0 bulkysupport destinybond,gunkshot,spikes,taunt,thunderwave,toxicspikes,waterfall intimidate dark,grass
+randomset-set 93 1 fastsupport flipturn,gunkshot,painsplit,thunderwave,toxic,toxicspikes intimidate dark,grass
+randomset-set 94 0 bulkysupport crunch,gunkshot,spikes,taunt,toxicspikes intimidate flying,poison
+randomset-set 95 0 fastattacker aquajet,crunch,gunkshot,liquidation,swordsdance intimidate water
+randomset-set 95 1 setupsweeper crunch,gunkshot,scaleshot,swordsdance intimidate dragon
+randomset-set 96 0 bulkysupport bulletpunch,closecombat,defog,knockoff,uturn technician dragon,steel
+randomset-set 96 1 setupsweeper bugbite,bulletpunch,closecombat,knockoff,swordsdance technician steel
+randomset-set 96 2 wallbreaker bulletpunch,closecombat,knockoff,uturn technician steel
+randomset-set 97 0 setupsweeper closecombat,facade,knockoff,trailblaze guts normal
+randomset-set 97 1 fastattacker closecombat,earthquake,knockoff,megahorn,stoneedge moxie bug,fighting,rock
+randomset-set 98 0 bulkyattacker bodyslam,earthquake,rest,sleeptalk,throatchop guts ghost,ground
+randomset-set 98 1 setupsweeper closecombat,crunch,facade,swordsdance,throatchop quickfeet normal
+randomset-set 99 0 setupsweeper earthpower,fireblast,powergem,shellsmash weakarmor dragon,grass
+randomset-set 99 1 bulkysupport lavaplume,powergem,recover,stealthrock,yawn flamebody dragon,grass
 rank ability asoneglastrier onSwitchIn 0 1 0
 rank ability asonespectrier onSwitchIn 0 1 0
 rank ability costar onSwitchIn 0 -2 0

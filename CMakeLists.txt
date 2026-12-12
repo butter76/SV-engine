@@ -101,6 +101,20 @@ add_test(NAME replay_endless COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/e
 # and Safeguard silent on what Gulp Missile gives after a Fling.
 add_test(NAME replay_regressions COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/regressions.trace --complete)
 
+# `[Gen 9] Random Battle`, the engine's other format: no Team Preview, Sleep
+# Clause Mod and Illusion Level Mod. Whole games between Showdown's own
+# random-battle teams; 40 turns between teams written for the two rules
+# (tests/teams/randombattle: sleep from moves, abilities and Rest, and
+# Illusions at other levels than what they are disguised as); and 25 turns
+# of the wild choices above, where `team` is now always refused.
+add_test(NAME replay_randombattle COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/randombattle-5.trace --complete)
+add_test(NAME replay_randombattle_rules COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/randombattle-rules-10.trace --complete)
+add_test(NAME replay_randombattle_wild COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/randombattle-wild-12.trace --complete)
+# Four whole games in which the players bring a seed and no team: Showdown
+# makes the teams of the seeds, and the engine must make the same ones
+# (src/random_teams.hpp) and play the same game.
+add_test(NAME replay_randombattle_seeded COMMAND replay ${CMAKE_SOURCE_DIR}/tests/fixtures/randombattle-seeded-4.trace --complete)
+
 # An event that nothing in play has a handler for ends on one test of a mask
 # (Ctx::Present). Built with SV_CHECK_MASKS the handlers are looked for all
 # the same, and finding one where the mask says there is none aborts.
@@ -111,6 +125,8 @@ add_test(NAME masks_random COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtur
 add_test(NAME masks_targeted COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace --complete)
 add_test(NAME masks_wild COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/wild-16.trace --complete)
 add_test(NAME masks_regressions COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/regressions.trace --complete)
+add_test(NAME masks_randombattle_rules COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/randombattle-rules-10.trace --complete)
+add_test(NAME masks_randombattle_wild COMMAND replay_masks ${CMAKE_SOURCE_DIR}/tests/fixtures/randombattle-wild-12.trace --complete)
 
 # copy_battle, which copies a battle without the places that are not in use:
 # games played with the battle taken out and put back before every choice,
@@ -120,6 +136,7 @@ target_link_libraries(copy_test PRIVATE sv_strict)
 add_test(NAME copy_random COMMAND copy_test ${CMAKE_SOURCE_DIR}/tests/fixtures/random-8.trace)
 add_test(NAME copy_targeted COMMAND copy_test ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace)
 add_test(NAME copy_scenarios COMMAND copy_test ${CMAKE_SOURCE_DIR}/tests/fixtures/scenarios-32.trace)
+add_test(NAME copy_randombattle COMMAND copy_test ${CMAKE_SOURCE_DIR}/tests/fixtures/randombattle-rules-10.trace)
 
 # Out::quiet, with which no log is kept: the games played with the log and
 # without are at the same place after every choice (the generator, the
@@ -129,6 +146,7 @@ target_link_libraries(quiet_test PRIVATE sv_strict)
 add_test(NAME quiet_random COMMAND quiet_test ${CMAKE_SOURCE_DIR}/tests/fixtures/random-8.trace)
 add_test(NAME quiet_targeted COMMAND quiet_test ${CMAKE_SOURCE_DIR}/tests/fixtures/targeted-40.trace)
 add_test(NAME quiet_scenarios COMMAND quiet_test ${CMAKE_SOURCE_DIR}/tests/fixtures/scenarios-32.trace)
+add_test(NAME quiet_randombattle COMMAND quiet_test ${CMAKE_SOURCE_DIR}/tests/fixtures/randombattle-rules-10.trace)
 
 # Stream::joined, with which the text is written into one string and not a
 # string a line: the one string is the lines, each ended by a newline.
@@ -137,6 +155,14 @@ target_link_libraries(joined_test PRIVATE sv_strict)
 add_test(NAME joined_random COMMAND joined_test ${CMAKE_SOURCE_DIR}/tests/fixtures/random-8.trace)
 add_test(NAME joined_wild COMMAND joined_test ${CMAKE_SOURCE_DIR}/tests/fixtures/wild-16.trace)
 add_test(NAME joined_forced COMMAND joined_test ${CMAKE_SOURCE_DIR}/tests/fixtures/forced-3.trace)
+add_test(NAME joined_randombattle COMMAND joined_test ${CMAKE_SOURCE_DIR}/tests/fixtures/randombattle-5.trace)
+
+# The random-battle team generator (src/random_teams.hpp): 1,000 seeds, half
+# `gen5,` and half `sodium,`, each with the team and the roles Showdown's
+# generator makes of it (tools/random_teams_ref.cjs).
+add_executable(random_teams_test tests/random_teams_test.cpp)
+target_link_libraries(random_teams_test PRIVATE sv_strict)
+add_test(NAME random_teams COMMAND random_teams_test ${CMAKE_SOURCE_DIR}/tests/fixtures/random-teams-1000.txt)
 
 # Not a test: how fast the engine plays the choices of a recorded trace.
 add_executable(engine_bench smoke/engine_bench.cpp)

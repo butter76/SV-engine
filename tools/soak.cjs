@@ -3,8 +3,9 @@
 // reads, several chunks at a time. Every game must run to its end with no
 // line different.
 //
-// Usage: SHOWDOWN=... node tools/soak.cjs --teams DIR|random|randbats --games N
+// Usage: SHOWDOWN=... node tools/soak.cjs --teams DIR|random|randbats|seeded --games N
 //            [--first K] [--jobs J] [--chunk C] [--turns T] [--only FILE] [--replay PATH] [--out FILE]
+//            [--format gen9ou|gen9randombattle]
 //
 // --replay is the built checker (default build/release/replay). What differs,
 // stops or is skipped is written to --out (default build/soak/<teams>.txt)
@@ -18,10 +19,10 @@ const {spawn} = require('child_process');
 
 const root = path.join(__dirname, '..');
 const opts = {games: 1000, first: 1, jobs: Math.max(1, os.cpus().length - 2), chunk: 500, turns: 0,
-  replay: path.join(root, 'build/release/replay'), out: '', only: '', choices: '', focus: '', wild: '', shape: ''};
+  replay: path.join(root, 'build/release/replay'), out: '', only: '', choices: '', focus: '', wild: '', shape: '', format: ''};
 for (let i = 2; i < process.argv.length; i += 2) opts[process.argv[i].slice(2)] = process.argv[i + 1];
 for (const k of ['games', 'first', 'jobs', 'chunk', 'turns']) opts[k] = +opts[k];
-if (!opts.teams) throw new Error('--teams DIR|random|randbats');
+if (!opts.teams) throw new Error('--teams DIR|random|randbats|seeded');
 if (!fs.existsSync(opts.replay)) throw new Error(`no checker at ${opts.replay}: build it first`);
 const report = opts.out || path.join(root, 'build/soak', path.basename(opts.teams) + '.txt');
 fs.mkdirSync(path.dirname(report), {recursive: true});
@@ -40,7 +41,7 @@ function run(from, count) {
       '--games', count, '--turns', opts.turns, '--out', '-']
       .concat(opts.only ? ['--only', quote(opts.only)] : [], opts.focus ? ['--focus', quote(opts.focus)] : [],
         opts.choices ? ['--choices', opts.choices] : [], opts.wild ? ['--wild', opts.wild] : [],
-        opts.shape ? ['--shape', opts.shape] : []).join(' ');
+        opts.shape ? ['--shape', opts.shape] : [], opts.format ? ['--format', opts.format] : []).join(' ');
     const child = spawn('/bin/sh', ['-c', `${record} 2>/dev/null | ${quote(opts.replay)} - ${opts.partial ? '' : '--complete'}`],
       {stdio: ['ignore', 'pipe', 'pipe']});
     let out = '', err = '';

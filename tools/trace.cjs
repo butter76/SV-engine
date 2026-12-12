@@ -1,7 +1,7 @@
 // Records seeded Showdown games for the engine to replay: every draw, every
-// choice, and everything Showdown sent (the format is in tools/lib.cjs).
+// choice, and everything Showdown sent.
 //
-// Usage: SHOWDOWN=... node tools/trace.cjs --teams DIR|random|randbats [--games N] [--first K]
+// Usage: SHOWDOWN=... node tools/trace.cjs --teams DIR|random|randbats|seeded [--games N] [--first K]
 //                                          [--only FILE] [--out FILE] [--sites 1] [--brief 1]
 //
 // --teams random gives each side six Pokémon of anything Gen 9 has, legal or
@@ -11,6 +11,11 @@
 // an item, of those that file lists: tools/unported.cjs --batch writes one);
 // --teams randbats gives each side one of Showdown's Gen 9 random-battle
 // teams, which are legal.
+// --teams seeded gives each side a seed and no team, and the battle makes the
+// team of the seed, as `[Gen 9] Random Battle` does on the ladder: the trace
+// has the seed (`S p1 <seed>`) and the team made, and the engine must make
+// the same team of the seed (src/random_teams.hpp).
+// --format gen9ou|gen9randombattle is the format (tools/lib.cjs lists them).
 // --out - writes the trace to standard output, for tests/replay.cpp to read
 // from a pipe, and the summary to standard error.
 // --brief 1 writes the games, teams, draws and choices alone, without what
@@ -87,7 +92,7 @@ for (const g of numbers) {
   if (fd !== null) {
     let lines = game.lines;
     if (opts.opening) lines = lines.slice(0, lines.findIndex(l => l.startsWith('c '))).concat(['E']);
-    if (opts.brief) lines = lines.filter(l => /^[GTdcE]/.test(l));
+    if (opts.brief) lines = lines.filter(l => /^[GSTdcE]/.test(l));
     // The game's number, as a comment the checker reads to say which game
     // a difference is in.
     fs.writeSync(fd, `# game ${g}\n` + lines.join('\n') + '\n');

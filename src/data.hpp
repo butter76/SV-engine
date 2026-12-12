@@ -220,7 +220,7 @@ struct FormatData {
   Rule format = Rule::None;
   std::array<Rule, 24> rules{}; // in the rule table's order
   uint8_t n_rules = 0;
-  bool obtainable_abilities = false, endless_battle_clause = false;
+  bool obtainable_abilities = false, endless_battle_clause = false, illusion_level_mod = false;
   std::array<Ability, 8> banned_abilities{};
   uint8_t n_banned_abilities = 0;
 };
@@ -261,6 +261,16 @@ inline constexpr Handler HANDLERS[] = {
 inline constexpr FormatData FORMATS[] = {
 #include "data/formats.inc"
 };
+// A format's place in FORMATS by its id (`gen9randombattle`), or -1 if the
+// engine does not run it. Battle::format is such a place.
+constexpr int format_index(std::string_view id) {
+  for (size_t i = 0; i < std::size(FORMATS); i++) {
+    if (RULE_NAMES[uint8_t(FORMATS[i].format)].id == id) return int(i);
+  }
+  return -1;
+}
+inline constexpr uint8_t FORMAT_OU = uint8_t(format_index("gen9ou"));
+inline constexpr uint8_t FORMAT_RANDOM_BATTLE = uint8_t(format_index("gen9randombattle"));
 
 constexpr const SpeciesData& data(Species s) { return SPECIES_DATA[uint16_t(s)]; }
 constexpr const MoveData& data(Move m) { return MOVE_DATA[uint16_t(m)]; }

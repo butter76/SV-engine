@@ -2395,6 +2395,7 @@ inline constexpr Name CONDITION_NAMES[] = {
 inline constexpr Name RULE_NAMES[] = {
   {"", ""},
   {"gen9ou", "[Gen 9] OU"},
+  {"gen9randombattle", "[Gen 9] Random Battle"},
   {"standard", "Standard"},
   {"standardag", "Standard AG"},
   {"obtainable", "Obtainable"},
@@ -2414,6 +2415,9 @@ inline constexpr Name RULE_NAMES[] = {
   {"evasionmovesclause", "Evasion Moves Clause"},
   {"evasionabilitiesclause", "Evasion Abilities Clause"},
   {"sleepmovesclause", "Sleep Moves Clause"},
+  {"potd", "PotD"},
+  {"sleepclausemod", "Sleep Clause Mod"},
+  {"illusionlevelmod", "Illusion Level Mod"},
 };
 
 inline constexpr Name NATURE_NAMES[] = {

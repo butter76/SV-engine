@@ -101,6 +101,7 @@ inline void retarget_last_move(Ctx& c, Ref new_target) {
 }
 // Battle.hint. A hint written `once` is not written again; each such hint
 // has a bit.
+inline constexpr int HINT_ILLUSION_LEVEL_MOD = 0;
 inline void hint(Ctx& c, std::string_view text, int once_bit = -1, int side = -1) {
   if (once_bit >= 0) {
     const uint32_t bit = uint32_t{1} << (once_bit * 2 + (side < 0 ? 0 : side));

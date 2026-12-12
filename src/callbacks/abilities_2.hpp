@@ -682,7 +682,9 @@ SV_HANDLER(Ability, Illusion, onEnd) {
     p.illusion = Ref{};
     SV_ADD(c, {part::text("replace"), part::pokemon(c.b, pokemon), a2_updated_details(c.b, pokemon)});
     SV_ADD(c, {part::text("-end"), part::pokemon(c.b, pokemon), part::text("Illusion")});
-    // Illusion Level Mod is no rule of the format.
+    if (c.b.format_data().illusion_level_mod) {
+      hint(c, "Illusion Level Mod is active, so this Pokémon's true level was hidden.", HINT_ILLUSION_LEVEL_MOD);
+    }
   }
   return relay::undefined;
 }

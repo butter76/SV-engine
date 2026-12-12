@@ -148,6 +148,18 @@ inline std::optional<Team> unpack(std::string_view packed, TeamNames& names, std
   return team;
 }
 
+// The names of a team that brings none of its own, as a generated one
+// (random_teams.hpp): each Pokémon is named for its base species and is in a
+// Poké Ball, which is what `unpack` makes of such a team packed.
+inline TeamNames names_of(const Team& team) {
+  TeamNames names;
+  for (int i = 0; i < team.size; i++) {
+    names.names[size_t(i)] = std::string(SPECIES_NAMES[uint16_t(data(team.sets[size_t(i)].species).base_species)].name);
+    names.pokeballs[size_t(i)] = "pokeball";
+  }
+  return names;
+}
+
 inline std::string side_id(int side) { return side == 0 ? "p1" : "p2"; }
 
 // Where text is written: the end of a string that is given room ahead and

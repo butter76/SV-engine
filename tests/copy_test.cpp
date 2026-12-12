@@ -20,6 +20,7 @@ using namespace sv;
 namespace {
 
 struct Game {
+  uint8_t format = FORMAT_OU;
   PRNG seed;
   Team teams[2];
   showdown::TeamNames text[2];
@@ -30,7 +31,7 @@ std::vector<std::string> play(const Game& g, Battle* other, Battle* spare) {
   auto stream = std::make_unique<showdown::Stream>();
   showdown::Stream& s = *stream;
   for (int i = 0; i < 2; i++) s.names.teams[size_t(i)] = g.text[i];
-  s.start(g.seed, g.teams[0], g.teams[1]);
+  s.start(g.seed, g.teams[0], g.teams[1], g.format);
   for (const std::string& c : g.choices) {
     if (other) {
       copy_battle(*spare, s.battle);
@@ -61,7 +62,7 @@ int main(int argc, char** argv) {
   while (std::getline(in, line)) {
     if (line.starts_with("G ")) {
       games.push_back({});
-      if (!showdown::parse_seed(std::string_view(line).substr(line.rfind(' ') + 1), games.back().seed)) return 2;
+      if (!showdown::parse_game(line, games.back().format, games.back().seed)) return 2;
     } else if (line.starts_with("T p1 ") || line.starts_with("T p2 ")) {
       const int side = line[3] - '1';
       std::string error;

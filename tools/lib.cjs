@@ -9,7 +9,7 @@ const path = require('path');
 const COMMIT = 'a78551b070769eb22e5261bb220d21153bf5788c';
 // The format the engine runs. (Gen 9's Custom Game is a debug format: it writes
 // a log line for every debug() call and truncates numbers differently.)
-const FORMATS = ['gen9ou'];
+const FORMATS = ['gen9ou', 'gen9randombattle'];
 
 function showdown() {
   const root = process.env.SHOWDOWN;
@@ -159,6 +159,17 @@ function legalTeam({Teams}, rnd) {
 function teamSource(S, teams, only, focus, shape) {
   if (teams === 'random') return rnd => [randomTeam(S, rnd, only, focus, shape), randomTeam(S, rnd, only, focus, shape)];
   if (teams === 'randbats') return rnd => [legalTeam(S, rnd), legalTeam(S, rnd)];
+  // No team at all: each player brings a seed, and the battle makes the team
+  // of it (battle.ts getTeam), as it does on the ladder. Alternately `gen5,`
+  // and `sodium,` seeds.
+  if (teams === 'seeded') {
+    const seedOf = rnd => {
+      let v = 0n;
+      for (let i = 0; i < 8; i++) v = v << 16n | BigInt(rnd(65536));
+      return rnd(2) ? gen5(v >> 64n) : sodium(v);
+    };
+    return rnd => [{seed: seedOf(rnd)}, {seed: seedOf(rnd)}];
+  }
   const loaded = loadTeams(S.Teams, teams);
   return rnd => [loaded[rnd(loaded.length)], loaded[rnd(loaded.length)]];
 }
@@ -316,11 +327,20 @@ function record({Battle, Teams}, {format, seed, teams, rnd, site, turns, choices
   // A battle is given its teams packed, as a stream gives them: a set whose
   // name packs to its species' name (`Clodsire?`, `Great-Tusk`) is not the
   // same Pokémon after that as the set written out.
-  const packed = teams.map(team => Teams.pack(team));
-  teams = packed.map(text => Teams.unpack(text));
-  packed.forEach((text, i) => out.push(`T p${i + 1} ${text}`));
-  battle.setPlayer('p1', {name: 'A', team: teams[0]});
-  battle.setPlayer('p2', {name: 'B', team: teams[1]});
+  // (A player with a seed and no team is given the team the format makes of
+  // the seed: the trace has the seed, `S`, and the team the battle made.)
+  if (teams[0].seed) {
+    teams.forEach((t, i) => {
+      battle.setPlayer(`p${i + 1}`, {name: 'AB'[i], seed: t.seed});
+      out.push(`S p${i + 1} ${t.seed}`, `T p${i + 1} ${Teams.pack(battle.sides[i].team)}`);
+    });
+  } else {
+    const packed = teams.map(team => Teams.pack(team));
+    teams = packed.map(text => Teams.unpack(text));
+    packed.forEach((text, i) => out.push(`T p${i + 1} ${text}`));
+    battle.setPlayer('p1', {name: 'A', team: teams[0]});
+    battle.setPlayer('p2', {name: 'B', team: teams[1]});
+  }
   battle.sendUpdates();
 
   let updates = 0;

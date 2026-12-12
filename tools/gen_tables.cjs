@@ -447,8 +447,10 @@ files['conditions.inc'] = header('conditions') + conditions.map(c => {
       `.format = Rule::${rules.find(r => r.id === f.format.id).ident}`,
       `.rules = {${f.rules.map(r => `Rule::${rules.find(x => x.id === r.id).ident}`).join(', ')}}`,
       `.n_rules = ${f.rules.length}`,
-      flag('obtainable_abilities', f.ruleTable.has('obtainableabilities') && !f.ruleTable.has('+hackmons')),
+      // (A format that makes its own teams is never one of hacked abilities: battle.ts:1762.)
+      flag('obtainable_abilities', (f.ruleTable.has('obtainableabilities') && !f.ruleTable.has('+hackmons')) || !!f.format.team),
       flag('endless_battle_clause', f.ruleTable.has('endlessbattleclause')),
+      flag('illusion_level_mod', f.ruleTable.has('illusionlevelmod')),
       `.banned_abilities = {${banned.map(id => `Ability::${ref('ability', abilities, id)}`).join(', ')}}`,
       `.n_banned_abilities = ${banned.length}`,
     ]) + `, // ${f.format.name}`;
@@ -521,6 +523,168 @@ files['conditions.inc'] = header('conditions') + conditions.map(c => {
     Move: map(moves), Ability: map(abilities), Item: map(items), Condition: map(conditions), Rule: map(rules),
     conditionHolder: Object.fromEntries(conditions.map(c => [c.id, c.holder])),
   }));
+}
+
+// random_sets.inc: what Showdown's Gen 9 random-battle team generator
+// (data/random-battles/gen9/teams.ts, singles) reads: the sets of sets.json
+// in its order, the forms a species is given, the pool of base species the
+// team is drawn from, and what the generator asks of a move.
+{
+  const sets = require(path.join(S.root, 'dist', 'data', 'random-battles', 'gen9', 'sets.json'));
+  const ROLES = ['Bulky Support', 'Bulky Attacker', 'Fast Attacker', 'Setup Sweeper', 'Tera Blast user', 'Fast Support',
+    'Bulky Setup', 'Wallbreaker', 'Fast Bulky Setup', 'AV Pivot'];
+  const full = id => dex.species.get(id);
+  // RandomTeams.getForme: the forms one is drawn from, and whether a draw is made.
+  const formeOf = sp => {
+    if (typeof sp.battleOnly === 'string') return {list: [sp.battleOnly], draw: false};
+    if (sp.battleOnly) throw new Error(`${sp.id}: battleOnly is a list`);
+    if (sp.cosmeticFormes) return {list: [sp.name, ...sp.cosmeticFormes], draw: true};
+    if (sp.name.endsWith('-Gmax')) throw new Error(`${sp.id}: a Gigantamax form`);
+    if (['Dudunsparce', 'Maushold', 'Polteageist', 'Sinistcha', 'Zarude'].includes(sp.baseSpecies)) {
+      if (!sp.otherFormes) throw new Error(`${sp.id}: no other forms`);
+      return {list: [sp.name, ...sp.otherFormes], draw: true};
+    }
+    if (sp.baseSpecies === 'Basculin') return {list: ['Basculin', 'Basculin-Blue-Striped'], draw: true};
+    if (sp.baseSpecies === 'Magearna') return {list: ['Magearna', 'Magearna-Original'], draw: true};
+    if (sp.baseSpecies === 'Pikachu') {
+      return {list: ['', '-Original', '-Hoenn', '-Sinnoh', '-Unova', '-Kalos', '-Alola', '-Partner', '-World'].map(f => 'Pikachu' + f), draw: true};
+    }
+    return {list: [sp.name], draw: false};
+  };
+  const setRows = [], speciesRows = [], formes = [], bases = new Map(), pooled = new Set();
+  let n = 0;
+  for (const [id, entry] of Object.entries(sets)) {
+    const sp = full(id);
+    if (!sp.exists || sp.id !== id) throw new Error(`sets.json: no species ${id}`);
+    if (!entry.level) throw new Error(`sets.json: ${id} has no level`);
+    if (sp.isMega) throw new Error(`sets.json: ${id} is a Mega`);
+    const forme = formeOf(sp);
+    const required = sp.requiredItems || [];
+    if (required.length && sp.baseSpecies !== 'Arceus' && required.length !== 1) throw new Error(`${id}: ${required.length} required items`);
+    if (!bases.has(sp.baseSpecies)) bases.set(sp.baseSpecies, []);
+    bases.get(sp.baseSpecies).push(n++);
+    const gender = sp.baseSpecies === 'Greninja' ? 'M' : sp.gender || '';
+    speciesRows.push('  ' + fields([
+      `.species = Species::${ref('species', species, sp.name)}`,
+      `.base = ${[...bases.keys()].indexOf(sp.baseSpecies)}`,
+      `.level = ${entry.level}`,
+      `.first_set = ${setRows.length}`, `.n_sets = ${entry.sets.length}`,
+      `.first_forme = ${formes.length}`, `.n_formes = ${forme.list.length}`, flag('forme_draw', forme.draw),
+      `.gender = Gender::${{M: 'Male', F: 'Female', N: 'None', '': 'Either'}[gender]}`,
+      required.length ? `.required_item = Item::${ref('item', items, required[0])}` : '',
+      flag('required_item_draw', required.length && sp.baseSpecies !== 'Arceus'),
+      sp.requiredMove ? `.required_move = Move::${ref('move', moves, sp.requiredMove)}` : '',
+    ]) + `, // ${sp.name}`);
+    for (const f of forme.list) formes.push(`Species::${ref('species', species, f)}`);
+    for (const set of entry.sets) {
+      if (!ROLES.includes(set.role)) throw new Error(`${id}: role ${set.role}`);
+      const pool = set.movepool.map(m => dex.moves.get(m));
+      for (const m of pool) {
+        if (!m.exists) throw new Error(`${id}: move ${m.name}`);
+        if (m.id === 'naturepower') throw new Error(`${id}: Nature Power, which the generator reads as another move`);
+        pooled.add(m.id);
+      }
+      if (pool.length > 10 || set.abilities.length > 3 || set.teraTypes.length > 8) throw new Error(`${id}: a set too long for the table`);
+      setRows.push('  ' + fields([
+        `.role = Role::${ident(set.role)}`,
+        `.moves = {${pool.map(m => `Move::${ref('move', moves, m.id)}`).join(', ')}}`, `.n_moves = ${pool.length}`,
+        `.abilities = {${set.abilities.map(a => `Ability::${ref('ability', abilities, a)}`).join(', ')}}`, `.n_abilities = ${set.abilities.length}`,
+        `.tera = {${set.teraTypes.map(t => `Type::${ref('type', types, t)}`).join(', ')}}`, `.n_tera = ${set.teraTypes.length}`,
+      ]) + ',');
+    }
+  }
+  // getPokemonPool with nothing left out: each base species once for up to
+  // three forms, twice for up to six, three times for more (Squawkabilly once).
+  const baseRows = [], members = [], pool = [];
+  [...bases.entries()].forEach(([name, list], i) => {
+    baseRows.push(`  {${members.length}, ${list.length}}, // ${name}`);
+    members.push(...list);
+    const weight = name === 'Squawkabilly' ? 1 : Math.min(Math.ceil(list.length / 3), 3);
+    for (let k = 0; k < weight; k++) pool.push(i);
+  });
+  // The generator's own lists, read from its source: the constants at its
+  // top, and the pairs of cullMovePool. A move or species Gen 9 lacks is in
+  // no set, so it is left out of a list.
+  const source = fs.readFileSync(path.join(S.root, 'dist', 'data', 'random-battles', 'gen9', 'teams.js'), 'utf8');
+  const constant = name => {
+    const m = source.match(new RegExp(`^const ${name} = (\\[[^;]*?\\]);`, 'm'));
+    if (!m) throw new Error(`teams.js: no ${name}`);
+    return new Function(`return ${m[1]};`)();
+  };
+  const LISTS = Object.fromEntries(['RECOVERY_MOVES', 'CONTRARY_MOVES', 'PHYSICAL_SETUP', 'SPECIAL_SETUP', 'MIXED_SETUP', 'SPEED_SETUP',
+    'SETUP', 'SPEED_CONTROL', 'NO_STAB', 'HAZARDS', 'PROTECT_MOVES', 'PIVOT_MOVES', 'MOVE_PAIRS', 'PRIORITY_POKEMON', 'NO_LEAD_POKEMON',
+    'DEFENSIVE_TERA_BLAST_USERS'].map(name => [name, constant(name)]));
+  const STATUS = ['<status>'];
+  const pairsText = source.match(/const incompatiblePairs = (\[[\s\S]*?\n    \]);/);
+  if (!pairsText) throw new Error('teams.js: no incompatiblePairs');
+  const moveLists = ['RECOVERY_MOVES', 'CONTRARY_MOVES', 'PHYSICAL_SETUP', 'SPECIAL_SETUP', 'MIXED_SETUP', 'SPEED_SETUP', 'SETUP',
+    'SPEED_CONTROL', 'NO_STAB', 'HAZARDS', 'PROTECT_MOVES', 'PIVOT_MOVES'];
+  const pairs = new Function('statusMoves', ...moveLists, `return ${pairsText[1]};`)(STATUS, ...moveLists.map(n => LISTS[n]));
+  const inList = name => m => LISTS[name].includes(m.id);
+
+  // What queryMoves and the rest ask of a move, a bit each.
+  const TRAITS = {
+    RECOVERY: inList('RECOVERY_MOVES'), CONTRARY: inList('CONTRARY_MOVES'), PHYSICAL_SETUP: inList('PHYSICAL_SETUP'),
+    SPECIAL_SETUP: inList('SPECIAL_SETUP'), MIXED_SETUP: inList('MIXED_SETUP'), SPEED_SETUP: inList('SPEED_SETUP'),
+    SETUP: inList('SETUP'), SPEED_CONTROL: inList('SPEED_CONTROL'), NO_STAB: inList('NO_STAB'), HAZARD: inList('HAZARDS'),
+    PIVOT: inList('PIVOT_MOVES'),
+    FIXED: m => m.damage || m.damageCallback,
+    WEAK: m => m.basePower && m.basePower <= 60,
+    FIVE_HITS: m => m.multihit && Array.isArray(m.multihit) && m.multihit[1] === 5,
+    RECOIL: m => m.recoil || m.hasCrashDamage,
+    DRAIN: m => m.drain,
+    POWER: m => m.basePower || m.basePowerCallback,
+    BITE: m => m.flags['bite'],
+    PUNCH: m => m.flags['punch'],
+    SOUND: m => m.flags['sound'],
+    PRIORITY: m => m.priority > 0,
+    SECONDARY: m => m.secondary || m.hasSheerForceBoost,
+    INACCURATE: m => m.accuracy && m.accuracy !== true && m.accuracy < 90,
+  };
+  const traitNames = Object.keys(TRAITS);
+  const traits = moves.map(m => {
+    const real = dex.moves.get(m.id);
+    if (!real.exists) return 0;
+    return traitNames.reduce((bits, name, i) => bits | (TRAITS[name](real) ? 1 << i : 0), 0);
+  });
+  const chunks = (list, size) => {
+    const out = [];
+    for (let i = 0; i < list.length; i += size) out.push('  ' + list.slice(i, i + size).join(', ') + ',');
+    return out.join('\n');
+  };
+  // The Status moves in the dex's order, the order cullMovePool goes through them in.
+  const status = dex.moves.all().filter(m => m.category === 'Status' && pooled.has(m.id)).map(m => m.id);
+  // The pairs, each side a run of PAIR_MOVES.
+  const pairMoves = [], pairRows = [];
+  const run = side => {
+    const list = side === STATUS ? status : (Array.isArray(side) ? side : [side]).filter(id => at.move.has(id));
+    const first = pairMoves.length;
+    pairMoves.push(...list.map(id => `Move::${ref('move', moves, id)}`));
+    return `${first}, ${list.length}`;
+  };
+  for (const [a, b] of pairs) pairRows.push(`  {${run(a)}, ${run(b)}},`);
+  const speciesList = name => LISTS[name].filter(id => at.species.has(id)).map(id => `Species::${ref('species', species, id)}`);
+  const movePairs = LISTS.MOVE_PAIRS.map(([a, b]) => `  {Move::${ref('move', moves, a)}, Move::${ref('move', moves, b)}},`);
+  files['random_sets.inc'] = header('the random-battle sets and what the team generator asks of a move') + [
+    traitNames.map((name, i) => `inline constexpr uint32_t TRAIT_${name} = ${1 << i};`).join('\n') + '\n',
+    `inline constexpr uint32_t MOVE_TRAITS[MOVES] = {\n  0,\n${chunks(traits, 20)}\n};\n`,
+    '// Moves that go together (MOVE_PAIRS).',
+    `inline constexpr std::array<Move, 2> MOVE_PAIRS[] = {\n${movePairs.join('\n')}\n};\n`,
+    '// Moves that do not go together (cullMovePool\'s incompatiblePairs): each side a run of PAIR_MOVES.',
+    `inline constexpr Move PAIR_MOVES[] = {\n${chunks(pairMoves, 8)}\n};\n`,
+    `inline constexpr IncompatiblePair INCOMPATIBLE_PAIRS[] = {\n${pairRows.join('\n')}\n};\n`,
+    `inline constexpr Species PRIORITY_POKEMON[] = {${speciesList('PRIORITY_POKEMON').join(', ')}};`,
+    `inline constexpr Species NO_LEAD_POKEMON[] = {${speciesList('NO_LEAD_POKEMON').join(', ')}};`,
+    `inline constexpr Species DEFENSIVE_TERA_BLAST_USERS[] = {${speciesList('DEFENSIVE_TERA_BLAST_USERS').join(', ')}};\n`,
+    `inline constexpr SetData SETS[] = {\n${setRows.join('\n')}\n};\n`,
+    `inline constexpr Species FORMES[] = {\n${chunks(formes, 6)}\n};\n`,
+    `inline constexpr SpeciesSets SPECIES_SETS[] = {\n${speciesRows.join('\n')}\n};\n`,
+    '// A base species: where its entries of SPECIES_SETS are in BASE_MEMBERS, and how many.',
+    `inline constexpr BaseSpecies BASES[] = {\n${baseRows.join('\n')}\n};\n`,
+    `inline constexpr uint16_t BASE_MEMBERS[] = {\n${chunks(members, 24)}\n};\n`,
+    '// The pool a team is drawn from: places in BASES.',
+    `inline constexpr uint16_t POOL[] = {\n${chunks(pool, 24)}\n};\n`,
+  ].join('\n');
 }
 
 if (unknown.length) {

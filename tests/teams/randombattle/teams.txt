@@ -1,0 +1,200 @@
+=== sleep a ===
+
+Breloom @ Leftovers
+Ability: Effect Spore
+Level: 84
+- Spore
+- Mach Punch
+- Rest
+- Sleep Talk
+
+Amoonguss @ Black Sludge
+Ability: Regenerator
+Level: 82
+- Spore
+- Yawn
+- Giga Drain
+- Rest
+
+Hatterene @ Leftovers
+Ability: Magic Bounce
+Level: 86
+- Yawn
+- Psychic
+- Rest
+- Sleep Talk
+
+Meloetta @ Leftovers
+Ability: Serene Grace
+Level: 80
+- Relic Song
+- Sing
+- Psychic
+- Rest
+
+Blissey @ Leftovers
+Ability: Natural Cure
+Level: 90
+- Sing
+- Seismic Toss
+- Rest
+- Heal Bell
+
+Zoroark @ Life Orb
+Ability: Illusion
+Level: 60
+- Hypnosis
+- Dark Pulse
+- Rest
+- U-turn
+
+
+=== sleep b ===
+
+Smeargle @ Focus Sash
+Ability: Own Tempo
+Level: 95
+- Spore
+- Dark Void
+- Sing
+- Rest
+
+Sneasler @ Leftovers
+Ability: Poison Touch
+Level: 76
+- Dire Claw
+- Rest
+- Sleep Talk
+- Close Combat
+
+Darkrai @ Leftovers
+Ability: Bad Dreams
+Level: 78
+- Dark Void
+- Hypnosis
+- Dark Pulse
+- Rest
+
+Zoroark-Hisui @ Leftovers
+Ability: Illusion
+Level: 70
+- Hypnosis
+- Shadow Ball
+- Rest
+- U-turn
+
+Komala @ Leftovers
+Ability: Comatose
+Level: 92
+- Yawn
+- Sleep Talk
+- Rapid Spin
+- U-turn
+
+Gardevoir @ Leftovers
+Ability: Synchronize
+Level: 99
+- Hypnosis
+- Skill Swap
+- Rest
+- Moonblast
+
+
+=== illusion a ===
+
+Zoroark @ Leftovers
+Ability: Illusion
+Level: 55
+- Night Daze
+- Flamethrower
+- U-turn
+- Spore
+
+Zoroark-Hisui @ Leftovers
+Ability: Illusion
+Level: 71
+- Shadow Ball
+- Hyper Voice
+- U-turn
+- Sleep Powder
+
+Zorua @ Eviolite
+Ability: Illusion
+Level: 33
+- Dark Pulse
+- U-turn
+- Yawn
+- Rest
+
+Ditto @ Choice Scarf
+Ability: Imposter
+Level: 87
+- Transform
+
+Mew (M) @ Leftovers
+Ability: Synchronize
+Level: 100
+Shiny: Yes
+- Transform
+- Skill Swap
+- Gastro Acid
+- Spore
+
+Snorlax (F) @ Chesto Berry
+Ability: Thick Fat
+Level: 82
+- Rest
+- Body Slam
+- Sleep Talk
+- Yawn
+
+
+=== illusion b ===
+
+Zoroark-Hisui @ Life Orb
+Ability: Illusion
+Level: 98
+- Bitter Malice
+- Hyper Voice
+- U-turn
+- Hypnosis
+
+Weezing-Galar @ Black Sludge
+Ability: Neutralizing Gas
+Level: 88
+- Strange Steam
+- Toxic Spikes
+- Defog
+- Rest
+
+Zoroark @ Focus Sash
+Ability: Illusion
+Level: 64
+- Knock Off
+- Sludge Bomb
+- Rest
+- Sleep Talk
+
+Greninja-Bond @ Life Orb
+Ability: Battle Bond
+Level: 80
+- Water Shuriken
+- Dark Pulse
+- U-turn
+- Spikes
+
+Vivillon-Fancy @ Leftovers
+Ability: Compound Eyes
+Level: 86
+- Sleep Powder
+- Hurricane
+- Quiver Dance
+- Rest
+
+Slowking (F) @ Leftovers
+Ability: Regenerator
+Level: 100
+- Yawn
+- Scald
+- Slack Off
+- Chilly Reception

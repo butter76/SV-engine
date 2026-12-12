@@ -178,8 +178,10 @@ struct Stream {
     });
   }
 
-  // `>start`, `>player p1` and `>player p2` written as one chunk.
-  void start(const PRNG& prng, const Team& p1, const Team& p2) {
+  // `>start`, `>player p1` and `>player p2` written as one chunk. `format`
+  // is a place in FORMATS: FORMAT_OU or FORMAT_RANDOM_BATTLE.
+  void start(const PRNG& prng, const Team& p1, const Team& p2, uint8_t format = FORMAT_OU) {
+    battle.format = format;
     battle.prng = prng;
     construct(ctx);
     set_player(ctx, 0, p1);
@@ -333,6 +335,19 @@ inline bool parse_seed(std::string_view text, PRNG& prng) {
   if (n != 4) return false;
   prng = PRNG::gen5(seed);
   return true;
+}
+
+// A trace's `G <format> <seed>` line (tools/trace.cjs): the format's place
+// in FORMATS and the seed. False for a format the engine does not run or
+// for what is no seed.
+inline bool parse_game(std::string_view line, uint8_t& format, PRNG& prng) {
+  if (!line.starts_with("G ")) return false;
+  const size_t space = line.rfind(' ');
+  if (space < 2) return false;
+  const int index = format_index(line.substr(2, space - 2));
+  if (index < 0) return false;
+  format = uint8_t(index);
+  return parse_seed(line.substr(space + 1), prng);
 }
 
 } // namespace sv::showdown

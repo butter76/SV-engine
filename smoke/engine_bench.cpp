@@ -30,6 +30,7 @@ using namespace sv;
 namespace {
 
 struct Game {
+  uint8_t format = FORMAT_OU;
   PRNG seed;
   // The teams as the engine takes them, made before the clock starts: turning
   // Showdown's packed text into sets is not the engine's work.
@@ -51,6 +52,7 @@ void play_alone(const Game& g, Count& n, int keep = 0, bool quiet = false) {
   s.out.draws = nullptr;
   s.out.quiet = quiet;
   s.battle.prng = g.seed;
+  s.battle.format = g.format;
   construct(s.ctx);
   set_player(s.ctx, 0, g.teams[0]);
   set_player(s.ctx, 1, g.teams[1]);
@@ -73,7 +75,7 @@ void play_text(const Game& g, Count& n, bool joined = false) {
   showdown::Stream s;
   s.joined = joined;
   for (int i = 0; i < 2; i++) s.names.teams[size_t(i)] = g.text[i];
-  s.start(g.seed, g.teams[0], g.teams[1]);
+  s.start(g.seed, g.teams[0], g.teams[1], g.format);
   for (const std::string& c : g.choices) {
     const size_t lines = s.out.log.size();
     const uint16_t turn = s.battle.turn;
@@ -106,7 +108,7 @@ int main(int argc, char** argv) {
   while (std::getline(in, line)) {
     if (line.starts_with("G ")) {
       games.push_back({});
-      if (!showdown::parse_seed(std::string_view(line).substr(line.rfind(' ') + 1), games.back().seed)) {
+      if (!showdown::parse_game(line, games.back().format, games.back().seed)) {
         std::fprintf(stderr, "not a seed: %s\n", line.c_str());
         return 2;
       }

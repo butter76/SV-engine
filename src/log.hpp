@@ -212,7 +212,9 @@ inline Part details(const Battle& b, Ref r) {
   const Pokemon& seen = p.illusion ? b.at(p.illusion) : p;
   Part out;
   out.kind = Part::Kind::Details, out.shiny = seen.set.shiny, out.status = p.status;
-  out.level = p.level, out.gender = seen.gender, out.tera = p.terastallized;
+  // Under Illusion Level Mod the level shown is that of the disguise.
+  out.level = p.illusion && b.format_data().illusion_level_mod ? seen.level : p.level;
+  out.gender = seen.gender, out.tera = p.terastallized;
   // An Illusion's details are made anew from its species as it is now.
   out.big.who = {r, p.illusion ? p.illusion : r, p.illusion ? seen.species : p.details_species, p.hp, p.maxhp};
   return out;

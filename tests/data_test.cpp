@@ -8,6 +8,7 @@
 // Usage: data_test FIXTURE
 
 #include <algorithm>
+#include <cctype>
 #include <charconv>
 #include <concepts>
 #include <cstdio>
@@ -16,6 +17,7 @@
 #include <vector>
 
 #include "data.hpp"
+#include "random_teams.hpp"
 
 using namespace sv;
 
@@ -216,7 +218,7 @@ int main(int argc, char** argv) {
     for (int k = 0; k < f.n_banned_abilities; k++) banned.push_back(str(ABILITY_NAMES[uint16_t(f.banned_abilities[size_t(k)])].id));
     std::sort(banned.begin(), banned.end());
     lines.push_back(join({"format", num(i), str(RULE_NAMES[uint8_t(f.format)].id), list(rules),
-                          bit(f.obtainable_abilities) + bit(f.endless_battle_clause), list(banned)}));
+                          bit(f.obtainable_abilities) + bit(f.endless_battle_clause) + bit(f.illusion_level_mod), list(banned)}));
   }
   for (int i = 1; i < RULES; i++) lines.push_back("name rule " + str(RULE_NAMES[i].id) + " " + str(RULE_NAMES[i].name));
 
@@ -225,6 +227,28 @@ int main(int argc, char** argv) {
     const Name* names[] = {MOVE_NAMES, ABILITY_NAMES, ITEM_NAMES, CONDITION_NAMES, RULE_NAMES};
     lines.push_back(join({h.handled ? "handler" : "rank", KIND[uint8_t(h.kind)], str(names[uint8_t(h.kind)][h.id].id),
                           str(CALLBACK_NAMES[uint8_t(h.callback)]), rank(h.order), rank(h.priority), rank(h.sub_order)}));
+  }
+
+  // The random-battle sets.
+  for (size_t i = 0; i < std::size(random_battle::SPECIES_SETS); i++) {
+    const random_battle::SpeciesSets& e = random_battle::SPECIES_SETS[i];
+    std::vector<std::string> formes;
+    for (int k = 0; k < e.n_formes; k++) formes.push_back(id(SPECIES_NAMES, random_battle::FORMES[e.first_forme + k]));
+    static constexpr const char* GENDER[] = {"-", "M", "F", "N"};
+    lines.push_back(join({"randomset", num(i), id(SPECIES_NAMES, e.species), num(e.level), list(formes), bit(e.forme_draw),
+                          GENDER[uint8_t(e.gender)], id(ITEM_NAMES, e.required_item), bit(e.required_item_draw), id(MOVE_NAMES, e.required_move)}));
+    for (int k = 0; k < e.n_sets; k++) {
+      const random_battle::SetData& set = random_battle::SETS[e.first_set + k];
+      std::vector<std::string> moves, abilities, tera;
+      for (int m = 0; m < set.n_moves; m++) moves.push_back(id(MOVE_NAMES, set.moves[size_t(m)]));
+      for (int m = 0; m < set.n_abilities; m++) abilities.push_back(id(ABILITY_NAMES, set.abilities[size_t(m)]));
+      for (int m = 0; m < set.n_tera; m++) tera.push_back(id(TYPE_NAMES, set.tera[size_t(m)]));
+      std::string role;
+      for (const char ch : random_battle::ROLE_NAMES[size_t(set.role)]) {
+        if (ch != ' ') role += char(std::tolower(static_cast<unsigned char>(ch)));
+      }
+      lines.push_back(join({"randomset-set", num(i), num(k), role, list(moves), list(abilities), list(tera)}));
+    }
   }
 
   differences += check_map("a move's condition", detail::CONDITION_OF_MOVE, MOVE_NAMES, CONDITION_NAMES);

@@ -12,12 +12,18 @@ written by hand against a checklist, and recorded Showdown games replayed
 line by line as the test.
 
 Status (2026-11-28): every callback a Gen 9 singles battle can run is ported
-(1,569 of the checklist's 1,579; the ten left belong to Dynamax, a Z-Move's
+(1,573 of the checklist's 1,583; the ten left belong to Dynamax, a Z-Move's
 effect and Silvally). Of 1,266,000 fresh games recorded from Showdown and
 checked against the last commit of the engine, every one matched to the end:
 each draw, each log line, each request, each refused choice. The runs before
 them found one game in about 300,000 that differed, each of which is fixed
 and kept as a test.
+
+2026-12-12: `[Gen 9] Random Battle` is the engine's second format, and
+Showdown's generator of its teams is ported (`src/random_teams.hpp`): of
+2,620,000 seeds it made the team Showdown made of every one, and 233,000
+fresh games under the format matched to the end, 40,000 of them from the
+players' seeds alone.
 
 ## What has to be ported
 
@@ -30,7 +36,7 @@ From the pinned Showdown (`tools/dump_dex.cjs`, the checklist in
 | Abilities | 311 | 300 | 502 | 3,276 |
 | Items | 249 | 170 | 317 | 1,233 |
 | Conditions | 45 | 44 | 152 | 942 |
-| Format and rules (`gen9ou`) | 20 | 13 | 15 | 134 |
+| Formats and rules (`gen9ou`, `gen9randombattle`) | 24 | 16 | 19 | 161 |
 | The simulator's core (all generations, doubles included) | | | | about 10,000 |
 
 - **Gen 9 is Showdown's base data.** No mod is resolved, as Gen 3's had to
@@ -56,10 +62,28 @@ From the pinned Showdown (`tools/dump_dex.cjs`, the checklist in
 
 ## Scope
 
-- **The format is `[Gen 9] OU`** (`gen9ou`): Team Preview, HP Percentage Mod,
-  Cancel Mod, the Endless Battle Clause, Terastallization. No team is
-  validated: a battle takes any team, legal or not, as Showdown's simulator
-  does once it is past the validator.
+- **Two formats** (`FORMATS`, picked by `Battle::format` before the battle
+  is made; `Stream::start` takes it, and `FORMAT_OU` is what it is given no
+  other):
+  - **`[Gen 9] OU`** (`gen9ou`): Team Preview, HP Percentage Mod, Cancel Mod,
+    the Endless Battle Clause, Terastallization. It has no Sleep Clause Mod:
+    its Sleep Moves Clause is the validator's.
+  - **`[Gen 9] Random Battle`** (`gen9randombattle`): no Team Preview (the
+    first Pokémon of each team leads), HP Percentage Mod, Cancel Mod, Sleep
+    Clause Mod (a second foe is not put to sleep while one sleeps by the
+    side's doing) and Illusion Level Mod (an Illusion shows the level of what
+    it is disguised as), and no Endless Battle Clause.
+
+  No team is validated: a battle takes any team, legal or not, under either
+  format, as Showdown's simulator does once it is past the validator.
+- **Random Battle's teams are made here** (`random_battle::random_team`,
+  `src/random_teams.hpp`): Showdown's `RandomTeams.randomTeam` for Gen 9
+  singles, function for function, drawing from a generator of its own as
+  Showdown's does (the player's seed), so that a seed gives the team it
+  gives there. The sets (`sets.json`, 509 species) and the generator's own
+  lists of moves and species are generated into `src/data/random_sets.inc`.
+  What the generator has for doubles, for Monotype and the like, and for
+  other generations is left out.
 - **Singles.** One active Pokémon a side. Where Showdown keeps a list of
   targets the engine keeps one; redirection, spread damage and allies do not
   exist.
@@ -202,7 +226,10 @@ draws, the log text, and the requests and errors, refused choices included.
 Odd games have a `gen5,` seed and even ones a `sodium,` seed. Players pick
 who leads at Team Preview, and Terastallize when offered about as often as
 not. Teams are of anything Gen 9 has (`--teams random`), Showdown's own
-random-battle sets (`--teams randbats`), or files of exported teams.
+random-battle sets (`--teams randbats`), or files of exported teams; or the
+players bring a seed each and no team (`--teams seeded`), Showdown makes the
+teams of the seeds, and the engine must make the same ones before it plays
+the same game. `--format` picks the format, `gen9ou` unless given.
 
 A game that reaches something not ported stops, named by what stopped it,
 after everything before it was compared; it is counted apart, never as a
@@ -213,7 +240,7 @@ What `ctest` runs, from fixtures kept in the repository:
 | Test | What it holds |
 |---|---|
 | `prng` | both generators on a fixed script of calls, against Showdown's own |
-| `data` | the generated tables against 7,587 lines of facts read from Showdown (`tests/fixtures/tables.txt`) |
+| `data` | the generated tables, the random-battle sets among them, against 8,984 lines of facts read from Showdown (`tests/fixtures/tables.txt`) |
 | `export` | exported team text against what Showdown packs of it |
 | `trace_draws` | every draw of 40 games, replayed from the seed |
 | `replay_openings` | 200 games up to the first choice |
@@ -225,10 +252,13 @@ What `ctest` runs, from fixtures kept in the repository:
 | `replay_forced` | 3 of those games that are ended from outside: a forced win, a tie, a loss |
 | `replay_endless` | 4 games of berry-cycling teams that the Endless Battle Clause ends: for one side, for the other, as a tie |
 | `replay_regressions` | the 7 whole games that once differed |
-| `masks_random`, `masks_targeted`, `masks_wild`, `masks_regressions` | the same games with `SV_CHECK_MASKS`: no event that the masks end early had a handler |
-| `quiet_random`, `quiet_targeted`, `quiet_scenarios` | `Out::quiet`: the games played with the log and without are at the same place after every choice (the generator, the requests, every Pokémon's HP, status, item, boosts, volatiles and PP) |
-| `joined_random`, `joined_wild`, `joined_forced` | `Stream::joined`: the text written into one string is the lines, each ended by a newline |
-| `copy_random`, `copy_targeted`, `copy_scenarios` | `copy_battle`: the games played again with the battle copied out and back before every choice, over the battle of another game; every line of text the same |
+| `replay_randombattle`, `replay_randombattle_rules`, `replay_randombattle_wild` | under `gen9randombattle`: 5 whole games of Showdown's sets; 10 games of 40 turns between the teams of `tests/teams/randombattle`, written for Sleep Clause Mod and Illusion Level Mod; 12 games of 25 turns with wild choices and teams of odd shapes |
+| `replay_randombattle_seeded` | 4 whole games in which the players bring seeds and no teams: the engine makes the teams Showdown made and plays the same game |
+| `random_teams` | the team generator on 1,000 seeds, half of each kind: every set and its role as Showdown's generator made them (`tests/fixtures/random-teams-1000.txt`) |
+| `masks_random`, `masks_targeted`, `masks_wild`, `masks_regressions`, `masks_randombattle_rules`, `masks_randombattle_wild` | the same games with `SV_CHECK_MASKS`: no event that the masks end early had a handler |
+| `quiet_random`, `quiet_targeted`, `quiet_scenarios`, `quiet_randombattle` | `Out::quiet`: the games played with the log and without are at the same place after every choice (the generator, the requests, every Pokémon's HP, status, item, boosts, volatiles and PP) |
+| `joined_random`, `joined_wild`, `joined_forced`, `joined_randombattle` | `Stream::joined`: the text written into one string is the lines, each ended by a newline |
+| `copy_random`, `copy_targeted`, `copy_scenarios`, `copy_randombattle` | `copy_battle`: the games played again with the battle copied out and back before every choice, over the battle of another game; every line of text the same |
 
 `tests/teams/` holds, beside the sample OU teams, a directory of teams for
 each batch of handlers: sets written so that every handler of the batch has a
@@ -313,6 +343,26 @@ point 17), with the log kept: 200,000 more, none differing (80,000 of random
 teams, 40,000 with `--wild`, `--shape` and `SV_CHECK_MASKS`, 30,000 of
 random-battle sets, 16,000 of OU teams and 34,000 of the scenario and
 berry-cycling teams with `SV_CHECK_MASKS`).
+
+With `[Gen 9] Random Battle` added (2026-12-12), the stored sets and 60,000
+games of random choices under OU were as before, and 20,000 fresh OU games
+of random teams matched. Under the new format, every game whole:
+
+| Teams, under `gen9randombattle` | Games | Lines compared | Differing |
+|---|---|---|---|
+| Showdown's random-battle sets (`--teams randbats`) | 60,000 | 79,292,854 | 0 |
+| The players' seeds alone, the teams made on both sides (`--teams seeded`) | 40,000 | 52,763,097 | 0 |
+| Anything Gen 9 has (`--teams random`) | 60,000 | 73,529,000 | 0 |
+| The same with `--wild 6 --shape 1` and `SV_CHECK_MASKS` | 30,000 | 19,213,523 | 0 |
+| Showdown's sets with `--wild 6` and `SV_CHECK_MASKS` | 20,000 | 27,121,470 | 0 |
+| The teams of `tests/teams/randombattle` | 3,000 | 12,507,747 | 0 |
+
+The team generator by itself (`tools/random_teams_ref.cjs`, which writes
+what Showdown's generator makes of each seed, and `tests/random_teams_test.cpp`):
+2,620,000 seeds, half `gen5,` and half `sodium,`, every team the same in
+every set and role. Showdown's generator threw for none of them; where it
+would (a species with no set that fits), `random_team` throws
+`random_battle::Failure`.
 
 Before them, on the engine as it then was: 2,200,000 games of random teams,
 of which seven differed (see below); 275,000 of random-battle sets and
@@ -480,7 +530,7 @@ The Node tools need `SHOWDOWN`, a built checkout of the pinned commit:
 | Tool | What it does |
 |---|---|
 | `tests/replay.cpp` (`replay FILE [--complete]`) | compares a recorded trace with the engine, line by line; `-` reads a pipe. `replay_masks` is the same built with `SV_CHECK_MASKS` |
-| `tools/trace.cjs` | records games (`--teams DIR`, `random` or `randbats`, `--only FILE`, `--focus FILE`, `--out FILE` or `-`, `--games`, `--first`, `--list FILE`, `--turns N`, `--choices switch` or `move`, `--wild N`, `--shape 1`, `--opening 1`, `--brief 1`, `--sites 1`) |
+| `tools/trace.cjs` | records games (`--format ID`, `--teams DIR`, `random`, `randbats` or `seeded`, `--only FILE`, `--focus FILE`, `--out FILE` or `-`, `--games`, `--first`, `--list FILE`, `--turns N`, `--choices switch` or `move`, `--wild N`, `--shape 1`, `--opening 1`, `--brief 1`, `--sites 1`) |
 | `tools/soak.cjs` | records and checks games through a pipe, in parallel (`--replay PATH` picks the checker) |
 | `tools/dump_dex.cjs` | the data as JSON and the checklist, to `build/dex/` |
 | `tools/gen_tables.cjs` | writes `src/data/`; stops on a field it has no place for |
@@ -488,6 +538,7 @@ The Node tools need `SHOWDOWN`, a built checkout of the pinned commit:
 | `tools/blocks.cjs` | merges V8's block coverage of recorder runs (`NODE_V8_COVERAGE=DIR`) and prints the blocks of Showdown's code that never ran |
 | `tools/coverage.cjs` | counts runs of each checklist function on Showdown's side over the same games |
 | `tools/tables_ref.cjs` | writes `tests/fixtures/tables.txt`, the facts `tests/data_test.cpp` holds the tables to |
+| `tools/random_teams_ref.cjs` | writes what Showdown's random-battle generator makes of seeds (`--teams N --first K`): what `tests/random_teams_test.cpp` compares with |
 | `tools/teams_ref.cjs` | packs a file of exported teams as Showdown does: what `tests/export_test.cpp` compares with |
 | `smoke/engine_bench.cpp` (`engine_bench FILE [REPEATS] [alone\|text\|assigned\|copied\|quiet\|joined]`) | how fast the engine plays the choices of a recorded trace: alone, with Showdown's text, alone with the battle kept at every choice by assignment or by `copy_battle`, alone with no log kept, and with the text written into one string |
 | `smoke/engine_fuzz.cpp` (`engine_fuzz FIRST COUNT FILE...`) | a hash of all the text of games of random choices, to compare between two builds of the engine |

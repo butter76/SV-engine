@@ -21,6 +21,7 @@
 #include <map>
 #include <string>
 
+#include "random_teams.hpp"
 #include "showdown/stream.hpp"
 #include "view.hpp"
 
@@ -29,8 +30,10 @@ using namespace sv;
 namespace {
 
 struct Game {
+  std::string format; // `gen9ou`
   std::string seed;
   std::string teams[2];
+  std::string team_seeds[2]; // `S p1 <seed>`: the player brought a seed and no team
   std::vector<std::string> lines; // everything after the teams
   uint64_t line = 0;
   std::string number; // from the `# game K` comment before it, if there was one
@@ -58,6 +61,8 @@ void check(const Game& g, Tally& t) {
   stream.names.players = {"A", "B"}; // as tools/lib.cjs names them
   PRNG seed;
   if (!showdown::parse_seed(g.seed, seed)) return fail(g, t, 0, "a seed", g.seed);
+  const int format = format_index(g.format);
+  if (format < 0) return fail(g, t, 0, "a format the engine runs", g.format);
   Team teams[2];
   for (int side = 0; side < 2; side++) {
     std::string error;
@@ -68,6 +73,26 @@ void check(const Game& g, Tally& t) {
       return;
     }
     teams[side] = *team;
+    // A player who brought a seed and no team: the team is the engine's to
+    // make, and must be the one Showdown made, which the trace has.
+    if (!g.team_seeds[side].empty()) {
+      PRNG own;
+      if (!showdown::parse_seed(g.team_seeds[side], own)) return fail(g, t, 0, "a seed", g.team_seeds[side]);
+      const Team made = random_battle::random_team(own).team;
+      const showdown::TeamNames names = showdown::names_of(made);
+      bool same = made.size == team->size;
+      for (int i = 0; same && i < made.size; i++) {
+        const Set& a = made.sets[size_t(i)];
+        const Set& b = team->sets[size_t(i)];
+        same = a.species == b.species && a.level == b.level && a.gender == b.gender && a.happiness == b.happiness && a.item == b.item &&
+               a.ability == b.ability && a.moves == b.moves && a.nature == b.nature && a.evs == b.evs && a.ivs == b.ivs &&
+               a.tera_type == b.tera_type && a.shiny == b.shiny && names.names[size_t(i)] == stream.names.teams[side].names[size_t(i)] &&
+               names.pokeballs[size_t(i)] == stream.names.teams[side].pokeballs[size_t(i)];
+      }
+      if (!same) return fail(g, t, 0, "the team of the seed " + g.team_seeds[side], g.teams[side]);
+      teams[side] = made;
+      stream.names.teams[side] = names;
+    }
   }
 
   // The engine's lines are compared as they come; where it has no more, the
@@ -98,7 +123,7 @@ void check(const Game& g, Tally& t) {
     return true;
   };
   try {
-    stream.start(seed, teams[0], teams[1]);
+    stream.start(seed, teams[0], teams[1], uint8_t(format));
     while (compare() && want < g.lines.size()) {
       const std::string& next = g.lines[want];
       if (next.starts_with("x ")) {
@@ -178,10 +203,13 @@ int main(int argc, char** argv) {
       g.line = n;
       g.number = number;
       g.seed = line.substr(line.rfind(' ') + 1);
+      g.format = line.substr(2, line.rfind(' ') - 2);
     } else if (line.starts_with("T p1 ")) {
       g.teams[0] = line.substr(5);
     } else if (line.starts_with("T p2 ")) {
       g.teams[1] = line.substr(5);
+    } else if (line.starts_with("S p1 ") || line.starts_with("S p2 ")) {
+      g.team_seeds[line[3] - '1'] = line.substr(5);
     } else if (line == "E") {
       check(g, t);
     } else if (line.starts_with("d ")) {
