@@ -30,6 +30,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <span>
@@ -791,12 +792,43 @@ constexpr Item get_item(Build& b, Ability ability) {
   return Item::Leftovers;
 }
 
+// The HP EVs of a set at a level: as many switches into Stealth Rock as can
+// be had, and the HP that Substitute, Belly Drum and a Sitrus Berry want.
+// `species` is the set's species of sets.json, whose base HP and types
+// randomSet reads, whatever form the set is given as. Nothing is drawn.
+constexpr uint8_t hp_evs(Species species, int level, const MoveList& moves, Item item, Ability ability) {
+  const int base_hp = data(species).base[size_t(Stat::Hp)];
+  const bool sr_immune = ability == Ability::MagicGuard || item == Item::HeavyDutyBoots;
+  int sr_weakness = sr_immune ? 0 : effectiveness(Type::Rock, species);
+  // One that crashes wants an odd HP, to live through two misses. (Jump Kick is no move of Gen 9.)
+  if (moves.has(Move::AxeKick) || moves.has(Move::HighJumpKick) || moves.has(Move::SupercellSlam)) sr_weakness = 2;
+  int evs = 85;
+  while (evs > 1) {
+    const int hp = (2 * base_hp + 31 + evs / 4 + 100) * level / 100 + 10;
+    if ((moves.has(Move::Substitute) && item == Item::SitrusBerry) || species == Species::Minior) {
+      if (hp % 4 == 0) break;
+    } else if ((moves.has(Move::BellyDrum) || moves.has(Move::FilletAway) || moves.has(Move::ShedTail)) &&
+               (item == Item::SitrusBerry || ability == Ability::Gluttony)) {
+      if (hp % 2 == 0) break;
+    } else if (moves.has(Move::Substitute) && moves.has(Move::Endeavor)) {
+      if (hp % 4 > 0) break;
+    } else {
+      if (sr_weakness <= 0 || ability == Ability::Regenerator || item == Item::Leftovers || item == Item::LifeOrb) break;
+      if (item != Item::SitrusBerry && hp % (4 / sr_weakness) > 0) break;
+      if (item == Item::SitrusBerry && hp % (4 / sr_weakness) == 0) break;
+    }
+    evs -= 4;
+  }
+  return uint8_t(evs);
+}
+
 // A set as randomSet returns it: the engine's set, and what the team's
 // bookkeeping asks of it.
 struct Made {
   Set set;
   Role role = Role::BulkySupport;
   MoveList moves;
+  Species species = Species::None; // its species of sets.json, which a form may not be
 };
 
 // randomSet.
@@ -834,31 +866,8 @@ constexpr Made random_set(PRNG& prng, const SpeciesSets& entry, const Details& t
   const Item item = priority.decided ? priority.item : get_item(b, ability);
   const int level = entry.level;
 
-  // The HP EVs: as many switches into Stealth Rock as can be had, and the
-  // HP that Substitute, Belly Drum and a Sitrus Berry want.
   std::array<uint8_t, 6> evs{85, 85, 85, 85, 85, 85}, ivs{31, 31, 31, 31, 31, 31};
-  const bool sr_immune = ability == Ability::MagicGuard || item == Item::HeavyDutyBoots;
-  int sr_weakness = sr_immune ? 0 : effectiveness(Type::Rock, species);
-  // One that crashes wants an odd HP, to live through two misses. (Jump Kick is no move of Gen 9.)
-  if (moves.has(Move::AxeKick) || moves.has(Move::HighJumpKick) || moves.has(Move::SupercellSlam)) sr_weakness = 2;
-  int hp_evs = 85;
-  while (hp_evs > 1) {
-    const int hp = (2 * b.base(Stat::Hp) + 31 + hp_evs / 4 + 100) * level / 100 + 10;
-    if ((moves.has(Move::Substitute) && item == Item::SitrusBerry) || species == Species::Minior) {
-      if (hp % 4 == 0) break;
-    } else if ((moves.has(Move::BellyDrum) || moves.has(Move::FilletAway) || moves.has(Move::ShedTail)) &&
-               (item == Item::SitrusBerry || ability == Ability::Gluttony)) {
-      if (hp % 2 == 0) break;
-    } else if (moves.has(Move::Substitute) && moves.has(Move::Endeavor)) {
-      if (hp % 4 > 0) break;
-    } else {
-      if (sr_weakness <= 0 || ability == Ability::Regenerator || item == Item::Leftovers || item == Item::LifeOrb) break;
-      if (item != Item::SitrusBerry && hp % (4 / sr_weakness) > 0) break;
-      if (item == Item::SitrusBerry && hp % (4 / sr_weakness) == 0) break;
-    }
-    hp_evs -= 4;
-  }
-  evs[size_t(Stat::Hp)] = uint8_t(hp_evs);
+  evs[size_t(Stat::Hp)] = hp_evs(species, level, moves, item, ability);
 
   // No Attack, for less damage from confusion, if no move uses it.
   bool no_attack = true;
@@ -882,6 +891,7 @@ constexpr Made random_set(PRNG& prng, const SpeciesSets& entry, const Details& t
   Made made;
   made.role = data_.role;
   made.moves = moves;
+  made.species = species;
   Set& set = made.set;
   set.species = forme;
   set.level = uint8_t(level);
@@ -950,10 +960,20 @@ struct RandomTeam {
   std::array<Role, TEAM_SIZE> roles{};
 };
 
+// Levels other than the ones sets.json gives: `moved[i]` is added to the
+// level of the Pokémon at place i of the team, kept within 1 to 100. Showdown
+// moves a species' level a little whenever it rebalances the format, so a
+// team made this way is one a later sets.json could give.
+using LevelMoves = std::array<int8_t, TEAM_SIZE>;
+
 // RandomTeams.randomTeam: six Pokémon, of no more than two of a type, three
 // weak to a type and one doubly weak, one at level 100, and one of a base
 // species. Throws Failure where Showdown throws.
-constexpr RandomTeam random_team(PRNG& prng) {
+//
+// With levels moved, the team is the one made without, but for each moved
+// Pokémon's level and the HP EVs randomSet tunes to it: nothing is drawn by a
+// level, and the rule of one at level 100 is held to the levels of sets.json.
+constexpr RandomTeam random_team(PRNG& prng, const LevelMoves& moved = {}) {
   using namespace detail;
   // The type a Monotype team would be of is drawn for every team.
   prng.random(18);
@@ -1071,7 +1091,7 @@ constexpr RandomTeam random_team(PRNG& prng) {
     const Ability ability = set.set.ability;
     if ((ability == Ability::DrySkin || ability == Ability::Fluffy) && effectiveness(Type::Fire, species) == 0) counted(fire);
     if (weak_to_freeze_dry_) counted(weak_to_freeze_dry);
-    if (set.set.level == 100) max_level++;
+    if (entry.level == 100) max_level++;
 
     // What the team now has.
     const MoveList& moves = set.moves;
@@ -1097,8 +1117,15 @@ constexpr RandomTeam random_team(PRNG& prng) {
   RandomTeam out;
   out.team.size = TEAM_SIZE;
   for (int i = 0; i < TEAM_SIZE; i++) {
-    out.team.sets[size_t(i)] = made[size_t(i)].set;
-    out.roles[size_t(i)] = made[size_t(i)].role;
+    const Made& one = made[size_t(i)];
+    Set& set = out.team.sets[size_t(i)] = one.set;
+    out.roles[size_t(i)] = one.role;
+    // The HP EVs are tuned here again for every Pokémon, moved or not: one
+    // not moved gets the EVs it had, which holds what is read here of a set
+    // to Showdown's teams wherever those are (tests/random_teams_test.cpp).
+    const int level = std::clamp(int(set.level) + moved[size_t(i)], 1, 100);
+    set.level = uint8_t(level);
+    set.evs[size_t(Stat::Hp)] = hp_evs(one.species, level, one.moves, set.item, set.ability);
   }
   return out;
 }
