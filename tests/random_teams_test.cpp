@@ -4,8 +4,14 @@
 // engine must make the same team, set for set, with the same roles, and
 // throw where Showdown throws.
 //
+// Then the same team with a level moved (random_battle::LevelMoves), which
+// Showdown has no generator of: it must be the team made without, but for
+// the moved Pokémon's level and its HP EVs, and a level of sets.json put
+// back by a second move must give back the EVs Showdown gave.
+//
 // Usage: random_teams_test FILE
 
+#include <algorithm>
 #include <cstdio>
 #include <fstream>
 #include <string>
@@ -47,7 +53,7 @@ int main(int argc, char** argv) {
     std::fprintf(stderr, "cannot open %s\n", argv[1]);
     return 2;
   }
-  uint64_t teams = 0, thrown = 0, failures = 0, n = 0;
+  uint64_t teams = 0, thrown = 0, failures = 0, n = 0, moved_sets = 0, retuned = 0;
   std::string line;
   while (std::getline(file, line)) {
     n++;
@@ -68,6 +74,7 @@ int main(int argc, char** argv) {
       if (failures++ < 20) std::fprintf(stderr, "line %llu, seed %s: %s\n", static_cast<unsigned long long>(n), seed.c_str(), what.c_str());
     };
     random_battle::RandomTeam made;
+    const PRNG start = prng;
     try {
       made = random_battle::random_team(prng);
     } catch (const random_battle::Failure& f) {
@@ -103,9 +110,38 @@ int main(int argc, char** argv) {
         break;
       }
     }
+
+    // One Pokémon's level moved, by each of -5 to 5 in turn over the teams.
+    const size_t place = size_t(teams % 6);
+    const int by = int(teams % 11) - 5;
+    random_battle::LevelMoves moves{};
+    moves[place] = int8_t(by);
+    PRNG again = start;
+    const random_battle::RandomTeam moved = random_battle::random_team(again, moves);
+    const int level = std::clamp(int(made.team.sets[place].level) + by, 1, 100);
+    for (size_t i = 0; i < size_t(made.team.size); i++) {
+      Set was = made.team.sets[i];
+      const Set& now = moved.team.sets[i];
+      if (i == place) {
+        moved_sets += by != 0;
+        retuned += now.evs[0] != was.evs[0];
+        if (now.level != level) fail("a level moved by " + std::to_string(by) + " is " + std::to_string(now.level));
+        if (now.evs[0] > 85 || now.evs[0] % 4 != 1) fail("HP EVs of " + std::to_string(now.evs[0]) + " at a moved level");
+        if (now.level == was.level && now.evs[0] != was.evs[0]) fail("other HP EVs at the same level");
+        was.level = now.level, was.evs[0] = now.evs[0];
+      }
+      if (!same(was, now) || moved.roles[i] != made.roles[i]) {
+        fail("a level moved at place " + std::to_string(place + 1) + " changed set " + std::to_string(i + 1) + "\n  without: " +
+             describe(made.team.sets[i]) + "\n  with:    " + describe(now));
+        break;
+      }
+    }
+    // No draw is a level's: the generator is left where it was.
+    if (again.random(1u << 16) != prng.random(1u << 16)) fail("a moved level changed what is drawn after the team");
   }
-  std::printf("%llu teams: %llu the same, %llu thrown by both, %llu failures\n", static_cast<unsigned long long>(teams),
-              static_cast<unsigned long long>(teams - failures - thrown), static_cast<unsigned long long>(thrown),
-              static_cast<unsigned long long>(failures));
+  std::printf("%llu teams: %llu the same, %llu thrown by both, %llu failures; %llu levels moved, %llu with other HP EVs for it\n",
+              static_cast<unsigned long long>(teams), static_cast<unsigned long long>(teams - failures - thrown),
+              static_cast<unsigned long long>(thrown), static_cast<unsigned long long>(failures),
+              static_cast<unsigned long long>(moved_sets), static_cast<unsigned long long>(retuned));
   return failures || !teams ? 1 : 0;
 }
